@@ -1,0 +1,13 @@
+{
+  "name": "session-chat",
+  "owner": {
+    "name": "404Flipper"
+  },
+  "plugins": [
+    {
+      "name": "session-chat",
+      "source": "./"
+    }
+  ],
+  "description": "session-chat: Claude-Sessions schicken sich gegenseitig Nachrichten."
+}
