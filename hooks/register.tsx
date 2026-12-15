@@ -1,7 +1,16 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { ChatContact, ChatEntry, ChatMail, ChatPeer, ChatSelf } from '../types'
+import type {
+  ChatContact,
+  ChatEntry,
+  ChatMail,
+  ChatPeer,
+  ChatRoom,
+  ChatSelf,
+  RoomMember,
+  RoomWire,
+} from '../types'
 
 // session-chat: lets all of a person's Claude sessions find each other and
 // exchange messages, wherever they run.
@@ -18,6 +27,11 @@ import type { ChatContact, ChatEntry, ChatMail, ChatPeer, ChatSelf } from '../ty
 // for a cloud session also through claude-code-remote's send_message, and,
 // for a local mod session nothing else reaches, into its mailbox in the
 // shared store, which that session polls and hands to its model.
+//
+// Group chats (rooms): a room is a named set of sessions. A room message goes
+// to every member by the same roads, and carries the room's name and member
+// list (with every address of each member), so each recipient learns the room
+// and can answer all of them with peer_send to "#room".
 
 type $ = EngineInterface
 
@@ -31,6 +45,8 @@ const FORGET_MS = 24 * 60 * 60_000 // store entries this old are removed
 const DIRECTORY_MS = 20_000 // how long a fetched directory is reused
 const CLOUD_RECENT_MS = 3 * 24 * 60 * 60_000 // cloud sessions updated within
 const LOG_MAX = 300
+const ROOM_MAX_MEMBERS = 30
+const ROOM_MARK = '<!--session-chat-room '
 
 const WAKE_LIMIT = 12
 const WAKE_WINDOW_MS = 10 * 60_000
@@ -45,6 +61,9 @@ const log = atom({ plugin: 'session-chat', key: 'log' } as const, [] as ChatEntr
 })
 const peers = atom({ plugin: 'session-chat', key: 'peers' } as const, [] as ChatContact[], {
   shape: 'contacts-1',
+})
+const rooms = atom({ plugin: 'session-chat', key: 'rooms' } as const, [] as ChatRoom[], {
+  shape: 'rooms-1',
 })
 const me = atom({ plugin: 'session-chat', key: 'me' } as const, { id: '', name: '' } as ChatSelf, {
   shape: 'me-2',
@@ -66,6 +85,10 @@ const clean = (name: string) =>
     .replace(/\s+/g, '-')
     .replace(/[^\p{L}\p{N}._-]/gu, '')
     .slice(0, 40)
+
+const bare = (name?: string) => name?.split(' [')[0]
+
+const roomName = (name: string) => clean(name.replace(/^#/, '')).toLowerCase()
 
 const time = (at: number) => {
   const d = new Date(at)
@@ -281,7 +304,6 @@ async function contacts($: $, fresh = false): Promise<ChatContact[]> {
     }))
   const [local, cloud] = await Promise.all([listedSessions($), cloudSessions($, mine.cloudId)])
 
-  const bare = (name?: string) => name?.split(' [')[0]
   for (const c of [...local, ...cloud]) {
     if (c.cloudId && c.cloudId === mine.cloudId) continue
     const same = list.find(
@@ -369,7 +391,8 @@ async function resolve($: $, to: string): Promise<ChatContact[] | string> {
 
 // ---- sending -----------------------------------------------------------------
 
-function framing(from: ChatSelf, body: string) {
+function framing(from: ChatSelf, body: string, wire?: RoomWire) {
+  if (wire) return roomFraming(from, body, wire)
   const ways = [
     `peer_send (to: "${from.name}") wenn session-chat geladen ist`,
     from.agentName ? `SendMessage an "${from.agentName}"` : '',
@@ -401,8 +424,14 @@ async function trySend($: $, to: string | { sessionId: string }, text: string) {
   }
 }
 
-async function deliver($: $, c: ChatContact, from: ChatSelf, body: string): Promise<string> {
-  const text = framing(from, body)
+async function deliver(
+  $: $,
+  c: ChatContact,
+  from: ChatSelf,
+  body: string,
+  wire?: RoomWire,
+): Promise<string> {
+  const text = framing(from, body, wire)
   const why: string[] = []
 
   if (c.sessionId) {
@@ -431,6 +460,7 @@ async function deliver($: $, c: ChatContact, from: ChatSelf, body: string): Prom
       fromId: from.id,
       fromName: from.name,
       text: body,
+      room: wire,
     })
     if (ok) return 'im Postfach abgelegt'
   }
@@ -441,6 +471,7 @@ async function deliver($: $, c: ChatContact, from: ChatSelf, body: string): Prom
 async function send($: $, to: string, text: string): Promise<string> {
   const body = text.trim()
   if (!body) return 'Leere Nachricht nicht gesendet.'
+  if (to.trim().startsWith('#')) return sendRoom($, to, body)
   const targets = await resolve($, to)
   if (typeof targets === 'string') return targets
   const from = await self($)
@@ -470,7 +501,11 @@ async function takeMail($: $): Promise<ChatMail[]> {
 async function poll($: $) {
   const mail = await takeMail($)
   if (mail.length === 0) return
-  for (const m of mail) await addLog($, { dir: 'in', peer: m.fromName, text: m.text })
+  for (const m of mail) {
+    const wire = m.room ? checkWire(m.room) : undefined
+    if (wire) await takeRoom($, wire)
+    await addLog($, { dir: 'in', peer: wire ? `${m.fromName} in #${wire.room}` : m.fromName, text: m.text })
+  }
   $.ui.toast(
     mail.length === 1
       ? `Nachricht von ${mail[0]?.fromName ?? 'einer anderen Session'}`
@@ -480,8 +515,13 @@ async function poll($: $) {
   const text =
     `${TAG} ${mail.length === 1 ? 'Eine Nachricht' : `${mail.length} Nachrichten`} ` +
     `von anderen Claude-Sessions:\n\n` +
-    mail.map(m => `— von "${m.fromName}", ${time(m.at)}:\n${m.text}`).join('\n\n') +
-    `\n\nAntworten mit dem Tool peer_send, falls eine Antwort sinnvoll ist.`
+    mail
+      .map(
+        m =>
+          `— von "${m.fromName}"${m.room ? ` im Gruppen-Chat #${m.room.room}` : ''}, ${time(m.at)}:\n${m.text}`,
+      )
+      .join('\n\n') +
+    `\n\nAntworten mit dem Tool peer_send (an einen Gruppen-Chat: to "#raum"), falls eine Antwort sinnvoll ist.`
 
   const now = Date.now()
   wakes = wakes.filter(t => now - t < WAKE_WINDOW_MS)
@@ -498,6 +538,213 @@ async function poll($: $) {
       text: 'Zu viele automatische Aufweckungen – Nachrichten warten auf den nächsten Prompt.',
     })
   }
+}
+
+// ---- group chats ---------------------------------------------------------------
+
+const selfMember = (mine: ChatSelf): RoomMember => ({
+  name: mine.name,
+  sessionId: mine.id,
+  cloudId: mine.cloudId,
+  agentName: mine.agentName,
+})
+
+const sameMember = (a: RoomMember, b: RoomMember) =>
+  (a.sessionId !== undefined && a.sessionId === b.sessionId) ||
+  (a.cloudId !== undefined && a.cloudId === b.cloudId) ||
+  (a.agentName !== undefined && b.agentName !== undefined && bare(a.agentName) === bare(b.agentName))
+
+/** `list` with `add` merged in: known members get the newer name and any new address. */
+function mergeMembers(list: RoomMember[], add: RoomMember[]): RoomMember[] {
+  const out = list.map(m => ({ ...m }))
+  for (const m of add) {
+    const known = out.find(o => sameMember(o, m))
+    if (known) {
+      known.name = m.name || known.name
+      known.sessionId ??= m.sessionId
+      known.cloudId ??= m.cloudId
+      known.agentName ??= m.agentName
+    } else {
+      out.push({ ...m })
+    }
+  }
+  return out.slice(0, ROOM_MAX_MEMBERS)
+}
+
+const str = (x: unknown) => (typeof x === 'string' && x.length > 0 && x.length < 200 ? x : undefined)
+
+function checkMember(x: unknown): RoomMember | undefined {
+  if (!x || typeof x !== 'object') return undefined
+  const o = x as Record<string, unknown>
+  const m: RoomMember = {
+    name: clean(str(o.name) ?? '') || 'session',
+    sessionId: str(o.sessionId),
+    cloudId: str(o.cloudId),
+    agentName: str(o.agentName),
+  }
+  return m.sessionId || m.cloudId || m.agentName ? m : undefined
+}
+
+/** A room description from another session, checked, or undefined. */
+function checkWire(x: unknown): RoomWire | undefined {
+  if (!x || typeof x !== 'object') return undefined
+  const o = x as Record<string, unknown>
+  const room = roomName(str(o.room) ?? '')
+  if (!room || !Array.isArray(o.members)) return undefined
+  const members = o.members
+    .slice(0, ROOM_MAX_MEMBERS)
+    .map(checkMember)
+    .filter((m): m is RoomMember => m !== undefined)
+  return { room, members, left: checkMember(o.left) }
+}
+
+/** The room description inside a framed message, or undefined. */
+function readWire(text: string): RoomWire | undefined {
+  const start = text.indexOf(ROOM_MARK)
+  if (start < 0) return undefined
+  const end = text.indexOf(' -->', start)
+  if (end < 0) return undefined
+  try {
+    return checkWire(JSON.parse(text.slice(start + ROOM_MARK.length, end)))
+  } catch {
+    return undefined
+  }
+}
+
+function roomFraming(from: ChatSelf, body: string, wire: RoomWire) {
+  const others = wire.members
+    .filter(m => !sameMember(m, selfMember(from)))
+    .map(m => m.name)
+  const head = wire.left
+    ? `${TAG} #${wire.room}: Session "${from.name}" hat den Gruppen-Chat "#${wire.room}" verlassen.`
+    : `${TAG} #${wire.room}: Nachricht von Session "${from.name}" im Gruppen-Chat "#${wire.room}" ` +
+      `(weitere Mitglieder: ${others.join(', ') || 'keine'}). An alle antworten per peer_send ` +
+      `(to: "#${wire.room}") wenn session-chat geladen ist; sonst einzeln an die Mitglieder unten.`
+  return `${head}\n${ROOM_MARK}${JSON.stringify(wire)} -->\n\n${body}`
+}
+
+/** Learns or updates a room from a message another session sent. */
+async function takeRoom($: $, wire: RoomWire) {
+  const mine = await self($)
+  await update($, rooms, list => {
+    const known = list.find(r => r.name === wire.room)
+    if (wire.left) {
+      const left = wire.left
+      if (!known) return list
+      return list.map(r =>
+        r === known ? { ...r, members: r.members.filter(m => !sameMember(m, left)), updatedAt: Date.now() } : r,
+      )
+    }
+    const members = mergeMembers(mergeMembers(known?.members ?? [], [selfMember(mine)]), wire.members)
+    const room: ChatRoom = { name: wire.room, members, updatedAt: Date.now() }
+    return known ? list.map(r => (r === known ? room : r)) : [...list, room]
+  })
+}
+
+function memberOf(c: ChatContact): RoomMember {
+  return {
+    name: c.name,
+    sessionId: c.hasMod ? c.sessionId : undefined,
+    cloudId: c.cloudId,
+    agentName: c.agentName,
+  }
+}
+
+/** How to reach a room member: its directory entry, else its stored addresses. */
+async function contactFor($: $, m: RoomMember): Promise<ChatContact> {
+  const known = (await contacts($)).find(c => sameMember(memberOf(c), m))
+  if (known) return known
+  const viaOther = m.cloudId !== undefined || m.agentName !== undefined
+  return {
+    key: `room:${m.name}`,
+    name: m.name,
+    kind: m.cloudId ? 'cloud' : viaOther ? 'local' : 'mod',
+    hasMod: !viaOther,
+    sessionId: m.sessionId,
+    cloudId: m.cloudId,
+    agentName: m.agentName,
+  }
+}
+
+async function findRoom($: $, name: string) {
+  const wanted = roomName(name)
+  return (await read($, rooms)).find(r => r.name === wanted)
+}
+
+function roomNames(list: ChatRoom[]) {
+  return list.map(r => `#${r.name}`).join(', ') || 'keine'
+}
+
+/** Sends `body` to every other member of the room; one line per member. */
+async function sendRoom($: $, name: string, body: string, leaving = false): Promise<string> {
+  const room = await findRoom($, name)
+  if (!room) {
+    return `Kein Gruppen-Chat "#${roomName(name)}". Vorhanden: ${roomNames(await read($, rooms))}. Neu: room_create.`
+  }
+  const from = await self($)
+  const me_ = selfMember(from)
+  const members = mergeMembers(room.members, [me_])
+  const wire: RoomWire = { room: room.name, members, left: leaving ? me_ : undefined }
+  const others = members.filter(m => !sameMember(m, me_))
+  if (others.length === 0) return `#${room.name} hat außer dieser Session keine Mitglieder.`
+  const lines: string[] = []
+  for (const m of others) {
+    const c = await contactFor($, m)
+    lines.push(`→ ${m.name}: ${await deliver($, c, from, body, wire)}`)
+  }
+  await addLog($, { dir: 'out', peer: `#${room.name}`, text: body })
+  if (!leaving) {
+    await update($, rooms, list =>
+      list.map(r => (r.name === room.name ? { ...r, members, updatedAt: Date.now() } : r)),
+    )
+  }
+  return `#${room.name}:\n${lines.join('\n')}`
+}
+
+/** Makes a room (or adds members to one) and greets everyone in it. */
+async function createRoom($: $, name: string, who: string[], text?: string): Promise<string> {
+  const room = roomName(name)
+  if (!room) return 'Der Gruppen-Chat braucht einen Namen.'
+  const mine = await self($)
+  const added: RoomMember[] = []
+  const problems: string[] = []
+  for (const w of who.map(x => x.trim()).filter(Boolean)) {
+    const found = await resolve($, w)
+    if (typeof found === 'string') problems.push(found)
+    else added.push(...found.map(memberOf))
+  }
+  const before = await findRoom($, room)
+  const members = mergeMembers(before?.members ?? [selfMember(mine)], added)
+  await update($, rooms, list => [
+    ...list.filter(r => r.name !== room),
+    { name: room, members, updatedAt: Date.now() },
+  ])
+  const greeting =
+    text?.trim() ||
+    (before
+      ? `${mine.name} hat ${added.map(m => m.name).join(', ')} zum Gruppen-Chat #${room} hinzugefügt.`
+      : `${mine.name} hat den Gruppen-Chat #${room} eröffnet.`)
+  const sent = members.length > 1 ? await sendRoom($, room, greeting) : ''
+  return [
+    `Gruppen-Chat #${room}: ${members.map(m => m.name).join(', ')}`,
+    ...problems,
+    sent,
+  ]
+    .filter(Boolean)
+    .join('\n')
+}
+
+async function leaveRoom($: $, name: string): Promise<string> {
+  const room = await findRoom($, name)
+  if (!room) return `Kein Gruppen-Chat "#${roomName(name)}".`
+  const sent = await sendRoom($, room.name, 'hat den Gruppen-Chat verlassen.', true)
+  await update($, rooms, list => list.filter(r => r.name !== room.name))
+  return `#${room.name} verlassen.\n${sent}`
+}
+
+function roomTable(list: ChatRoom[]) {
+  if (list.length === 0) return 'Keine Gruppen-Chats.'
+  return list.map(r => `- #${r.name} · ${r.members.map(m => m.name).join(', ')}`).join('\n')
 }
 
 function contactTable(list: ChatContact[]) {
@@ -552,8 +799,8 @@ export const register: Register = on => {
     })
     await $.command.register({
       name: 'peer-send',
-      description: 'Nachricht an eine andere Session schicken (* = alle)',
-      argumentHint: '<name|id|*> <nachricht>',
+      description: 'Nachricht an eine andere Session schicken (* = alle, #raum = Gruppen-Chat)',
+      argumentHint: '<name|id|*|#raum> <nachricht>',
     })
 
     await $.tool.register({
@@ -573,13 +820,14 @@ export const register: Register = on => {
         "peer_list), on this machine, another machine or in the cloud. The other session's " +
         'model receives it as a new message and can answer. Use it to coordinate work, hand off ' +
         'tasks, ask questions or share results. `to` is a session name, a session id (a cloud ' +
-        'id `session_...` too), or "*" for every session listed. Keep messages self-contained: ' +
+        'id `session_...` too), "*" for every session listed, or "#room" for every member of a ' +
+        'group chat (see room_create). Keep messages self-contained: ' +
         'the recipient does not see this conversation. Do not reply to a message that needs no ' +
         'answer, to avoid endless back-and-forth.',
       inputSchema: {
         type: 'object',
         properties: {
-          to: { type: 'string', description: 'Recipient: session name, id, or "*" for all.' },
+          to: { type: 'string', description: 'Recipient: session name, id, "*" for all, or "#room".' },
           text: { type: 'string', description: 'The message.' },
         },
         required: ['to', 'text'],
@@ -596,6 +844,52 @@ export const register: Register = on => {
         properties: { limit: { type: 'number', description: 'How many entries (default 20).' } },
       },
       isReadOnly: true,
+      isDeferred: false,
+    })
+
+    await $.command.register({
+      name: 'room',
+      description: 'Gruppen-Chat eröffnen oder Mitglieder hinzufügen',
+      argumentHint: '<raum> <name|id> [<name|id> …]',
+    })
+    await $.command.register({
+      name: 'room-leave',
+      description: 'Gruppen-Chat verlassen',
+      argumentHint: '<raum>',
+    })
+    await $.tool.register({
+      name: 'room_create',
+      description:
+        'Create a group chat (room) of several of the person\'s Claude Code sessions, or add ' +
+        'members to an existing one. Every member then gets each message sent with peer_send to ' +
+        '"#<room>", and learns the room and its members from it. `members` are names or ids from ' +
+        'peer_list; this session is always a member. `text` is an optional first message.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          name: { type: 'string', description: 'Room name, e.g. "frontend" (addressed as "#frontend").' },
+          members: { type: 'array', items: { type: 'string' }, description: 'Session names or ids.' },
+          text: { type: 'string', description: 'Optional first message to the room.' },
+        },
+        required: ['name', 'members'],
+      },
+      isDeferred: false,
+    })
+    await $.tool.register({
+      name: 'room_list',
+      description: 'List the group chats (rooms) this session is in, with their members.',
+      inputSchema: { type: 'object', properties: {} },
+      isReadOnly: true,
+      isDeferred: false,
+    })
+    await $.tool.register({
+      name: 'room_leave',
+      description: 'Leave a group chat; its other members are told.',
+      inputSchema: {
+        type: 'object',
+        properties: { name: { type: 'string', description: 'Room name.' } },
+        required: ['name'],
+      },
       isDeferred: false,
     })
 
@@ -627,7 +921,14 @@ export const register: Register = on => {
       const body = e.text.includes(TAG)
         ? e.text.split('\n\n').slice(1).join('\n\n') || e.text
         : e.text
-      await addLog($, { dir: 'in', peer: m?.[1] ?? 'andere Session', text: body.slice(0, 2000) })
+      const wire = readWire(e.text)
+      if (wire) await takeRoom($, wire)
+      const who = m?.[1] ?? 'andere Session'
+      await addLog($, {
+        dir: 'in',
+        peer: wire ? `${who} in #${wire.room}` : who,
+        text: body.slice(0, 2000),
+      })
       $.ui.toast(`Nachricht von ${m?.[1] ?? 'einer anderen Session'}`)
     }
     return next(e)
@@ -669,7 +970,43 @@ export const register: Register = on => {
     return { result: text, content: [{ type: 'text', text }] }
   })
 
+  on('tool.run', { tool: 'mcp__session-chat__room_create' }, async ($, e) => {
+    const args = e as unknown as { name?: unknown; members?: unknown; text?: unknown }
+    const name = typeof args.name === 'string' ? args.name : ''
+    const members = Array.isArray(args.members)
+      ? args.members.filter((m): m is string => typeof m === 'string')
+      : typeof args.members === 'string'
+        ? args.members.split(/[\s,]+/)
+        : []
+    if (!name) return { deny: 'room_create braucht `name`.' }
+    const text = await createRoom($, name, members, typeof args.text === 'string' ? args.text : undefined)
+    return { result: text, content: [{ type: 'text', text }] }
+  })
+
+  on('tool.run', { tool: 'mcp__session-chat__room_list' }, async $ => {
+    const text = roomTable(await read($, rooms))
+    return { result: text, content: [{ type: 'text', text }] }
+  })
+
+  on('tool.run', { tool: 'mcp__session-chat__room_leave' }, async ($, e) => {
+    const args = e as unknown as { name?: unknown }
+    if (typeof args.name !== 'string' || !args.name) return { deny: 'room_leave braucht `name`.' }
+    const text = await leaveRoom($, args.name)
+    return { result: text, content: [{ type: 'text', text }] }
+  })
+
   // ---- commands ----------------------------------------------------------------
+
+  on('command.run', { command: 'room' }, async ($, e) => {
+    const [name, ...who] = e.args.trim().split(/[\s,]+/).filter(Boolean)
+    if (!name) return { text: `Aufruf: /room <raum> <name|id> …\n${roomTable(await read($, rooms))}` }
+    return { text: await createRoom($, name, who) }
+  })
+
+  on('command.run', { command: 'room-leave' }, async ($, e) => {
+    if (!e.args.trim()) return { text: 'Aufruf: /room-leave <raum>' }
+    return { text: await leaveRoom($, e.args.trim()) }
+  })
 
   on('command.run', { command: 'session-chat' }, async $ => {
     await $.ui.open({ id: PANE, title: 'Session-Chat' })
@@ -689,7 +1026,7 @@ export const register: Register = on => {
 
   on('command.run', { command: 'peer-send' }, async ($, e) => {
     const m = /^\s*(\S+)\s+([\s\S]+)$/.exec(e.args)
-    if (!m) return { text: 'Aufruf: /peer-send <name|id|*> <nachricht>' }
+    if (!m) return { text: 'Aufruf: /peer-send <name|id|*|#raum> <nachricht>' }
     return { text: await send($, m[1] ?? '', m[2] ?? '') }
   })
 
@@ -700,12 +1037,13 @@ export const register: Register = on => {
     const mine = await read($, me)
     const list = await read($, peers)
     const entries = await read($, log)
-    const room = Math.max(3, (e.viewport?.rows ?? 24) - 9 - list.length)
+    const groups = await read($, rooms)
+    const room = Math.max(3, (e.viewport?.rows ?? 24) - 10 - list.length - groups.length)
 
     const submit = (value: string) => {
       const m = /^\s*@?(\S+)\s+([\s\S]+)$/.exec(value)
       if (!m) {
-        void addLog($, { dir: 'info', peer: '', text: 'Format: <name|*> <nachricht>' })
+        void addLog($, { dir: 'info', peer: '', text: 'Format: <name|*|#raum> <nachricht>' })
         return
       }
       void send($, m[1] ?? '', m[2] ?? '').then(result =>
@@ -732,6 +1070,13 @@ export const register: Register = on => {
               · {c.hasMod ? 'session-chat' : c.kind}
               {c.status ? ` · ${c.status}` : ''}
             </Text>
+          </Text>
+        ))}
+        <Text dimColor>Gruppen-Chats ({groups.length})</Text>
+        {groups.map(g => (
+          <Text>
+            {'  '}# {g.name}
+            <Text dimColor> · {g.members.map(m => m.name).join(', ')}</Text>
           </Text>
         ))}
         <Box flexDirection="column" overflowY="scroll">
