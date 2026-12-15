@@ -45,6 +45,34 @@ export type ChatMail = {
   fromId: string
   fromName: string
   text: string
+  /** Set when the message was sent to a group chat. */
+  room?: RoomWire
+}
+
+/** One member of a group chat, with every address it is known by. */
+export type RoomMember = {
+  name: string
+  /** Local session id (reaches a session-chat session on the same machine). */
+  sessionId?: string
+  /** Cloud or Remote Control id (`session_...`). */
+  cloudId?: string
+  /** The name ListAgents / SendMessage addresses it by. */
+  agentName?: string
+}
+
+/** A group chat: a named set of sessions that all get every message. */
+export type ChatRoom = {
+  name: string
+  members: RoomMember[]
+  updatedAt: number
+}
+
+/** What a group message carries so each recipient knows the room. */
+export type RoomWire = {
+  room: string
+  members: RoomMember[]
+  /** Set when the sender leaves the room with this message. */
+  left?: RoomMember
 }
 
 /** How this session is known to the others. */
@@ -61,6 +89,7 @@ declare module 'claude-code' {
       log: Shaped<ChatEntry[]>
       peers: Shaped<ChatContact[]>
       me: Shaped<ChatSelf>
+      rooms: Shaped<ChatRoom[]>
     }
   }
 }
