@@ -41,8 +41,16 @@ Fazit des Vergleichs: v1 erfüllt den Auftrag (Orte, Ansichten, Kamera, Ton), di
 ```
 [Folge 1 · Einst. 5 · Muss]
 Ist: Max-Silhouette aus Rechtecken (Kastenrumpf, Balkenbeine, Zackenhaar), symmetrisch, Blickrichtung nicht lesbar.
-Soll: Silhouette aus der Seitenansicht von figuren/max.png ableiten (Werkstatt: `variante silhouette` auf max_ansicht2.png), gespiegelt, damit er nach LINKS blickt; als Dreiviertel-Rücken: Haartolle, Ohrspitze und Hauer-Kontur im Lichtsaum vor der Sonne, Weste mit Fransen, Beerendolden am Gürtel, Seil und Beutel. Felsen- und Figurposition rechts beibehalten, Sonne links beibehalten.
-Prüfung: Standbild bei 24,5 s: Umriss zeigt Haartolle und Profilkante nach links, keine geraden Rechteckkanten, Größe mindestens 1/3 Bildhöhe.
+Soll (verschärft nach Rückmeldung von Phil: „viel zu simpel, viel hochwertiger, näher am Character Design“):
+  - Die handgebaute Polygon-Figur `drawMax()` in film.js komplett ersetzen. Die Silhouette wird aus der Zeichnung des Model Sheets gewonnen und nicht aus Grundformen nachgebaut.
+  - Quelle: Seitenansicht aus figuren/max.png (freigestellt: figuren/max/max_ansicht2.png auf Branch claude/charming-darwin-3h2ryu). Sie blickt bereits nach LINKS, also NICHT spiegeln.
+  - Füllung: dunkles Violettbraun (#261822, ± 10 je Kanal), kein reines Schwarz. Die Tuschelinien des Sheets bleiben mit ca. 30 % Deckkraft im Inneren sichtbar (Westenkante, Gürtel, Falten, Stiefelumschlag), damit die Figur Volumen hat.
+  - Lichtsaum 3–5 px in #FFD696, nur an den Kanten zur Sonne (links, leicht von oben). Dazu ein schwacher flacher Lichthof (35 % Deckkraft) hinter der Figur.
+  - Erhalten und im Umriss lesbar: Haartolle nach hinten, Ohrspitze, Kinn- und Hauerprofil, Weste mit ausgefranstem Saum, Beerendolden am Gürtel (im Gegenlicht dunkelrot durchscheinend, #782816), Seil und Beutel in der Hand, weite Hose, klobige Stiefel.
+  - Höhe: 55 % der Bildhöhe, Fußpunkt bei x = 1330, y = 798 (steht AUF der Felskante, schwebt nicht). Sonne links und Gewitterwand rechts bleiben.
+  - Bewegung auf Zweiern: nur Haarspitzen, Westensaum und Beutel per Puppen-Verformung im Wind von links. Kein Körperwackeln.
+  - Muster zum Abgleich: kontrolle/v1-vergleich/einst5-ist-soll.jpg (links Ist, rechts Soll), einst5-muster-nah.jpg, freigestellte Figur einst5-max-silhouette-muster.png, Erzeugung in einst5-muster.py. v2 muss mindestens diese Detailstufe erreichen, gern mehr (z. B. sauber nachgezogene Kontur statt Pixelkante).
+Prüfung: Standbild 24,5 s neben max.png. Haartolle, Profil nach links, Fransenweste, Beerendolden, Seil und Beutel sind ohne Erklärung erkennbar. Keine geraden Rechteckkanten, kein symmetrischer Frontal-Umriss, Füße auf dem Fels.
 
 [Folge 1 · Einst. 4 · Muss]
 Ist: Cali als Vektorpuppe, Kopf ≈ Oberkörperbreite, Umhang über dem Knie, keine Falten, Kopf exakt von hinten.
