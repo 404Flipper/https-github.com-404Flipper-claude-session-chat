@@ -1,5 +1,5 @@
 // Ton des Prologs: Off-Stimmen, Atmo (Wind, Grillen, Blätter, Banner, Umhang, Donner), Trommelschlag,
-// Glitzern und eine leise Streicherfläche. Alles hängt an Zeiten aus score.js.
+// Glitzern und die Filmmusik der Musikabteilung (1M1–1M4). Alles hängt an Zeiten aus score.js.
 //   node song.js     (STEMS=1 schreibt zusätzlich out/stem-*.wav)
 const path = require('path');
 const fs = require('fs');
@@ -7,7 +7,7 @@ const { SR, TAU, Bus, rng, SVF, OnePole } = require('./engine/audio/dsp');
 const I = require('./engine/audio/instruments');
 const MIX = require('./engine/audio/mix');
 const sc = require('./score');
-const { DURATION, ev, vo, pads, S } = sc;
+const { DURATION, ev, vo, S } = sc;
 
 const N = Math.ceil(DURATION * SR);
 const bus = () => new Bus(N);
@@ -107,12 +107,68 @@ ev.glints.forEach((t, k) => {
   fx.addMono(I.subBoom(2.6, 48, 26), ev.thunder[1], 0.35);
 }
 
-// ---------- leise Streicherfläche ----------
-for (const p of pads) {
-  const dur = p.t1 - p.t0 + 0.4;
-  p.midi.forEach((n, k) => { const s = I.strings(n, dur, { attack: 1.2, release: 1.2, bright: 0.35, seed: k + 1 }); music.addStereo(s.L, s.R, p.t0 - 0.2, 0.08); });
-  const b = I.strings(p.bassMidi, dur, { attack: 1.4, release: 1.2, bright: 0.2, seed: 9 });
-  music.addStereo(b.L, b.R, p.t0 - 0.2, 0.06);
+// ---------- Filmmusik (Musikabteilung, Leitmotive aus score.js) ----------
+// 1M1 Der Alte Baum (0–11): Liegeton, Harfe, Flöte mit dem Hauptthema, Chor und Taiko auf den Trommelschlag,
+//     Antwort in den Streichern. 1M2 Niemandsland (11–17): Spiccato-Ostinato, steigende Shepard-Spannung.
+// 1M3 Wacht vom Hain (17–22): hell, Harfe auf die Böen, Calis Motiv auf der Flöte.
+// 1M4 Donnersippe (22–27): Braam auf den Donner, Taiko-Puls unter Max, Orchesterschlag auf den zweiten Donner.
+{
+  const C = require('./engine/audio/cinematic');
+  const M = sc.musik;
+  const at = (t) => M.chords.find((c) => t >= c.t0 && t < c.t1);
+  const add = (s, t, g) => music.addStereo(s.L, s.R, t, g);
+
+  // Streicherflächen je Akkord (in 1M2 trägt das Ostinato, dort nur leise)
+  for (const c of M.chords) {
+    const quiet = c.t0 >= 11 && c.t0 < 17 ? 0.5 : 1;
+    if (c.t0 >= 22) continue; // 1M4 trägt Braam und Chor
+    add(C.swell(c.midi, c.t1 - c.t0 + 0.3, { peak: 0.45, bright: 0.55, seed: Math.round(c.t0 * 10) }), c.t0 - 0.15, 0.09 * quiet);
+  }
+  // Liegeton D unter 1M1 und 1M2
+  add(C.pedal(sc.m('D2'), 6.2, { tremolo: 0, depth: 0, attack: 1.5 }), 0, 0.06);
+  add(C.pedal(sc.m('D2'), 6.2, { tremolo: 12, depth: 0.45, attack: 0.8, seed: 4 }), 11, 0.08);
+
+  // 1M1: Harfe, Hauptthema auf der Flöte, Chor und Taiko auf den Trommelschlag, Streicher-Antwort
+  C.arpeggio(music, [50, 57, 62, 64, 65, 69], 0.25, { gap: 0.14, gain: 0.12, pan: 0.35 });
+  C.arpeggio(music, [46, 53, 58, 62, 65, 70], 6.05, { gap: 0.14, gain: 0.1, pan: 0.35, seed: 7 });
+  const fl1 = C.flute(M.baumThema.map(([n, t, d]) => [n, t - M.baumThema[0][1], d]), { seed: 3 });
+  music.addMono(fl1, M.baumThema[0][1], 0.22, -0.15);
+  music.addMono(C.taiko(1.2, { seed: 2 }), ev.drum, 0.35, 0);
+  add(C.braam(sc.m('D2'), 2.6, { swell: 0.5, bright: 0.45, seed: 2 }), ev.drum - 0.25, 0.1);
+  add(C.choir([sc.m('D4'), sc.m('F4'), sc.m('A4')], 2.6, { syl: 'u', voices: 4, attack: 0.9, seed: 5 }), ev.drum, 0.18);
+  for (const [n, t, d] of M.baumAntwort) {
+    for (const [o, g] of [[0, 0.11], [-12, 0.07]]) add(C.swell([n + o], d + 0.15, { peak: 0.15, bright: 0.9, seed: n + o }), t, g);
+  }
+
+  // 1M2: Ostinato mit Crescendo, darunter steigende Shepard-Spannung
+  const O = M.ostinato;
+  C.ostinato(music, {
+    t0: O.t0, t1: O.t1, step: O.step, chordAt: M.chordAt, gain: 0.13,
+    gainAt: (t) => 0.45 + 0.55 * ((t - O.t0) / (O.t1 - O.t0)),
+    pattern: [[0, 0, 1], [2, 0, 0.4], [1, 0, 0.4], [2, 0, 0.4], [0, 1, 0.8], [2, 0, 0.4], [1, 0, 0.4], [2, 0, 0.5]],
+  });
+  add(C.shepard(O.t1 - O.t0 + 0.3, { dir: 1, rate: 0.16, center: 330, seed: 9 }), O.t0, 0.07);
+  C.ostinato(music, { t0: 15.5, t1: 17, step: O.step * 2, chordAt: (t) => M.chordAt(t).map((n) => n - 12), gain: 0.12, pattern: [[0, 0, 1], [0, 0, 0.6]] });
+
+  // 1M3: Harfe auf die Umhang-Böen, Calis Motiv
+  ev.capeGusts.forEach((g, k) => C.arpeggio(music, at(g).midi.concat(at(g).midi.map((n) => n + 12)), g, { gap: 0.1, gain: 0.1, pan: -0.3 + 0.6 * k, seed: 20 + k }));
+  const fl2 = C.flute(M.wachtMotiv.map(([n, t, d]) => [n, t - M.wachtMotiv[0][1], d]), { bright: 0.7, seed: 6 });
+  music.addMono(fl2, M.wachtMotiv[0][1], 0.2, 0.2);
+
+  // 1M4: Braam und Taiko auf den ersten Donner, Puls unter Max' Satz, Schlag auf den zweiten Donner
+  add(C.braam(sc.m('D2'), 3.4, { swell: 0.3, bright: 0.6, seed: 11 }), ev.thunder[0], 0.16);
+  music.addMono(C.taiko(1.4, { seed: 12 }), ev.thunder[0], 0.45);
+  add(C.choir([sc.m('D3'), sc.m('A3')], 3.6, { syl: 'o', voices: 5, attack: 1.2, seed: 13 }), ev.thunder[0] + 0.1, 0.16);
+  const P = M.donnerPuls;
+  for (let t = P.t0 + P.step, k = 1; t < P.t1; t += P.step, k++) music.addMono(C.taiko(k % 4 === 0 ? 1.1 : 0.8, { seed: 30 + k }), t, k % 4 === 0 ? 0.22 : 0.12, k % 2 ? -0.2 : 0.2);
+  add(C.hit(sc.m('D2'), { len: 1.4, seed: 14 }), ev.thunder[1], 0.28);
+  add(C.choir([sc.m('D4'), sc.m('F4'), sc.m('A4'), sc.m('D5')], 1.2, { syl: 'a', voices: 5, attack: 0.08, seed: 15 }), ev.thunder[1], 0.2);
+}
+// Konzertsaal-Hall auf die Musik (vor dem Ducking, damit der Hall mit abtaucht)
+{
+  const { reverb } = require('./engine/audio/dsp');
+  const wet = reverb(music, { room: 0.88, damp: 0.3, predelay: 0.025, hp: 220, lp: 7000 });
+  if (!process.env.NOVERB) wet.mixInto(music, 0.6);
 }
 
 // ---------- Mischung ----------

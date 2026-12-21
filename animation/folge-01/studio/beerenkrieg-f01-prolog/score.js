@@ -58,6 +58,34 @@
     { t0: 22, t1: 27, notes: ['D3', 'A3', 'F4'], bass: 'D2' },
   ].map((p) => ({ ...p, midi: p.notes.map(m), bassMidi: m(p.bass) }));
 
+  // ---------- Filmmusik (Musikabteilung) ----------
+  // Leitmotive aus animation/musik/LEITMOTIVE.md, hier auf die Zeiten des Prologs gelegt.
+  // Eine Phrase ist [[Note, Achtel ab Start, Länge in Achteln], …]; `eighth` ist die Dauer einer Achtel in s.
+  const phrase = (at, eighth, notes) => notes.map(([n, s, d]) => [m(n), at + s * eighth, d * eighth]);
+  const musik = {
+    // 1M1 Der Alte Baum (Einst. 1–2): Hauptthema auf der Holzflöte, Antwort in den Streichern
+    baumThema: phrase(2.95, 0.36, [['A4', 0, 1], ['D5', 1, 1], ['E5', 2, 1], ['F5', 3, 2], ['E5', 5, 1], ['D5', 6, 1], ['C5', 7, 1], ['D5', 8, 4]]),
+    baumAntwort: phrase(8.6, 0.36, [['A5', 0, 1], ['G5', 1, 1], ['F5', 2, 1], ['E5', 3, 1], ['D5', 4, 4]]),
+    // 1M3 Wacht vom Hain (Einst. 4): Calis Motiv, nach ihrem Satz
+    wachtMotiv: phrase(19.9, 0.28, [['D5', 0, 1], ['F5', 1, 1], ['G5', 2, 1], ['A5', 3, 2], ['C6', 5, 1], ['A5', 6, 2]]),
+    // Akkorde je Abschnitt (D-Dorisch: D E F G A B C)
+    chords: [
+      { t0: 0, t1: 6, notes: ['D3', 'F3', 'A3'] },
+      { t0: 6, t1: 8.5, notes: ['Bb2', 'F3', 'D4'] },
+      { t0: 8.5, t1: 11, notes: ['C3', 'G3', 'E4'] },
+      { t0: 11, t1: 12.5, notes: ['D3', 'F3', 'A3'] }, // 1M2 Niemandsland: Ostinato
+      { t0: 12.5, t1: 14, notes: ['Bb2', 'D3', 'F3'] },
+      { t0: 14, t1: 15.5, notes: ['C3', 'E3', 'G3'] },
+      { t0: 15.5, t1: 17, notes: ['D3', 'F3', 'A3'] },
+      { t0: 17, t1: 19.5, notes: ['F3', 'C4', 'A4'] }, // 1M3 Wacht vom Hain: hell
+      { t0: 19.5, t1: 22, notes: ['C3', 'G3', 'E4'] },
+      { t0: 22, t1: 27, notes: ['D2', 'A2', 'D3'] }, // 1M4 Donnersippe: leer, tief
+    ].map((c) => ({ ...c, midi: c.notes.map(m) })),
+    ostinato: { t0: 11, t1: 17, step: 0.18 },
+    donnerPuls: { t0: 22.15, t1: 25.9, step: 0.5 }, // Taiko-Viertel unter Max' Satz
+  };
+  musik.chordAt = (t) => (musik.chords.find((c) => t >= c.t0 && t < c.t1) || musik.chords[musik.chords.length - 1]).midi;
+
   const markers = {
     s2: { t: 6, sync: 'v' },
     s3: { t: 11, sync: 'v' },
@@ -68,6 +96,6 @@
     c1: vo[0].at, m2: vo[1].at, c3: vo[2].at, c4: vo[3].at, m5: vo[4].at,
   };
 
-  const SCORE = { FPS, FORMAT, W, H, SAFE, WIDE, DURATION, clock, T, BEAT, S, m, DRAW_FPS, shots, vo, subtitles, ev, pads, markers, STYLE: 'paper' };
+  const SCORE = { FPS, FORMAT, W, H, SAFE, WIDE, DURATION, clock, T, BEAT, S, m, DRAW_FPS, shots, vo, subtitles, ev, pads, musik, markers, STYLE: 'paper' };
   if (node) module.exports = SCORE; else globalThis.SCORE = SCORE;
 })();
