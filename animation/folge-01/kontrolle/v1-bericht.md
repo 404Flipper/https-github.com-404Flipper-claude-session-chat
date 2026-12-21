@@ -110,3 +110,5 @@ Die Model Sheets in `referenzen/` widersprechen an mehreren Stellen den Serienre
 - Ohne vollständiges Drehbuch: Prüfung gegen die Auftragstabelle, die Referenzen und die Serienregeln.
 
 Selbstkontrolle: Die Max-Blickrichtung in der Werkstatt-Fassung habe ich nach vergrößertem Ausschnitt von „unklar“ auf „nach rechts“ korrigiert. Die Bewertung der Bewegung in Einst. 2 habe ich vom Mangel zum OK geändert, weil 12/s und das Schaukeln der Regel entsprechen.
+
+**Nachtrag 21.12.:** Phil hat die sechs Widersprüche entschieden, siehe `animation/SERIENREGELN-entscheidungen.md` (Branch `claude/charming-darwin-3h2ryu`, Commit cfdaa4e). Grundsatz: Das Aussehen folgt dem Sheet (Cali ohne Narbe, Max orange bemalt, Grimm mit rundem Holzschild, Selin mit lila Haut und orangen Augen, Brökk in Senfgelb), das Handeln der Regel (Cali wirft mit der Hand, Pips Heiltrank ist orange). Ab v2 wird danach geprüft.
