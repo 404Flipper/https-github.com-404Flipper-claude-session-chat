@@ -1,91 +1,131 @@
-// THE SONG — renders every sound from the score into out/music.wav.
-//   node song.js            (STEMS=1 also writes out/stem-*.wav, DRIVE=0.8 sets master loudness)
+// Ton des Prologs: Off-Stimmen, Atmo (Wind, Grillen, Blätter, Banner, Umhang, Donner), Trommelschlag,
+// Glitzern und eine leise Streicherfläche. Alles hängt an Zeiten aus score.js.
+//   node song.js     (STEMS=1 schreibt zusätzlich out/stem-*.wav)
 const path = require('path');
-const { SR, Bus, reverb, pingpong } = require('./engine/audio/dsp');
+const fs = require('fs');
+const { SR, TAU, Bus, rng, SVF, OnePole } = require('./engine/audio/dsp');
 const I = require('./engine/audio/instruments');
 const MIX = require('./engine/audio/mix');
 const sc = require('./score');
-const { T, BEAT, DURATION, m, ev, clock } = sc;
+const { DURATION, ev, vo, pads, S } = sc;
 
 const N = Math.ceil(DURATION * SR);
 const bus = () => new Bus(N);
-const drums = bus(), bass = bus(), pad = bus(), keys = bus(), brass = bus(), fx = bus();
-const verb = bus(), dly = bus();
+const voice = bus(), music = bus(), wind = bus(), nature = bus(), fx = bus();
 
-// ---------- drums: groove (bars 2-5), drop (bars 6-8) ----------
-const K = I.kick(), SN = I.snare(), CL = I.clap(), HC = [I.hat(false, 11), I.hat(false, 12)], HO = I.hat(true, 14), CR = I.crash(18);
-const SH = [I.shaker(1, 15), I.shaker(1, 16)];
-const kicks = [];
-clock.eachStep(2, 9, 16, (t, b, s) => {
-  if (t >= ev.breath && t < ev.drop) return; // the held breath
-  const drop = b >= 6;
-  if (drop ? s % 4 === 0 : s % 8 === 0) { drums.addMono(K, t, 0.95); kicks.push(t); }
-  if (s % 8 === 4) { drums.addMono(CL, t, 0.6); verb.addMono(CL, t, 0.3); if (drop) drums.addMono(SN, t, 0.25); }
-  if (drop) { drums.addMono(HC[s % 2], t, s % 2 ? 0.22 : 0.12, -0.3); if (s % 4 === 2) drums.addMono(HO, t, 0.12, 0.3); }
-  else if (s % 2 === 0) drums.addMono(s % 4 === 2 ? HC[0] : SH[s % 2], t, 0.18, s % 4 === 2 ? -0.3 : 0.35);
+const smooth = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+const inShot = (t, [a, b], f = 0.15) => smooth(a - f, a + f, t) * (1 - smooth(b - f, b + f, t));
+
+// ---------- Off-Stimmen ----------
+for (const v of vo) {
+  const b = MIX.loadAudio(path.join(__dirname, 'assets', 'vo', `${v.id}.wav`), { at: v.at, length: DURATION });
+  b.mixInto(voice, v.who === 'max' ? 0.95 : 1.0);
+}
+
+// ---------- Wind: rosa Rauschen, langsam atmendes Bandpass-Filter, Stärke je Einstellung ----------
+{
+  const r = rng(11), r2 = rng(12), fl = new SVF(), fr = new SVF();
+  let pl = 0, pr = 0;
+  const level = (t) => 0.55 * inShot(t, S.s1, 0.3) + 0.4 * inShot(t, S.s2, 0.05) + 0.85 * inShot(t, S.s3, 0.05) + 0.7 * inShot(t, S.s4, 0.05) + 0.6 * inShot(t, S.s5, 0.05);
+  const gust = (t) => ev.gusts.concat(ev.capeGusts).reduce((a, g) => a + 0.6 * Math.exp(-(((t - g - 0.4) / 0.7) ** 2)), 0);
+  for (let i = 0; i < N; i++) {
+    const t = i / SR;
+    pl = 0.985 * pl + 0.12 * r(); pr = 0.985 * pr + 0.12 * r2();
+    const breathe = 0.6 + 0.4 * Math.sin(TAU * t / 5.3) * Math.sin(TAU * t / 2.9 + 1);
+    const cf = 380 + 520 * breathe + 600 * gust(t);
+    const g = level(t) * (0.55 + 0.45 * breathe + gust(t)) * Math.min(1, t / 0.8);
+    wind.L[i] = fl.bp(pl, cf, 0.9) * g;
+    wind.R[i] = fr.bp(pr, cf * 1.07, 0.9) * g;
+  }
+}
+
+// ---------- Grillen (Einst. 1, leiser in 2) ----------
+{
+  const r = rng(21);
+  const chirp = (f) => { const len = 0.2, out = new Float32Array(Math.ceil(len * SR)); for (let i = 0; i < out.length; i++) { const t = i / SR, k = Math.floor(t / 0.045), u = (t - k * 0.045) / 0.022; out[i] = k < 3 && u < 1 ? Math.sin(TAU * f * t) * Math.sin(Math.PI * u) : 0; } return out; };
+  for (const [pan, f, seed] of [[-0.6, 4600, 1], [0.55, 4950, 2]]) {
+    let t = 0.4 + seed * 0.21;
+    while (t < S.s2[1]) {
+      const amp = t < S.s1[1] ? 0.05 : 0.025;
+      nature.addMono(chirp(f), t, amp, pan);
+      t += 0.42 + Math.abs(r()) * 0.25;
+    }
+  }
+}
+
+// ---------- Blätterrascheln (Einst. 2): Hochpass-Rauschen im Takt des Schaukelns ----------
+{
+  const r = rng(31), hp = new SVF();
+  const [a, b] = S.s2;
+  for (let i = Math.floor(a * SR); i < Math.floor(b * SR); i++) {
+    const t = i / SR, sway = Math.abs(Math.cos(TAU * (t - a) / 2.4));
+    const g = 0.05 * (0.3 + sway * sway) * inShot(t, S.s2, 0.08);
+    const x = hp.hp(r(), 3800, 0.8) * g;
+    nature.L[i] += x * 0.9; nature.R[i] += x * 1.1;
+  }
+}
+
+// ---------- Banner (Einst. 3) und Umhang (Einst. 4): flatternder Stoff ----------
+function flutter(range, rate, cf, amp, gusts, seed) {
+  const r = rng(seed), bp = new SVF();
+  for (let i = Math.floor(range[0] * SR); i < Math.floor(range[1] * SR); i++) {
+    const t = i / SR;
+    const g = gusts.reduce((acc, x) => acc + Math.exp(-(((t - x - 0.4) / 0.8) ** 2)), 0.35);
+    const flap = Math.pow(Math.abs(Math.sin(Math.PI * rate * t)), 6);
+    const x = bp.bp(r(), cf, 1.2) * amp * g * (0.25 + flap) * inShot(t, range, 0.06);
+    fx.L[i] += x; fx.R[i] += x * 0.85;
+  }
+}
+flutter(S.s3, 4.2, 900, 0.35, ev.gusts, 41);
+flutter(S.s4, 3.1, 650, 0.3, ev.capeGusts, 42);
+
+// ---------- Trommelschlag (Einst. 1) ----------
+fx.addMono(I.timpani(sc.m('D2'), { decay: 1.6 }), ev.drum, 0.75, -0.05);
+fx.addMono(I.tom(62, 0.5, 9), ev.drum, 0.5, 0.05);
+fx.addMono(I.thud(55, 0.25), ev.drum, 0.6);
+
+// ---------- Glitzern (Einst. 2) ----------
+ev.glints.forEach((t, k) => {
+  const midi = [93, 96, 100][k % 3];
+  fx.addMono(I.bell(440 * Math.pow(2, (midi - 69) / 12), 0.5, 1.4, 3.5), t, 0.1, -0.2 + 0.25 * k);
+  fx.addMono(I.musicBox(midi, { decay: 1.2 }), t, 0.06, 0.2);
 });
-drums.addMono(CR, ev.drop, 0.4, -0.2);
-drums.addMono(CR, ev.end, 0.3, 0.2);
-// accelerating snare roll into the breath
-for (let i = 0; i < 8; i++) drums.addMono(SN, T(5, 1) + i * BEAT / 4, 0.2 + i * 0.03, 0.05);
 
-// ---------- bass ----------
-clock.eachStep(2, 9, 8, (t, b, s) => {
-  if (t >= ev.breath && t < ev.drop) return;
-  const c = sc.chordAt(t);
-  if (!c) return;
-  const R = c.bass + 12;
-  if (b >= 6) bass.addMono(I.bass(s % 2 ? R + 12 : R, BEAT / 2 * 0.8, { sub: 0.8 }), t, 0.6);
-  else if (s === 0 || s === 3 || s === 4 || s === 7) bass.addMono(I.bass(s === 4 ? R + 7 : R, BEAT / 2 * (s % 4 === 0 ? 1.4 : 0.7)), t, 0.55);
-});
-bass.addMono(I.bass(m('F2'), 2.5, { bright: 0.3, sub: 1 }), ev.end, 0.5);
-
-// ---------- pads ----------
-for (const c of sc.chords) {
-  const t1 = c.t1 > ev.breath && c.t0 < ev.breath ? ev.breath : c.t1;
-  const opts = c.t0 >= ev.drop && c.t0 < ev.end ? { cutoff: 2600, attack: 0.05 } : { cutoff: 1000, attack: 0.5, release: 1.4 };
-  for (const n of c.notes) { const { L, R } = I.padNote(n, t1 - c.t0, opts); pad.addStereo(L, R, c.t0, 0.09); }
+// ---------- Donnergrollen (Einst. 5) ----------
+{
+  const r = rng(51), lp1 = new OnePole(), lp2 = new OnePole();
+  let br = 0;
+  const [a] = S.s5;
+  for (let i = Math.floor((a - 0.05) * SR); i < N; i++) {
+    const t = i / SR;
+    br = 0.995 * br + 0.05 * r();
+    const env = ev.thunder.reduce((acc, x, k) => acc + (k ? 1.4 : 0.8) * (t >= x ? (1 - Math.exp(-(t - x) / 0.25)) * Math.exp(-(t - x) / (k ? 1.6 : 2.4)) : 0), 0)
+      * (0.75 + 0.25 * Math.sin(TAU * 1.7 * t) * Math.sin(TAU * 0.9 * t + 2));
+    const x = lp2.lp(lp1.lp(br, 140), 220) * env * 0.8;
+    fx.L[i] += x; fx.R[i] += x;
+  }
+  fx.addMono(I.subBoom(2.6, 48, 26), ev.thunder[1], 0.35);
 }
 
-// ---------- keys: music box + the melody that draws the stars ----------
-for (const n of sc.musicbox) { const mb = I.musicBox(n.midi); keys.addMono(mb, n.t, 0.18); verb.addMono(mb, n.t, 0.18); dly.addMono(mb, n.t, 0.08); }
-for (const n of sc.starNotes) {
-  const x = I.marimba(n.midi, { thock: 0 });
-  const pan = (n.x / sc.W - 0.5) * 1.2; // the sound comes from where the star appears
-  keys.addMono(x, n.t, 0.45, pan);
-  verb.addMono(x, n.t, 0.2);
+// ---------- leise Streicherfläche ----------
+for (const p of pads) {
+  const dur = p.t1 - p.t0 + 0.4;
+  p.midi.forEach((n, k) => { const s = I.strings(n, dur, { attack: 1.2, release: 1.2, bright: 0.35, seed: k + 1 }); music.addStereo(s.L, s.R, p.t0 - 0.2, 0.08); });
+  const b = I.strings(p.bassMidi, dur, { attack: 1.4, release: 1.2, bright: 0.2, seed: 9 });
+  music.addStereo(b.L, b.R, p.t0 - 0.2, 0.06);
 }
 
-// ---------- brass hook on the drop ----------
-for (const n of sc.brass) {
-  const a = I.brassNote(n.midi, n.dur * 0.92), b = I.brassNote(n.midi - 12, n.dur * 0.92, { bright: 0.8, seed: 99 });
-  brass.addStereo(a.L, a.R, n.t, 0.3); brass.addStereo(b.L, b.R, n.t, 0.16);
-  verb.addStereo(a.L, a.R, n.t, 0.12); dly.addStereo(a.L, a.R, n.t, 0.05);
-}
-
-// ---------- fx, each one tied to an event in the score ----------
-fx.addMono(I.noiseSweep(0.5, 3000, 400, { q: 1, pink: true }), ev.claudeFall, 0.3); // falling whoosh
-fx.addMono(I.boing(), ev.claudeLand - 0.02, 0.4);
-fx.addMono(I.thud(80, 0.08), ev.claudeLand, 0.6);
-for (const c of sc.captions) fx.addMono(I.paperFwip(0.9, Math.round(c.t * 10)), c.t - 0.03, 0.22, c.x < 900 ? -0.3 : 0.3);
-fx.addMono(I.noiseSweep(ev.breath - T(4), 200, 8000, { q: 0.9, shape: (x) => x * x, pink: true }), T(4), 0.45); // riser
-fx.addMono(I.subBoom(2.2), ev.drop, 0.7);
-for (const w of sc.endText.words) fx.addMono(I.scribble(w.d, Math.round(w.t * 7)), w.t, 0.2);
-
-// ---------- mix ----------
-MIX.sidechain([pad, bass], kicks.filter((t) => t >= ev.drop));
-const stems = {
-  drums, bass, pad, keys, brass, fx,
-  verb: reverb(verb, { room: 0.84, damp: 0.3 }),
-  dly: pingpong(dly, BEAT * 0.75, 0.38, 3500),
-};
-const GAIN = { drums: 0.4, bass: 0.7, pad: 2.6, keys: 0.9, brass: 2.0, fx: 0.8, verb: 1, dly: 1 };
+// ---------- Mischung ----------
+MIX.duck([music, wind, nature, fx], voice, { depth: 0.45, release: 0.4, threshold: 0.05 });
+const stems = { voice, music, wind, nature, fx };
+const GAIN = { voice: 1.0, music: 1.2, wind: 0.4, nature: 0.9, fx: 0.55 };
 const out = path.join(__dirname, 'out');
+fs.mkdirSync(out, { recursive: true });
 const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? out : null });
-MIX.highpass(mix, 22);
-MIX.gate(mix, ev.breath, ev.drop); // the held breath is truly silent (reverb tails too)
-MIX.fadeOut(mix, DURATION - 1.6, DURATION);
-// LUFS=-14 node song.js masters to a target loudness (±0.2 LU) (-14 suits YouTube/Spotify-normalised platforms)
-const M = MIX.master(mix, parseFloat(process.env.DRIVE || '0.8'), undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : null });
+MIX.highpass(mix, 30);
+// Einblendung am Anfang, Ausblendung am Ende
+for (let i = 0; i < Math.floor(0.6 * SR); i++) { const g = i / (0.6 * SR); mix.L[i] *= g; mix.R[i] *= g; }
+MIX.fadeOut(mix, DURATION - 0.8, DURATION);
+const M = MIX.master(mix, 0.8, undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : -16 });
 MIX.writeWav(path.join(out, 'music.wav'), mix);
-console.log(`wrote out/music.wav (${DURATION.toFixed(2)}s${M.lufs !== undefined ? `, ${M.lufs.toFixed(1)} LUFS at drive ${M.drive.toFixed(2)}` : ''})`);
+console.log(`wrote out/music.wav (${DURATION.toFixed(2)}s${M.lufs !== undefined ? `, ${M.lufs.toFixed(1)} LUFS` : ''})`);
