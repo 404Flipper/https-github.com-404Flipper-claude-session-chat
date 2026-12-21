@@ -1,0 +1,10 @@
+{"groesse":[1920,1080],"fps":24,"dauer":5,"stufe":2,
+ "kamera":{"zoom":[2.3,2.4],"zentrum":[[0.835,-0.31],[0.835,-0.33]]},
+ "ebenen":[{"bild":"../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png","tiefe":0.05},
+           {"bild":"../../kulissen-ebenen/wiese-mauer-baum_01_land_ohne-wimpel.png","tiefe":0.6,"helligkeit":0.62,"toenung":[1.06,0.9,0.86]}],
+ "figuren":[{"bild":"../../figuren/max/max_ansicht2.png","variante":"silhouette","licht_von":[-1,0.2],
+             "pos":[0.88,-0.052],"hoehe":0.24,"tiefe":0.61,"wind":0.25,"wind_achse":"oben","wind_ab":0.85,"atmen":1,"schatten":0}],
+ "effekte":[{"art":"gegenlicht","x":0.3,"y":0.42,"staerke":1.9,"hinter_figuren":true}],
+ "nachbearbeitung":{"waerme":1.6},
+ "untertitel":[{"text":"Meine Armee. Und mein kleiner Bruder war der Beste darin.","start":0.65,"ende":4.46,"kursiv":true}],
+ "blende":{"aus":0.6}}

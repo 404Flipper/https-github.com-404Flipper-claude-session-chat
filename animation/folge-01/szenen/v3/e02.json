@@ -1,0 +1,103 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.9,
+   1.9
+  ],
+  "zentrum": [
+   [
+    0.3,
+    0.6
+   ],
+   [
+    0.3,
+    0.6
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
+   "tiefe": 0.1,
+   "helligkeit": 1.12
+  },
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+   "tiefe": 1.0,
+   "wind": 0.1,
+   "wind_achse": "oben",
+   "wind_ab": 0.0,
+   "helligkeit": 1.18
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_bueschel.png",
+   "pos": [
+    0.3,
+    0.653
+   ],
+   "hoehe": 0.29,
+   "tiefe": 1.01,
+   "pendel": {
+    "winkel": 9.0,
+    "periode": 2.4,
+    "mitte": 2.5,
+    "punkt": [
+     0.47,
+     0.0
+    ]
+   },
+   "atmen": 0,
+   "wind": 0,
+   "schatten": 0,
+   "cel": false
+  }
+ ],
+ "effekte": [
+  {
+   "art": "gegenlicht",
+   "x": 0.82,
+   "y": 0.12,
+   "staerke": 0.9
+  },
+  {
+   "art": "glitzer",
+   "zeiten": [
+    3.0,
+    3.5,
+    4.25
+   ],
+   "punkte": [
+    [
+     0.46,
+     0.28
+    ],
+    [
+     0.53,
+     0.36
+    ],
+    [
+     0.48,
+     0.43
+    ]
+   ],
+   "groesse": 0.028
+  }
+ ],
+ "untertitel": [
+  {
+   "text": "Wer ihn hält, hat Munition.",
+   "start": 0.8,
+   "ende": 3.17,
+   "kursiv": true
+  }
+ ]
+}

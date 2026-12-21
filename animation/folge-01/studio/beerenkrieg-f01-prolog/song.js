@@ -117,7 +117,10 @@ for (const p of pads) {
 
 // ---------- Mischung ----------
 MIX.duck([music, wind, nature, fx], voice, { depth: 0.45, release: 0.4, threshold: 0.05 });
-const stems = { voice, music, wind, nature, fx };
+// OHNE_STIMME=1: Sprache wird nicht eingemischt (Sir liefert die Aufnahmen selbst). Die Absenkung von Musik
+// und Atmo unter den Sätzen bleibt, damit die späteren Aufnahmen an derselben Stelle Platz haben.
+const OHNE_STIMME = !!process.env.OHNE_STIMME;
+const stems = OHNE_STIMME ? { music, wind, nature, fx } : { voice, music, wind, nature, fx };
 const GAIN = { voice: 1.0, music: 1.2, wind: 0.4, nature: 0.9, fx: 0.55 };
 const out = path.join(__dirname, 'out');
 fs.mkdirSync(out, { recursive: true });
@@ -127,5 +130,6 @@ MIX.highpass(mix, 30);
 for (let i = 0; i < Math.floor(0.6 * SR); i++) { const g = i / (0.6 * SR); mix.L[i] *= g; mix.R[i] *= g; }
 MIX.fadeOut(mix, DURATION - 0.8, DURATION);
 const M = MIX.master(mix, 0.8, undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : -16 });
-MIX.writeWav(path.join(out, 'music.wav'), mix);
-console.log(`wrote out/music.wav (${DURATION.toFixed(2)}s${M.lufs !== undefined ? `, ${M.lufs.toFixed(1)} LUFS` : ''})`);
+const NAME = OHNE_STIMME ? 'music_ohne_stimme.wav' : 'music.wav';
+MIX.writeWav(path.join(out, NAME), mix);
+console.log(`wrote out/${NAME} (${DURATION.toFixed(2)}s${M.lufs !== undefined ? `, ${M.lufs.toFixed(1)} LUFS` : ''})`);

@@ -343,15 +343,22 @@
     g.addColorStop(0, '#f1e7ae'); g.addColorStop(0.35, '#c4d68a'); g.addColorStop(0.7, '#86ad55'); g.addColorStop(1, '#5f8a3c');
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     glow(x, 1500, 120, 800, 'rgba(255,246,200,A)', 0.8);
-    // ferne Kronen: Tupfen in Grüntönen, rechts oben lichter (Lichtung in Blickrichtung)
     const greens = ['#6f9a4a', '#87ad55', '#5a8540', '#9dbb5f', '#4f7a38'];
-    for (let i = 0; i < 1100; i++) {
-      const X = r() * W, Y = Math.pow(r(), 0.8) * 600;
-      const open = Math.exp(-(((X - 1500) / 380) ** 2 + ((Y - 150) / 260) ** 2));
-      if (r() < open * 0.9) continue;
-      const lit = X < 900 && r() < 0.25;
-      ell(x, X, Y, 18 + r() * 40, 12 + r() * 22, lit ? '#c4cf72' : greens[Math.floor(r() * greens.length)], (r() - 0.5) * 0.8);
-    }
+    // Laub in drei Tiefenebenen: hinten kleine, blasse, warme Tupfen; Mitte mittlere; vorn große, kühle, dunkle Büschel.
+    // Die Lichtung rechts (Blickrichtung) bleibt offen und hell.
+    const open = (X, Y) => Math.exp(-(((X - 1480) / 420) ** 2 + ((Y - 220) / 300) ** 2));
+    const layer = (n, rmin, rmax, cols, y0, y1, gap, ok = () => true) => {
+      for (let i = 0; i < n; i++) {
+        const X = r() * W, Y = y0 + Math.pow(r(), 0.9) * (y1 - y0);
+        if (r() < open(X, Y) * gap || !ok(X, Y)) continue;
+        const rx = rmin + r() * (rmax - rmin);
+        ell(x, X, Y, rx, rx * (0.55 + r() * 0.3), cols[Math.floor(r() * cols.length)], (r() - 0.5) * 0.9);
+      }
+    };
+    layer(1300, 8, 22, ['#c9d49c', '#bccb8c', '#d6dba8', '#b4c784'], 0, 600, 0.95);
+    glow(x, 1480, 230, 520, 'rgba(255,248,210,A)', 0.75);
+    layer(650, 20, 46, ['#8db25c', '#7ea752', '#9cbc68', '#a9c472'], 0, 560, 1.0);
+    layer(160, 55, 115, ['#4c783a', '#58844a', '#436b35'], -40, 330, 1.0, (X) => X < 760 || X > 1760);
     // ferne Birken
     for (let i = 0; i < 16; i++) { const X = 60 + r() * 1800, w = 9 + r() * 12; birch(X, X + (r() - 0.5) * 30, 60 + r() * 120, 760, w, r, { far: true })(x); }
     // mittlere Büsche

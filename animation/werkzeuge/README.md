@@ -63,3 +63,7 @@ Testlauf Folge 1, Einstellungen 1–5: `../folge-01/werkstatt-test/prolog_e01-05
 | `"nachbearbeitung": {"korn_auf_stufe": true}` (Standard) | Filmkorn und Bildstand wechseln nur mit der Folie. Sonst zählt die Messung der Kontrolle (mpdecimate) 24 eigene Bilder/s. |
 
 Hinweise: Eine **feste** Kamera als `"zoom": [z, z]`, `"zentrum": [[x, y], [x, y]]` schreiben. Ein einzelnes `[x, y]` wird als Spur von x nach y gelesen. Ohne `"ton"` bleibt das Video stumm, so lässt sich die Tonspur aus dem Studio-Projekt (`folge-01/studio/…/song.js`) nach dem Aneinanderhängen anlegen.
+| Figur `"pendel": {"winkel": 9, "periode": 2.4, "mitte": 2.5, "punkt": [0.47, 0.0]}` | Dreht die Figur auf der Stufe um einen Aufhängepunkt (Anteile des Bildes), z. B. ein Beerenbüschel am Stiel. Positive Winkel schwingen unten nach rechts. |
+| Ebene `"helligkeit": 0.62`, `"toenung": [r, g, b]` | Ebene abdunkeln, aufhellen oder tönen, z. B. den Felsen im Gegenlicht. |
+| `rueck_retusche.py`: `"spiegeln": false` | Ohne Spiegeln. Standard ist Spiegeln: Eine nach links blickende Seitenansicht wird so zur Dreiviertel-Rückansicht nach rechts (`folge-01/figuren/cali/cali_rueck34.json`). |
+

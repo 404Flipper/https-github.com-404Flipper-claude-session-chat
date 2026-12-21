@@ -32,11 +32,20 @@ def retusche(rgba, spez):
     for p in spez.get("stoff_flaechen", []):
         _poly(m, p, w, h)
     m = (m > 0) & (a > 0)
+    if spez.get("nur_farben"):
+        # nur Vorderseiten-Farben übermalen (Haut, Haar, Tunika, Leder, Messing), Stoffgrau und Hose bleiben
+        hsv = cv2.cvtColor(rgba[:, :, :3], cv2.COLOR_RGB2HSV).astype(np.int32)
+        H_, S_, V_ = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+        grau = S_ < 28
+        hose = (S_ < 90) & (V_ < 95) & (H_ > 15) & (H_ < 60)
+        tusche = V_ < 45
+        m = m & ~grau & ~hose & ~tusche
+        m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) > 0
     # flache Stofffläche mit einer weichen Schattenstufe zur Mitte (Rückenfalte), Tusche bleibt nur an der Kontur
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     # zwei weiche Falten (Schattenstufe) nach Spez, sonst eine Mittelfalte
     falten = np.zeros((h, w), np.float32)
-    for fx, fb in spez.get("falten", [[0.5, 0.03]]):
+    for fx, fb in spez.get("falten", []):
         falten = np.maximum(falten, np.exp(-((xx / w - fx) / fb) ** 2) * np.clip((yy / h - 0.25) / 0.2, 0, 1))
     stufe = (falten > 0.45).astype(np.float32)[..., None]
     neu = stoff * (1 - stufe) + schatten * stufe
@@ -51,7 +60,7 @@ def retusche(rgba, spez):
     kontur = cv2.morphologyEx((a > 127).astype(np.uint8), cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8))
     img[(kontur > 0) & m] = (40, 34, 30)
     aus = np.dstack([np.clip(img, 0, 255).astype(np.uint8), a])
-    return aus[:, ::-1].copy()
+    return aus[:, ::-1].copy() if spez.get("spiegeln", True) else aus
 
 
 if __name__ == "__main__":

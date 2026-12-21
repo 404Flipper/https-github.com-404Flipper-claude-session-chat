@@ -93,6 +93,10 @@ class Figur:
         ziel_h = int(H * spez.get("hoehe", 0.6) * max(1.0, spez.get("max_zoom", 1.4)))
         f = min(1.0, ziel_h / roh.shape[0])
         self.bild = cv2.resize(roh, (int(roh.shape[1] * f), int(roh.shape[0] * f)), interpolation=cv2.INTER_AREA)
+        if spez.get("pendel"):  # Rand, damit beim Drehen nichts abgeschnitten wird
+            r = int(max(self.bild.shape[:2]) * 0.15)
+            self.bild = cv2.copyMakeBorder(self.bild, r, r, r, r, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
+            self.pendel_rand = r
         self.rig = figuren.lade_rig(spez.get("rig"))
         self.cache = {}
 
@@ -112,6 +116,15 @@ class Figur:
             img = figuren.atmen(img, t, s.get("atmen", 1))
         if s.get("wind", 0):
             img = figuren.wind(img, t, s["wind"], s.get("wind_richtung", 1), s.get("wind_ab", 0.45), s.get("wind_achse", "unten"))
+        if s.get("pendel"):
+            pd = s["pendel"]
+            h, w = img.shape[:2]
+            r = self.pendel_rand
+            px = r + pd.get("punkt", [0.5, 0.0])[0] * (w - 2 * r)
+            py = r + pd.get("punkt", [0.5, 0.0])[1] * (h - 2 * r)
+            ang = pd.get("mitte", 0.0) + pd.get("winkel", 6.0) * math.sin(2 * math.pi * t / pd.get("periode", 2.4))
+            img = cv2.warpAffine(img, cv2.getRotationMatrix2D((px, py), ang, 1.0), (w, h), flags=cv2.INTER_LINEAR,
+                                 borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
         self.cache = {t: img}
         return img
 
@@ -260,6 +273,9 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
         bild = _lade(pfad(e["bild"]))
         if e.get("malerei", True):
             bild = np.dstack([stil.hintergrund_malerei(bild[:, :, :3], e.get("malerei_staerke", 1.0)), bild[:, :, 3]])
+        if "helligkeit" in e or "toenung" in e:  # z. B. Felsen im Gegenlicht abdunkeln, dunkle Ausschnitte aufhellen
+            f = np.array(e.get("toenung", [1, 1, 1]), np.float32) * e.get("helligkeit", 1.0)
+            bild = np.dstack([np.clip(bild[:, :, :3].astype(np.float32) * f, 0, 255).astype(np.uint8), bild[:, :, 3]])
         rand = e.get("rand", 0.08)
         ih, iw = bild.shape[:2]
         ws = max((1 + rand) * W / iw, (1 + rand) * H / ih)  # "cover" mit Rand für Parallaxe
