@@ -1,0 +1,291 @@
+"""Rendert eine Einstellung aus einer JSON-Beschreibung: Kulissen-Ebenen mit Parallaxe, Figuren als
+Puppen, Effekte, Untertitel, Ton. Figuren laufen auf Zweien/Dreien, die Kamera auf Einsen (wie im
+Zelluloid-Anime: Folie steht, Kamera fährt)."""
+import json
+import math
+import os
+import subprocess
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+from . import figuren, stil
+
+def _schrift(*kandidaten):
+    for k in kandidaten:
+        if os.path.exists(k):
+            return k
+    return kandidaten[-1]
+
+
+SCHRIFT = _schrift("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+                   "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+SCHRIFT_KURSIV = _schrift("/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf",
+                          "/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf", SCHRIFT)
+
+
+def _weich(p):
+    p = min(1.0, max(0.0, p))
+    return p * p * (3 - 2 * p)
+
+
+def _wert(spur, p):
+    """[a, b] linear (weich) über die Dauer, oder fester Wert."""
+    if isinstance(spur, (list, tuple)) and len(spur) == 2 and not isinstance(spur[0], (list, tuple)):
+        return spur[0] + (spur[1] - spur[0]) * _weich(p)
+    if isinstance(spur, (list, tuple)) and len(spur) == 2:
+        a, b = np.array(spur[0], float), np.array(spur[1], float)
+        return a + (b - a) * _weich(p)
+    return spur
+
+
+def _lade(pfad):
+    return np.array(Image.open(pfad).convert("RGBA"))
+
+
+def _ueber(ziel, rgba, matrix):
+    """Legt rgba mit der Affin-Matrix über ziel (float32 RGB)."""
+    h, w = ziel.shape[:2]
+    bild = cv2.warpAffine(rgba, matrix, (w, h), flags=cv2.INTER_LINEAR,
+                          borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    a = bild[:, :, 3:4].astype(np.float32) / 255
+    ziel *= 1 - a
+    ziel += bild[:, :, :3].astype(np.float32) * a
+
+
+class Kamera:
+    def __init__(self, spez, W, H):
+        self.s, self.W, self.H = spez or {}, W, H
+
+    def matrix(self, p, tiefe, quell_b, quell_h, welt_box):
+        """welt_box = (u0, v0, u1, v1) in Weltanteilen, wohin das Quellbild bei Zoom 1 gehört."""
+        z = float(_wert(self.s.get("zoom", 1.0), p))
+        c = np.array(_wert(self.s.get("zentrum", [0.5, 0.5]), p), float)
+        wackel = self.s.get("wackeln", 0)
+        par = 0.35 + 0.65 * tiefe  # ferne Ebenen bewegen sich weniger
+        zl = 1 + (z - 1) * par
+        cl = 0.5 + (c - 0.5) * par
+        if wackel:
+            cl = cl + np.array([math.sin(p * 91.0), math.cos(p * 77.0)]) * 0.004 * wackel
+        u0, v0, u1, v1 = welt_box
+        sx = (u1 - u0) * self.W / quell_b * zl
+        sy = (v1 - v0) * self.H / quell_h * zl
+        bx = ((u0 - cl[0]) * zl + 0.5) * self.W
+        by = ((v0 - cl[1]) * zl + 0.5) * self.H
+        return np.float32([[sx, 0, bx], [0, sy, by]])
+
+
+class Figur:
+    def __init__(self, spez, H):
+        self.s = spez
+        roh = _lade(spez["bild"])
+        if spez.get("spiegeln"):
+            roh = roh[:, ::-1].copy()
+        variante = spez.get("variante", "normal")
+        if variante == "rueck":
+            roh = figuren.rueckansicht(roh, spez.get("stoff_bereich"))
+        if spez.get("cel", True) and variante != "silhouette":
+            roh = np.dstack([stil.cel(roh[:, :, :3], spez.get("farben", 14)), roh[:, :, 3]])
+        if variante == "silhouette":
+            roh = figuren.silhouette(roh, licht_von=tuple(spez.get("licht_von", (1, -0.3))))
+        # Arbeitsgröße: so groß wie auf dem Bild maximal nötig (spart Rechenzeit)
+        ziel_h = int(H * spez.get("hoehe", 0.6) * max(1.0, spez.get("max_zoom", 1.4)))
+        f = min(1.0, ziel_h / roh.shape[0])
+        self.bild = cv2.resize(roh, (int(roh.shape[1] * f), int(roh.shape[0] * f)), interpolation=cv2.INTER_AREA)
+        self.rig = figuren.lade_rig(spez.get("rig"))
+        self.cache = {}
+
+    def zeichnung(self, t):
+        if t in self.cache:
+            return self.cache[t]
+        s, img = self.s, self.bild
+        posen = s.get("posen", [])
+        if posen and self.rig:
+            vor = max([k for k in posen if k["t"] <= t] or [posen[0]], key=lambda k: k["t"])
+            nach = min([k for k in posen if k["t"] >= t] or [posen[-1]], key=lambda k: k["t"])
+            q = 0 if nach["t"] == vor["t"] else _weich((t - vor["t"]) / (nach["t"] - vor["t"]))
+            pose = {n: [(1 - q) * vor["pose"].get(n, [0, 0])[i] + q * nach["pose"].get(n, [0, 0])[i] for i in (0, 1)]
+                    for n in set(vor["pose"]) | set(nach["pose"])}
+            img = figuren.pose_anwenden(img, self.rig, pose)
+        if s.get("atmen", 1):
+            img = figuren.atmen(img, t, s.get("atmen", 1))
+        if s.get("wind", 0):
+            img = figuren.wind(img, t, s["wind"], s.get("wind_richtung", 1), s.get("wind_ab", 0.45))
+        self.cache = {t: img}
+        return img
+
+    def welt_box(self, W, H, p):
+        h_anteil = self.s.get("hoehe", 0.6)
+        pos = self.s.get("pos", [0.5, 0.95])
+        x, y = _wert(pos, p) if isinstance(pos[0], (list, tuple)) else pos
+        bh, bw = self.bild.shape[:2]
+        w_anteil = h_anteil * bw / bh * H / W
+        return (x - w_anteil / 2, y - h_anteil, x + w_anteil / 2, y)
+
+
+def _gegenlicht(img, e, p, nr):
+    H, W = img.shape[:2]
+    x, y = e.get("x", 0.7) * W, e.get("y", 0.3) * H
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    r = np.hypot(xx - x, yy - y) / max(W, H)
+    flacker = 1 + 0.05 * math.sin(nr * 1.7)
+    glanz = np.exp(-(r / 0.22) ** 2) * 120 * e.get("staerke", 1) * flacker
+    farbe = np.array(e.get("farbe", [255, 214, 150]), np.float32) / 255
+    img += glanz[..., None] * farbe
+
+
+def _partikel(img, e, p, nr, dauer, fps):
+    H, W = img.shape[:2]
+    rng = np.random.default_rng(e.get("saat", 3))
+    n = e.get("anzahl", 24)
+    t = (nr // e.get("stufe", 2)) * e.get("stufe", 2) / fps
+    start = rng.random((n, 2))
+    tempo = 0.04 + rng.random(n) * 0.06
+    farben = {"beeren": [(232, 100, 28), (200, 70, 20)], "blaetter": [(70, 110, 45), (232, 100, 28), (110, 140, 60)]}
+    pal = farben.get(e.get("farbe", "blaetter"), farben["blaetter"])
+    pil = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(pil)
+    for i in range(n):
+        x = (start[i, 0] + t * tempo[i] * e.get("wind", 1.0) + 0.02 * math.sin(t * 2 + i)) % 1.1 - 0.05
+        y = (start[i, 1] + t * tempo[i] * 0.8) % 1.1 - 0.05
+        gr = (4 + (i % 3) * 2) * W / 1280
+        dreh = math.sin(t * 3 + i) * gr
+        f = pal[i % len(pal)]
+        d.ellipse([x * W - gr, y * H - abs(dreh) * 0.5 - 2, x * W + gr, y * H + abs(dreh) * 0.5 + 2],
+                  fill=f, outline=(40, 30, 24), width=max(1, int(W / 900)))
+    img[:] = np.array(pil, np.float32)
+
+
+def _speedlines(img, e, nr):
+    H, W = img.shape[:2]
+    rng = np.random.default_rng(nr // 2)
+    pil = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(pil)
+    cx, cy = e.get("x", 0.5) * W, e.get("y", 0.5) * H
+    for _ in range(e.get("anzahl", 60)):
+        a = rng.random() * 2 * math.pi
+        r0 = (0.32 + rng.random() * 0.2) * max(W, H)
+        d.line([cx + math.cos(a) * r0, cy + math.sin(a) * r0, cx + math.cos(a) * W, cy + math.sin(a) * W],
+               fill=(255, 250, 235), width=int(1 + rng.random() * 4))
+    img[:] = np.array(pil, np.float32)
+
+
+def _untertitel(rgb, eintraege, t, W, H):
+    aktiv = [u for u in eintraege if u["start"] <= t < u.get("ende", 1e9)]
+    if not aktiv:
+        return rgb
+    pil = Image.fromarray(rgb)
+    d = ImageDraw.Draw(pil)
+    for u in aktiv[-1:]:
+        font = ImageFont.truetype(SCHRIFT_KURSIV if u.get("kursiv") else SCHRIFT, int(H * 0.042))
+        tw = d.textlength(u["text"], font=font)
+        x, y = (W - tw) / 2, H * 0.88
+        d.text((x, y), u["text"], font=font, fill=(255, 248, 232), stroke_width=int(H * 0.005), stroke_fill=(10, 8, 6))
+    return np.array(pil)
+
+
+def _effekte(bild, liste, p, nr, stufe, dauer, fps):
+    for e in liste:
+        if not (e.get("von", 0) <= nr / fps <= e.get("bis", 1e9)):
+            continue
+        if e["art"] == "gegenlicht":
+            _gegenlicht(bild, e, p, nr // stufe)
+        elif e["art"] == "partikel":
+            _partikel(bild, e, p, nr, dauer, fps)
+        elif e["art"] == "speedlines":
+            _speedlines(bild, e, nr)
+        elif e["art"] == "blitz":
+            bild += 255 * max(0.0, 1 - abs(nr / fps - e.get("zeit", 0)) * 8)
+
+
+def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
+    basis = os.path.dirname(os.path.abspath(spez_pfad))
+    with open(spez_pfad, encoding="utf8") as f:
+        s = json.load(f)
+
+    def pfad(p):
+        return p if os.path.isabs(p) else os.path.normpath(os.path.join(basis, p))
+
+    W, H = s.get("groesse", [1280, 720])
+    fps, dauer, stufe = s.get("fps", 24), s["dauer"], s.get("stufe", 2)
+    kamera = Kamera(s.get("kamera"), W, H)
+    ebenen = []
+    for e in s.get("ebenen", []):
+        bild = _lade(pfad(e["bild"]))
+        if e.get("malerei", True):
+            bild = np.dstack([stil.hintergrund_malerei(bild[:, :, :3], e.get("malerei_staerke", 1.0)), bild[:, :, 3]])
+        rand = e.get("rand", 0.08)
+        ih, iw = bild.shape[:2]
+        ws = max((1 + rand) * W / iw, (1 + rand) * H / ih)  # "cover" mit Rand für Parallaxe
+        bw, bh = iw * ws / W, ih * ws / H
+        box = e.get("box", (0.5 - bw / 2 + e.get("versatz", [0, 0])[0], 0.5 - bh / 2 + e.get("versatz", [0, 0])[1],
+                            0.5 + bw / 2 + e.get("versatz", [0, 0])[0], 0.5 + bh / 2 + e.get("versatz", [0, 0])[1]))
+        ebenen.append((e, bild, box))
+    figs = []
+    for fsp in s.get("figuren", []):
+        fsp = dict(fsp, bild=pfad(fsp["bild"]), rig=pfad(fsp["rig"]) if fsp.get("rig") else None)
+        figs.append(Figur(fsp, H))
+    nach = s.get("nachbearbeitung", {})
+    os.makedirs(os.path.dirname(os.path.abspath(ausgabe)) or ".", exist_ok=True)
+    stumm = ausgabe + ".stumm.mp4"
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                           "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                           "-crf", "17", stumm], stdin=subprocess.PIPE)
+    gesamt = int(round(dauer * fps))
+    vorschau = set(vorschau_bilder or [0, gesamt // 2, gesamt - 1])
+    for nr in range(gesamt):
+        p = nr / max(1, gesamt - 1)
+        t_zeichnung = (nr // stufe) * stufe / fps  # Folie wechselt nur alle `stufe` Bilder
+        bild = np.zeros((H, W, 3), np.float32)
+        objekte = [(e.get("tiefe", 0.5), "ebene", (e, b, box)) for e, b, box in ebenen]
+        objekte += [(f.s.get("tiefe", 0.7), "figur", f) for f in figs]
+        objekte.sort(key=lambda o: o[0])
+        hinter_fertig = False
+        for tiefe, art, obj in objekte:
+            if art == "figur" and not hinter_fertig:  # Effekte hinter den Figuren (z. B. Gegenlicht)
+                _effekte(bild, [e for e in s.get("effekte", []) if e.get("hinter_figuren")], p, nr, stufe, dauer, fps)
+                hinter_fertig = True
+            if art == "ebene":
+                e, b, box = obj
+                if e.get("wind"):  # schaukelnde Zweige, Gras: auf Zweien wie die Figuren
+                    b = figuren.wind(b, t_zeichnung, e["wind"], e.get("wind_richtung", 1), e.get("wind_ab", 0.0))
+                m = kamera.matrix(p, tiefe, b.shape[1], b.shape[0], box)
+                _ueber(bild, b, m)
+            else:
+                z = obj.zeichnung(round(t_zeichnung, 4))
+                m = kamera.matrix(p, tiefe, z.shape[1], z.shape[0], obj.welt_box(W, H, p))
+                if obj.s.get("schatten", 0.45):  # weicher Bodenschatten unter den Füßen
+                    fx, fy = m @ np.array([z.shape[1] / 2, z.shape[0] * 0.985, 1])
+                    sb = z.shape[1] * m[0, 0] * obj.s.get("schatten_breite", 0.42)
+                    schatten = np.zeros((H, W), np.float32)
+                    cv2.ellipse(schatten, (int(fx), int(fy)), (int(sb), int(sb * 0.16)), 0, 0, 360, 1.0, -1)
+                    schatten = cv2.GaussianBlur(schatten, (0, 0), max(2, sb * 0.12)) * obj.s.get("schatten", 0.45)
+                    bild *= 1 - schatten[..., None]
+                _ueber(bild, z, m)
+        _effekte(bild, [e for e in s.get("effekte", []) if not e.get("hinter_figuren")], p, nr, stufe, dauer, fps)
+        rgb = np.clip(bild, 0, 255).astype(np.uint8)
+        rgb = stil.endbearbeitung(rgb, nr, nach.get("korn", 0.035), nach.get("wackeln", 0.8), nach.get("waerme", 1.0))
+        rgb = _untertitel(rgb, s.get("untertitel", []), nr / fps, W, H)
+        ff.stdin.write(rgb.tobytes())
+        if nr in vorschau:
+            Image.fromarray(rgb).save(os.path.splitext(ausgabe)[0] + f"_bild{nr:04d}.png")
+    ff.stdin.close()
+    ff.wait()
+    ton = s.get("ton", [])
+    if ton:
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", stumm]
+        filter_teile, marken = [], []
+        for i, t in enumerate(ton, 1):
+            cmd += ["-i", pfad(t["datei"])]
+            ms = int(t.get("start", 0) * 1000)
+            filter_teile.append(f"[{i}:a]adelay={ms}|{ms},volume={t.get('lautstaerke', 1.0)}[a{i}]")
+            marken.append(f"[a{i}]")
+        filter_teile.append(f"{''.join(marken)}amix=inputs={len(ton)}:normalize=0,apad[aus]")
+        cmd += ["-filter_complex", ";".join(filter_teile), "-map", "0:v", "-map", "[aus]",
+                "-c:v", "copy", "-c:a", "aac", "-shortest", ausgabe]
+        subprocess.run(cmd, check=True)
+        os.remove(stumm)
+    else:
+        os.replace(stumm, ausgabe)
+    return ausgabe

@@ -1,0 +1,18 @@
+# Beerenkrieg – Entscheidungen zu Widersprüchen zwischen Model Sheets und Serienregeln
+
+Entschieden von Phil am 21.12.2026. Diese Liste geht den Serienregeln im Skill `beerenkrieg-kontrolle` vor.
+
+**Grundsatz:** Wie eine Figur **aussieht**, legt das Model Sheet fest. Was eine Figur **tut** oder womit die Handlung arbeitet, legt die Serienregel fest.
+
+| Figur | Model Sheet | Serienregel | Gilt | Folge für die Animation |
+|---|---|---|---|---|
+| Cali | keine Narbe | Narbe über der linken Augenbraue | **Sheet: keine Narbe** | Keine Narbe zeichnen, auch nicht in den Augen-Großaufnahmen (CA4). |
+| Cali | Steinschleuder mit Fernrohr | wirft mit der Hand | **Regel: wirft mit der Hand** | Schleuder aus Calis Figur entfernen (wegretuschieren oder verdecken). Die Wurfposen zeigen einen Handwurf. |
+| Max | orange Kriegsbemalung | rot, quer über den Augen | **Sheet: orange** | Bemalung orange, Lage wie im Sheet. |
+| Grimm | runder Holzschild mit Eisenrand | rostroter Turmschild | **Sheet: runder Holzschild** | Runder Holzschild wie im Sheet. |
+| Selin | lila Haut, orange Augen | graue Haut, Bernsteinaugen | **Sheet: lila Haut, orange Augen** | Wie im Sheet. Die Augen sind orange-bernsteinfarben, auch in Einst. 26 und 85–86. |
+| Pip | lila Trank in der Hand | Trank orange | **Regel: orange** | Pips Heiltränke orange umfärben (Beerentrank). Die übrigen bunten Fläschchen im Rucksack dürfen bleiben. |
+
+Gleicher Grundsatz, von der Kontrolle nicht gemeldet: **Brökk** trägt im Sheet ein senfgelbes Hemd, die Regel sagt „grau oder grün“. Es gilt das Sheet, also senfgelb.
+
+Bereits angepasst: Drehbuch Folge 1 (Einst. 8 ohne Narbe, Einst. 9 und MA7 orange Bemalung, Einst. 13 oranger Trank, Einst. 26 orange Augen) und das Punkt-Animatic Folge 1. Die Drehbücher von Folge 2 und 3 enthalten keine dieser Angaben.
