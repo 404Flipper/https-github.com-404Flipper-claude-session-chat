@@ -152,11 +152,17 @@ def verformen(rgba, stifte, verschiebungen, raster=8):
     return cv2.remap(rgba, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
 
 
-def wind(rgba, t, staerke=1.0, richtung=1.0, ab=0.45):
-    """Sekundärbewegung für Umhang/Haare: Wellenversatz, unten stärker als oben."""
+def wind(rgba, t, staerke=1.0, richtung=1.0, ab=0.45, achse="unten"):
+    """Sekundärbewegung für Umhang/Haare: Wellenversatz, unten stärker als oben.
+    achse="oben": oben stärker (Baumkronen), achse="x": stärker mit Abstand vom linken Rand (Fahne am Mast)."""
     h, w = rgba.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    rel = np.clip((yy / h - ab) / (1 - ab), 0, 1) ** 1.6
+    lage = {"unten": yy / h, "oben": 1 - yy / h, "x": xx / w}[achse]
+    rel = np.clip((lage - ab) / (1 - ab), 0, 1) ** 1.6
+    if achse == "x":  # Fahne: Welle läuft vom Mast nach außen (senkrechter Versatz), Ende flattert
+        dx = -staerke * w * 0.03 * rel * (0.5 + 0.5 * np.sin(t * 4.0))
+        dy = staerke * h * 0.16 * rel * np.sin(xx / w * 8.0 - t * 7.0)
+        return cv2.remap(rgba, (xx - dx).astype(np.float32), (yy - dy).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
     dx = richtung * staerke * w * 0.035 * rel * (np.sin(t * 2.3 + yy / h * 7.0) * 0.7 + 0.3)
     dy = staerke * h * 0.004 * rel * np.sin(t * 3.1 + xx / w * 5.0)
     return cv2.remap(rgba, xx - dx, yy - dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))

@@ -49,3 +49,17 @@ python3 -m zeichenwerkstatt <befehl> …
 - **Mundbewegung und Blinzeln** fehlen noch. Dafür braucht es pro Figur eine zweite Zeichnung des Gesichts, etwa per `gemini`, die dann hineingetauscht wird.
 
 Testlauf Folge 1, Einstellungen 1–5: `../folge-01/werkstatt-test/prolog_e01-05.mp4` (27 s). Szenen dazu in `../folge-01/szenen/`.
+
+## Erweiterungen (Studio, Folge 1 v2)
+
+| Schlüssel / Datei | Wirkung |
+|---|---|
+| `python3 zeichenwerkstatt/rueck_retusche.py FRONT.png BESCHREIBUNG.json AUS.png` | Rückansicht durch **Retusche** der Frontansicht: Gesichtsöffnung (`kapuze`), Brustseite (`stoff_flaechen`) und Requisiten (`entfernen`) werden mit der Stofffarbe übermalt, `falten` gibt Schattenbahnen, `naht` eine Tuschelinie. Kontur und Linien der Originalzeichnung bleiben, danach wird gespiegelt. Beispiel: `folge-01/figuren/cali/cali_rueck.json`. Besser als `variante rueck`, solange kein `gemini`-Schlüssel da ist. |
+| `"wind_achse": "oben"` | Wind oben stärker als unten (Baumkronen; Stamm bleibt stehen). Für Ebenen und Figuren. |
+| `"wind_achse": "x"` | Fahnen/Wimpel: Welle läuft vom Mast (linker Bildrand der Figur) nach außen, senkrechter Versatz. |
+| Ebene mit `"puls": {"basis", "schwingen", "zeit", "spitze", "abklingen"}` | Additive Leuchtebene (Licht statt Deckfarbe), z. B. Beeren im Gegenlicht, die zu `zeit` aufflammen. Läuft auf der Stufe. |
+| Effekt `{"art": "glitzer", "zeiten": [...], "punkte": [[x,y],...], "groesse": 0.03, "dauer": 0.42}` | Vierzackige Glanzsterne zu festen Zeiten (für Glöckchen-Sync). |
+| `"blende": {"ein": 0.7, "aus": 0.6}` | Auf-/Abblende in Sekunden, auf der Stufe. |
+| `"nachbearbeitung": {"korn_auf_stufe": true}` (Standard) | Filmkorn und Bildstand wechseln nur mit der Folie. Sonst zählt die Messung der Kontrolle (mpdecimate) 24 eigene Bilder/s. |
+
+Hinweise: Eine **feste** Kamera als `"zoom": [z, z]`, `"zentrum": [[x, y], [x, y]]` schreiben. Ein einzelnes `[x, y]` wird als Spur von x nach y gelesen. Ohne `"ton"` bleibt das Video stumm, so lässt sich die Tonspur aus dem Studio-Projekt (`folge-01/studio/…/song.js`) nach dem Aneinanderhängen anlegen.

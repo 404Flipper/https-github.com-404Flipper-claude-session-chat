@@ -111,7 +111,7 @@ class Figur:
         if s.get("atmen", 1):
             img = figuren.atmen(img, t, s.get("atmen", 1))
         if s.get("wind", 0):
-            img = figuren.wind(img, t, s["wind"], s.get("wind_richtung", 1), s.get("wind_ab", 0.45))
+            img = figuren.wind(img, t, s["wind"], s.get("wind_richtung", 1), s.get("wind_ab", 0.45), s.get("wind_achse", "unten"))
         self.cache = {t: img}
         return img
 
@@ -185,6 +185,49 @@ def _untertitel(rgb, eintraege, t, W, H):
     return np.array(pil)
 
 
+def _leuchten(ziel, rgba, matrix, staerke):
+    """Additive Ebene: Farbe * Alpha * staerke wird aufaddiert (Licht, kein Deckweiß)."""
+    if staerke <= 0:
+        return
+    h, w = ziel.shape[:2]
+    bild = cv2.warpAffine(rgba, matrix, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+    ziel += bild[:, :, :3].astype(np.float32) * (bild[:, :, 3:4].astype(np.float32) / 255) * staerke
+
+
+def _puls(sp, t):
+    """{"basis": 0.2, "schwingen": 0.06, "zeit": 3.75, "spitze": 0.35, "abklingen": 0.55}: Grundleuchten + Aufflammen."""
+    v = sp.get("basis", 0.2) + sp.get("schwingen", 0.0) * math.sin(t * 2.1)
+    if "zeit" in sp and t >= sp["zeit"]:
+        v += sp.get("spitze", 0.35) * math.exp(-(t - sp["zeit"]) / sp.get("abklingen", 0.55))
+    return max(0.0, v)
+
+
+def _glitzer(img, e, nr, stufe, fps):
+    """Vierzackige Glanzsterne, je einer pro Zeit, gezeichnet auf Zweien: {"zeiten": [...], "punkte": [[x,y],...]}."""
+    t = (nr // stufe) * stufe / fps
+    H, W = img.shape[:2]
+    leben = e.get("dauer", 0.42)
+    pil = None
+    for i, z in enumerate(e.get("zeiten", [])):
+        a = t - z
+        if not (0 <= a <= leben):
+            continue
+        s = math.sin(math.pi * a / leben)
+        x, y = e["punkte"][i % len(e["punkte"])]
+        R = e.get("groesse", 0.03) * W * s
+        if pil is None:
+            pil = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+            d = ImageDraw.Draw(pil)
+        pts = []
+        for k in range(8):
+            ang = k / 8 * 2 * math.pi
+            rr = R if k % 2 == 0 else R * 0.14
+            pts.append((x * W + math.cos(ang) * rr, y * H + math.sin(ang) * rr))
+        d.polygon(pts, fill=(255, 251, 230), outline=(160, 90, 30))
+    if pil is not None:
+        img[:] = np.array(pil, np.float32)
+
+
 def _effekte(bild, liste, p, nr, stufe, dauer, fps):
     for e in liste:
         if not (e.get("von", 0) <= nr / fps <= e.get("bis", 1e9)):
@@ -195,6 +238,8 @@ def _effekte(bild, liste, p, nr, stufe, dauer, fps):
             _partikel(bild, e, p, nr, dauer, fps)
         elif e["art"] == "speedlines":
             _speedlines(bild, e, nr)
+        elif e["art"] == "glitzer":
+            _glitzer(bild, e, nr, stufe, fps)
         elif e["art"] == "blitz":
             bild += 255 * max(0.0, 1 - abs(nr / fps - e.get("zeit", 0)) * 8)
 
@@ -249,9 +294,12 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
             if art == "ebene":
                 e, b, box = obj
                 if e.get("wind"):  # schaukelnde Zweige, Gras: auf Zweien wie die Figuren
-                    b = figuren.wind(b, t_zeichnung, e["wind"], e.get("wind_richtung", 1), e.get("wind_ab", 0.0))
+                    b = figuren.wind(b, t_zeichnung, e["wind"], e.get("wind_richtung", 1), e.get("wind_ab", 0.0), e.get("wind_achse", "unten"))
                 m = kamera.matrix(p, tiefe, b.shape[1], b.shape[0], box)
-                _ueber(bild, b, m)
+                if e.get("puls"):  # additive Leuchtebene (z. B. Beeren im Gegenlicht), auf Zweien
+                    _leuchten(bild, b, m, _puls(e["puls"], t_zeichnung))
+                else:
+                    _ueber(bild, b, m)
             else:
                 z = obj.zeichnung(round(t_zeichnung, 4))
                 m = kamera.matrix(p, tiefe, z.shape[1], z.shape[0], obj.welt_box(W, H, p))
@@ -265,7 +313,14 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
                 _ueber(bild, z, m)
         _effekte(bild, [e for e in s.get("effekte", []) if not e.get("hinter_figuren")], p, nr, stufe, dauer, fps)
         rgb = np.clip(bild, 0, 255).astype(np.uint8)
-        rgb = stil.endbearbeitung(rgb, nr, nach.get("korn", 0.035), nach.get("wackeln", 0.8), nach.get("waerme", 1.0))
+        # Korn und Bildstand wechseln mit der Folie (auf Zweien), damit die Abtastung keine 24 eigenen Bilder/s erzeugt
+        rgb = stil.endbearbeitung(rgb, nr // stufe if nach.get("korn_auf_stufe", True) else nr,
+                                  nach.get("korn", 0.035), nach.get("wackeln", 0.8), nach.get("waerme", 1.0))
+        blende = s.get("blende", {})
+        tq = (nr // stufe) * stufe / fps
+        f = max(1 - tq / blende["ein"] if blende.get("ein") else 0, (tq - (dauer - blende["aus"])) / blende["aus"] if blende.get("aus") else 0)
+        if f > 0:
+            rgb = (rgb.astype(np.float32) * (1 - min(1.0, f))).astype(np.uint8)
         rgb = _untertitel(rgb, s.get("untertitel", []), nr / fps, W, H)
         ff.stdin.write(rgb.tobytes())
         if nr in vorschau:

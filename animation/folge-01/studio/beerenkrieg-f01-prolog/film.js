@@ -584,6 +584,7 @@
       IMG.glow = await Studio.loadImage('assets/tree_glow.png');
       IMG.wiese = await Studio.loadImage('assets/wiese.png');
       CACHE.sky1 = sky1(); CACHE.bg2 = bg2(); CACHE.bg4 = bg4(); CACHE.bg5 = bg5();
+      globalThis.__CACHE = CACHE; // für tools/export_plates.js (Kulissen-Export für die Zeichenwerkstatt)
     },
     draw(ctx, t) {
       const sh = shot(t);
