@@ -50,6 +50,35 @@ def retusche(rgba, spez):
     stufe = (falten > 0.45).astype(np.float32)[..., None]
     neu = stoff * (1 - stufe) + schatten * stufe
     img[m] = neu[m]
+    # weitere Flächen in eigener Probe-Farbe (z. B. Schnürung der Stiefel mit Leder übermalen)
+    for wf in spez.get("weitere_flaechen", []):
+        px0, py0, px1, py1 = [int(v * s) for v, s in zip(wf["probe"], (w, h, w, h))]
+        farbe = np.median(img[py0:py1, px0:px1].reshape(-1, 3), axis=0)
+        mm = np.zeros((h, w), np.uint8)
+        for p in wf["polys"]:
+            _poly(mm, p, w, h)
+        sel = (mm > 0) & (a > 0)
+        if "nur_hell" in wf:  # nur helle Linien (Schnürsenkel) und Leder, Tuschekontur bleibt
+            v = rgba[:, :, :3].astype(np.float32).mean(-1)
+            sel &= v > wf["nur_hell"]
+        img[sel] = farbe
+    # Papierreste (weiß, unbunt) ab einer Höhe transparent machen, z. B. der Spalt zwischen den Stiefeln
+    if "papier_weg_ab" in spez:
+        hsv0 = cv2.cvtColor(rgba[:, :, :3], cv2.COLOR_RGB2HSV)
+        papier = (hsv0[..., 2] > 165) & (hsv0[..., 1] < 45)
+        papier[: int(spez["papier_weg_ab"] * h)] = False
+        a[papier] = 0
+        q0, r0, q1, r1 = [int(v * s_) for v, s_ in zip(spez.get("papier_probe", spez["stoff"]), (w, h, w, h))]
+        img[papier] = np.median(img[r0:r1, q0:q1].reshape(-1, 3), axis=0)
+    # Inpainting: Details (z. B. Schnürung) aus der umgebenden Malerei auffüllen, Kontur bleibt außerhalb der Polygone
+    if spez.get("auffuellen"):
+        mm = np.zeros((h, w), np.uint8)
+        for p in spez["auffuellen"]:
+            _poly(mm, p, w, h)
+        mm = mm > 0
+        # großer Medianfilter entfernt dünne Linien (Schnürung), Lederton und Helligkeitsverlauf bleiben
+        glatt = cv2.medianBlur(np.clip(img, 0, 255).astype(np.uint8), 15).astype(np.float32)
+        img[mm] = glatt[mm]
     for p in spez.get("entfernen", []):
         r = np.zeros((h, w), np.uint8)
         _poly(r, p, w, h)
@@ -57,6 +86,9 @@ def retusche(rgba, spez):
     if spez.get("naht"):
         pts = np.int32([[x * w, y * h] for x, y in spez["naht"]])
         cv2.polylines(img, [pts], False, tuple(float(v) for v in stoff * 0.45), max(1, w // 160), cv2.LINE_AA)
+    for linie in spez.get("naehte", []):  # Tuschelinien, z. B. Schaftnaht und Absatz
+        pts = np.int32([[x * w, y * h] for x, y in linie])
+        cv2.polylines(img, [pts], False, (45, 30, 22), max(1, w // 140), cv2.LINE_AA)
     kontur = cv2.morphologyEx((a > 127).astype(np.uint8), cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8))
     img[(kontur > 0) & m] = (40, 34, 30)
     aus = np.dstack([np.clip(img, 0, 255).astype(np.uint8), a])

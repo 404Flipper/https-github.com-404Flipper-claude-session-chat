@@ -152,13 +152,19 @@ def verformen(rgba, stifte, verschiebungen, raster=8):
     return cv2.remap(rgba, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
 
 
-def wind(rgba, t, staerke=1.0, richtung=1.0, ab=0.45, achse="unten"):
+def wind(rgba, t, staerke=1.0, richtung=1.0, ab=0.45, achse="unten", bereiche=None):
     """Sekundärbewegung für Umhang/Haare: Wellenversatz, unten stärker als oben.
     achse="oben": oben stärker (Baumkronen), achse="x": stärker mit Abstand vom linken Rand (Fahne am Mast)."""
     h, w = rgba.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
     lage = {"unten": yy / h, "oben": 1 - yy / h, "x": xx / w}[achse]
     rel = np.clip((lage - ab) / (1 - ab), 0, 1) ** 1.6
+    if bereiche:  # nur in diesen Rechtecken (Anteile x0,y0,x1,y1) wirkt der Wind, weich ausgeblendet
+        mb = np.zeros((h, w), np.float32)
+        for x0, y0, x1, y1, st in bereiche:
+            cv2.rectangle(mb, (int(x0 * w), int(y0 * h)), (int(x1 * w), int(y1 * h)), float(st), -1)
+        mb = cv2.GaussianBlur(mb, (0, 0), max(2, w * 0.03))
+        rel = mb
     if achse == "x":  # Fahne: Welle läuft vom Mast nach außen (senkrechter Versatz), Ende flattert
         dx = -staerke * w * 0.03 * rel * (0.5 + 0.5 * np.sin(t * 4.0))
         dy = staerke * h * 0.16 * rel * np.sin(xx / w * 8.0 - t * 7.0)
@@ -231,3 +237,37 @@ def rueckansicht(rgba, stoff_bereich=None, toene=3):
     flach[kontur > 0] = (40, 32, 28)
     aus = np.dstack([flach, a])
     return aus[:, ::-1].copy()
+
+
+def silhouette_muster(rgba, fuellung=(38, 24, 34), linie=0.30, saum=(255, 214, 150), beeren=(120, 40, 22),
+                      licht=(-1, -0.5), hof=0.35, saum_px=None):
+    """Gegenlicht-Silhouette nach dem Muster der Qualitätskontrolle (einst5-muster.py): dunkles Violettbraun,
+    Tuschelinien des Sheets innen mit ~30 % sichtbar, Beeren durchscheinend dunkelrot, Lichtsaum nur an den
+    Kanten zur Sonne, flacher Lichthof (35 %) hinter der Figur. Gibt ein gepolstertes RGBA zurück."""
+    pad = 24
+    rgba = cv2.copyMakeBorder(rgba, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
+    rgb = rgba[:, :, :3].astype(np.float32)
+    al = rgba[:, :, 3].astype(np.float32) / 255
+    m = al > 0.5
+    h, w = m.shape
+    lum = rgb.mean(-1)
+    lin = np.clip((90 - lum) / 90, 0, 1)
+    col = np.array(fuellung, np.float32)[None, None] * (1 - linie * lin[..., None])
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    yy = np.arange(h)[:, None] * np.ones((1, w))
+    beere = (r > 150) & (g < 120) & (b < 90) & m & (yy > 0.40 * h)
+    col[beere] = beeren
+    k = saum_px or max(3, int(round((h - 2 * pad) / 180)))
+    lx, ly = licht
+    n = np.hypot(lx, ly)
+    dx, dy = -lx / n * k, -ly / n * k
+    sh = cv2.warpAffine(m.astype(np.uint8) * 255, np.float32([[1, 0, dx], [0, 1, dy]]), (w, h))
+    rim = (m & (sh < 128)).astype(np.float32)
+    rim = cv2.GaussianBlur(rim, (0, 0), 0.8)
+    col = col * (1 - rim[..., None]) + np.array(saum, np.float32) * rim[..., None]
+    hofm = cv2.dilate(m.astype(np.uint8) * 255, np.ones((9, 9), np.uint8))
+    hofm = cv2.GaussianBlur(hofm, (0, 0), 6).astype(np.float32) / 255 * hof
+    aus = np.zeros((h, w, 4), np.float32)
+    aus[..., :3] = np.where(m[..., None], col, np.array([255, 220, 160], np.float32))
+    aus[..., 3] = np.maximum(al, hofm) * 255
+    return np.clip(aus, 0, 255).astype(np.uint8)

@@ -66,4 +66,8 @@ Hinweise: Eine **feste** Kamera als `"zoom": [z, z]`, `"zentrum": [[x, y], [x, y
 | Figur `"pendel": {"winkel": 9, "periode": 2.4, "mitte": 2.5, "punkt": [0.47, 0.0]}` | Dreht die Figur auf der Stufe um einen Aufhängepunkt (Anteile des Bildes), z. B. ein Beerenbüschel am Stiel. Positive Winkel schwingen unten nach rechts. |
 | Ebene `"helligkeit": 0.62`, `"toenung": [r, g, b]` | Ebene abdunkeln, aufhellen oder tönen, z. B. den Felsen im Gegenlicht. |
 | `rueck_retusche.py`: `"spiegeln": false` | Ohne Spiegeln. Standard ist Spiegeln: Eine nach links blickende Seitenansicht wird so zur Dreiviertel-Rückansicht nach rechts (`folge-01/figuren/cali/cali_rueck34.json`). |
+| Figur `"variante": "silhouette_muster"` | Gegenlicht-Silhouette nach dem Muster der Kontrolle (`kontrolle/v1-vergleich/einst5-muster.py`): Füllung #261822, Sheet-Linien innen 30 %, Beeren #782816, Lichtsaum #FFD696 nur an den Kanten zur Sonne (`licht_von`), Lichthof 35 %. Das Bild wird um 24 px gepolstert; `hoehe`/`pos` entsprechend wählen. |
+| Figur `"ohne_korn": true` | Kein Filmkorn auf der Figurfläche (Farbstich, Vignette und Bildstand bleiben gleich). |
+| Figur `"wind_bereiche": [[x0, y0, x1, y1, stärke], …]` | Wind nur in diesen Rechtecken (Anteile des Figurbildes), weich ausgeblendet; z. B. Haarspitzen, Westensaum und Beutel bewegen sich, der Körper steht. |
+| `rueck_retusche.py`: `"auffuellen"`, `"papier_weg_ab"`, `"papier_probe"`, `"naehte"` | Details wie Schnürung per großem Medianfilter aus dem Leder entfernen; Papierreste unterhalb einer Höhe transparent machen; zusätzliche Tuschelinien (Schaftnaht, Absatz). |
 

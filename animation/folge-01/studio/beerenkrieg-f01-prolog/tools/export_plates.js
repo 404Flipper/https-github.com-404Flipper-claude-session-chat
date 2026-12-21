@@ -14,7 +14,7 @@ const srv = http.createServer((q, r) => {
   const p = await b.newPage();
   await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`);
   await p.waitForFunction(() => window.READY === true, null, { timeout: 120000 });
-  for (const [key, name] of [['sky1', 'alter-baum-totale_00_himmel-huegel.png'], ['bg4', 'hain-der-wacht_00.png']]) {
+  for (const [key, name] of [['sky1', 'alter-baum-totale_00_himmel-huegel.png'], ['bg4', 'hain-der-wacht_00.png'], ['bg5', 'donnerfelsen_00_himmel.png']]) {
     const url = await p.evaluate((k) => globalThis.__CACHE[k].toDataURL('image/png'), key);
     fs.writeFileSync(path.join(OUT, name), Buffer.from(url.split(',')[1], 'base64'));
     console.log('wrote', name);

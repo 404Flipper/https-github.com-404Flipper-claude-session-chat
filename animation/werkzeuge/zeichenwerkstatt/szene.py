@@ -85,10 +85,12 @@ class Figur:
         variante = spez.get("variante", "normal")
         if variante == "rueck":
             roh = figuren.rueckansicht(roh, spez.get("stoff_bereich"))
-        if spez.get("cel", True) and variante != "silhouette":
+        if spez.get("cel", True) and variante not in ("silhouette", "silhouette_muster"):
             roh = np.dstack([stil.cel(roh[:, :, :3], spez.get("farben", 14)), roh[:, :, 3]])
         if variante == "silhouette":
             roh = figuren.silhouette(roh, licht_von=tuple(spez.get("licht_von", (1, -0.3))))
+        if variante == "silhouette_muster":
+            roh = figuren.silhouette_muster(roh, licht=tuple(spez.get("licht_von", (-1, -0.5))))
         # Arbeitsgröße: so groß wie auf dem Bild maximal nötig (spart Rechenzeit)
         ziel_h = int(H * spez.get("hoehe", 0.6) * max(1.0, spez.get("max_zoom", 1.4)))
         f = min(1.0, ziel_h / roh.shape[0])
@@ -115,7 +117,7 @@ class Figur:
         if s.get("atmen", 1):
             img = figuren.atmen(img, t, s.get("atmen", 1))
         if s.get("wind", 0):
-            img = figuren.wind(img, t, s["wind"], s.get("wind_richtung", 1), s.get("wind_ab", 0.45), s.get("wind_achse", "unten"))
+            img = figuren.wind(img, t, s["wind"], s.get("wind_richtung", 1), s.get("wind_ab", 0.45), s.get("wind_achse", "unten"), s.get("wind_bereiche"))
         if s.get("pendel"):
             pd = s["pendel"]
             h, w = img.shape[:2]
@@ -303,6 +305,7 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
         objekte += [(f.s.get("tiefe", 0.7), "figur", f) for f in figs]
         objekte.sort(key=lambda o: o[0])
         hinter_fertig = False
+        korn_maske = None
         for tiefe, art, obj in objekte:
             if art == "figur" and not hinter_fertig:  # Effekte hinter den Figuren (z. B. Gegenlicht)
                 _effekte(bild, [e for e in s.get("effekte", []) if e.get("hinter_figuren")], p, nr, stufe, dauer, fps)
@@ -327,11 +330,19 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
                     schatten = cv2.GaussianBlur(schatten, (0, 0), max(2, sb * 0.12)) * obj.s.get("schatten", 0.45)
                     bild *= 1 - schatten[..., None]
                 _ueber(bild, z, m)
+                if obj.s.get("ohne_korn"):
+                    km = cv2.warpAffine(z[:, :, 3], m, (W, H), flags=cv2.INTER_LINEAR, borderValue=0).astype(np.float32) / 255
+                    korn_maske = km if korn_maske is None else np.maximum(korn_maske, km)
         _effekte(bild, [e for e in s.get("effekte", []) if not e.get("hinter_figuren")], p, nr, stufe, dauer, fps)
         rgb = np.clip(bild, 0, 255).astype(np.uint8)
         # Korn und Bildstand wechseln mit der Folie (auf Zweien), damit die Abtastung keine 24 eigenen Bilder/s erzeugt
-        rgb = stil.endbearbeitung(rgb, nr // stufe if nach.get("korn_auf_stufe", True) else nr,
-                                  nach.get("korn", 0.035), nach.get("wackeln", 0.8), nach.get("waerme", 1.0))
+        bnr = nr // stufe if nach.get("korn_auf_stufe", True) else nr
+        mit_korn = stil.endbearbeitung(rgb, bnr, nach.get("korn", 0.035), nach.get("wackeln", 0.8), nach.get("waerme", 1.0))
+        if korn_maske is not None:  # Figuren mit "ohne_korn": gleiche Abtastung, aber kein Filmkorn auf der Fläche
+            ohne = stil.endbearbeitung(rgb, bnr, 0.0, nach.get("wackeln", 0.8), nach.get("waerme", 1.0))
+            km = stil.bildstand(np.dstack([korn_maske * 255] * 3).astype(np.uint8), bnr, nach.get("wackeln", 0.8))[..., :1].astype(np.float32) / 255
+            mit_korn = (mit_korn * (1 - km) + ohne * km).astype(np.uint8)
+        rgb = mit_korn
         blende = s.get("blende", {})
         tq = (nr // stufe) * stufe / fps
         f = max(1 - tq / blende["ein"] if blende.get("ein") else 0, (tq - (dauer - blende["aus"])) / blende["aus"] if blende.get("aus") else 0)
