@@ -99,7 +99,7 @@ ev.glints.forEach((t, k) => {
   for (let i = Math.floor((a - 0.05) * SR); i < N; i++) {
     const t = i / SR;
     br = 0.995 * br + 0.05 * r();
-    const env = ev.thunder.reduce((acc, x, k) => acc + (k ? 1.4 : 0.8) * (t >= x ? (1 - Math.exp(-(t - x) / 0.25)) * Math.exp(-(t - x) / (k ? 1.6 : 2.4)) : 0), 0)
+    const env = ev.thunder.reduce((acc, x, k) => acc + (k ? 1.4 : 0.8) * (t >= x ? (1 - Math.exp(-(t - x) / 0.25)) * Math.exp(-(t - x) / (k ? 1.6 : 0.7)) : 0), 0)
       * (0.75 + 0.25 * Math.sin(TAU * 1.7 * t) * Math.sin(TAU * 0.9 * t + 2));
     const x = lp2.lp(lp1.lp(br, 140), 220) * env * 0.8;
     fx.L[i] += x; fx.R[i] += x;
