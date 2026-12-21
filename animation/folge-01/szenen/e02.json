@@ -1,0 +1,6 @@
+{"dauer":5,"stufe":2,"kamera":{"zoom":[2.7,2.8],"zentrum":[[0.44,0.33],[0.45,0.33]]},
+ "ebenen":[{"bild":"../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png","tiefe":0.1},
+           {"bild":"../kulissen-ebenen/vogelbeerbaum-nah_01_land.png","tiefe":1.0,"wind":0.35,"wind_ab":0.0}],
+ "effekte":[{"art":"gegenlicht","x":0.85,"y":0.1,"staerke":0.8}],
+ "untertitel":[{"text":"Max (Off): Wer ihn hält, hat Munition.","start":0.3,"ende":4.7,"kursiv":true}],
+ "ton":[{"datei":"../ton/vo/m2.wav","start":0.3}]}
