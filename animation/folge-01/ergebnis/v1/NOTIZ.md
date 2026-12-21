@@ -22,6 +22,12 @@
 - Calis Schleuder aus dem Model Sheet ist von hinten nicht sichtbar (die Serienregeln der Kontrolle sagen „wirft mit der Hand“; hier also kein Konflikt).
 - Untertitel unten mittig, kursiv, Sätze wörtlich aus dem Auftrag.
 
+## Gemessen (wie in der Prüfliste)
+- Schnitte (ffmpeg scene > 0,3) genau bei 6,0 / 11,0 / 17,0 / 22,0 s → Dauern 6 / 5 / 6 / 5 / 5 s.
+- Eigene Bilder pro Sekunde (mpdecimate) in den Figuren-Einstellungen 2, 4, 5: 60 Bilder auf 5 s = 12/s. Einst. 1 und 3 sind Kamerafahrten (24/s, gleichmäßig).
+- `render.js verify`: Trommelschlag Ton und Bild auf 3,750 s (±0 ms / ±0 Bilder), Glitzerton +5 ms, alle Schnitte auf dem Bild.
+- Lautheit −16 LUFS, Spitze −1,5 dBFS.
+
 ## Ton
 - Stimmen: offline mit Piper (deutsche Stimmen „kerstin“ für Cali, „thorsten“ für Max, geladen von den Piper-Releases auf GitHub), danach Tonhöhe angehoben (Cali ×1,30 auf gemessen ca. 215 Hz Grundton, Max ×1,26 auf ca. 140 Hz und leicht angeraut), damit sie nach Kindern klingen und Max tiefer ist als Cali. Huggingface war im Netz gesperrt, deshalb nur die älteren „low“-Stimmen.
 - Atmo und Geräusche komplett synthetisiert: Wind (je Einstellung unterschiedlich stark, Böen auf Banner/Umhang), Grillen (1–2), Blätterrascheln im Takt des Schaukelns (2), Glöckchen zum Glitzern (2), Bannerflattern (3), Umhang (4), Donnergrollen (5), Trommelschlag (Pauke + Tom, 1). Darunter eine leise Streicherfläche in d-Moll; Musik und Atmo werden unter den Stimmen abgesenkt. Lautheit −16 LUFS.

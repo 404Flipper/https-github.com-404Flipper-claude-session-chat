@@ -72,7 +72,7 @@ def tree():
     glow = cv2.GaussianBlur(berry, (0, 0), 6) * 1.6 + berry * 0.6
     glow = np.clip(glow, 0, 1)
     col = np.zeros((h, w, 4), np.uint8)
-    col[..., 0], col[..., 1], col[..., 2] = 60, 170, 255  # BGR: warmes Orange-Gelb
+    col[..., 0], col[..., 1], col[..., 2] = 30, 105, 255  # BGR: tiefes Orange
     col[..., 3] = (glow * 255).astype(np.uint8)
     cv2.imwrite(os.path.join(OUT, 'tree_glow.png'), cv2.resize(col, (w * 2, h * 2), interpolation=cv2.INTER_LINEAR))
 

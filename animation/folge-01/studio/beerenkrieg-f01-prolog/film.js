@@ -184,7 +184,7 @@
     const tq = q(t, 8);
     const flare = t >= S.ev.drum ? Math.exp(-(q(t) - S.ev.drum) / 0.55) : 0;
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = clamp(0.28 + 0.08 * Math.sin(tq * 2.1) + 0.6 * flare, 0, 1);
+    ctx.globalAlpha = clamp(0.2 + 0.06 * Math.sin(tq * 2.1) + 0.32 * flare, 0, 1);
     ctx.drawImage(IMG.glow, tx, ty, ts, ts);
     ctx.restore();
     // Pollen und Lichtpunkte treiben nach rechts (auf Zweiern)
