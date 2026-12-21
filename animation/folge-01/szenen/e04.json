@@ -1,0 +1,68 @@
+{
+ "dauer": 5,
+ "stufe": 3,
+ "kamera": {
+  "zoom": [
+   1.75,
+   1.8
+  ],
+  "zentrum": [
+   [
+    0.74,
+    0.44
+   ],
+   [
+    0.74,
+    0.43
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../kulissen-ebenen/wiese-mauer-baum_01_land.png",
+   "tiefe": 0.55
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../figuren/cali/cali_ansicht2.png",
+   "variante": "normal",
+   "pos": [
+    0.7,
+    0.6
+   ],
+   "hoehe": 0.34,
+   "tiefe": 0.56,
+   "wind": 0.7,
+   "wind_ab": 0.35,
+   "atmen": 1,
+   "wind_richtung": -1
+  }
+ ],
+ "effekte": [
+  {
+   "art": "partikel",
+   "farbe": "blaetter",
+   "anzahl": 8,
+   "stufe": 3
+  }
+ ],
+ "untertitel": [
+  {
+   "text": "Cali (Off): Früher gab es nur eine Armee.",
+   "start": 0.3,
+   "ende": 4.7,
+   "kursiv": true
+  }
+ ],
+ "ton": [
+  {
+   "datei": "../ton/vo/c4.wav",
+   "start": 0.3
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.4,
+   2.5
+  ],
+  "zentrum": [
+   [
+    0.84,
+    0.05
+   ],
+   [
+    0.84,
+    0.045
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../kulissen-ebenen/wiese-mauer-baum_01_land.png",
+   "tiefe": 0.6
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../figuren/max/max_ansicht2.png",
+   "variante": "silhouette",
+   "licht_von": [
+    0.3,
+    -1
+   ],
+   "pos": [
+    0.86,
+    0.155
+   ],
+   "hoehe": 0.15,
+   "tiefe": 0.61,
+   "wind": 0.25,
+   "wind_ab": 0.0,
+   "atmen": 1,
+   "schatten": 0
+  }
+ ],
+ "effekte": [
+  {
+   "art": "gegenlicht",
+   "x": 0.42,
+   "y": 0.3,
+   "staerke": 1.6,
+   "hinter_figuren": true
+  }
+ ],
+ "untertitel": [
+  {
+   "text": "Max (Off): Meine Armee. Und mein kleiner Bruder war der Beste darin.",
+   "start": 0.3,
+   "ende": 4.8,
+   "kursiv": true
+  }
+ ],
+ "ton": [
+  {
+   "datei": "../ton/vo/m5.wav",
+   "start": 0.3
+  }
+ ]
+}
