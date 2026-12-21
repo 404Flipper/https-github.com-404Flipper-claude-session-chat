@@ -1,0 +1,131 @@
+// Ton des Prologs: Off-Stimmen, Atmo (Wind, Grillen, Blätter, Banner, Umhang, Donner), Trommelschlag,
+// Glitzern und eine leise Streicherfläche. Alles hängt an Zeiten aus score.js.
+//   node song.js     (STEMS=1 schreibt zusätzlich out/stem-*.wav)
+const path = require('path');
+const fs = require('fs');
+const { SR, TAU, Bus, rng, SVF, OnePole } = require('./engine/audio/dsp');
+const I = require('./engine/audio/instruments');
+const MIX = require('./engine/audio/mix');
+const sc = require('./score');
+const { DURATION, ev, vo, pads, S } = sc;
+
+const N = Math.ceil(DURATION * SR);
+const bus = () => new Bus(N);
+const voice = bus(), music = bus(), wind = bus(), nature = bus(), fx = bus();
+
+const smooth = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+const inShot = (t, [a, b], f = 0.15) => smooth(a - f, a + f, t) * (1 - smooth(b - f, b + f, t));
+
+// ---------- Off-Stimmen ----------
+for (const v of vo) {
+  const b = MIX.loadAudio(path.join(__dirname, 'assets', 'vo', `${v.id}.wav`), { at: v.at, length: DURATION });
+  b.mixInto(voice, v.who === 'max' ? 0.95 : 1.0);
+}
+
+// ---------- Wind: rosa Rauschen, langsam atmendes Bandpass-Filter, Stärke je Einstellung ----------
+{
+  const r = rng(11), r2 = rng(12), fl = new SVF(), fr = new SVF();
+  let pl = 0, pr = 0;
+  const level = (t) => 0.55 * inShot(t, S.s1, 0.3) + 0.4 * inShot(t, S.s2, 0.05) + 0.85 * inShot(t, S.s3, 0.05) + 0.7 * inShot(t, S.s4, 0.05) + 0.6 * inShot(t, S.s5, 0.05);
+  const gust = (t) => ev.gusts.concat(ev.capeGusts).reduce((a, g) => a + 0.6 * Math.exp(-(((t - g - 0.4) / 0.7) ** 2)), 0);
+  for (let i = 0; i < N; i++) {
+    const t = i / SR;
+    pl = 0.985 * pl + 0.12 * r(); pr = 0.985 * pr + 0.12 * r2();
+    const breathe = 0.6 + 0.4 * Math.sin(TAU * t / 5.3) * Math.sin(TAU * t / 2.9 + 1);
+    const cf = 380 + 520 * breathe + 600 * gust(t);
+    const g = level(t) * (0.55 + 0.45 * breathe + gust(t)) * Math.min(1, t / 0.8);
+    wind.L[i] = fl.bp(pl, cf, 0.9) * g;
+    wind.R[i] = fr.bp(pr, cf * 1.07, 0.9) * g;
+  }
+}
+
+// ---------- Grillen (Einst. 1, leiser in 2) ----------
+{
+  const r = rng(21);
+  const chirp = (f) => { const len = 0.2, out = new Float32Array(Math.ceil(len * SR)); for (let i = 0; i < out.length; i++) { const t = i / SR, k = Math.floor(t / 0.045), u = (t - k * 0.045) / 0.022; out[i] = k < 3 && u < 1 ? Math.sin(TAU * f * t) * Math.sin(Math.PI * u) : 0; } return out; };
+  for (const [pan, f, seed] of [[-0.6, 4600, 1], [0.55, 4950, 2]]) {
+    let t = 0.4 + seed * 0.21;
+    while (t < S.s2[1]) {
+      const amp = t < S.s1[1] ? 0.05 : 0.025;
+      nature.addMono(chirp(f), t, amp, pan);
+      t += 0.42 + Math.abs(r()) * 0.25;
+    }
+  }
+}
+
+// ---------- Blätterrascheln (Einst. 2): Hochpass-Rauschen im Takt des Schaukelns ----------
+{
+  const r = rng(31), hp = new SVF();
+  const [a, b] = S.s2;
+  for (let i = Math.floor(a * SR); i < Math.floor(b * SR); i++) {
+    const t = i / SR, sway = Math.abs(Math.cos(TAU * (t - a) / 2.4));
+    const g = 0.05 * (0.3 + sway * sway) * inShot(t, S.s2, 0.08);
+    const x = hp.hp(r(), 3800, 0.8) * g;
+    nature.L[i] += x * 0.9; nature.R[i] += x * 1.1;
+  }
+}
+
+// ---------- Banner (Einst. 3) und Umhang (Einst. 4): flatternder Stoff ----------
+function flutter(range, rate, cf, amp, gusts, seed) {
+  const r = rng(seed), bp = new SVF();
+  for (let i = Math.floor(range[0] * SR); i < Math.floor(range[1] * SR); i++) {
+    const t = i / SR;
+    const g = gusts.reduce((acc, x) => acc + Math.exp(-(((t - x - 0.4) / 0.8) ** 2)), 0.35);
+    const flap = Math.pow(Math.abs(Math.sin(Math.PI * rate * t)), 6);
+    const x = bp.bp(r(), cf, 1.2) * amp * g * (0.25 + flap) * inShot(t, range, 0.06);
+    fx.L[i] += x; fx.R[i] += x * 0.85;
+  }
+}
+flutter(S.s3, 4.2, 900, 0.35, ev.gusts, 41);
+flutter(S.s4, 3.1, 650, 0.3, ev.capeGusts, 42);
+
+// ---------- Trommelschlag (Einst. 1) ----------
+fx.addMono(I.timpani(sc.m('D2'), { decay: 1.6 }), ev.drum, 0.75, -0.05);
+fx.addMono(I.tom(62, 0.5, 9), ev.drum, 0.5, 0.05);
+fx.addMono(I.thud(55, 0.25), ev.drum, 0.6);
+
+// ---------- Glitzern (Einst. 2) ----------
+ev.glints.forEach((t, k) => {
+  const midi = [93, 96, 100][k % 3];
+  fx.addMono(I.bell(440 * Math.pow(2, (midi - 69) / 12), 0.5, 1.4, 3.5), t, 0.1, -0.2 + 0.25 * k);
+  fx.addMono(I.musicBox(midi, { decay: 1.2 }), t, 0.06, 0.2);
+});
+
+// ---------- Donnergrollen (Einst. 5) ----------
+{
+  const r = rng(51), lp1 = new OnePole(), lp2 = new OnePole();
+  let br = 0;
+  const [a] = S.s5;
+  for (let i = Math.floor((a - 0.05) * SR); i < N; i++) {
+    const t = i / SR;
+    br = 0.995 * br + 0.05 * r();
+    const env = ev.thunder.reduce((acc, x, k) => acc + (k ? 1.4 : 0.8) * (t >= x ? (1 - Math.exp(-(t - x) / 0.25)) * Math.exp(-(t - x) / (k ? 1.6 : 2.4)) : 0), 0)
+      * (0.75 + 0.25 * Math.sin(TAU * 1.7 * t) * Math.sin(TAU * 0.9 * t + 2));
+    const x = lp2.lp(lp1.lp(br, 140), 220) * env * 0.8;
+    fx.L[i] += x; fx.R[i] += x;
+  }
+  fx.addMono(I.subBoom(2.6, 48, 26), ev.thunder[1], 0.35);
+}
+
+// ---------- leise Streicherfläche ----------
+for (const p of pads) {
+  const dur = p.t1 - p.t0 + 0.4;
+  p.midi.forEach((n, k) => { const s = I.strings(n, dur, { attack: 1.2, release: 1.2, bright: 0.35, seed: k + 1 }); music.addStereo(s.L, s.R, p.t0 - 0.2, 0.08); });
+  const b = I.strings(p.bassMidi, dur, { attack: 1.4, release: 1.2, bright: 0.2, seed: 9 });
+  music.addStereo(b.L, b.R, p.t0 - 0.2, 0.06);
+}
+
+// ---------- Mischung ----------
+MIX.duck([music, wind, nature, fx], voice, { depth: 0.45, release: 0.4, threshold: 0.05 });
+const stems = { voice, music, wind, nature, fx };
+const GAIN = { voice: 1.0, music: 1.2, wind: 0.4, nature: 0.9, fx: 0.55 };
+const out = path.join(__dirname, 'out');
+fs.mkdirSync(out, { recursive: true });
+const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? out : null });
+MIX.highpass(mix, 30);
+// Einblendung am Anfang, Ausblendung am Ende
+for (let i = 0; i < Math.floor(0.6 * SR); i++) { const g = i / (0.6 * SR); mix.L[i] *= g; mix.R[i] *= g; }
+MIX.fadeOut(mix, DURATION - 0.8, DURATION);
+const M = MIX.master(mix, 0.8, undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : -16 });
+MIX.writeWav(path.join(out, 'music.wav'), mix);
+console.log(`wrote out/music.wav (${DURATION.toFixed(2)}s${M.lufs !== undefined ? `, ${M.lufs.toFixed(1)} LUFS` : ''})`);
