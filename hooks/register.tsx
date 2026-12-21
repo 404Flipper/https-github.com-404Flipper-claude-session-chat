@@ -57,6 +57,7 @@ const inboxKey = (id: string) => `inbox:${id}`
 let wakes: number[] = []
 let directory: { at: number; list: ChatContact[] } | undefined
 let toolNames: Set<string> | undefined
+let toolNamesAt = 0
 
 const basename = (path: string) => path.split(/[\\/]/).filter(Boolean).pop() ?? 'session'
 
@@ -92,14 +93,17 @@ function toText(x: unknown): string {
 }
 
 /** The first JSON object found in a text, or undefined. */
+// Tolerates text around it, such as an envelope the host wraps a result in.
 function parseJson(text: string): unknown {
-  const start = text.indexOf('{')
-  if (start < 0) return undefined
-  try {
-    return JSON.parse(text.slice(start))
-  } catch {
-    return undefined
+  const end = text.lastIndexOf('}')
+  for (let start = text.indexOf('{'); start >= 0 && start < end; start = text.indexOf('{', start + 1)) {
+    try {
+      return JSON.parse(text.slice(start, end + 1))
+    } catch {
+      // try the next opening brace
+    }
   }
+  return undefined
 }
 
 function findString(x: unknown, key: string, test: RegExp): string | undefined {
@@ -114,10 +118,14 @@ function findString(x: unknown, key: string, test: RegExp): string | undefined {
   return undefined
 }
 
+// Tools (MCP servers above all) can connect after the session starts, so the
+// list is read again when it is old or lacks the tool asked for.
 async function hasTool($: $, name: string) {
-  if (!toolNames) {
+  const now = Date.now()
+  if (!toolNames || !toolNames.has(name) || now - toolNamesAt > 30_000) {
     try {
       toolNames = new Set((await $.tool.list()).map(t => t.name))
+      toolNamesAt = now
     } catch {
       toolNames = new Set()
     }
@@ -158,8 +166,11 @@ async function learnSelf($: $) {
   let { agentName, cloudId } = mine
   if (!agentName && (await hasTool($, LIST_AGENTS))) {
     const listed = await callTool($, LIST_AGENTS)
-    const m = /This session is (.+?) [—-] the name/.exec(listed.text)
-    if (m?.[1]) agentName = m[1].trim()
+    // "This session is <name> — the name …" or "This session is <id>. Other …"
+    const m = /This session is (.+?)(?: [—-] the name|\. Other sessions)/.exec(listed.text)
+    const named = m?.[1]?.trim()
+    if (named && !named.startsWith('session_')) agentName = named
+    else if (named && !cloudId) cloudId = named
   }
   if (!cloudId && (await hasTool($, CLOUD_SELF))) {
     const got = await callTool($, CLOUD_SELF)

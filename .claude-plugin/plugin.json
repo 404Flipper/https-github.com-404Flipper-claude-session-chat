@@ -1,6 +1,6 @@
 {
   "name": "session-chat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lets your Claude sessions find each other and exchange messages (tools, slash commands and a chat pane).",
   "types": "./types/index.d.ts"
 }
