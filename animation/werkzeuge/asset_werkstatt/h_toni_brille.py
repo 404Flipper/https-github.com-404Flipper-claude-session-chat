@@ -79,32 +79,64 @@ def main():
         neu = verschmieren(g, GLAESER[n])
         speichere(neu, os.path.join(KORR, f"toni_ansicht{n}_brille_v9.png"))
         ergebnisse[n] = (g, neu)
-    # Profil traurig: Mund schließen
+    # ---- Profil traurig (v2): neue Außenkante Nase → Oberlippe → Mund → Unterlippe → Kinn als eine Tuschelinie
     g, neu = ergebnisse[2]
     H, W = neu.shape[:2]
-    haut = np.median(lade(pfad("figuren", "toni", "toni_ansicht2.png"))[205:230, 78:110, :3].reshape(-1, 3), 0)
-    haut_sch = haut * np.array([0.84, 0.84, 0.86])
+    q2 = lade(pfad("figuren", "toni", "toni_ansicht2.png"))
+    haut = np.median(q2[214:236, 60:90, :3].reshape(-1, 3), 0)
+    kontur = [(23, 197), (26, 205), (30, 210)] + bezier((30, 210), (33, 214), (31, 220), (33, 224), n=10)[1:] + \
+        bezier((33, 224), (35, 228), (36, 233), (40, 238), n=10)[1:] + bezier((40, 238), (44, 247), (52, 253), (62, 257), n=12)[1:]
+    # alles links der Kontur (zwischen Nase und Kinn) transparent, rechts davon bis x 78 flaches Hautgrün
+    aussen = [(0, 196), (23, 197)] + kontur[1:] + [(62, 270), (0, 270)]
+    m_aus = np.zeros((H, W), np.uint8)
+    cv2.fillPoly(m_aus, [np.int32([(x * F, y * F) for x, y in aussen])], 1)
+    innen = [(26, 205)] + kontur[2:] + [(70, 256), (78, 240), (78, 206)]
+    m_in = np.zeros((H, W), np.uint8)
+    cv2.fillPoly(m_in, [np.int32([(x * F, y * F) for x, y in innen])], 1)
+    trau = neu.copy()
+    # Hautgrün mit der Malstruktur der Wange (Hochpass) und weichem Übergang (8 px) zur Wange
+    wq = neu[226 * F:250 * F, 80 * F:104 * F, :3].astype(np.float32)
+    korn = cv2.GaussianBlur(np.random.default_rng(3).standard_normal((H, W)).astype(np.float32), (0, 0), 1.2)
+    basis = np.clip(np.median(wq.reshape(-1, 3), 0) + 5 * korn[..., None], 0, 255)
+    from scipy import ndimage as nd
+    dist = nd.distance_transform_edt(m_in > 0)
+    rand_rechts = (np.mgrid[0:H, 0:W][1] > 60 * F)
+    gew = np.where(rand_rechts, np.clip(dist / (8.0 * F), 0, 1), 1.0) * (m_in > 0)
+    trau[..., :3] = (trau[..., :3] * (1 - gew[..., None]) + basis * gew[..., None]).astype(np.uint8)
+    trau[m_in > 0, 3] = 255
+    trau[m_aus > 0, 3] = 0
+    # weicher Übergang des Hautgrüns zur Wange (rechts, 6 px)
     L = Leinwand(W, H)
-    mund = [(40, 210), (52, 211), (72, 213), (74, 224), (62, 235), (46, 236), (40, 228)]
-    # Mund per Inpainting mit der umgebenden Haut schließen (Ton passt genau), dann Mundstrich
-    mm = np.zeros((H, W), np.uint8)
-    cv2.fillPoly(mm, [np.int32([(x * F, y * F) for x, y in mund])], 255)
-    bgr = cv2.cvtColor(neu[..., :3], cv2.COLOR_RGB2BGR)
-    neu = neu.copy()
-    neu[..., :3] = cv2.cvtColor(cv2.inpaint(bgr, mm, 7, cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB)
-    L.linie([(x * F, y * F) for x, y in bezier((44, 223), (54, 219), (63, 224))], TUSCHE, 3.0)  # Mund, nach unten gebogen
-    # Kinn-/Lippenkontur vorn neu schließen (Profilkante)
-    L.linie([(x * F, y * F) for x, y in bezier((37, 208), (34, 218), (41, 231), (52, 240))], TUSCHE, 2.6)
+    L.linie([(x * F, y * F) for x, y in kontur], TUSCHE, 2.8)
+    L.linie([(x * F, y * F) for x, y in bezier((33, 225), (39, 223), (44, 224), (47, 228))], TUSCHE, 2.6)  # Mund, nach unten
     lay = L.ergebnis()
-    lay[..., 3] = cv2.GaussianBlur(lay[..., 3], (0, 0), 0.8)
-    trau = auftragen(neu, lay)
-    trau[..., 3] = neu[..., 3]  # Außenkontur unverändert lassen
+    trau = auftragen(trau, lay)
+    trau[..., 3] = cv2.GaussianBlur(np.where(trau[..., 3] > 127, 255, 0).astype(np.uint8), (3, 3), 0.5)
     speichere(trau, os.path.join(KORR, "toni_ansicht2_brille_traurig_v9.png"))
+    # ---- Vorn traurig: Grinsen mit Haut schließen (Inpainting aus der Wange), kurzer, nach unten gebogener Mund
+    g1, neu1 = ergebnisse[1]
+    H1, W1 = neu1.shape[:2]
+    mm = np.zeros((H1, W1), np.uint8)
+    cv2.ellipse(mm, (int(213 * F), int(244 * F)), (int(66 * F), int(19 * F)), 0, 0, 360, 255, -1)
+    bgr = cv2.cvtColor(neu1[..., :3], cv2.COLOR_RGB2BGR)
+    v = neu1.copy()
+    v[..., :3] = cv2.cvtColor(cv2.inpaint(bgr, mm, 5, cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB)
+    # glätten (Inpainting-Schlieren) nur in der Mundfläche
+    gl = cv2.GaussianBlur(v[..., :3], (0, 0), 4)
+    mw = cv2.GaussianBlur(mm.astype(np.float32) / 255, (0, 0), 3)[..., None]
+    tex1 = 5 * cv2.GaussianBlur(np.random.default_rng(4).standard_normal((H1, W1)).astype(np.float32), (0, 0), 1.2)[..., None]
+    v[..., :3] = np.clip(v[..., :3] * (1 - mw) + (gl + tex1) * mw, 0, 255).astype(np.uint8)
+    L1 = Leinwand(W1, H1)
+    L1.linie([(x * F, y * F) for x, y in bezier((196, 252), (205, 246), (222, 246), (231, 252))], TUSCHE, 3.0)
+    v = auftragen(v, L1.ergebnis())
+    speichere(v, os.path.join(KORR, "toni_ansicht1_brille_traurig_v9.png"))
     tafel("Asset H · Toni vorn: Brille verschmiert (ab Einst. 62)", ergebnisse[1][0], ergebnisse[1][1],
           [("Gläser", [140, 0, 700, 240])], os.path.join(PRUEF, "H_toni_ansicht1_brille_vergleich.png"), ganz_hoehe=700)
-    tafel("Asset H · Toni Profil: Brille verschmiert, traurig mit geschlossenem Mund (62, 63, 82)", g, trau,
-          [("Glas", [0, 0, 200, 220]), ("Mund", [40, 360, 200, 500])], os.path.join(PRUEF, "H_toni_ansicht2_brille_vergleich.png"),
+    tafel("Asset H v2 · Toni Profil: Brille verschmiert, traurig, Mund zu (62, 63, 82)", g, trau,
+          [("Glas", [0, 0, 200, 220]), ("Mund/Kinn", [20, 370, 180, 530])], os.path.join(PRUEF, "H_toni_ansicht2_brille_vergleich.png"),
           ganz_hoehe=700)
+    tafel("Asset H v2 · Toni vorn: traurig, Mund zu", g1, v, [("Mund", [280, 420, 580, 560])],
+          os.path.join(PRUEF, "H_toni_ansicht1_traurig_vergleich.png"), ganz_hoehe=700)
     print("ok")
 
 

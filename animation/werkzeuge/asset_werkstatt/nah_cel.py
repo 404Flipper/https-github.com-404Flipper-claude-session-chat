@@ -31,6 +31,17 @@ def _kmeans(px, k):
     return lab.flatten(), zen
 
 
+def einsetzen_unter_tusche(bild, teil_rgba, linie_a, clip_maske):
+    """Regel a: Eingesetzte Teile (Iris, Glanz) werden mit clip_maske (z. B. Augenöffnung) beschnitten und
+    UNTER die Tusche gelegt – die Lidlinien liegen immer darüber."""
+    a = (teil_rgba[..., 3:4].astype(np.float32) / 255) * clip_maske[..., None]
+    out = bild.copy()
+    out[..., :3] = (out[..., :3] * (1 - a) + teil_rgba[..., :3] * a).astype(np.uint8)
+    la = linie_a[..., None]
+    out[..., :3] = (out[..., :3] * (1 - la) + np.array(TUSCHE, np.float32) * la).astype(np.uint8)
+    return out
+
+
 def nah_cel(rgba, box, faktor, haut_farbton=(118, 168), haut_toene=3):
     x0, y0, x1, y1 = map(int, box)
     a = rgba[y0:y1, x0:x1]
@@ -44,6 +55,15 @@ def nah_cel(rgba, box, faktor, haut_farbton=(118, 168), haut_toene=3):
     k = max(9, int(faktor * 2.2)) | 1
     dick = cv2.dilate(cv2.erode(linie, np.ones((k, k), np.uint8)), np.ones((k + 4, k + 4), np.uint8))
     linie = (linie & (1 - dick)).astype(np.uint8)
+    # dünne, nicht ganz dunkle Linien (z. B. untere Lidlinie) über Black-Hat erfassen
+    k2 = max(5, int(faktor * 1.6)) | 1
+    bh = cv2.morphologyEx(lum.astype(np.float32), cv2.MORPH_BLACKHAT, np.ones((k2, k2), np.uint8))
+    duenn = ((bh > 38) & (lum < 120)).astype(np.uint8)
+    lab_d, n_d = nd.label(duenn)
+    if n_d:
+        gr_d = nd.sum(duenn, lab_d, range(1, n_d + 1))
+        duenn = np.isin(lab_d, [i + 1 for i in range(n_d) if gr_d[i] >= MIN_INSEL * faktor]).astype(np.uint8)
+    linie = np.maximum(linie, duenn)
     lab, n = nd.label(linie)
     if n:
         gr = nd.sum(linie, lab, range(1, n + 1))
@@ -65,7 +85,12 @@ def nah_cel(rgba, box, faktor, haut_farbton=(118, 168), haut_toene=3):
         l, z = _kmeans(fuell[haut], haut_toene)
         etikett[haut] = l
         farben += [tuple(c) for c in z]
-    rest = ~haut
+    haar = ~haut & (hsv[..., 1] < 40) & (hsv[..., 2] > 150)
+    if haar.any():
+        l, z = _kmeans(fuell[haar], 2)
+        etikett[haar] = l + len(farben)
+        farben += [tuple(c) for c in z]
+    rest = ~haut & ~haar
     if rest.any():
         l, z = _kmeans(fuell[rest], REST_TOENE)
         etikett[rest] = l + len(farben)
@@ -73,7 +98,7 @@ def nah_cel(rgba, box, faktor, haut_farbton=(118, 168), haut_toene=3):
     # kleine Inseln mit der Nachbarfarbe zusammenlegen: jedes Pixel einer kleinen Insel bekommt das Etikett
     # des nächsten Pixels, das zu einer großen Fläche gehört (keine Mittelung, nur Zelltöne)
     et = etikett.copy()
-    min_fl = MIN_FLAECHE * (faktor / 2.0) ** 2 / 4
+    min_fl = MIN_FLAECHE  # Regel b: < 400 px² in ALLEN Bereichen mit der Nachbarfarbe zusammenlegen
     klein = np.zeros((H, W), bool)
     for k in range(len(farben)):
         m = et == k
