@@ -1,8 +1,20 @@
-# Beerenkrieg F01 – Prolog · v7 mit Filmmusik, Runde 6: gleichmäßiger, ohne Pumpen (nach `kontrolle/v7-musik-5-bericht.md`)
+# Beerenkrieg F01 – Prolog · v7 mit Filmmusik, Runde 7 (Kann-Punkt nach Freigabe von Runde 6)
+
+Runde 6 ist freigegeben (`kontrolle/v7-musik-5-bericht.md`, Nachprüfung Runde 6). Runde 7 ändert nur zwei Dinge:
+- **Ausklang Donner 2:** Die Kompression ist ab Donner 2 bis zum Ende ausgenommen, nicht nur 1,2 s danach. Der Ausklang fällt jetzt
+  gleichmäßig ab (100-ms-RMS 26,0–27,0 s: −12,2 / −11,3 / −15,7 / −18,5 / −28,3 dB) statt nach 1,2 s um ≈ 4 dB wieder zu steigen.
+- **Prüf-Mischung mit Platzhalter-Stimmen** (`pruef-mit-platzhalterstimme.mp4`, erzeugt mit `PRUEF_VO=1 node song.js`). Das ist die fertige
+  Spur plus die Stimmen aus `assets/vo` in eingemessener Lautstärke, auf −16 LUFS normalisiert. Gemessen: **−15,7 LUFS, LRA 6,6 LU, TP −1,3 dBTP**.
+  Stimme gegen Bett je Satz: 10,5 (c4) bis 18,3 dB (m2), gemessen vor der Normalisierung auf −16 LUFS.
+- Hauptspur `beerenkrieg-f01-prolog-v7-musik-7.mp4`: −16,0 LUFS, LRA 6,2 LU, TP −1,6 dBTP, Satzlücken 7,1–10,6 dB, Donner 2 +4,3 dB über der Trommel, Treffer 8/8.
+
+---
+
+## Runde 6 (Grundlage)
 
 **Auftrag:** Der Nutzer will eine einheitliche Gesamtlautstärke. Runde 5 erreichte das mit einer schnellen Lautheitsregelung, die Kontrolle gab sie aber nicht frei: Die Regelung pumpte, die Effekte wurden verfälscht, die Satzlücken waren weg.
 Runde 6 folgt dem Vorschlag der Kontrolle. **Grundlage:** Runde 4 (freigegeben). Musik, Atmo, Effekte, Treffer und Ducking sind unverändert.
-**Datei:** `beerenkrieg-f01-prolog-v7-musik-6.mp4`, Videostrom MD5-gleich mit v7, ohne Stimmen.
+**Datei:** `beerenkrieg-f01-prolog-v7-musik-7.mp4`, Videostrom MD5-gleich mit v7, ohne Stimmen.
 
 ## Was neu ist (`song.js`: `anheben()`, `verdichten()`)
 1. **Statischer Ausgleich je Abschnitt** (kein Regeln): 0–3,5 · 3,5–6 · 6–11 · 11–14 · 14–17 · 17–21,45 · 21,45–27 s

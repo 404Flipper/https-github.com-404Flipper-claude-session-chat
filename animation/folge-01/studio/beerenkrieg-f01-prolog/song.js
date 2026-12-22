@@ -278,7 +278,7 @@ function verdichten(b, { ratio = 2, attack = 0.03, release = 0.4, maxRed = 6, kn
   vals.sort((x, y) => x - y); const thr = vals[Math.floor(vals.length * (process.env.QUANTIL ? +process.env.QUANTIL : 0.6))] + knee;
   const aA = Math.exp(-1 / (attack * SR)), aR = Math.exp(-1 / (release * SR));
   // Ausnahme-Hüllkurve (0 = verdichten, 1 = ausnehmen), weich mit 0,15 s
-  const aus = (t) => Math.max(sc.musik.voFenster.reduce((m, f) => Math.max(m, inShot(t, [f.t0, f.t1], 0.15)), 0), treffZeiten.reduce((m, x) => Math.max(m, inShot(t, [x - 0.05, x + 1.2], 0.15)), 0));
+  const aus = (t) => Math.max(sc.musik.voFenster.reduce((m, f) => Math.max(m, inShot(t, [f.t0, f.t1], 0.15)), 0), treffZeiten.reduce((m, x) => Math.max(m, inShot(t, [x - 0.05, x === ev.thunder[1] ? DURATION + 1 : x + 1.2], 0.15)), 0)); // Donner 2 bis zum Ende ausgenommen (Ausklang)
   let red = 0, maxR = 0;
   for (let i = 0; i < n; i++) {
     const over = Math.max(0, lvl(i) - thr), want = Math.min(maxRed, over * (1 - 1 / ratio)) * (1 - aus(i / SR));
@@ -291,7 +291,7 @@ function verdichten(b, { ratio = 2, attack = 0.03, release = 0.4, maxRed = 6, kn
 // PLATZ_FUER_STIMME=1: die bisherige Fassung (Master an der Referenz mit Stimme eingemessen, Satzlücken abgesenkt),
 // als Grundlage für die Endmischung mit Phils Aufnahmen. Standard ist jetzt die einheitliche Fassung.
 const PLATZ = !!process.env.PLATZ_FUER_STIMME;
-let mix = ref, NAME = 'music_mit_stimme.wav', info = '';
+let mix = ref, NAME = 'music_mit_stimme.wav', info = '', M2LAST = null;
 if (!MIT_STIMME) {
   mix = MIX.mixdown({ music, wind, nature, fx }, GAIN);
   if (PLATZ) { finish(mix); MIX.master(mix, MR.drive); NAME = 'music_platz_fuer_stimme.wav'; }
@@ -302,9 +302,19 @@ if (!MIT_STIMME) {
     finish(mix);
     // Ziel −16 LUFS im fertigen MP4. Das AAC-MP4 misst bei dieser Spur 0,5 LU leiser als die WAV (ffmpeg ebur128), daher −15,5.
     const M2 = MIX.master(mix, 0.8, undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : -15.5 });
+    M2LAST = M2;
     info = `, gemastert: ${M2.lufs.toFixed(1)} LUFS${anheben.info ? `; anheben: ${anheben.info}; verdichten: ${verdichten.info}` : ''}`;
     NAME = 'music.wav';
   }
 }
 MIX.writeWav(path.join(out, NAME), mix);
+// PRUEF_VO=1: Prüf-Mischung für die Kontrolle – die fertige Spur plus Platzhalter-Stimmen (assets/vo), Stimme so laut
+// wie in der Referenz eingemessen (Verstärkung des Masters aus der Referenz × Verhältnis der beiden Master).
+if (process.env.PRUEF_VO && !MIT_STIMME && !PLATZ) {
+  const pv = new Bus(N), gv = GAIN.voice * MR.drive * (M2LAST.drive / MR.drive);
+  for (let i = 0; i < N; i++) { pv.L[i] = mix.L[i] + voice.L[i] * gv; pv.R[i] = mix.R[i] + voice.R[i] * gv; }
+  MIX.master(pv, 1, undefined, { lufs: -15.5 }); // Endmischung auf −16 LUFS im MP4 (AAC misst 0,5 LU leiser)
+  MIX.writeWav(path.join(out, 'pruef_mit_platzhalterstimme.wav'), pv);
+  console.log('wrote out/pruef_mit_platzhalterstimme.wav');
+}
 console.log(`wrote out/${NAME} (${DURATION.toFixed(2)}s, Referenz mit Stimme: ${MR.lufs.toFixed(1)} LUFS, Spur: ${MIX.lufs(mix).toFixed(1)} LUFS${info})`);
