@@ -24,9 +24,11 @@ for name, mp4, bj in fassungen[1:]:
         t0 += sp["dauer"]
 ton.block_ton(einst, A+'bloecke.wav', {"lautheit": -16})
 # Prolog-Ton (v10, unter den Sätzen ≥ 6 dB geduckt) + Blockton ohne Lücke
-subprocess.run(['ffmpeg','-v','error','-y','-i',fassungen[0][1],'-vn','-ar','48000','-ac','2','-af','highshelf=f=2000:g=-9:t=q:w=0.7,apad=whole_dur=27,atrim=end=27',A+'prolog.wav'],check=True)  # AAC-Spur ist 26,987 s: auf 27,0 s auffüllen; Höhen −9 dB ab 2 kHz = Wind (Musik liegt unter 1,1 kHz)
+PROLOG_TON = F+'ergebnis/v9/beerenkrieg-f01-prolog-v9.mp4'  # Ton aus v9 (ohne die v10-Satzabsenkung; Anordnung Sir: unter den Untertiteln nicht leiser), Bild aus v10 (= v9)
+subprocess.run(['ffmpeg','-v','error','-y','-i',PROLOG_TON,'-vn','-ar','48000','-ac','2','-af','highshelf=f=2000:g=-9:t=q:w=0.7,apad=whole_dur=27,atrim=end=27',A+'prolog.wav'],check=True)  # AAC-Spur ist 26,987 s: auf 27,0 s auffüllen; Höhen −9 dB ab 2 kHz = Wind (Musik liegt unter 1,1 kHz)
 subprocess.run(['ffmpeg','-v','error','-y','-i',A+'prolog.wav','-i',A+'bloecke.wav','-filter_complex','[0:a][1:a]concat=n=2:v=0:a=1[a]','-map','[a]',A+'roh.wav'],check=True)
-ton.normieren(A+'roh.wav', A+'gesamt.wav', -16.0)
+ton.gleichmaessig_datei(A+'roh.wav', A+'roh_gl.wav')  # Mindestlautstärke/10-dB-Fenster/Noise-Gate über die ganze Folge inkl. Prolog
+ton.normieren(A+'roh_gl.wav', A+'gesamt.wav', -16.0)
 # Bild: alle Fassungen aneinander
 with open(A+'liste.txt','w') as f:
     for _, mp4, _ in fassungen: f.write(f"file '{os.path.abspath(mp4)}'\n")

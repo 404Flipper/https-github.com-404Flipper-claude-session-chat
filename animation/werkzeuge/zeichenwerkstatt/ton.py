@@ -223,10 +223,14 @@ def block_ton(einstellungen, ausgabe, ton=None):
         mu = akkord(noten, d, 7 + k, ein=UEB if vor else 2.0, aus=UEB if nach else 1.5)
         a0 = max(0, int(round(a * SR))); mu = mu[a0 - int(round(a * SR)):]
         ende = min(n, a0 + len(mu)); musik[a0:ende] += mu[:ende - a0]
-    # Leiser Puls über dem Bett: gezupftes Arpeggio in Achteln (96 BPM) auf den Akkordtönen, alle zwei Schläge
-    # ein weicher Paukenschlag. Durchgehend im globalen Raster (läuft über Schnitte), wird mit der Musik abgesenkt.
+    # Puls über dem Bett: gezupftes Arpeggio in Achteln (112 BPM) auf den Akkordtönen, Pauke auf jedem Schlag
+    # (Akzent auf der Eins), leiser Shaker in Sechzehnteln. Durchgehend im globalen Raster (läuft über Schnitte),
+    # wird mit der Musik abgesenkt.
     if ton.get("puls", True):
-        ach = 60.0 / ton.get("tempo", 96) / 2
+        ach = 60.0 / ton.get("tempo", 112) / 2
+        rng_sh = np.random.default_rng(5)
+        ls = int(0.06 * SR); ts = np.arange(ls) / SR
+        shaker = np.diff(rng_sh.standard_normal(ls + 1)).astype(np.float32) * np.exp(-ts / 0.018) * np.minimum(1, ts / 0.002)
         lz = int(0.7 * SR); tz = np.arange(lz) / SR
         puls = np.zeros(n, np.float32); an = np.zeros(n, np.float32)
         for noten, start, dauer, k in segmente:
@@ -241,12 +245,16 @@ def block_ton(einstellungen, ausgabe, ton=None):
                     break
                 f = muster[j % len(muster)]
                 zupf = (np.sin(2 * np.pi * f * tz) + 0.3 * np.sin(4 * np.pi * f * tz)) * np.exp(-tz / 0.22) * np.minimum(1, tz / 0.004)
-                g = 0.10 if j % 2 == 0 else 0.07
+                g = 0.13 if j % 2 == 0 else 0.09
                 e = min(n, b0 + lz); puls[b0:e] += (zupf[:e - b0] * g).astype(np.float32)
-                if j % 4 == 0:  # weicher Paukenpuls auf dem Grundton
+                if j % 2 == 0:  # Pauke auf jedem Schlag, Akzent auf der Eins
                     f0 = hz[0] / 2
-                    pk = np.sin(2 * np.pi * (f0 * tz + 18 * 0.05 * (1 - np.exp(-tz / 0.05)))) * np.exp(-tz / 0.2) * np.minimum(1, tz / 0.003)
-                    puls[b0:e] += (pk[:e - b0] * 0.2).astype(np.float32)
+                    pk = np.sin(2 * np.pi * (f0 * tz + 18 * 0.05 * (1 - np.exp(-tz / 0.05)))) * np.exp(-tz / 0.16) * np.minimum(1, tz / 0.003)
+                    puls[b0:e] += (pk[:e - b0] * (0.22 if j % 8 == 0 else 0.13)).astype(np.float32)
+                for h in (0, 1):  # Shaker in Sechzehnteln, betont auf der Zählzeit „und“
+                    c0 = b0 + int(h * ach / 2 * SR); ce = min(n, c0 + ls)
+                    if c0 < n:
+                        puls[c0:ce] += shaker[:ce - c0] * (0.035 if (j % 2 == 1 and h == 0) else 0.02)
         fen_an = np.hanning(int(2.0 * SR)); fen_an /= fen_an.sum()
         an = np.convolve(an, fen_an, mode="same").astype(np.float32)
         einst = np.minimum(1, np.arange(n) / (4.0 * SR)).astype(np.float32)  # am Anfang 4 s einblenden
@@ -276,6 +284,8 @@ def block_ton(einstellungen, ausgabe, ton=None):
         g_db = np.convolve(np.pad(g_db, len(fen2), mode="edge"), fen2, mode="same")[len(fen2):-len(fen2)]
         g = np.interp(np.arange(n) / schritt, np.arange(len(g_db)), 10 ** (g_db / 20)).astype(np.float32)
         mix *= g[:, None]
+    if ton.get("gleichmaessig", True):
+        mix = gleichmaessig(mix)
     fade = int(0.5 * SR)
     mix[:fade] *= np.linspace(0, 1, fade)[:, None]; mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
     roh = ausgabe + ".roh.f32"
@@ -286,7 +296,46 @@ def block_ton(einstellungen, ausgabe, ton=None):
     return ausgabe
 
 
-ABSENKUNG = 10 ** (-12 / 20)  # Standard: mindestens 6 dB; 12 dB, jetzt mit weicher Kosinusrampe
+ABSENKUNG = 1.0  # Anordnung Sir: unter den Untertiteln nicht leiser (früherer Standard: mindestens 6 dB); Wert < 1.0 aktiviert die Absenkung wieder
+
+FENSTER_DB = 10.0   # Kurzzeitlautheit (0,4 s) bleibt in einem Fenster von höchstens 10 dB
+FENSTER_OBEN = 2.5  # davon über dem Median
+GATE_DB = -30.0     # Noise-Gate: was mehr als 30 dB unter dem Median liegt, gilt als Stille
+
+
+def gleichmaessig(mix, sr=None, fenster=FENSTER_DB, oben=FENSTER_OBEN, gate=GATE_DB):
+    """Mindestlautstärke + Obergrenze + Noise-Gate (Sir: „Ton schwankt extrem“).
+    Die Kurzzeitlautheit (RMS über 0,4 s, Schritt 50 ms) wird in [Median − (fenster − oben), Median + oben] gezwungen:
+    Leises wird angehoben, Lautes abgesenkt. Ausnahme Noise-Gate: Abschnitte, die mehr als |gate| dB unter dem Median
+    liegen (Stille, Titelkarte, Abblende), werden nicht angehoben, sondern weiter geschlossen (−20 dB), damit kein
+    Rauschen hochgezogen wird. Die Verstärkung wird weich geglättet (Hann 0,3 s)."""
+    sr = sr or SR
+    m = np.asarray(mix, np.float32)
+    mono = m.mean(1) if m.ndim == 2 else m
+    hop = int(0.05 * sr); w = int(0.4 * sr)
+    q = np.add.reduceat(mono.astype(np.float64) ** 2, np.arange(0, len(mono), hop)) / hop
+    k = max(1, w // hop)
+    L = 10 * np.log10(np.convolve(q, np.ones(k) / k, mode="same") + 1e-12)
+    aktiv = L > L.max() - 60
+    M = float(np.median(L[aktiv])) if np.any(aktiv) else float(np.median(L))
+    unten, ob = M - (fenster - oben), M + oben
+    g = np.clip(L, unten, ob) - L
+    tor = L < M + gate
+    g[tor] = -20.0  # Gate zu
+    gl = np.hanning(max(3, int(0.3 * sr / hop))); gl /= gl.sum()
+    g = np.convolve(np.pad(g, len(gl), mode="edge"), gl, mode="same")[len(gl):-len(gl)]
+    gain = np.interp(np.arange(len(mono)) / hop, np.arange(len(g)), 10 ** (g / 20)).astype(np.float32)
+    return m * (gain[:, None] if m.ndim == 2 else gain)
+
+
+def gleichmaessig_datei(quelle, ausgabe):
+    """gleichmaessig() auf eine WAV-Datei (48 kHz Stereo) anwenden."""
+    roh = subprocess.run(["ffmpeg", "-v", "error", "-i", quelle, "-ar", str(SR), "-ac", "2", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = gleichmaessig(np.frombuffer(roh, np.float32).reshape(-1, 2))
+    tmp = ausgabe + ".f32"; np.clip(x, -1, 1).astype(np.float32).tofile(tmp)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", tmp, ausgabe], check=True)
+    import os; os.remove(tmp)
+    return ausgabe
 ATMO_RMS = 0.0024  # Wind/Atmo leise unter der Musik (vorher 0,022 -> 0,0095 -> jetzt 0,0024: Sir „Wind viel zu laut“)
 
 
