@@ -8,17 +8,17 @@
  "stufe": 2,
  "kamera": {
   "zoom": [
-   2.0,
-   2.0
+   1.2,
+   1.2
   ],
   "zentrum": [
    [
     0.5,
-    1.12
+    1.0
    ],
    [
     0.5,
-    1.12
+    1.0
    ]
   ]
  },
@@ -37,105 +37,89 @@
  ],
  "figuren": [
   {
-   "bild": "../../assets/korrigiert/broekk_ansicht2_ohne_unterarme_v9.png",
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "hoehe": 0.24,
+   "bild": "../../figuren/broekk/broekk_ansicht1.png",
    "pos": [
-    0.42,
+    0.45,
     1.2
    ],
-   "hoehe": 0.3,
+   "sichtbar": [
+    0,
+    1.6
+   ]
+  },
+  {
    "tiefe": 0.61,
    "atmen": 0,
    "schatten": 0.3,
    "alpha_einziehen": 2,
-   "kante_haerten": 2
-  },
-  {
-   "bild": "../../assets/korrigiert/kessel_v9.png",
+   "kante_haerten": 2,
+   "hoehe": 0.24,
+   "bild": "../../figuren/broekk/broekk_ansicht1.png",
    "pos": [
-    0.4065,
-    1.086
+    0.45,
+    1.2
    ],
-   "hoehe": 0.0607,
-   "tiefe": 0.612,
-   "atmen": 0,
-   "schatten": 0.35,
-   "alpha_einziehen": 1,
+   "sichtbar": [
+    1.6,
+    1.75
+   ],
+   "smear": "streck",
    "weg": [
     {
-     "t": 0,
+     "t": 1.6,
      "pos": [
-      0.4065,
-      1.086
+      0.45,
+      1.14
      ]
     },
     {
-     "t": 1.4,
+     "t": 1.75,
      "pos": [
-      0.4065,
-      1.086
-     ]
-    },
-    {
-     "t": 1.5,
-     "pos": [
-      0.39649999999999996,
-      1.143
-     ],
-     "linear": true
-    },
-    {
-     "t": 1.7,
-     "pos": [
-      0.38649999999999995,
-      1.195
+      0.45,
+      1.2
      ],
      "linear": true
     }
    ]
   },
   {
-   "bild": "../../assets/korrigiert/broekk_ansicht2_unterarm_v9.png",
-   "pos": [
-    0.42,
-    1.245
-   ],
-   "hoehe": 0.39,
-   "tiefe": 0.613,
-   "atmen": 0,
-   "schatten": 0,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
    "alpha_einziehen": 2,
-   "pendel": {
-    "punkt": [
-     0.7325,
-     0.4771
-    ],
-    "schluessel": [
-     [
-      0,
-      0
-     ],
-     [
-      1.4,
-      0
-     ],
-     [
-      1.5,
-      41
-     ],
-     [
-      1.6,
-      41
-     ],
-     [
-      1.7,
-      82
-     ],
-     [
-      5,
-      82
-     ]
-    ]
-   }
+   "kante_haerten": 2,
+   "hoehe": 0.24,
+   "bild": "../../assets/korrigiert/broekk_ansicht1_haengend_v9.png",
+   "pos": [
+    0.45,
+    1.2
+   ],
+   "sichtbar": [
+    1.75,
+    99
+   ]
+  },
+  {
+   "bild": "../../assets/korrigiert/kessel_v9.png",
+   "pos": [
+    0.3865,
+    1.195
+   ],
+   "hoehe": 0.0607,
+   "tiefe": 0.612,
+   "atmen": 0,
+   "schatten": 0.35,
+   "alpha_einziehen": 1,
+   "sichtbar": [
+    1.75,
+    99
+   ]
   }
  ],
  "effekte": [],
