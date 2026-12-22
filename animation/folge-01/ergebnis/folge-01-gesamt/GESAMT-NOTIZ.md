@@ -1,4 +1,20 @@
-# Beerenkrieg – Folge 1, Gesamtfassung (v3: neuer Ton; Bild = v2)
+# Beerenkrieg – Folge 1, Gesamtfassung (v4: Ton überarbeitet; Bild = v2)
+
+**v4 gegenüber v3, nur Ton, auf Anordnung von Sir („Wind immer noch viel zu laut“, „Musik ein klein wenig aufregender“):**
+- **Wind/Atmo, Blöcke:** Bezugspegel RMS 0,0095 → 0,0024, also −12 dB. Im Höhenband ist der Mix jetzt von der Musik bestimmt, nicht mehr vom Wind.
+- **Wind, Prolog:** Für die fertige Mischung gibt es keine Einzelspuren. Deshalb ein Höhenabsenker −9 dB ab 2 kHz, der Prolog-Musik liegt unter 1,1 kHz. Wind-Band gegen Mix: −17,5 → −23,7 dB.
+- **Musik:**
+  - Streicherteppich zweipolig gefiltert: wärmer, ohne Sägezahn-Summen.
+  - Neu: leises gezupftes Arpeggio in Achteln (96 BPM) auf den Akkordtönen.
+  - Neu: alle zwei Schläge ein weicher Paukenpuls auf dem Grundton, ca. 3 dB unter dem Teppich.
+  - Läuft im globalen Raster durchgehend über die Schnitte, wird unter den Sätzen mit abgesenkt, am Anfang 4 s eingeblendet.
+- **Messung:**
+  - Teil 1 −17,0 LUFS / −2,6 dBTP, Teil 2 −15,5 / −2,2.
+  - 720p −16,3 / −2,0.
+  - Absenkung unter allen Sätzen ≥ 6,8 dB.
+- Das Bild ist bitgleich zu v2.
+
+## Stand v3
 
 **v3 gegenüber v2 (392f6ac), nur der Ton, auf Anordnung von Sir („Wind viel zu laut, Musik schwankt extrem“):**
 - **Musik:** Bisher hatte jede Einstellung einen eigenen Akkord mit 1 s Ein- und 0,8 s Ausblendung, die Musik schwoll also an jedem Schnitt an und ab. Jetzt läuft sie als durchgehendes Bett: Gleiche Akkorde laufen ohne Unterbrechung weiter, Wechsel werden 1,2 s gleichleistend überblendet.
