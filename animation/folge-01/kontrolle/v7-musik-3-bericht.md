@@ -54,3 +54,17 @@ Die abgenommene Gesamtfassung von Folge 1 (392f6ac) enthält im Prolog den Ton v
 - Die Absenkung unter allen 5 Prologsätzen neu messen. Das Studio-Ziel ist ≥ 9 dB; diese Spur liegt bei 6,5–13 dB und unter Satz 5 erst nach der Auflage über 6 dB.
 - Gesamtlautheit und True Peak neu messen. Der Prolog liegt mit −19,0 LUFS unter dem Studio-Prolog (−16,2); das Ganze muss wieder auf −16 ± 1 normiert werden.
 - Das Bild bleibt gleich; der Bildversatz-Fix aus v2 (648 Bilder Prolog) ist zu erhalten.
+
+## Nachprüfung Runde 4 (Commit cc66cfe, `ergebnis/v7-musik-4/`)
+
+| Punkt | Messung (eigene, nicht gehört) | Urteil |
+|---|---|---|
+| Absenkung Satz 5 | Bett im Satz −30,6 dB, 0,8 s davor −22,8 dB → **7,8 dB** (Runde 3: 4,8) | erfüllt |
+| Übrige Sätze | 9,1 / 12,9 / 8,9 / 9,4 dB | OK |
+| E5 außerhalb des Satzes gegen E4 | Höhenband −39,1 gegen −36,5 dB → **2,6 dB** (≤ 3,5), L−R +7,0 dB | erfüllt |
+| E1–E4 | Höhenband und L−R gleich wie Runde 3 (E2 +4,1 dB) | OK |
+| Sonst unverändert | Videostrom-MD5 = v7. Differenzsignal Runde 4 − Runde 3 außerhalb 22–27 s bei −40,7 dB (Encode-Rauschen). | OK |
+| Lautheit | −19,2 LUFS, LRA 6,7 LU, Spitze −2,4 dBFS | OK |
+| Schnitte | wie Runde 3 | OK |
+
+**Runde 4: FREIGEGEBEN.** Die Auflage ist erfüllt; Runde 4 ersetzt Runde 2 als freigegebene Prolog-Tonspur der Musikabteilung. Der Hinweis an das Studio zur Gesamtfassung gilt unverändert.
