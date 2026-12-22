@@ -165,7 +165,7 @@ def akkord(noten, dauer, saat, ein=1.0, aus=0.8):
         for v in (-0.12, 0.0, 0.13):  # sanft verstimmte Streicherstimmen
             ph = np.random.default_rng(saat + k).random() * 6.28
             x += (2 * ((f * (1 + v / 100) * tt + ph / 6.28) % 1) - 1) * 0.05
-    x = _tp(x, 1100)
+    x = _tp(_tp(x, 1500), 1500)  # zweipolig: warm, ohne Sägezahn-Summen
     hull = np.sin(0.5 * np.pi * np.clip(tt / ein, 0, 1)) * np.sin(0.5 * np.pi * np.clip((dauer - tt) / aus, 0, 1))  # gleichleistende Überblendung
     return (x * hull).astype(np.float32)
 
@@ -223,6 +223,34 @@ def block_ton(einstellungen, ausgabe, ton=None):
         mu = akkord(noten, d, 7 + k, ein=UEB if vor else 2.0, aus=UEB if nach else 1.5)
         a0 = max(0, int(round(a * SR))); mu = mu[a0 - int(round(a * SR)):]
         ende = min(n, a0 + len(mu)); musik[a0:ende] += mu[:ende - a0]
+    # Leiser Puls über dem Bett: gezupftes Arpeggio in Achteln (96 BPM) auf den Akkordtönen, alle zwei Schläge
+    # ein weicher Paukenschlag. Durchgehend im globalen Raster (läuft über Schnitte), wird mit der Musik abgesenkt.
+    if ton.get("puls", True):
+        ach = 60.0 / ton.get("tempo", 96) / 2
+        lz = int(0.7 * SR); tz = np.arange(lz) / SR
+        puls = np.zeros(n, np.float32); an = np.zeros(n, np.float32)
+        for noten, start, dauer, k in segmente:
+            if noten is None:
+                continue
+            a0 = int(round(start * SR)); an[a0:min(n, a0 + int(round(dauer * SR)))] = 1.0
+            hz = sorted(_hz(x) for x in noten)
+            muster = [hz[0] * 2, hz[1] * 2, hz[2] * 2, hz[1] * 2, hz[0] * 4, hz[2] * 2, hz[1] * 2, hz[2] * 2]
+            for j in range(int(np.ceil(start / ach)), int(np.floor((start + dauer) / ach))):
+                b0 = int(round(j * ach * SR))
+                if b0 >= n:
+                    break
+                f = muster[j % len(muster)]
+                zupf = (np.sin(2 * np.pi * f * tz) + 0.3 * np.sin(4 * np.pi * f * tz)) * np.exp(-tz / 0.22) * np.minimum(1, tz / 0.004)
+                g = 0.10 if j % 2 == 0 else 0.07
+                e = min(n, b0 + lz); puls[b0:e] += (zupf[:e - b0] * g).astype(np.float32)
+                if j % 4 == 0:  # weicher Paukenpuls auf dem Grundton
+                    f0 = hz[0] / 2
+                    pk = np.sin(2 * np.pi * (f0 * tz + 18 * 0.05 * (1 - np.exp(-tz / 0.05)))) * np.exp(-tz / 0.2) * np.minimum(1, tz / 0.003)
+                    puls[b0:e] += (pk[:e - b0] * 0.2).astype(np.float32)
+        fen_an = np.hanning(int(2.0 * SR)); fen_an /= fen_an.sum()
+        an = np.convolve(an, fen_an, mode="same").astype(np.float32)
+        einst = np.minimum(1, np.arange(n) / (4.0 * SR)).astype(np.float32)  # am Anfang 4 s einblenden
+        musik += puls * an * einst
     # Lücken unter 1,5 s zwischen zwei Sätzen bleiben abgesenkt (kein kurzes Aufpumpen des Betts)
     unten = absenkung < 1.0
     idx = np.flatnonzero(np.diff(unten.astype(np.int8)))
