@@ -58,3 +58,21 @@ Prüfung: Spalte x 1900–1919 bei 11,5 s und 16 s enthält Fels bzw. Boden.
 ```
 
 **Block 08 v2: Nacharbeit** (nur dieser eine Punkt; ein neuer Durchlauf von 82/83 genügt).
+
+## Nachprüfung v3 (Commit f65e23e)
+
+| Punkt | Befund | Urteil |
+|---|---|---|
+| Rechter Rand 82/83 | Fels läuft aus dem Bild: In der Spalte x 1900–1919 sind bei 9,5 / 11,5 / 13,5 / 16 / 19,5 s ca. 480–500 Zeilen Fels | erfüllt |
+| **Linke untere Ecke 82/83** | Durch die Verschiebung ist jetzt **links unten der Boden offen**. Von x 0 bis ca. 210–500 reicht die Himmelsfarbe bis an den unteren Bildrand (mittlere Farbe unten links gleich der Himmelsfarbe oben). Der Hügel endet mit einer weichen Kuppe im Bild. Bild `v3_e82_linke_ecke.png`. | Muss |
+| Ton | −16,2 LUFS, Spitze −3,3 dBFS | OK |
+
+```
+[Folge 1 · Einst. 82, 83 · Muss]
+Ist: Links unten ist kein Boden; die Himmelsfarbe reicht bis an den unteren Bildrand (x 0 bis ca. 210–500).
+Soll: Asset D so skalieren, dass es BEIDE Seitenränder füllt (bei Zentrum 0,68 ca. 10–15 % größer),
+      oder links eine Bodenebene (Wiese bzw. Hang aus Land v9) unter den Hügel legen.
+Prüfung: Spalten x 0–19 und x 1900–1919, unteres Drittel: kein Himmelston.
+```
+
+**Block 08 v3: Nacharbeit** (nur dieser Punkt).

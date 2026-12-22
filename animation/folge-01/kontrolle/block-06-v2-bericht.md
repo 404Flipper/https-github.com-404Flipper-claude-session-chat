@@ -28,3 +28,14 @@ Auflage für 57: Die beiden Zehenspitzen, die beim Wiegen durchschauen, abdecken
 Bei 5,0 / 6,5 / 8,5 s ist zwischen den Halmen kein Hautpixel mehr zu sehen; drei Büschel, weniger Wind. Der Hautton oben rechts gehört zu Pips Hand bzw. Wange unter dem Rucksack, nicht zu den Füßen. Bild `v3_e57_gras.png`. Ton −16,3 LUFS, Spitze −2,6 dBFS.
 
 **Block 06 v3: FREIGEGEBEN** (59 bleibt Platzhalter bis Asset N).
+
+## Nachprüfung v4 (Commit f65e23e), Einst. 59/59a mit Asset N v2
+
+| Einst. | Befund | Urteil |
+|---|---|---|
+| 59 | `toni_rennt_geduckt_v9` klein am Hang (Figur ca. ⅛ Bildhöhe), Laufsilhouette lesbar, Kamera schwenkt mit. Max Off und kursiv. | OK |
+| 59a | Totale in der Geröllhalde, Toni auf der Rinde ca. ⅙ Bildhöhe, Speedlines und Staubfahne. Splitter oder Schnittkanten sind in dieser Größe nicht zu sehen. | OK |
+| Brille | In der Größe nicht als verschmiert zu erkennen; laut Asset N unverschmiert (geprüft gegen toni.jpg) | OK |
+| Ton | −16,3 LUFS, Spitze −2,6 dBFS | OK |
+
+**Block 06 v4: FREIGEGEBEN** (vollständig, einschließlich 59/59a).
