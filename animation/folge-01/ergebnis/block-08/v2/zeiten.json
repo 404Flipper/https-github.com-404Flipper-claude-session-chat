@@ -1,0 +1,67 @@
+[
+ {
+  "nr": "080",
+  "start": 0.0,
+  "dauer": 4,
+  "saetze": []
+ },
+ {
+  "nr": "081",
+  "start": 4.0,
+  "dauer": 5,
+  "saetze": []
+ },
+ {
+  "nr": "082",
+  "start": 9.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Meine Fallen hab ich nicht mal benutzt.",
+    "start": 9.6,
+    "ende": 13.2
+   }
+  ]
+ },
+ {
+  "nr": "083",
+  "start": 14.0,
+  "dauer": 6,
+  "saetze": [
+   {
+    "text": "Die brauchen wir noch.",
+    "start": 14.6,
+    "ende": 16.6
+   },
+   {
+    "text": "Sag’s ihm einfach. Gut gemacht.",
+    "start": 17.0,
+    "ende": 19.6
+   }
+  ]
+ },
+ {
+  "nr": "084",
+  "start": 20.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Wir halten den Baum. Heute gehört er uns.",
+    "start": 20.6,
+    "ende": 24.4
+   }
+  ]
+ },
+ {
+  "nr": "085",
+  "start": 25.0,
+  "dauer": 6,
+  "saetze": []
+ },
+ {
+  "nr": "086",
+  "start": 31.0,
+  "dauer": 4,
+  "saetze": []
+ }
+]

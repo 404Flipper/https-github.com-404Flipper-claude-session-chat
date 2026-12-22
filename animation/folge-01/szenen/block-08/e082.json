@@ -25,7 +25,13 @@
  "ebenen": [
   {
    "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
-   "tiefe": 0.1
+   "tiefe": 0.1,
+   "toenung": [
+    1.02,
+    0.985,
+    0.935
+   ],
+   "helligkeit": 0.96
   },
   {
    "bild": "../../kulissen-ebenen/donnerfelsen_05_fels_v9.png",
@@ -37,7 +43,12 @@
     1.3167
    ],
    "alpha_einziehen": 4,
-   "helligkeit": 1.5
+   "helligkeit": 1.1,
+   "toenung": [
+    1.04,
+    0.97,
+    0.88
+   ]
   }
  ],
  "figuren": [
