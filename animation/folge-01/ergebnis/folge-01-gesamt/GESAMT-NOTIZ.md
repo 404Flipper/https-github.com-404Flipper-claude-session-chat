@@ -1,4 +1,15 @@
-# Beerenkrieg – Folge 1, Gesamtfassung
+# Beerenkrieg – Folge 1, Gesamtfassung (v2, bildgenau)
+
+**v2 gegenüber v1 (1a454f8):** Die Kontrolle hat in v1 einen Bildversatz festgestellt (Bericht 621ed1b, Muss).
+- **Bild:** Der concat-Demuxer hatte 3 Bilder eingefügt, weil die Containerdauer des Prologs (26,986 s) länger ist als seine 646 Bilder. Insgesamt lief das Bild 1 Bild hinter dem Ton, und Teil 2 begann mit einem Blitzbild aus Einst. 43. Jetzt wird jede Fassung mit genau ihrer Bildzahl dekodiert und als Rohbild-Strom ohne Zeitstempel in einen Encoder geschrieben. Der Prolog wird in der Abblende um 2 geklonte Endbilder auf 648 = 27,0 s ergänzt, seine Bildindizes bleiben gleich.
+- **Ton:** Die AAC-Spur des Prologs ist nur 26,987 s lang. Sie wird jetzt auf 27,000 s aufgefüllt, so beginnt der Blockton exakt bei 27,0 s. Vorher lag er 13 ms zu früh.
+- **Prüfung:**
+  - Bildzahlen: Teil 1 hat **5088** (0–5087), Teil 2 **5472**, die 720p-Fassung **10 560**.
+  - Teil 2 Bild 0 gegen Block 05 Bild 0: PSNR 46,8 dB. Gegen das letzte Bild von Block 04: 11,7 dB, kein Blitzbild mehr.
+  - Teil 1 Bild 300 gegen Prolog Bild 300: 41,5 dB, gegen Bild 299 nur 22,5 dB, also deckungsgleich.
+  - Stichproben in Teil 2 (Bild 300, 1000, 1600) jeweils deckungsgleich mit Block 05.
+  - **Sync an der Explosion in 55:** Bild − Ton = −2 ms in Teil 2 und in 720p, in der Blockdatei −1 ms. Gemessen wurden der Helligkeitssprung und der Hüllkurvenanstieg in 1-ms-Schritten.
+- Bitraten, Auflösungen und Dateigrößen sind wie in v1.
 
 Länge **7:20 min (440,0 s)**, 24 fps. Keine Sprachausgabe; enthalten sind Untertitel, Atmo, Geräusche und Musik.
 
@@ -15,9 +26,9 @@ Der Schnitt zwischen Teil 1 und Teil 2 liegt genau auf dem Ende von Block 04. Be
 
 ## Ton (gemessen über die ganze Folge)
 - Master-Tonspur: **−16,1 LUFS**, True Peak −3,0 dBTP.
-- Encodierte durchgehende Fassung (720p, AAC): **−16,5 LUFS**, True Peak **−1,3 dBTP**. Beides im Standard (−16 ± 1, ≤ −1).
-- Teil 1 und Teil 2 tragen dieselbe Tonspur, geschnitten bei 212,0 s. Einzeln gemessen liegen sie bei −18,2 bzw. −15,4 LUFS: Der erste Teil ist ruhiger, der zweite enthält den Kampf. Der Standard gilt laut Anordnung für die ganze Folge.
-- Die Absenkung unter den Sätzen beträgt in allen 51 Satzgruppen mindestens **8,1 dB**, auch im Prolog. Werte je Satz: `ton_pruefung.json`.
+- Encodierte durchgehende Fassung (720p, AAC): **−16,5 LUFS**, True Peak **−1,2 dBTP**. Beides im Standard (−16 ± 1, ≤ −1).
+- Teil 1 und Teil 2 tragen dieselbe Tonspur, geschnitten bei 212,0 s. Einzeln gemessen liegen sie bei −18,2 bzw. −15,3 LUFS (True Peak −1,7 / −1,3 dBTP): Der erste Teil ist ruhiger, der zweite enthält den Kampf. Der Standard gilt laut Anordnung für die ganze Folge.
+- Die Absenkung unter den Sätzen beträgt in allen 51 Satzgruppen mindestens **8,3 dB**, auch im Prolog. Werte je Satz: `ton_pruefung.json`.
 
 ## Kantenprüfung (4-fach)
 In `kantenpruefung/` liegt je ein Bild für 47 und 86, jeweils der Bildausschnitt mit der größten Kantendichte (86: Auge in Nahaufnahme). Jedes Bild zeigt drei Streifen untereinander:
@@ -25,7 +36,7 @@ In `kantenpruefung/` liegt je ein Bild für 47 und 86, jeweils der Bildausschnit
 2. 1080p-Teil
 3. 720p-Fassung (Ausschnitt entsprechend)
 
-Ergebnis: In keiner Fassung gibt es Blockartefakte, Ringing oder ausgefranste Tuschelinien. Die Irisstriche in 86 bleiben auch in 720p getrennt. Die Abweichung zum Master liegt bei PSNR 39,8/40,9 dB (1080p) und 38,7/40,0 dB (720p, gegen die 720p-Skalierung des Masters).
+Ergebnis: In keiner Fassung gibt es Blockartefakte, Ringing oder ausgefranste Tuschelinien. Die Irisstriche in 86 bleiben auch in 720p getrennt. Die Abweichung zum Master liegt bei PSNR 40,0/40,3 dB (1080p) und 39,0/39,5 dB (720p, gegen die 720p-Skalierung des Masters).
 
 ## Verwendete Fassungen
 | Teil | Fassung | Stand |
@@ -45,7 +56,7 @@ Skript: `szenen/gesamt_zusammensetzen.py`.
 - Die Blöcke 01–08 werden für die Gesamtfassung in einem Durchgang neu gemischt, mit denselben Szenen, Atmos, Geräuschen, Akkorden und Regeln. An den Blockgrenzen gibt es deshalb keine Blenden.
 - Der Prologton v10 schließt nahtlos an.
 - Danach wird linear auf −16 LUFS normiert, mit Limiter.
-- Das Bild wird zuerst als Zwischenmaster mit crf 16 zusammengesetzt und dann je Fassung im 2-Pass-Verfahren encodiert.
+- Das Bild wird zuerst bildgenau als Zwischenmaster mit crf 16 zusammengesetzt (Rohbild-Strom mit exakten Bildzahlen). Dann wird jede Fassung im 2-Pass-Verfahren encodiert. Die Teile werden über die Bildnummer geschnitten (`trim=start_frame=5088`), nicht über die Zeit.
 
 ## Offen
 - KANN: Block 03 mit der neuen Plan-Krone, nach Rücksprache.

@@ -24,7 +24,7 @@ for name, mp4, bj in fassungen[1:]:
         t0 += sp["dauer"]
 ton.block_ton(einst, A+'bloecke.wav', {"lautheit": -16})
 # Prolog-Ton (v10, unter den Sätzen ≥ 6 dB geduckt) + Blockton ohne Lücke
-subprocess.run(['ffmpeg','-v','error','-y','-i',fassungen[0][1],'-vn','-ar','48000','-ac','2',A+'prolog.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i',fassungen[0][1],'-vn','-ar','48000','-ac','2','-af','apad=whole_dur=27,atrim=end=27',A+'prolog.wav'],check=True)  # AAC-Spur ist 26,987 s: auf die Bilddauer 27,0 s auffüllen
 subprocess.run(['ffmpeg','-v','error','-y','-i',A+'prolog.wav','-i',A+'bloecke.wav','-filter_complex','[0:a][1:a]concat=n=2:v=0:a=1[a]','-map','[a]',A+'roh.wav'],check=True)
 ton.normieren(A+'roh.wav', A+'gesamt.wav', -16.0)
 # Bild: alle Fassungen aneinander
