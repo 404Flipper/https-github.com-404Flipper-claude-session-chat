@@ -30,3 +30,11 @@ Hintergründe und Figurteile werden nur einmal gebaut und in allen Blöcken wied
 | `assets/figurteile/grimm_schild_front.png` | Grimms runder Holzschild frontal (Planken, Eisenrand, Buckel) – Max lugt darüber (51/52), Beere prallt ab (50) | gezeichnet |
 | `assets/figurteile/cali_wurfarm.png` | Calis Wurfarm (Ärmel, Faust mit Beere), Schulter in der Bildmitte, für `pendel.schluessel` | gezeichnet → GEMINI |
 | HG22 Strom | `kulissen-ebenen/wiese-mauer-baum_03_strom.png` | Wasserfläche mit Trittsteinen über dem Graben (gleiche Box wie `…_01_land_v8`) | gemalt |
+
+## Korrigierte Assets v9 (Asset-Werkstatt)
+
+Neu gebaute Teile für die wiederkehrenden Befunde der Kontrolle (Block 01–05). Dateien unter `assets/korrigiert/`, Ebenen zusätzlich unter `kulissen-ebenen/…_v9.png`. Vergleichstafeln vorher/nachher (4-fach, Nearest Neighbor) unter `assets/korrigiert/pruefung/`. Skripte: `animation/werkzeuge/asset_werkstatt/` (Aufruf aus `animation/werkzeuge/`).
+
+| Asset | Datei | Zweck | Einstellungen | Einbau | Status |
+|---|---|---|---|---|---|
+| E | `assets/korrigiert/cali_hand_beere.png` (596×780) | Calis rechte Faust mit Beere: Schleudergriff/Hakenlinie entfernt, geschlossene Faust, Beere zwischen Daumen und Zeigefinger, Tuschekontur, Alpha hart ohne Saum | 6, 39, 71 (auch 48 als Hand am Wurfarm) | Ersetzt `cali_ansicht1.png` + `"ausschnitt": [0.62,0.46,1.0,0.7]` + `"hochrechnen"`: gleiches Seitenverhältnis, also `pos`/`hoehe` unverändert lassen, `ausschnitt` und `hochrechnen` streichen. Die eigene Figur `beere_einzeln.png` entfällt (Beere ist in der Hand). | fertig |
