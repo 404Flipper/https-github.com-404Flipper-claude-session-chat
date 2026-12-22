@@ -50,6 +50,40 @@ def drehe_teil(teil, drehpunkt, winkel, ziel, H, W):
     return cv2.warpAffine(teil, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
 
 
+def kapuzenkante_glaetten(roh, y0=300, y1=500, ecke=46, x_faust=1024):
+    """Rechte senkrechte Kapuzenkante (über der Faust) als glatte Kurve neu setzen, mit Tuschelinie."""
+    ys = np.arange(y0, y1)
+    xr = np.array([np.where(roh[y, :, 3] > 0)[0].max() for y in ys])
+    k = np.polyfit(ys, xr, 3)
+    xf = np.round(np.polyval(k, ys)).astype(int)
+    for y, xa, xn in zip(ys, xr, xf):
+        if xn < xa:
+            roh[y, xn + 1:xa + 1] = 0
+        fuell = roh[y, min(xa, xn) - 16].copy()
+        roh[y, xn - 12:xn + 1] = fuell  # alte Kanten-Tusche und Stufen überdecken
+        roh[y, xn - 12:xn + 1, 3] = 255
+        roh[y, xn - 2:xn + 1, :3] = (58, 44, 44)
+    # untere Ecke: Viertelellipse von der Kante zur Faust, keine Stufe
+    x_e = xf[-1]
+    fuell = roh[y1 - 1, x_e - 16].copy()
+    punkte = []
+    for i in range(1, ecke + 1):
+        y = y1 - 1 + i
+        x = int(round(x_faust + (x_e - x_faust) * np.sqrt(max(0.0, 1 - (i / ecke) ** 2))))
+        roh[y, x + 1:, 3] = 0
+        roh[y, x + 1:, :3] = 0
+        if x > x_faust + 4:
+            roh[y, max(x_faust + 4, x - 12):x + 1] = fuell
+            roh[y, max(x_faust + 4, x - 12):x + 1, 3] = 255
+            punkte.append((x - 1, y))
+    if punkte:
+        tusche = roh[..., :3].copy()
+        cv2.polylines(tusche, [np.array([(x_e - 1, y1 - 1)] + punkte, np.int32)], False, (58, 44, 44), 3, cv2.LINE_AA)
+        innen = roh[..., 3] > 0
+        roh[..., :3][innen] = tusche[innen]
+    return roh
+
+
 def main():
     import c_max_rueck as C
     maxb = lade(os.path.join(KORR, "max_rueck_v9_ohne_rarm_ohne_bueschel.png"))
@@ -106,6 +140,7 @@ def main():
     roh[..., 3] = cv2.GaussianBlur(np.where(roh[..., 3] > 127, 255, 0).astype(np.uint8), (3, 3), 0.5)
     ys, xs = np.where(roh[..., 3] > 0)
     roh = roh[max(0, ys.min() - 4):, max(0, xs.min() - 4):xs.max() + 4]
+    kapuzenkante_glaetten(roh)
     speichere(roh, os.path.join(KORR, "rueckblende_max_cali_roh_v9.png"))
     # Look
     rgb = roh[..., :3]
