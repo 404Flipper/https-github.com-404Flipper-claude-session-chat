@@ -31,4 +31,6 @@ Wacht vom Hain links im Bild, Donnersippe rechts: Wacht-Motive leicht links, Don
 
 | Folge | Cues | Stand |
 |---|---|---|
-| 1, Prolog (Einst. 1–5) | 1M1 Der Alte Baum · 1M2 Niemandsland · 1M3 Wacht vom Hain · 1M4 Donnersippe | Erstfassung, Vorschau: `musik/folge-01/prolog-filmmusik-vorschau.mp4` |
+| 1, Prolog (Einst. 1–5) | 1M1 Der Alte Baum (0–11 s) · 1M2 Niemandsland (11–17 s) · 1M3 Wacht vom Hain (17–21,75 s) · 1M4 Donnersippe (21,75–27 s) | Auf Bild v7 (Studio 229fe51) gelegt, Zeiten aus `ev`/`S`/`vo` abgeleitet. Ohne Stimmen, Ducking über die geplanten Satzzeiten. −19,8 LUFS ohne Stimme (Referenz mit Platzhaltern −16,0), TP −1,5 dBTP. Vorschau: `folge-01/ergebnis/v7-musik/beerenkrieg-f01-prolog-v7-musik.mp4`, Messwerte und Notiz daneben. Bei der Qualitätskontrolle zur Prüfung. |
+
+Neu in dieser Fassung: Der erste Donner bricht das Wacht-Motiv ab (die Donnersippe fällt der Wacht ins Wort); vor dem zweiten Donner bleiben 0,45 s ohne Taiko-Puls.

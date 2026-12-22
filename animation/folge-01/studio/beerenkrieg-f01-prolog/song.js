@@ -1,5 +1,6 @@
 // Ton des Prologs: Off-Stimmen, Atmo (Wind, Grillen, Blätter, Banner, Umhang, Donner), Trommelschlag,
 // Glitzern und die Filmmusik der Musikabteilung (1M1–1M4). Alles hängt an Zeiten aus score.js.
+// Die Off-Stimmen werden nur für die Referenz geladen (MIT_STIMME=1); die Tonspur music.wav ist ohne Stimme.
 //   node song.js     (STEMS=1 schreibt zusätzlich out/stem-*.wav)
 const path = require('path');
 const fs = require('fs');
@@ -120,17 +121,17 @@ ev.glints.forEach((t, k) => {
 
   // Streicherflächen je Akkord (in 1M2 trägt das Ostinato, dort nur leise)
   for (const c of M.chords) {
-    const quiet = c.t0 >= 11 && c.t0 < 17 ? 0.5 : 1;
-    if (c.t0 >= 22) continue; // 1M4 trägt Braam und Chor
+    const quiet = c.t0 >= S.s3[0] && c.t0 < S.s3[1] ? 0.5 : 1;
+    if (c.t0 >= ev.thunder[0]) continue; // 1M4 trägt Braam und Chor
     add(C.swell(c.midi, c.t1 - c.t0 + 0.3, { peak: 0.45, bright: 0.55, seed: Math.round(c.t0 * 10) }), c.t0 - 0.15, 0.09 * quiet);
   }
   // Liegeton D unter 1M1 und 1M2
-  add(C.pedal(sc.m('D2'), 6.2, { tremolo: 0, depth: 0, attack: 1.5 }), 0, 0.06);
-  add(C.pedal(sc.m('D2'), 6.2, { tremolo: 12, depth: 0.45, attack: 0.8, seed: 4 }), 11, 0.08);
+  add(C.pedal(sc.m('D2'), S.s1[1] - S.s1[0] + 0.2, { tremolo: 0, depth: 0, attack: 1.5 }), S.s1[0], 0.06);
+  add(C.pedal(sc.m('D2'), S.s3[1] - S.s3[0] + 0.2, { tremolo: 12, depth: 0.45, attack: 0.8, seed: 4 }), S.s3[0], 0.08);
 
   // 1M1: Harfe, Hauptthema auf der Flöte, Chor und Taiko auf den Trommelschlag, Streicher-Antwort
-  C.arpeggio(music, [50, 57, 62, 64, 65, 69], 0.25, { gap: 0.14, gain: 0.12, pan: 0.35 });
-  C.arpeggio(music, [46, 53, 58, 62, 65, 70], 6.05, { gap: 0.14, gain: 0.1, pan: 0.35, seed: 7 });
+  C.arpeggio(music, [50, 57, 62, 64, 65, 69], S.s1[0] + 0.25, { gap: 0.14, gain: 0.12, pan: 0.35 });
+  C.arpeggio(music, [46, 53, 58, 62, 65, 70], S.s2[0] + 0.05, { gap: 0.14, gain: 0.1, pan: 0.35, seed: 7 });
   const fl1 = C.flute(M.baumThema.map(([n, t, d]) => [n, t - M.baumThema[0][1], d]), { seed: 3 });
   music.addMono(fl1, M.baumThema[0][1], 0.22, -0.15);
   music.addMono(C.taiko(1.2, { seed: 2 }), ev.drum, 0.35, 0);
@@ -148,19 +149,22 @@ ev.glints.forEach((t, k) => {
     pattern: [[0, 0, 1], [2, 0, 0.4], [1, 0, 0.4], [2, 0, 0.4], [0, 1, 0.8], [2, 0, 0.4], [1, 0, 0.4], [2, 0, 0.5]],
   });
   add(C.shepard(O.t1 - O.t0 + 0.3, { dir: 1, rate: 0.16, center: 330, seed: 9 }), O.t0, 0.07);
-  C.ostinato(music, { t0: 15.5, t1: 17, step: O.step * 2, chordAt: (t) => M.chordAt(t).map((n) => n - 12), gain: 0.12, pattern: [[0, 0, 1], [0, 0, 0.6]] });
+  C.ostinato(music, { t0: O.verdichtung, t1: O.t1, step: O.step * 2, chordAt: (t) => M.chordAt(t).map((n) => n - 12), gain: 0.12, pattern: [[0, 0, 1], [0, 0, 0.6]] });
 
   // 1M3: Harfe auf die Umhang-Böen, Calis Motiv
-  ev.capeGusts.forEach((g, k) => C.arpeggio(music, at(g).midi.concat(at(g).midi.map((n) => n + 12)), g, { gap: 0.1, gain: 0.1, pan: -0.3 + 0.6 * k, seed: 20 + k }));
+  ev.capeGusts.forEach((g, k) => C.arpeggio(music, at(g).midi.concat(at(g).midi.map((n) => n + 12)), g, { gap: 0.1, gain: 0.06, pan: -0.3 + 0.6 * k, seed: 20 + k }));
   const fl2 = C.flute(M.wachtMotiv.map(([n, t, d]) => [n, t - M.wachtMotiv[0][1], d]), { bright: 0.7, seed: 6 });
-  music.addMono(fl2, M.wachtMotiv[0][1], 0.2, 0.2);
+  music.addMono(fl2, M.wachtMotiv[0][1], 0.08, -0.2); // Wacht: leicht links, leise genug für den Umhang
 
-  // 1M4: Braam und Taiko auf den ersten Donner, Puls unter Max' Satz, Schlag auf den zweiten Donner
-  add(C.braam(sc.m('D2'), 3.4, { swell: 0.3, bright: 0.6, seed: 11 }), ev.thunder[0], 0.16);
-  music.addMono(C.taiko(1.4, { seed: 12 }), ev.thunder[0], 0.45);
-  add(C.choir([sc.m('D3'), sc.m('A3')], 3.6, { syl: 'o', voices: 5, attack: 1.2, seed: 13 }), ev.thunder[0] + 0.1, 0.16);
+  // 1M4: Der erste Donner gehört dem Grollen: leiser Taiko darauf, der Braam schwillt erst danach an.
+  // Puls unter Max' Satz (Donnersippe leicht rechts), dann Luft, dann der Schlag auf den zweiten Donner.
+  const nachDonner = ev.thunder[0] + 0.5; // erst grollt es allein, dann antwortet die Donnersippe
+  add(C.braam(sc.m('D2'), ev.thunder[1] - nachDonner - 0.5, { swell: 0.6, bright: 0.6, seed: 11 }), nachDonner, 0.08);
+  music.addMono(C.taiko(1.2, { seed: 12 }), ev.thunder[0], 0.035, 0.15); // nur eine Verstärkung des Grollens
+  // tiefer Chor auf „o“ unter Max' Satz: D2/A2, also unter der Stimmlage (Grundton < 200 Hz)
+  add(C.choir([sc.m('D2'), sc.m('A2')], ev.thunder[1] - nachDonner - 0.5, { syl: 'o', voices: 5, attack: 1.2, seed: 13 }), nachDonner + 0.1, 0.18);
   const P = M.donnerPuls;
-  for (let t = P.t0 + P.step, k = 1; t < P.t1; t += P.step, k++) music.addMono(C.taiko(k % 4 === 0 ? 1.1 : 0.8, { seed: 30 + k }), t, k % 4 === 0 ? 0.22 : 0.12, k % 2 ? -0.2 : 0.2);
+  for (let t = P.t0 + P.step, k = 1; t < P.t1; t += P.step, k++) music.addMono(C.taiko(k % 4 === 0 ? 1.1 : 0.8, { seed: 30 + k }), t, k % 4 === 0 ? 0.16 : 0.09, k % 2 ? 0.1 : 0.3);
   add(C.hit(sc.m('D2'), { len: 1.4, seed: 14 }), ev.thunder[1], 0.28);
   add(C.choir([sc.m('D4'), sc.m('F4'), sc.m('A4'), sc.m('D5')], 1.2, { syl: 'a', voices: 5, attack: 0.08, seed: 15 }), ev.thunder[1], 0.2);
 }
@@ -172,20 +176,39 @@ ev.glints.forEach((t, k) => {
 }
 
 // ---------- Mischung ----------
-MIX.duck([music, wind, nature, fx], voice, { depth: 0.45, release: 0.4, threshold: 0.05 });
-// OHNE_STIMME=1: Sprache wird nicht eingemischt (Sir liefert die Aufnahmen selbst). Die Absenkung von Musik
-// und Atmo unter den Sätzen bleibt, damit die späteren Aufnahmen an derselben Stelle Platz haben.
-const OHNE_STIMME = !!process.env.OHNE_STIMME;
-const stems = OHNE_STIMME ? { music, wind, nature, fx } : { voice, music, wind, nature, fx };
+// Stimmen bleiben weg: Die Sprachaufnahmen stehen noch aus. Das Ducking hängt deshalb NICHT an der Stimmspur,
+// sondern an einer stillen Hüllkurve aus den geplanten Satzzeiten (score.js → musik.voFenster, aus vo[].at/dur).
+// Musik und Atmo machen also genau dort Platz, wo die Sätze hinkommen; die Aufnahmen passen später ohne Neumischung.
+const key = bus();
+for (const f of sc.musik.voFenster) for (let i = Math.max(0, Math.floor(f.t0 * SR)); i < Math.min(N, Math.floor(f.t1 * SR)); i++) { key.L[i] = 1; key.R[i] = 1; }
+MIX.duck([music], key, { depth: 0.7, attack: 0.06, release: 0.35, threshold: 0.5 }); // Musik ≈ −10,5 dB unter einem Satz
+MIX.duck([wind, nature, fx], key, { depth: 0.45, attack: 0.06, release: 0.4, threshold: 0.5 }); // Atmo wie bisher ≈ −5 dB
+// MIT_STIMME=1: Referenzmischung mit den Platzhalter-Stimmen aus assets/vo (nur zum Messen und Anhören der Lücken).
+const MIT_STIMME = !!process.env.MIT_STIMME;
 const GAIN = { voice: 1.0, music: 1.2, wind: 0.4, nature: 0.9, fx: 0.55 };
 const out = path.join(__dirname, 'out');
 fs.mkdirSync(out, { recursive: true });
-const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? out : null });
-MIX.highpass(mix, 30);
-// Einblendung am Anfang, Ausblendung am Ende
-for (let i = 0; i < Math.floor(0.6 * SR); i++) { const g = i / (0.6 * SR); mix.L[i] *= g; mix.R[i] *= g; }
-MIX.fadeOut(mix, DURATION - 0.8, DURATION);
-const M = MIX.master(mix, 0.8, undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : -16 });
-const NAME = OHNE_STIMME ? 'music_ohne_stimme.wav' : 'music.wav';
+const finish = (b) => {
+  MIX.highpass(b, 30);
+  for (let i = 0; i < Math.floor(0.6 * SR); i++) { const g = i / (0.6 * SR); b.L[i] *= g; b.R[i] *= g; } // Einblendung
+  MIX.fadeOut(b, DURATION - 0.8, DURATION);
+};
+// Der Master wird an der Referenz MIT Stimme auf −16 LUFS eingemessen; die Tonspur OHNE Stimme bekommt dieselbe
+// Verstärkung. So sitzt eine später daraufgelegte Stimme (Pegel wie die Platzhalter) genau im eingemessenen Mix.
+const ref = MIX.mixdown({ voice, music, wind, nature, fx }, GAIN);
+finish(ref);
+const MR = MIX.master(ref, 0.8, undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : -16 });
+if (STEMS_DIR()) { // Stems mit derselben Verstärkung wie der Master (vor dem Limiter), zum Messen
+  const g = MR.drive;
+  for (const [k, b] of Object.entries({ voice, music, wind, nature, fx })) { const s = new Bus(N); for (let i = 0; i < N; i++) { s.L[i] = b.L[i] * GAIN[k] * g; s.R[i] = b.R[i] * GAIN[k] * g; } MIX.writeWav(path.join(out, `stem-${k}.wav`), s); }
+}
+function STEMS_DIR() { return !!process.env.STEMS; }
+let mix = ref, NAME = 'music_mit_stimme.wav';
+if (!MIT_STIMME) {
+  mix = MIX.mixdown({ music, wind, nature, fx }, GAIN);
+  finish(mix);
+  MIX.master(mix, MR.drive);
+  NAME = 'music.wav';
+}
 MIX.writeWav(path.join(out, NAME), mix);
-console.log(`wrote out/${NAME} (${DURATION.toFixed(2)}s${M.lufs !== undefined ? `, ${M.lufs.toFixed(1)} LUFS` : ''})`);
+console.log(`wrote out/${NAME} (${DURATION.toFixed(2)}s, Master-Drive ${MR.drive.toFixed(3)} aus Referenz mit Stimme: ${MR.lufs.toFixed(1)} LUFS, ohne Stimme: ${MIX.lufs(mix).toFixed(1)} LUFS)`);

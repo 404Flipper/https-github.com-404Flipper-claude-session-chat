@@ -59,30 +59,49 @@
   ].map((p) => ({ ...p, midi: p.notes.map(m), bassMidi: m(p.bass) }));
 
   // ---------- Filmmusik (Musikabteilung) ----------
-  // Leitmotive aus animation/musik/LEITMOTIVE.md, hier auf die Zeiten des Prologs gelegt.
-  // Eine Phrase ist [[Note, Achtel ab Start, Länge in Achteln], …]; `eighth` ist die Dauer einer Achtel in s.
-  const phrase = (at, eighth, notes) => notes.map(([n, s, d]) => [m(n), at + s * eighth, d * eighth]);
+  // Leitmotive aus animation/musik/LEITMOTIVE.md. Jede Zeit hier ist aus S (Schnitte), ev (Bildereignisse)
+  // oder vo (geplante Off-Sätze) abgeleitet, damit die Musik bei jedem neuen Schnitt mitwandert.
+  // Eine Phrase ist [[Note, Achtel ab Start, Länge in Achteln], …] → [[midi, Startzeit s, Dauer s], …].
+  // `bis` schneidet die Phrase an dieser Zeit ab (eine Note, die darüber hinausgeht, wird gekürzt).
+  const phrase = (at, eighth, notes, bis = Infinity) => notes
+    .map(([n, s, d]) => [m(n), at + s * eighth, Math.min(d * eighth, bis - (at + s * eighth))])
+    .filter(([, t, d]) => d > 0.05);
+  const voEnd = (id) => { const v = vo.find((x) => x.id === id); return v.at + v.dur; };
+  const voAt = (id) => vo.find((x) => x.id === id).at;
+  const LUFT = 0.25; // Abstand der Melodie zu einem Off-Satz (vorher und nachher), s
+
+  // 1M1 Hauptthema (12 Achtel) genau in die Lücke zwischen c1 und m2
+  const baumT0 = voEnd('c1') + 0.3, baumT1 = voAt('m2') - LUFT;
+  // 1M1 Antwort (8 Achtel) nach m2, bis zum Schnitt auf Einst. 3
+  const antwT0 = voEnd('m2') + 0.13;
+  // 1M3 Wacht-Motiv nach c4; der erste Donner bricht es ab (die Donnersippe fällt der Wacht ins Wort)
+  const wachtT0 = voEnd('c4') + 0.1, wachtBis = ev.thunder[0] - 0.2;
+  const mid = (a, b) => (a + b) / 2;
+  const [s3a, s3b] = S.s3, q = (s3b - s3a) / 4;
+
   const musik = {
-    // 1M1 Der Alte Baum (Einst. 1–2): Hauptthema auf der Holzflöte, Antwort in den Streichern
-    baumThema: phrase(2.95, 0.36, [['A4', 0, 1], ['D5', 1, 1], ['E5', 2, 1], ['F5', 3, 2], ['E5', 5, 1], ['D5', 6, 1], ['C5', 7, 1], ['D5', 8, 4]]),
-    baumAntwort: phrase(8.6, 0.36, [['A5', 0, 1], ['G5', 1, 1], ['F5', 2, 1], ['E5', 3, 1], ['D5', 4, 4]]),
-    // 1M3 Wacht vom Hain (Einst. 4): Calis Motiv, nach ihrem Satz
-    wachtMotiv: phrase(19.9, 0.28, [['D5', 0, 1], ['F5', 1, 1], ['G5', 2, 1], ['A5', 3, 2], ['C6', 5, 1], ['A5', 6, 2]]),
-    // Akkorde je Abschnitt (D-Dorisch: D E F G A B C)
+    baumThema: phrase(baumT0, (baumT1 - baumT0) / 12, [['A4', 0, 1], ['D5', 1, 1], ['E5', 2, 1], ['F5', 3, 2], ['E5', 5, 1], ['D5', 6, 1], ['C5', 7, 1], ['D5', 8, 4]]),
+    baumAntwort: phrase(antwT0, (S.s2[1] - antwT0) / 8, [['A5', 0, 1], ['G5', 1, 1], ['F5', 2, 1], ['E5', 3, 1], ['D5', 4, 4]]),
+    wachtMotiv: phrase(wachtT0, 0.24, [['D5', 0, 1], ['F5', 1, 1], ['G5', 2, 1], ['A5', 3, 2], ['C6', 5, 1], ['A5', 6, 2]], wachtBis),
+    // Akkorde je Abschnitt (D-Dorisch: D E F G A B C), Grenzen an den Schnitten
     chords: [
-      { t0: 0, t1: 6, notes: ['D3', 'F3', 'A3'] },
-      { t0: 6, t1: 8.5, notes: ['Bb2', 'F3', 'D4'] },
-      { t0: 8.5, t1: 11, notes: ['C3', 'G3', 'E4'] },
-      { t0: 11, t1: 12.5, notes: ['D3', 'F3', 'A3'] }, // 1M2 Niemandsland: Ostinato
-      { t0: 12.5, t1: 14, notes: ['Bb2', 'D3', 'F3'] },
-      { t0: 14, t1: 15.5, notes: ['C3', 'E3', 'G3'] },
-      { t0: 15.5, t1: 17, notes: ['D3', 'F3', 'A3'] },
-      { t0: 17, t1: 19.5, notes: ['F3', 'C4', 'A4'] }, // 1M3 Wacht vom Hain: hell
-      { t0: 19.5, t1: 22, notes: ['C3', 'G3', 'E4'] },
-      { t0: 22, t1: 27, notes: ['D2', 'A2', 'D3'] }, // 1M4 Donnersippe: leer, tief
+      { t0: S.s1[0], t1: S.s1[1], notes: ['D3', 'F3', 'A3'] },
+      { t0: S.s2[0], t1: antwT0, notes: ['Bb2', 'F3', 'D4'] },
+      { t0: antwT0, t1: S.s2[1], notes: ['C3', 'G3', 'E4'] },
+      { t0: s3a, t1: s3a + q, notes: ['D3', 'F3', 'A3'] }, // 1M2 Niemandsland: Ostinato
+      { t0: s3a + q, t1: s3a + 2 * q, notes: ['Bb2', 'D3', 'F3'] },
+      { t0: s3a + 2 * q, t1: s3a + 3 * q, notes: ['C3', 'E3', 'G3'] },
+      { t0: s3a + 3 * q, t1: s3b, notes: ['D3', 'F3', 'A3'] },
+      { t0: S.s4[0], t1: mid(...S.s4), notes: ['F3', 'C4', 'A4'] }, // 1M3 Wacht vom Hain: hell
+      { t0: mid(...S.s4), t1: ev.thunder[0], notes: ['C3', 'G3', 'E4'] },
+      { t0: ev.thunder[0], t1: S.s5[1], notes: ['D2', 'A2', 'D3'] }, // 1M4 Donnersippe: leer, tief
     ].map((c) => ({ ...c, midi: c.notes.map(m) })),
-    ostinato: { t0: 11, t1: 17, step: 0.18 },
-    donnerPuls: { t0: 22.15, t1: 25.9, step: 0.5 }, // Taiko-Viertel unter Max' Satz
+    ostinato: { t0: s3a, t1: s3b, step: 0.18, verdichtung: s3a + 3 * q },
+    // Taiko-Viertel unter Max' Satz: vom ersten Donner bis 0,45 s vor den zweiten (Luft vor dem Schlag)
+    donnerPuls: { t0: ev.thunder[0] + 0.1, t1: ev.thunder[1] - 0.45, step: 0.5 },
+    // Platz für die Off-Sätze: Fenster, in denen die Musik abtaucht (Schlüssel fürs Ducking, solange die
+    // Aufnahmen fehlen). Etwas Vorlauf, damit die Absenkung schon steht, wenn das erste Wort kommt.
+    voFenster: vo.map((v) => ({ id: v.id, t0: v.at - 0.08, t1: v.at + v.dur + 0.05 })),
   };
   musik.chordAt = (t) => (musik.chords.find((c) => t >= c.t0 && t < c.t1) || musik.chords[musik.chords.length - 1]).midi;
 
