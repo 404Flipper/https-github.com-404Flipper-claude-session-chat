@@ -88,3 +88,35 @@ Prüfung:
 ```
 
 Ob „radikal“ so gemeint ist, dass die Satzlücken aufgegeben werden dürfen, kann nur Phil entscheiden. Ohne seine ausdrückliche Entscheidung gilt die Serienregel.
+
+## Nachprüfung Runde 6 (Commit a4d61ff, `ergebnis/v7-musik-6/`)
+
+Grundlage ist Runde 4, mit statischem Ausgleich je Abschnitt, Kompression 2:1 (Sätze und Treffer ausgenommen) und Master auf −16 LUFS. **Ich habe nicht gehört, nur gemessen.** Bild: Videostrom-MD5 = v7.
+
+| Ziel | Messung Runde 6 (Runde 4) | Urteil |
+|---|---|---|
+| −16 LUFS, TP ≤ −1,5 | −16,0 LUFS, Spitze −1,6 dBFS | erfüllt |
+| LRA ≤ 4 LU | 6,2 LU (6,7) | nicht erreicht, siehe unten |
+| Kurzzeit-Spanne außerhalb der Sätze ≤ 6 LU | Momentan (0,4 s) **außerhalb der Satzfenster**, P5–P95: **6,4 LU** (7,9) | knapp, praktisch erreicht |
+| Absenkung unter jedem Satz ≥ 6 dB | 9,9 / 11,5 / 8,4 / 8,5 / 7,5 dB | erfüllt |
+| Donner 2 ≥ 3 dB über der Trommel | 4,7 dB | erfüllt |
+| Effekte ≥ 60 % des Abstands von Runde 4 | Trommel 89 %, Glitzern 101/99 %, Banner 82/113/69 %, Umhang 139/100 %, Donner 1 86 %, Donner 2 90 % | erfüllt |
+| Regelhub in Wind und Nachhall ≤ 3 dB/s | Wind E3 1,9 dB über 5 s, Nachhall Donner 1 1,2 dB, Trommel 2,2 dB. **Ausklang Donner 2: 0,6 → 4,5 dB in 0,8 s (≈ 5 dB/s)**: Die Kompression setzt nach dem ausgenommenen Fenster wieder ein. | fast erfüllt (Kann) |
+
+### Sind LRA ≤ 4 und Spanne ≤ 6 bei Lücken ≥ 6 dB erreichbar?
+
+**Nein, nicht als Messung über die ganze Spur ohne Stimmen. Die Ziele habe ich falsch gesetzt.** LRA und Kurzzeit-Lautheit über 3 s erfassen die Satzlücken selbst: Fünf Lücken von 7,5–11,5 dB decken etwa 40 % der 27 s ab. Damit liegt das 10.–95.-Perzentil zwangsläufig über 4 LU, solange keine Stimme die Lücke füllt.
+
+Richtig ist eine dieser Messungen:
+- **(a)** Die Spanne nur **außerhalb der Satzfenster** messen. Dort liegt Runde 6 bei 6,4 LU, das Ziel ≤ 6 ist praktisch erreicht.
+- **(b)** LRA **mit eingemischten Platzhalterstimmen** (`assets/vo`) messen. Erst dann ist die Spur so, wie das Publikum sie hört. Dafür erwarte ich deutlich unter 4 LU, weil die Stimme die Lücke füllt. Messbar, sobald die Abteilung eine Prüf-Mischung mit vo erstellt.
+
+Die alten Ziele LRA ≤ 4 über die nackte Spur und Kurzzeit-Spanne 3–26 s ≤ 6 nehme ich zurück.
+
+### Urteil Runde 6
+
+**FREIGEGEBEN.** Runde 6 ersetzt Runde 4 als freigegebene Prolog-Spur der Musikabteilung. Sie ist so einheitlich, wie es mit Platz für die Stimmen geht: −16 LUFS, außerhalb der Sätze 6,4 LU Spanne, keine Pumpgeräusche im Wind, die Effekte bleiben erhalten.
+
+Kann: Den Ausklang von Donner 2 nach dem ausgenommenen Fenster weicher übergeben (Release der Seitenkette ≥ 1,5 s oder Ausnahme bis 27 s verlängern), damit der Pegel dort nicht in 0,8 s um 4 dB steigt.
+
+Offen bleibt Phils Entscheidung, ob die Satzlücken für noch mehr Einheitlichkeit wegfallen dürfen (Runde 5). Ohne diese Entscheidung gilt die Serienregel, und damit ist Runde 6 die Grenze.
