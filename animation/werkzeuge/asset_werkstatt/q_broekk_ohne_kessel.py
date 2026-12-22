@@ -123,7 +123,6 @@ def aermel_ueberlage(g, breite, rechts):
     unten = [(10, 380), (36, 386), (60, 388), (84, 385), (100, 378)]
     if rechts:
         unten = spiegel(unten, breite)
-    L.linie(s(unten), TUSCHE, LW)
     lay = auftragen(lay, L.ergebnis())
     lay[..., 3] = cv2.GaussianBlur(np.where(lay[..., 3] > 127, 255, 0).astype(np.uint8), (3, 3), 0.5)
     return lay
@@ -373,3 +372,113 @@ if __name__ == "__main__":
     vorn()
     profil()
     print("ok")
+
+
+# ---------------------------------------------------------------- v3: statisch hängend (kein Rig)
+def ellbogen_malen(bild, koerper, arm_rot, aermel, drehpunkt, winkel):
+    """Ellbogenpartie für genau einen Winkel sauber malen: Unterarm oben rund unter dem Umschlag, flache Haut
+    mit Schattenstufe, geschlossene Tuschekontur, Umschlag-Unterkante als Tusche."""
+    H, W = bild.shape[:2]
+    cx, cy = drehpunkt[0] * F, drehpunkt[1] * F
+    yy, xx = np.mgrid[0:H, 0:W]
+    R = ((xx - cx) ** 2 + (yy - cy) ** 2 <= (70 * F) ** 2)
+    arm_m = arm_rot[..., 3] > 127
+    # Arm oben rund: Silhouette glätten und eine runde Kuppe (Kreis) am Ansatz ergänzen
+    a = np.deg2rad(-winkel)
+    d = np.array([np.sin(a), np.cos(a)])  # Richtung des Unterarms (nach unten gedreht)
+    kx, ky = cx + d[0] * 14 * F, cy + d[1] * 14 * F
+    kuppe = (xx - kx) ** 2 + (yy - ky) ** 2 <= (36 * F) ** 2
+    arm_r = (arm_m & R) | (kuppe & R & ~((yy - cy) * 1.0 < -10 * F))
+    arm_r = cv2.morphologyEx(arm_r.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+    arm_r = (cv2.GaussianBlur(arm_r.astype(np.float32), (0, 0), 4) > 0.5) & R
+    cuff = aermel[..., 3] > 127
+    flaeche = arm_r & ~cuff
+    # Hautton: hell, Schattenstufe auf der körpernahen Seite (Querrichtung)
+    quer = np.array([d[1], -d[0]])
+    seite = (xx - kx) * quer[0] + (yy - ky) * quer[1]
+    rechts = 1 if winkel < 0 else -1
+    schatten = seite * rechts > 14 * F
+    out = bild.copy()
+    hell, dunkel = np.array([238, 186, 151]), np.array([212, 152, 124])
+    # Übergang nach unten (zum Original-Unterarm) weich: Abstand entlang der Armachse
+    laengs = (xx - cx) * d[0] + (yy - cy) * d[1]
+    gew = np.clip((62 * F - laengs) / (14 * F), 0, 1) * flaeche
+    farbe = np.where(schatten[..., None], dunkel, hell).astype(np.float32)
+    out[..., :3] = (out[..., :3] * (1 - gew[..., None]) + farbe * gew[..., None]).astype(np.uint8)
+    out[flaeche, 3] = 255
+    # Kontur des Arms (nur in R, nicht unter dem Umschlag) und Unterkante des Umschlags
+    rand = (flaeche.astype(np.uint8) - cv2.erode(flaeche.astype(np.uint8), np.ones((5, 5), np.uint8))) > 0
+    aussen = cv2.dilate((~arm_r).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    k_arm = rand & aussen & (laengs < 62 * F)
+    c = cuff.astype(np.uint8)
+    unterk = (c - cv2.erode(c, np.ones((5, 5), np.uint8))) > 0
+    unterk &= R & (yy > cy - 6 * F) & (cv2.dilate(flaeche.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0)
+    linie = (k_arm | unterk).astype(np.float32)
+    linie = cv2.GaussianBlur(linie, (3, 3), 0.6)[..., None]
+    out[..., :3] = (out[..., :3] * (1 - linie) + np.array(TUSCHE, np.float32) * linie).astype(np.uint8)
+    return out
+
+
+def haengend():
+    q = farbe_ausbluten(lade(pfad("figuren", "broekk", "broekk_ansicht1.png")))
+    g, koerper = rumpf_vorn(q)
+    H, W = koerper.shape[:2]
+    B = V["breite"]
+    dl = V["drehpunkt_l"]
+    dr = (B - dl[0], dl[1])
+    arm_l = unterarm(q, V["arm_l"], dl, H, W)
+    arm_r = unterarm(q, spiegel(V["arm_l"], B), dr, H, W)
+    g2 = cv2.resize(q, None, fx=F, fy=F, interpolation=cv2.INTER_LANCZOS4)
+    ae_l, ae_r = aermel_ueberlage(g2, B, False), aermel_ueberlage(g2, B, True)
+    rl, rr = drehen(arm_l, dl, -48), drehen(arm_r, dr, 48)
+    bild = auftragen(auftragen(koerper, rl), rr)
+    bild = auftragen(bild, auftragen(ae_l, ae_r))
+    bild = ellbogen_malen(bild, koerper, rl, ae_l, dl, -48)
+    bild = ellbogen_malen(bild, koerper, rr, ae_r, dr, 48)
+    bild[..., 3] = cv2.GaussianBlur(np.where(bild[..., 3] > 127, 255, 0).astype(np.uint8), (3, 3), 0.5)
+    speichere(bild, os.path.join(KORR, "broekk_ansicht1_haengend_v9.png"))
+    speichere(spritzer(bild, 1), os.path.join(KORR, "broekk_ansicht1_haengend_spritzer_v9.png"))
+    tafel("Asset Q v3 · Brökk vorn, Unterarme fest hängend (statisch, Einst. 40 ff.)", g, bild,
+          [("Ellbogen links", [0, 620, 320, 900]), ("Ellbogen rechts", [656, 620, 976, 900])],
+          os.path.join(PRUEF, "Q_broekk_haengend_vergleich.png"), ganz_hoehe=760)
+    return bild
+
+
+def haende_hinten():
+    """Statische Fassung ohne Unterarm-Rig: Brökk hält die Hände hinter dem Rücken. Unter dem Umschlag führt ein
+    kurzes, gemaltes Unterarmstück schräg nach innen hinter den Rumpf (Haut mit Schattenstufe, Tusche)."""
+    q = farbe_ausbluten(lade(pfad("figuren", "broekk", "broekk_ansicht1.png")))
+    g, koerper = rumpf_vorn(q)
+    H, W = koerper.shape[:2]
+    B = V["breite"]
+    g2 = cv2.resize(q, None, fx=F, fy=F, interpolation=cv2.INTER_LANCZOS4)
+    aermel = auftragen(aermel_ueberlage(g2, B, False), aermel_ueberlage(g2, B, True))
+    L = Leinwand(W, H)
+    for rechts in (False, True):
+        stub = [(16, 376), (100, 376)] + bezier((100, 376), (102, 396), (96, 412), n=8)[1:] + \
+            bezier((96, 412), (80, 424), (56, 420), (34, 404), n=10)[1:] + [(18, 392)]
+        schatten = [(70, 376), (100, 376)] + bezier((100, 376), (102, 396), (96, 412), n=8)[1:] + [(84, 420), (76, 396)]
+        kontur = [(18, 392)] + bezier((18, 392), (34, 404), (56, 420), (80, 424), n=12)[1:] + [(96, 412)]
+        if rechts:
+            stub, schatten, kontur = spiegel(stub, B), spiegel(schatten, B), spiegel(kontur, B)
+        L.poly(s(stub), (238, 186, 151))
+        L.poly(s(schatten), (212, 152, 124))
+        L.linie(s(kontur), TUSCHE, LW)
+    arme = L.ergebnis()
+    # Rumpf liegt vor dem Unterarmstück: Rumpfkante wieder darüber
+    bild = auftragen(arme, koerper)
+    # Umschlag-Unterkante als Tusche schließen
+    La = Leinwand(W, H)
+    for rechts in (False, True):
+        unten = [(12, 380), (36, 386), (60, 388), (84, 385), (102, 376)]
+        if rechts:
+            unten = spiegel(unten, B)
+        La.linie(s(unten), TUSCHE, LW)
+    bild = auftragen(auftragen(bild, aermel), La.ergebnis())
+    bild[..., 3] = cv2.GaussianBlur(np.where(bild[..., 3] > 127, 255, 0).astype(np.uint8), (3, 3), 0.5)
+    speichere(bild, os.path.join(KORR, "broekk_ansicht1_haengend_v9.png"))
+    speichere(spritzer(bild, 1), os.path.join(KORR, "broekk_ansicht1_haengend_spritzer_v9.png"))
+    tafel("Asset Q v3 · Brökk vorn ohne Kessel, Hände hinter dem Rücken (statisch, Einst. 40 ff.)", g, bild,
+          [("Ellbogen links", [0, 620, 320, 900]), ("Ellbogen rechts", [656, 620, 976, 900])],
+          os.path.join(PRUEF, "Q_broekk_haengend_vergleich.png"), ganz_hoehe=760)
+    return bild
