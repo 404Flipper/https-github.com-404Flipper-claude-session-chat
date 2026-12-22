@@ -431,7 +431,8 @@ def main():
     SCHULTER_L = (350, 230)
     kappe_l_lay = male(lambda L_: schulterkappe(L_, SCHULTER_L))
 
-    def zusammen(mit_arm_r=True, fuenf=False, mit_arm_l=True):
+    def zusammen(mit_arm_r=True, fuenf=False, mit_arm_l=True, mit_bueschel=True):
+        bueschel_an = mit_bueschel
         bild = unten.copy()
         bild = auftragen(bild, guertel_lay)
         if fuenf:  # gut zählbar: Reihe am Gürtel (3) und versetzt tiefer an Schnüren, je 15 % kleiner, keines verdeckt
@@ -442,7 +443,7 @@ def main():
                 bild = bueschel(bild, x, 484, sp, True)
             for x, sp in oben:
                 bild = bueschel(bild, x, 416, sp, True)
-        else:
+        elif bueschel_an:
             bild = bueschel(bild, 126, 418)
             bild = bueschel(bild, 344, 418, True)
         if mit_arm_l:
@@ -472,6 +473,7 @@ def main():
     speichere(fertig(zusammen(False, 4)), os.path.join(KORR, "max_rueck_v9_4bueschel_ohne_rarm.png"))
     speichere(ohne5, os.path.join(KORR, "max_rueck_v9_5bueschel_ohne_rarm.png"))
     arm_teil(b, ohne, ohne5)
+    speichere(fertig(zusammen(False, False, True, False)), os.path.join(KORR, "max_rueck_v9_ohne_rarm_ohne_bueschel.png"))
     arme_offen(fertig(zusammen(False, 5, False)), fertig(zusammen(False, 4, False)), b, SCHULTER_L)
 
     # Silhouetten-Fassung über die Werkstatt
