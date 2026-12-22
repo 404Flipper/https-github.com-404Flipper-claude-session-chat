@@ -20,3 +20,4 @@ Einstellungen, die in der Werkstatt-Fassung eine saubere Notlösung haben. Sobal
 | 53 | 05 | Max-Rückansicht mit Rig-Warp, Büschel als Einzelteil in der Hand | Max von hinten holt mit dem Büschel aus, Zündschnur glimmt |
 | 44a/44b | 05 | Strom als flache gemalte Fläche, Figuren gleiten | Grimm stapft durch die Gischt, Toni hüpft (Sprungposen) |
 | 40–84 | 04–08 | Brökk ohne Kessel als Retusche (`assets/korrigiert/broekk_ansicht1_haengend_v9.png`, Hände hinter dem Rücken, Unterarm-Stück gemalt) – nur in der Totale (Figur ≤ ⅓ Bildhöhe) | Brökk von vorn ohne Kessel, Hände hinter dem Rücken oder Arme locker hängend, Schürze, senfgelbes Hemd |
+| 67, 76, 77 | 06–07 | Grimm trägt Toni als Totale (`assets/korrigiert/grimm_traegt_toni_klein_v9.png`, Arm hängt, Toni über der Schulter) | Grimm trägt Toni, nah: Grimms Arm um Tonis Oberschenkel, Hand in der Kniekehle, Toni liegt bäuchlings auf der Schulter, Kopf und Arme hängen hinter dem Rücken |
