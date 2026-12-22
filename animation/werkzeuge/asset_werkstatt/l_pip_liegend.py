@@ -19,7 +19,7 @@ import os
 import cv2
 import numpy as np
 
-from gemeinsam import KORR, PRUEF, auftragen, lade, pfad, speichere, tafel
+from gemeinsam import KORR, PRUEF, auftragen, farbe_ausbluten, lade, pfad, speichere, tafel
 
 PAD = 60
 BODEN = 365               # Bodenlinie im gekippten Bild (+PAD)
@@ -115,12 +115,12 @@ def main():
     xs_f = np.where(fa.any(0))[0]
     schatten = leer(g.shape)
     cx, rx = (xs_f.min() + xs_f.max()) / 2, (xs_f.max() - xs_f.min()) / 2 + 10
-    cv2.ellipse(schatten, (int(cx), boden), (int(rx), 14), 0, 0, 360, SCHATTEN, -1)
-    out = auftragen(schatten, figur)
+    cv2.ellipse(schatten, (int(cx), boden + 1), (int(rx), 4), 0, 0, 360, SCHATTEN, -1, cv2.LINE_8)  # hart, 8–9 px hoch
+    out = auftragen(schatten, farbe_ausbluten(figur))  # ausbluten VOR dem Schatten, sonst färbt es ihn
     ys, xs2 = np.where(out[..., 3] > 0)
     yk, xk = ys.min(), xs2.min()
     out = out[yk:ys.max() + 1, xk:xs2.max() + 1]
-    speichere(out, os.path.join(KORR, "pip_liegend_rucksack_v9.png"))
+    speichere(out, os.path.join(KORR, "pip_liegend_rucksack_v9.png"), ausbluten=False)
     # Prüfbild mit Bodenlinie
     pruef = out.copy()
     by = boden - yk
