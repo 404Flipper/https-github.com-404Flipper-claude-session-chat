@@ -1,0 +1,147 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 6,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.6,
+   1.6
+  ],
+  "zentrum": [
+   [
+    0.76,
+    0.64
+   ],
+   [
+    0.76,
+    0.64
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/donnerfelsen_05_fels_v9.png",
+   "tiefe": 0.6,
+   "box": [
+    0.275,
+    0.5667,
+    1.0,
+    1.3167
+   ],
+   "alpha_einziehen": 4,
+   "helligkeit": 1.5
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/figurteile/trommelfass.png",
+   "pos": [
+    0.8450000000000001,
+    0.692
+   ],
+   "hoehe": 0.11,
+   "tiefe": 0.609,
+   "atmen": 0,
+   "schatten": 0.3,
+   "alpha_einziehen": 1,
+   "kante_haerten": 2
+  },
+  {
+   "bild": "../../assets/korrigiert/toni_ansicht2_brille_traurig_v9.png",
+   "pos": [
+    0.77,
+    0.738
+   ],
+   "hoehe": 0.2,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "ausschnitt": [
+    0,
+    0,
+    1,
+    0.62
+   ],
+   "hochrechnen": 1
+  },
+  {
+   "bild": "../../assets/korrigiert/max_rueck_v9_4bueschel.png",
+   "pos": [
+    0.66,
+    1.02
+   ],
+   "hoehe": 0.5,
+   "tiefe": 0.64,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "pendel": {
+    "punkt": [
+     0.5,
+     0.95
+    ],
+    "schluessel": [
+     [
+      0,
+      0
+     ],
+     [
+      1.6,
+      0
+     ],
+     [
+      2.0,
+      4
+     ],
+     [
+      6,
+      4
+     ]
+    ]
+   }
+  }
+ ],
+ "effekte": [
+  {
+   "art": "gegenlicht",
+   "x": 0.02,
+   "y": 0.35,
+   "staerke": 0.45,
+   "farbe": [
+    255,
+    190,
+    120
+   ],
+   "hinter_figuren": true
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 1.35,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Die brauchen wir noch.",
+   "start": 0.6,
+   "ende": 2.6,
+   "kursiv": false
+  },
+  {
+   "text": "Sag’s ihm einfach. Gut gemacht.",
+   "start": 3.0,
+   "ende": 5.6,
+   "kursiv": true
+  }
+ ]
+}

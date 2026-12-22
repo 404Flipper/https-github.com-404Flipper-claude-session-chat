@@ -1,0 +1,124 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 6,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.6,
+   1.6
+  ],
+  "zentrum": [
+   [
+    0.5,
+    1.0
+   ],
+   [
+    0.58,
+    0.42
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+   "tiefe": 0.6,
+   "wind": 0.06,
+   "wind_achse": "oben",
+   "wind_ab": 0.4
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/korrigiert/selin_ansicht1_v9.png",
+   "pos": [
+    0.6,
+    0.4
+   ],
+   "hoehe": 0.22,
+   "tiefe": 0.6,
+   "atmen": 0,
+   "schatten": 0,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "ausschnitt": [
+    0,
+    0,
+    1,
+    0.3
+   ],
+   "hochrechnen": 2,
+   "lider": {
+    "y": 0.42,
+    "hoehe": 0.1,
+    "zu": 1.0,
+    "von": 0.0,
+    "bis": 4.2
+   }
+  },
+  {
+   "bild": "../../assets/korrigiert/selin_ansicht1_v9_iris_leuchten.png",
+   "pos": [
+    0.6,
+    0.4
+   ],
+   "hoehe": 0.22,
+   "ausschnitt": [
+    0,
+    0,
+    1,
+    0.3
+   ],
+   "hochrechnen": 2,
+   "tiefe": 0.601,
+   "atmen": 0,
+   "schatten": 0,
+   "additiv": true,
+   "puls": {
+    "basis": 0.0,
+    "schwingen": 0.0,
+    "zeit": 4.6,
+    "spitze": 1.0,
+    "abklingen": 0.35
+   }
+  }
+ ],
+ "effekte": [
+  {
+   "art": "gegenlicht",
+   "x": 0.02,
+   "y": 0.35,
+   "staerke": 0.45,
+   "farbe": [
+    255,
+    190,
+    120
+   ],
+   "hinter_figuren": true
+  },
+  {
+   "art": "gegenlicht",
+   "x": 0.62,
+   "y": 0.2,
+   "staerke": 0.6,
+   "farbe": [
+    255,
+    200,
+    130
+   ],
+   "hinter_figuren": true
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 1.35,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}

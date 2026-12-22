@@ -206,6 +206,12 @@ def block_ton(einstellungen, ausgabe, ton=None):
             s0 = a0 + int((u["start"] - 0.3) * SR); s1 = a0 + int((u["ende"] + 0.3) * SR)
             absenkung[max(0, s0):min(n, s1)] = ABSENKUNG
         t0 += e["dauer"]
+    # Lücken unter 1,5 s zwischen zwei Sätzen bleiben abgesenkt (kein kurzes Aufpumpen des Betts)
+    unten = absenkung < 1.0
+    idx = np.flatnonzero(np.diff(unten.astype(np.int8)))
+    for a0, b0 in zip(idx[1::2], idx[2::2]):  # Ende eines Fensters -> Beginn des nächsten
+        if (b0 - a0) / SR < 1.5:
+            absenkung[a0:b0 + 1] = ABSENKUNG
     # weiche Absenkung (Attack/Release ~0,15 s)
     absenkung = np.convolve(absenkung, np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same").astype(np.float32)
     fx_ab = absenkung  # Geräusche unter Sätzen ebenso weit absenken (Platz für die Stimme)

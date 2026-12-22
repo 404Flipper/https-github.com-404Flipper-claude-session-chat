@@ -62,7 +62,7 @@
   {
    "nr": "073",
    "datei": "e073.json",
-   "atmo": "stille",
+   "atmo": "wind",
    "geraeusche": [
     {
      "art": "herzschlag",

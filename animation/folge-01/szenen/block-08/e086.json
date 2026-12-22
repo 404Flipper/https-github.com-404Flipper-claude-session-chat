@@ -1,0 +1,63 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../assets/korrigiert/selin_augen_nah_v9.png",
+   "tiefe": 1.0,
+   "box": [
+    -0.03,
+    -0.03,
+    1.03,
+    1.03
+   ],
+   "malerei": false
+  },
+  {
+   "bild": "../../assets/korrigiert/selin_augen_nah_v9_iris_leuchten.png",
+   "tiefe": 1.0,
+   "box": [
+    -0.03,
+    -0.03,
+    1.03,
+    1.03
+   ],
+   "malerei": false,
+   "puls": {
+    "basis": 0.15,
+    "schwingen": 0.0,
+    "zeit": 0.2,
+    "spitze": 0.8,
+    "abklingen": 0.7
+   }
+  }
+ ],
+ "figuren": [],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 1.35,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}

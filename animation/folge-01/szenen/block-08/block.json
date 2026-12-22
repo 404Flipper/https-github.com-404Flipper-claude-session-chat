@@ -1,0 +1,101 @@
+{
+ "name": "Block 08 – Teil E 2 und F (80–86)",
+ "datei": "block-08",
+ "szenen": [
+  {
+   "nr": "080",
+   "datei": "e080.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "081",
+   "datei": "e081.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "082",
+   "datei": "e082.json",
+   "atmo": "fels",
+   "geraeusche": [],
+   "akkord": [
+    "C3",
+    "G3",
+    "E4"
+   ]
+  },
+  {
+   "nr": "083",
+   "datei": "e083.json",
+   "atmo": "fels",
+   "geraeusche": [],
+   "akkord": [
+    "C3",
+    "G3",
+    "E4"
+   ]
+  },
+  {
+   "nr": "084",
+   "datei": "e084.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "085",
+   "datei": "e085.json",
+   "atmo": "hain",
+   "geraeusche": [
+    {
+     "art": "rascheln",
+     "zeit": 1.0
+    },
+    {
+     "art": "glitzer",
+     "zeit": 4.6
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "086",
+   "datei": "e086.json",
+   "atmo": "stille",
+   "geraeusche": [
+    {
+     "art": "gong",
+     "zeit": 0.2
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ],
+   "musik": false
+  }
+ ],
+ "ton": {
+  "lautheit": -16
+ }
+}
