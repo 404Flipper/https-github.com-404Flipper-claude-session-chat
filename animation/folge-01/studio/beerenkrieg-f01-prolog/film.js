@@ -464,7 +464,7 @@
   // =====================================================================
   // Einstellung 5 – Donnerfelsen: Max als Silhouette gegen die Sonne, blickt nach links
   // =====================================================================
-  function bg5() {
+  function bg5(ohneFels = false) {
     const c = mk(W, H), x = c.getContext('2d'), r = U.mulberry32(51);
     const g = x.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, '#6f97b8'); g.addColorStop(0.42, '#d2b98e'); g.addColorStop(0.62, '#ffd48a'); g.addColorStop(0.75, '#ffe7b3'); g.addColorStop(1, '#f0b878');
@@ -483,6 +483,7 @@
     x.fillStyle = '#b58660'; x.fillRect(0, 790, W, 300);
     // roter Felshang (im Gegenlicht: Schattenseite zu uns, oben ein heller Lichtsaum)
     const rock = [[520, 1100], [640, 990], [780, 920], [930, 846], [1040, 800], [1160, 782], [1500, 772], [1920, 760], [1980, 1100]];
+    if (ohneFels) return paintify(c, 105, { n: 80000 }); // nur Himmel und Ebene (Fels kommt als Referenz-Ebene darüber)
     blob(x, rock, '#8b3b2a', { lw: 3.4, smooth: false });
     inside(x, rock, () => {
       x.fillStyle = '#6f2c20';
@@ -591,7 +592,7 @@
       IMG.glow = await Studio.loadImage('assets/tree_glow.png');
       IMG.wiese = await Studio.loadImage('assets/wiese.png');
       CACHE.sky1 = sky1(); CACHE.bg2 = bg2(); CACHE.bg4 = bg4(); CACHE.bg5 = bg5();
-      globalThis.__CACHE = CACHE; // für tools/export_plates.js (Kulissen-Export für die Zeichenwerkstatt)
+      globalThis.__CACHE = CACHE; globalThis.__bg5 = bg5; // für tools/export_plates.js (Kulissen-Export für die Zeichenwerkstatt)
     },
     draw(ctx, t) {
       const sh = shot(t);

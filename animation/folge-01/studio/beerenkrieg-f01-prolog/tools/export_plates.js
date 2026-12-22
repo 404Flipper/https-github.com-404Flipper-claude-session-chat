@@ -19,5 +19,10 @@ const srv = http.createServer((q, r) => {
     fs.writeFileSync(path.join(OUT, name), Buffer.from(url.split(',')[1], 'base64'));
     console.log('wrote', name);
   }
+  {
+    const url = await p.evaluate(() => globalThis.__bg5(true).toDataURL('image/png'));
+    fs.writeFileSync(path.join(OUT, 'donnerfelsen_00_himmel_ohne_fels.png'), Buffer.from(url.split(',')[1], 'base64'));
+    console.log('wrote donnerfelsen_00_himmel_ohne_fels.png');
+  }
   await b.close(); srv.close();
 });
