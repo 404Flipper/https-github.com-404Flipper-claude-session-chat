@@ -1,0 +1,12 @@
+{
+ "lufs": -16.2,
+ "true_peak": -3.3,
+ "absenkung_min_db": 12.8,
+ "saetze": [
+  {
+   "satz": "Meine Fallen hab ich nicht mal benutzt. / Die brauchen wir noch. / Sag’s ihm einfach. Gut gemacht. / Wir halten den Baum. Heute gehört er uns.",
+   "start": 9.6,
+   "absenkung_db": 12.8
+  }
+ ]
+}
