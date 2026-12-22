@@ -1,0 +1,73 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.06
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+   "tiefe": 0.6,
+   "wind": 0.06,
+   "wind_achse": "oben",
+   "wind_ab": 0.4
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/korrigiert/broekk_ansicht1_haengend_spritzer_v9.png",
+   "pos": [
+    0.5,
+    1.55
+   ],
+   "hoehe": 1.3,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "ausschnitt": [
+    0.0,
+    0.3,
+    1.0,
+    0.8
+   ],
+   "hochrechnen": 1
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Spritzer zählen nicht. Nur Treffer.",
+   "start": 0.7,
+   "ende": 3.9,
+   "kursiv": false
+  }
+ ]
+}

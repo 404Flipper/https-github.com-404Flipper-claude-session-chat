@@ -1,0 +1,72 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.6,
+   2.6
+  ],
+  "zentrum": [
+   [
+    0.72,
+    0.24
+   ],
+   [
+    0.72,
+    0.24
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.55
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/korrigiert/toni_ansicht2_brille_traurig_v9.png",
+   "pos": [
+    0.71,
+    0.557
+   ],
+   "hoehe": 0.25,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "ausschnitt": [
+    0,
+    0,
+    1,
+    0.55
+   ],
+   "hochrechnen": 1,
+   "wind": 0.15,
+   "wind_ab": 0.8
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Ich bin getroffen …",
+   "start": 1.0,
+   "ende": 3.8,
+   "kursiv": false
+  }
+ ]
+}

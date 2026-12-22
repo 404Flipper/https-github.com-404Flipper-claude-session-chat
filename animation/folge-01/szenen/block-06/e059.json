@@ -1,0 +1,100 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.6,
+   2.6
+  ],
+  "zentrum": [
+   [
+    0.86,
+    0.15
+   ],
+   [
+    0.76,
+    0.2
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.55
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/toni/toni_ansicht2.png",
+   "pos": [
+    0.98,
+    0.16
+   ],
+   "hoehe": 0.07,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.2,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.98,
+      0.16
+     ]
+    },
+    {
+     "t": 4.0,
+     "pos": [
+      0.7,
+      0.26
+     ],
+     "linear": true
+    }
+   ],
+   "wippen": {
+    "hoehe": 0.004,
+    "takt": 4
+   },
+   "pendel": {
+    "punkt": [
+     0.5,
+     0.7
+    ],
+    "schluessel": [
+     [
+      0,
+      14
+     ],
+     [
+      99,
+      14
+     ]
+    ]
+   }
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Toni. Natürlich läuft er allein los.",
+   "start": 0.5,
+   "ende": 3.6,
+   "kursiv": true
+  }
+ ]
+}

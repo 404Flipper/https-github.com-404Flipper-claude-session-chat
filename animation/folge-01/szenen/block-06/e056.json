@@ -1,0 +1,115 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.4,
+   1.4
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.95
+   ],
+   [
+    0.5,
+    0.95
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+   "tiefe": 0.6,
+   "wind": 0.06,
+   "wind_achse": "oben",
+   "wind_ab": 0.4
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/fenja/fenja_ansicht2.png",
+   "pos": [
+    0.52,
+    1.12
+   ],
+   "hoehe": 0.27,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "smear": "streck",
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.5,
+      1.14
+     ]
+    },
+    {
+     "t": 0.3,
+     "pos": [
+      0.5,
+      1.14
+     ]
+    },
+    {
+     "t": 0.9,
+     "pos": [
+      0.7,
+      1.17
+     ],
+     "bogen": 0.12
+    }
+   ],
+   "spiegeln": true
+  }
+ ],
+ "effekte": [
+  {
+   "art": "blaetter",
+   "von": 0,
+   "anzahl": 14,
+   "bereich": [
+    0,
+    0,
+    1,
+    0.4
+   ],
+   "groesse": 0.04,
+   "fallen": 0.3,
+   "saat": 5
+  },
+  {
+   "art": "speedlines",
+   "x": 0.6,
+   "y": 0.5,
+   "anzahl": 25,
+   "von": 0.3,
+   "bis": 0.9
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Daneben!",
+   "start": 1.4,
+   "ende": 3.4,
+   "kursiv": false
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "name": "Block 06 – Teil D 2 (56–68)",
+ "datei": "block-06",
+ "szenen": [
+  {
+   "nr": "056",
+   "datei": "e056.json",
+   "atmo": "hain",
+   "geraeusche": [
+    {
+     "art": "rascheln",
+     "zeit": 0.3
+    },
+    {
+     "art": "plopp",
+     "zeit": 0.9
+    }
+   ],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "057",
+   "datei": "e057.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "058",
+   "datei": "e058.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "059",
+   "datei": "e059.json",
+   "atmo": "wind",
+   "geraeusche": [
+    {
+     "art": "rascheln",
+     "zeit": 0.2
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "059a",
+   "datei": "e059a.json",
+   "atmo": "wind",
+   "geraeusche": [
+    {
+     "art": "rascheln",
+     "zeit": 0.0
+    },
+    {
+     "art": "rascheln",
+     "zeit": 1.2
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "060",
+   "datei": "e060.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "060a",
+   "datei": "e060a.json",
+   "atmo": "stille",
+   "geraeusche": [
+    {
+     "art": "ziing",
+     "zeit": 0.1
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "061",
+   "datei": "e061.json",
+   "atmo": "stille",
+   "geraeusche": [
+    {
+     "art": "herzschlag",
+     "zeit": 0.6
+    },
+    {
+     "art": "wusch",
+     "zeit": 2.95
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "061a",
+   "datei": "e061a.json",
+   "atmo": "wind",
+   "geraeusche": [
+    {
+     "art": "wusch",
+     "zeit": 0.2
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "062",
+   "datei": "e062.json",
+   "atmo": "wind",
+   "geraeusche": [
+    {
+     "art": "aufprall",
+     "zeit": 0.95,
+     "staerke": 0.6
+    },
+    {
+     "art": "plopp",
+     "zeit": 2.8
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "063",
+   "datei": "e063.json",
+   "atmo": "wind",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "064",
+   "datei": "e064.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "065",
+   "datei": "e065.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "C3",
+    "G3",
+    "E4"
+   ]
+  },
+  {
+   "nr": "066",
+   "datei": "e066.json",
+   "atmo": "hain",
+   "geraeusche": [
+    {
+     "art": "klirren",
+     "zeit": 1.2
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "067",
+   "datei": "e067.json",
+   "atmo": "wind",
+   "geraeusche": [
+    {
+     "art": "rascheln",
+     "zeit": 1.5
+    }
+   ],
+   "akkord": [
+    "C3",
+    "G3",
+    "E4"
+   ]
+  },
+  {
+   "nr": "068",
+   "datei": "e068.json",
+   "atmo": "wind",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  }
+ ],
+ "ton": {
+  "lautheit": -16
+ }
+}

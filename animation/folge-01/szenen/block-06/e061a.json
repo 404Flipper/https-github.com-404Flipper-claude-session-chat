@@ -1,0 +1,85 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 2,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   3.0,
+   3.0
+  ],
+  "zentrum": [
+   [
+    0.72,
+    0.27
+   ],
+   [
+    0.7,
+    0.28
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.55
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_04_geroell.png",
+   "tiefe": 0.55,
+   "malerei": false
+  }
+ ],
+ "figuren": [],
+ "effekte": [
+  {
+   "art": "leuchtspur",
+   "von": 0.2,
+   "bis": 1.4,
+   "punkte": [
+    [
+     -0.05,
+     0.6
+    ],
+    [
+     0.4,
+     0.45
+    ],
+    [
+     0.8,
+     0.4
+    ],
+    [
+     1.05,
+     0.42
+    ]
+   ]
+  },
+  {
+   "art": "speedlines",
+   "x": 0.5,
+   "y": 0.5,
+   "anzahl": 30,
+   "von": 0.2,
+   "bis": 1.4
+  },
+  {
+   "art": "wackeln",
+   "zeit": 0,
+   "dauer": 2,
+   "staerke": 0.005
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}

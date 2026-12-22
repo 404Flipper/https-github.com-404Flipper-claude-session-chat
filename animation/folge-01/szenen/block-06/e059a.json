@@ -1,0 +1,139 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 3,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   3.0,
+   3.0
+  ],
+  "zentrum": [
+   [
+    0.75,
+    0.25
+   ],
+   [
+    0.68,
+    0.3
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.55
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_04_geroell.png",
+   "tiefe": 0.55,
+   "malerei": false
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/figurteile/rinde.png",
+   "pos": [
+    0.8,
+    0.225
+   ],
+   "hoehe": 0.012,
+   "tiefe": 0.609,
+   "atmen": 0,
+   "schatten": 0.2,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.8,
+      0.225
+     ]
+    },
+    {
+     "t": 3.0,
+     "pos": [
+      0.62,
+      0.345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../figuren/toni/toni_ansicht2.png",
+   "pos": [
+    0.8,
+    0.22
+   ],
+   "hoehe": 0.06,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.8,
+      0.22
+     ]
+    },
+    {
+     "t": 3.0,
+     "pos": [
+      0.62,
+      0.34
+     ],
+     "linear": true
+    }
+   ],
+   "pendel": {
+    "punkt": [
+     0.5,
+     0.9
+    ],
+    "schluessel": [
+     [
+      0,
+      18
+     ],
+     [
+      99,
+      18
+     ]
+    ]
+   }
+  }
+ ],
+ "effekte": [
+  {
+   "art": "speedlines",
+   "x": 0.3,
+   "y": 0.6,
+   "anzahl": 40,
+   "von": 0,
+   "bis": 3
+  },
+  {
+   "art": "wackeln",
+   "zeit": 0.2,
+   "dauer": 2.6,
+   "staerke": 0.006
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}

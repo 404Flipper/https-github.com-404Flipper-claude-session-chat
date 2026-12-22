@@ -1,0 +1,99 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.8,
+   1.8
+  ],
+  "zentrum": [
+   [
+    0.66,
+    1.0
+   ],
+   [
+    0.66,
+    1.0
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.55
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/korrigiert/max_rueck_v9_5bueschel.png",
+   "pos": [
+    0.55,
+    1.3
+   ],
+   "hoehe": 0.5,
+   "tiefe": 0.65,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "wind": 0.2,
+   "wind_ab": 0.7
+  },
+  {
+   "bild": "../../assets/korrigiert/grimm_traegt_toni_klein_v9.png",
+   "pos": [
+    0.8,
+    1.02
+   ],
+   "hoehe": 0.12,
+   "tiefe": 0.6,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.8,
+      1.02
+     ]
+    },
+    {
+     "t": 5,
+     "pos": [
+      0.92,
+      1.0
+     ],
+     "linear": true
+    }
+   ],
+   "wippen": {
+    "hoehe": 0.004,
+    "takt": 3
+   }
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen.",
+   "start": 0.6,
+   "ende": 4.4,
+   "kursiv": true
+  }
+ ]
+}

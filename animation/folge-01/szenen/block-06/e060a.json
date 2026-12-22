@@ -1,0 +1,67 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 2,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.47,
+    0.5
+   ],
+   [
+    0.53,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../assets/hg/hg12_fokus.png",
+   "tiefe": 0.2,
+   "box": [
+    -0.05,
+    -0.05,
+    1.05,
+    1.05
+   ],
+   "helligkeit": 0.75
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/figurteile/cali_augen_cel.png",
+   "pos": [
+    0.5,
+    1.12
+   ],
+   "hoehe": 1.24,
+   "tiefe": 0.62,
+   "atmen": 0,
+   "schatten": 0,
+   "alpha_einziehen": 1
+  }
+ ],
+ "effekte": [
+  {
+   "art": "speedlines",
+   "x": 0.5,
+   "y": 0.5,
+   "anzahl": 30,
+   "von": 0,
+   "bis": 2
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}

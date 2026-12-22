@@ -456,7 +456,17 @@ def nah_hochrechnen(pfad, box, faktor, aus, linie=0.5):
 
 if __name__ == "__main__":  # python -m zeichenwerkstatt.effekte_kampf nah QUELLE x0 y0 x1 y1 FAKTOR AUS
     import sys
-    if len(sys.argv) >= 9 and sys.argv[1] == "nah":
+    if len(sys.argv) >= 9 and sys.argv[1] == "nah" and "--cel" in sys.argv:
+        # Cel-Look nach dem freigegebenen Verfahren asset_werkstatt/nah_cel.py (Box in Pixeln)
+        import importlib.util, os
+        from PIL import Image
+        spec = importlib.util.spec_from_file_location("nah_cel", os.path.join(os.path.dirname(__file__), "..", "asset_werkstatt", "nah_cel.py"))
+        nc = importlib.util.module_from_spec(spec); spec.loader.exec_module(nc)
+        args = [a for a in sys.argv[2:] if a != "--cel"]
+        q = np.array(Image.open(args[0]).convert("RGBA"))
+        out, _, _ = nc.nah_cel(q, [int(float(v)) for v in args[1:5]], float(args[5]))
+        Image.fromarray(out).save(args[6]); print(args[6])
+    elif len(sys.argv) >= 9 and sys.argv[1] == "nah":
         print(nah_hochrechnen(sys.argv[2], [float(v) for v in sys.argv[3:7]], float(sys.argv[7]), sys.argv[8]))
     else:
         print(__doc__)
