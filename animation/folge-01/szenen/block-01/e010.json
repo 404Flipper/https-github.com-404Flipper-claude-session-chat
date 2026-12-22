@@ -44,12 +44,20 @@
    ],
    "pos": [
     0.5,
-    1.0
+    1.03
    ],
-   "hoehe": 0.78,
+   "hoehe": 0.6614,
    "tiefe": 0.6,
    "atmen": 0,
-   "schatten": 0
+   "schatten": 0,
+   "saum_aus_unten": 0.06,
+   "ausschnitt": [
+    0,
+    0,
+    1,
+    0.848
+   ],
+   "hochrechnen": 1
   }
  ],
  "effekte": [
@@ -61,24 +69,15 @@
    "hinter_figuren": true
   },
   {
-   "art": "schrift",
+   "art": "titel",
+   "zeit": 1.0,
    "text": "BEERENKRIEG",
-   "x": 0.5,
-   "y": 0.02,
-   "groesse": 0.17,
+   "y": 0.12,
    "farbe": [
     255,
-    150,
-    50
-   ],
-   "kontur": [
-    45,
-    20,
-    10
-   ],
-   "konturbreite": 0.012,
-   "von": 1.0,
-   "einblenden": 0.17
+    176,
+    70
+   ]
   }
  ],
  "nachbearbeitung": {

@@ -34,6 +34,17 @@
    ]
   },
   {
+   "bild": "../../kulissen-ebenen/alter-baum-totale_03_bodenschatten.png",
+   "tiefe": 1.0,
+   "box": [
+    0.24480078125,
+    0.16720000000000002,
+    0.7135,
+    0.9265
+   ],
+   "malerei": false
+  },
+  {
    "bild": "../../kulissen-ebenen/alter-baum-totale_01_baum_v8.png",
    "tiefe": 1.0,
    "box": [

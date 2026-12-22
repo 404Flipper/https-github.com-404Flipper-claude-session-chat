@@ -37,19 +37,19 @@
  ],
  "figuren": [
   {
-   "bild": "../../figuren/cali/cali_ansicht1.png",
+   "bild": "../../assets/korrigiert/cali_front_v9.png",
    "ausschnitt": [
     0.26,
     0.075,
     0.78,
     0.168
    ],
-   "hochrechnen": 4,
+   "hochrechnen": 2,
    "pos": [
     0.5,
-    1.02
+    1.08
    ],
-   "hoehe": 1.04,
+   "hoehe": 1.16,
    "tiefe": 0.62,
    "atmen": 0,
    "schatten": 0,

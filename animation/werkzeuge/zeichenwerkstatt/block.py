@@ -74,7 +74,7 @@ def rendern(block_pfad, ausgabe, parallel=3, neu=False):
     ziel = os.path.join(ausgabe, name)
     for crf in (23, 26, 29):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", stumm, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
-                        "-crf", str(crf), "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest", ziel], check=True)
+                        "-crf", str(crf), "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-shortest", ziel], check=True)
         if os.path.getsize(ziel) < 49 * 1024 * 1024:
             break
     t0 = 0.0
@@ -119,5 +119,5 @@ def ton_pruefen(datei, saetze):
         innen = pegel(s["start"] + 0.1, s["ende"] - 0.1)
         aussen = [v for v in (pegel(s["start"] - 1.6, s["start"] - 0.6), pegel(s["ende"] + 0.6, s["ende"] + 1.6)) if v is not None]
         if innen is not None and aussen:
-            werte.append({"satz": s["text"], "start": s["start"], "absenkung_db": round(max(aussen) - innen, 1)})
+            werte.append({"satz": s["text"], "start": s["start"], "absenkung_db": round(float(max(aussen) - innen), 1)})
     return {"lufs": lufs, "true_peak": tp, "absenkung_min_db": min((w["absenkung_db"] for w in werte), default=None), "saetze": werte}

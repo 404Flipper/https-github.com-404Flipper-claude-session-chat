@@ -229,7 +229,14 @@ def normieren(quelle, ausgabe, ziel=-16.0, roh=False):
                        capture_output=True, text=True).stderr
     i_ist = float(_re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
     gain = ziel - i_ist
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *eingang, "-af",
-                    f"volume={gain:.2f}dB,alimiter=limit=0.74:attack=2:release=60:level=false",
-                    "-ar", str(SR), ausgabe], check=True)
+    for _ in range(6):  # Limiter mit 4-fach Überabtastung (True Peak), Reserve für den AAC-Encoder
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *eingang, "-af",
+                        f"volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.68:attack=1:release=60:level=false,aresample={SR}",
+                        "-ar", str(SR), ausgabe], check=True)
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", ausgabe, "-af", "ebur128=peak=true", "-f", "null", "-"],
+                           capture_output=True, text=True).stderr
+        i_neu = float(_re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+        if abs(i_neu - ziel) <= 0.3:
+            break
+        gain += ziel - i_neu
     return ausgabe
