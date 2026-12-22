@@ -1,4 +1,19 @@
-# Beerenkrieg – Folge 1, Gesamtfassung (v2, bildgenau)
+# Beerenkrieg – Folge 1, Gesamtfassung (v3: neuer Ton; Bild = v2)
+
+**v3 gegenüber v2 (392f6ac), nur der Ton, auf Anordnung von Sir („Wind viel zu laut, Musik schwankt extrem“):**
+- **Musik:** Bisher hatte jede Einstellung einen eigenen Akkord mit 1 s Ein- und 0,8 s Ausblendung, die Musik schwoll also an jedem Schnitt an und ab. Jetzt läuft sie als durchgehendes Bett: Gleiche Akkorde laufen ohne Unterbrechung weiter, Wechsel werden 1,2 s gleichleistend überblendet.
+- **Wind/Atmo:** Der Bezugspegel sinkt von RMS 0,022 auf 0,0095, also etwa 7 dB leiser.
+- **Satzabsenkung:** weiterhin −12 dB, aber mit weicher Kosinusrampe statt linearer 0,15-s-Rampe.
+- **Pegelausgleich:** langsamer Ausgleich über die ganze Strecke (8-s-Fenster, höchstens −6/+4 dB). Er wird am Mix ohne Satzabsenkung gemessen, die Absenkung bleibt also erhalten.
+- **Ergebnis:**
+  - Teil 1 −16,8 LUFS, Teil 2 −15,8 LUFS (vorher −18,2 / −15,3).
+  - 720p −16,3 LUFS, True Peak −1,8 dBTP.
+  - Bett zwischen den Sätzen: Schwankung (10–90 %) 5,3 dB statt 7,3 dB.
+  - Absenkung unter den Sätzen ≥ 7,0 dB in allen Gruppen.
+- Das Bild ist bitgleich zu v2 (Videospur kopiert).
+- Die Werkstatt-Änderung liegt in `werkzeuge/zeichenwerkstatt/ton.py` und gilt für alle künftigen Blöcke. Die freigegebenen Einzelblock-Dateien tragen noch den alten Ton.
+
+## Stand v2 (bildgenau)
 
 **v2 gegenüber v1 (1a454f8):** Die Kontrolle hat in v1 einen Bildversatz festgestellt (Bericht 621ed1b, Muss).
 - **Bild:** Der concat-Demuxer hatte 3 Bilder eingefügt, weil die Containerdauer des Prologs (26,986 s) länger ist als seine 646 Bilder. Insgesamt lief das Bild 1 Bild hinter dem Ton, und Teil 2 begann mit einem Blitzbild aus Einst. 43. Jetzt wird jede Fassung mit genau ihrer Bildzahl dekodiert und als Rohbild-Strom ohne Zeitstempel in einen Encoder geschrieben. Der Prolog wird in der Abblende um 2 geklonte Endbilder auf 648 = 27,0 s ergänzt, seine Bildindizes bleiben gleich.

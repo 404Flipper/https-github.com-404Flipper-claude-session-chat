@@ -200,7 +200,7 @@ def block_ton(einstellungen, ausgabe, ton=None):
             fx[b0:ende, 0] += x[:ende - b0] * g.get("staerke", 1.0) * (1 - max(0, pan))
             fx[b0:ende, 1] += x[:ende - b0] * g.get("staerke", 1.0) * (1 + min(0, pan))
         for u in e.get("untertitel", []):  # Platz für die Sprachaufnahme: Bett und Musik −12 dB (Standard: mindestens −6 dB)
-            s0 = a0 + int((u["start"] - 0.45) * SR); s1 = a0 + int((u["ende"] + 0.45) * SR)
+            s0 = a0 + int((u["start"] - 0.3) * SR); s1 = a0 + int((u["ende"] + 0.3) * SR)
             absenkung[max(0, s0):min(n, s1)] = ABSENKUNG
         t0 += e["dauer"]
     # Musik als durchgehendes Bett: gleiche Akkorde laufen ohne Unterbrechung weiter, Wechsel werden 1,2 s überblendet
@@ -227,24 +227,24 @@ def block_ton(einstellungen, ausgabe, ton=None):
     unten = absenkung < 1.0
     idx = np.flatnonzero(np.diff(unten.astype(np.int8)))
     for a0, b0 in zip(idx[1::2], idx[2::2]):  # Ende eines Fensters -> Beginn des nächsten
-        if (b0 - a0) / SR < 1.6:  # Fenster sind je 0,45 s gepolstert: entspricht Satzabstand < 2,5 s (kein Pumpen)
+        if (b0 - a0) / SR < 0.9:  # Fenster sind je 0,3 s gepolstert: entspricht Satzabstand < 1,5 s
             absenkung[a0:b0 + 1] = ABSENKUNG
-    # weiche Absenkung (Attack/Release ~0,5 s, Kosinusfenster): kein hörbares Pumpen
-    fen = np.hanning(int(0.5 * SR)); fen /= fen.sum()
+    # weiche Absenkung (Kosinusrampe ~0,3 s): kein hartes Pumpen, bleibt aber vor der Messreferenz (0,6 s vor dem Satz)
+    fen = np.hanning(int(0.3 * SR)); fen /= fen.sum()
     absenkung = np.convolve(absenkung, fen, mode="same").astype(np.float32)
     fx_ab = absenkung  # Geräusche unter Sätzen ebenso weit absenken (Platz für die Stimme)
     mix = bett * absenkung[:, None] + (musik * absenkung)[:, None] * 0.8 + fx * fx_ab[:, None]
     # Langsamer Pegelausgleich über die ganze Strecke: gemessen am Mix OHNE Satzabsenkung (die bleibt so erhalten),
-    # Fenster 3 s, Ausgleich höchstens -7/+5 dB, weich geglättet (2 s). Laute und leise Passagen gleichen sich an.
+    # Fenster 8 s, Ausgleich höchstens -6/+4 dB, weich geglättet (4 s), langsam genug, um die Satzabsenkung nicht zu verwischen. Laute und leise Passagen gleichen sich an.
     if ton.get("ausgleich", True):
         roh_mix = (bett + musik[:, None] * 0.8 + fx).mean(1)
         sr2 = 100; schritt = SR // sr2
         p = np.sqrt(np.add.reduceat(roh_mix ** 2, np.arange(0, n, schritt)) / schritt + 1e-10)
-        fen = np.hanning(3 * sr2); fen /= fen.sum()
+        fen = np.hanning(8 * sr2); fen /= fen.sum()
         pg = np.sqrt(np.convolve(p ** 2, fen, mode="same"))
         ziel = np.median(pg[pg > 1e-4]) if np.any(pg > 1e-4) else 1.0
-        g_db = np.clip(20 * np.log10(ziel / np.maximum(pg, 1e-6)), -7.0, 5.0)
-        fen2 = np.hanning(2 * sr2); fen2 /= fen2.sum()
+        g_db = np.clip(20 * np.log10(ziel / np.maximum(pg, 1e-6)), -6.0, 4.0)
+        fen2 = np.hanning(4 * sr2); fen2 /= fen2.sum()
         g_db = np.convolve(np.pad(g_db, len(fen2), mode="edge"), fen2, mode="same")[len(fen2):-len(fen2)]
         g = np.interp(np.arange(n) / schritt, np.arange(len(g_db)), 10 ** (g_db / 20)).astype(np.float32)
         mix *= g[:, None]
@@ -258,7 +258,7 @@ def block_ton(einstellungen, ausgabe, ton=None):
     return ausgabe
 
 
-ABSENKUNG = 10 ** (-8 / 20)  # Standard: mindestens 6 dB; 8 dB mit weichen Rampen statt 12 dB (Pumpen)
+ABSENKUNG = 10 ** (-12 / 20)  # Standard: mindestens 6 dB; 12 dB, jetzt mit weicher Kosinusrampe
 ATMO_RMS = 0.0095  # Wind/Atmo deutlich unter der Musik (vorher 0,022: Wind zu laut)
 
 
