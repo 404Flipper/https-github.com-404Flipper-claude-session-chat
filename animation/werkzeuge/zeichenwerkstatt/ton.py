@@ -199,19 +199,37 @@ def block_ton(einstellungen, ausgabe, ton=None):
             pan = g.get("pan", 0.0)
             fx[b0:ende, 0] += x[:ende - b0] * g.get("staerke", 1.0) * (1 - max(0, pan))
             fx[b0:ende, 1] += x[:ende - b0] * g.get("staerke", 1.0) * (1 + min(0, pan))
-        for u in e.get("untertitel", []):  # Platz für die Sprachaufnahme: Bett und Musik −6 dB
-            s0 = a0 + int((u["start"] - 0.15) * SR); s1 = a0 + int((u["ende"] + 0.2) * SR)
-            absenkung[max(0, s0):min(n, s1)] = 0.5
+        for u in e.get("untertitel", []):  # Platz für die Sprachaufnahme: Bett und Musik −9 dB (Standard: mindestens −6 dB)
+            s0 = a0 + int((u["start"] - 0.3) * SR); s1 = a0 + int((u["ende"] + 0.3) * SR)
+            absenkung[max(0, s0):min(n, s1)] = ABSENKUNG
         t0 += e["dauer"]
     # weiche Absenkung (Attack/Release ~0,15 s)
     absenkung = np.convolve(absenkung, np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same").astype(np.float32)
-    mix = bett * absenkung[:, None] + (musik * absenkung)[:, None] * 0.8 + fx
+    fx_ab = 1 - (1 - absenkung) * 0.5  # Geräusche unter Sätzen nur halb so weit absenken
+    mix = bett * absenkung[:, None] + (musik * absenkung)[:, None] * 0.8 + fx * fx_ab[:, None]
     fade = int(0.5 * SR)
     mix[:fade] *= np.linspace(0, 1, fade)[:, None]; mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
     roh = ausgabe + ".roh.f32"
     np.clip(mix, -1, 1).astype(np.float32).tofile(roh)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", roh,
-                    "-af", f"loudnorm=I={ton.get('lautheit', -16)}:TP=-1.5:LRA=11", "-ar", str(SR), ausgabe], check=True)
+    normieren(roh, ausgabe, ton.get("lautheit", -16), roh=True)
     import os
     os.remove(roh)
+    return ausgabe
+
+
+ABSENKUNG = 10 ** (-9 / 20)
+
+
+def normieren(quelle, ausgabe, ziel=-16.0, roh=False):
+    """Serien-Standard: −16 LUFS ± 1, True Peak ≤ −1 dBTP. Lineare Verstärkung (die Absenkungen
+    unter den Sätzen bleiben erhalten, anders als bei dynamischem loudnorm) und ein Limiter."""
+    import json as _json, re as _re
+    eingang = (["-f", "f32le", "-ar", str(SR), "-ac", "2"] if roh else []) + ["-i", quelle]
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *eingang, "-af", "ebur128=peak=true", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    i_ist = float(_re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+    gain = ziel - i_ist
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *eingang, "-af",
+                    f"volume={gain:.2f}dB,alimiter=limit=0.74:attack=2:release=60:level=false",
+                    "-ar", str(SR), ausgabe], check=True)
     return ausgabe

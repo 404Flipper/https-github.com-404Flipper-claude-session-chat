@@ -1,0 +1,99 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 6,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.35
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.44
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/alter-baum-totale_00_himmel-huegel.png",
+   "tiefe": 1.0,
+   "box": [
+    -0.1042,
+    -0.1852,
+    1.1042,
+    1.1852
+   ]
+  },
+  {
+   "bild": "../../kulissen-ebenen/alter-baum-totale_01_baum_v8.png",
+   "tiefe": 1.0,
+   "box": [
+    0.24480078125,
+    0.16720000000000002,
+    0.7135,
+    0.9265
+   ],
+   "wind": 0.08,
+   "wind_achse": "oben",
+   "wind_ab": 0.45,
+   "kante_haerten": 2,
+   "tuschelinie": {
+    "farbe": "#2F3A24",
+    "breite": 1.5,
+    "deckkraft": 0.85
+   }
+  },
+  {
+   "bild": "../../kulissen-ebenen/alter-baum-totale_02_beeren-glanz_v8.png",
+   "tiefe": 1.0,
+   "box": [
+    0.24480078125,
+    0.16720000000000002,
+    0.7135,
+    0.9265
+   ],
+   "wind": 0.08,
+   "wind_achse": "oben",
+   "wind_ab": 0.45,
+   "malerei": false,
+   "puls": {
+    "basis": 0.2,
+    "schwingen": 0.05,
+    "zeit": 3.75,
+    "spitze": 0.32,
+    "abklingen": 0.55
+   }
+  }
+ ],
+ "effekte": [
+  {
+   "art": "gegenlicht",
+   "x": 0.53,
+   "y": 0.33,
+   "staerke": 0.8
+  }
+ ],
+ "blende": {
+  "ein": 0.7
+ },
+ "untertitel": [
+  {
+   "text": "Das ist der Alte Baum.",
+   "start": 1.2,
+   "ende": 3.35,
+   "kursiv": true
+  }
+ ],
+ "nachbearbeitung": {
+  "korn": 0.0175
+ }
+}

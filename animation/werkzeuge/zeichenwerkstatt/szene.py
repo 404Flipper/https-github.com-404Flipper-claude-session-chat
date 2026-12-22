@@ -21,6 +21,8 @@ def _schrift(*kandidaten):
 
 SCHRIFT = _schrift("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
                    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+UT_SCHRIFT = _schrift("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf")
+UT_SCHRIFT_KURSIV = _schrift("/usr/share/fonts/opentype/inter/Inter-SemiBoldItalic.otf", "/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf")
 SCHRIFT_KURSIV = _schrift("/usr/share/fonts/truetype/liberation/LiberationSans-BoldItalic.ttf",
                           "/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf", SCHRIFT)
 
@@ -339,10 +341,11 @@ def _untertitel(rgb, eintraege, t, W, H):
     pil = Image.fromarray(rgb)
     d = ImageDraw.Draw(pil)
     for u in aktiv[-1:]:
-        font = ImageFont.truetype(SCHRIFT_KURSIV if u.get("kursiv") else SCHRIFT, int(H * 0.042))
+        # Serien-Standard: Inter SemiBold 46 px (bei 1080), Kontur 3 px, unten mittig, Off-Sätze kursiv
+        font = ImageFont.truetype(UT_SCHRIFT_KURSIV if u.get("kursiv") else UT_SCHRIFT, int(round(H * 46 / 1080)))
         tw = d.textlength(u["text"], font=font)
         x, y = (W - tw) / 2, H * 0.88
-        d.text((x, y), u["text"], font=font, fill=(255, 248, 232), stroke_width=int(H * 0.005), stroke_fill=(10, 8, 6))
+        d.text((x, y), u["text"], font=font, fill=(255, 248, 232), stroke_width=max(2, int(round(H * 3 / 1080))), stroke_fill=(10, 8, 6))
     return np.array(pil)
 
 

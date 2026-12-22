@@ -91,4 +91,33 @@ def rendern(block_pfad, ausgabe, parallel=3, neu=False):
         t0 += e["dauer"]
     with open(os.path.join(ausgabe, "zeiten.json"), "w", encoding="utf8") as f:
         json.dump(zeiten, f, ensure_ascii=False, indent=1)
+    pruefung = ton_pruefen(ziel, [s for z in zeiten for s in z["saetze"]])
+    with open(os.path.join(ausgabe, "ton_pruefung.json"), "w", encoding="utf8") as f:
+        json.dump(pruefung, f, ensure_ascii=False, indent=1)
+    print(f"Ton: {pruefung['lufs']} LUFS, True Peak {pruefung['true_peak']} dBTP, "
+          f"Absenkung unter Sätzen min. {pruefung['absenkung_min_db']} dB")
     return ziel
+
+
+def ton_pruefen(datei, saetze):
+    """Misst den Serien-Standard: Lautheit, True Peak und wie weit das Bett unter jedem Satz tiefer liegt
+    (Pegel im Satzfenster gegen 1 s davor bzw. danach, ohne die Rampen)."""
+    import re
+    import numpy as np
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", datei, "-af", "ebur128=peak=true", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+    tp = float(re.findall(r"Peak:\s+(-?[\d.]+|-inf) dBFS", r)[-1])
+    sr = 8000
+    roh = subprocess.run(["ffmpeg", "-v", "error", "-i", datei, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout
+    x = np.frombuffer(roh, np.float32)
+    def pegel(a, b):
+        a, b = max(0, int(a * sr)), min(len(x), int(b * sr))
+        return 10 * np.log10(np.mean(x[a:b] ** 2) + 1e-12) if b - a > sr * 0.2 else None
+    werte = []
+    for s in saetze:
+        innen = pegel(s["start"] + 0.1, s["ende"] - 0.1)
+        aussen = [v for v in (pegel(s["start"] - 1.6, s["start"] - 0.6), pegel(s["ende"] + 0.6, s["ende"] + 1.6)) if v is not None]
+        if innen is not None and aussen:
+            werte.append({"satz": s["text"], "start": s["start"], "absenkung_db": round(max(aussen) - innen, 1)})
+    return {"lufs": lufs, "true_peak": tp, "absenkung_min_db": min((w["absenkung_db"] for w in werte), default=None), "saetze": werte}
