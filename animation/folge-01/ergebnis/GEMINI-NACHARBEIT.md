@@ -9,3 +9,7 @@ Einstellungen, die in der Werkstatt-Fassung eine saubere Notlösung haben. Sobal
 | 6 | 01 | Calis Hand als hochgerechneter Sheet-Ausschnitt, Beere eingesetzt | Nahaufnahme: Calis offene Hand hält eine einzelne Vogelbeere zwischen Daumen und Zeigefinger, Robenärmel, Hain-Licht |
 | 8 | 01 | Augenpartie aus dem Sheet, Lider per Warp verengt | Calis Augen in Großaufnahme, Kapuzenschatten, Augen verengen sich (2 Phasen: offen, verengt) |
 | 9 | 01 | Augenpartie aus dem Sheet, Lider per Warp | Max' Augen mit oranger Bemalung in Großaufnahme, Blick verengt (2 Phasen) |
+| 11 | 02 | Brökk steht im Profil mit dem Kessel | Brökk kniet am Kessel, legt Beeren in eine Reihe |
+| 12 | 02 | 2 der 6 Büschel als Kopien eingesetzt | Max' Gürtel mit genau 6 Büscheln, gezeichnet |
+| 14/16 | 02 | Toni steht im Profil auf dem Stein (klein) | Toni kniet im Profil über einer gebogenen Rute (Falle), große Ohren; in 16 sinken die Ohren |
+| 15/22 | 02 | Max-Rückansicht als Retusche der Frontansicht | Max von hinten, Kopf halb über die Schulter gedreht (kein Gesicht sichtbar) |

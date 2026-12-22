@@ -1,0 +1,167 @@
+{
+ "name": "Block 02 – Teil B 1 (11–22)",
+ "datei": "block-02",
+ "szenen": [
+  {
+   "nr": "011",
+   "datei": "e011.json",
+   "atmo": "hain",
+   "geraeusche": [
+    {
+     "art": "plopp",
+     "zeit": 0.6,
+     "staerke": 0.4
+    }
+   ],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "012",
+   "datei": "e012.json",
+   "atmo": "fels",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "013",
+   "datei": "e013.json",
+   "atmo": "hain",
+   "geraeusche": [
+    {
+     "art": "glitzer",
+     "zeit": 1.2
+    },
+    {
+     "art": "glitzer",
+     "zeit": 2.6
+    }
+   ],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "014",
+   "datei": "e014.json",
+   "atmo": "wind",
+   "geraeusche": [
+    {
+     "art": "kichern",
+     "zeit": 3.6
+    }
+   ],
+   "akkord": [
+    "C3",
+    "G3",
+    "E4"
+   ]
+  },
+  {
+   "nr": "015",
+   "datei": "e015.json",
+   "atmo": "fels",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "016",
+   "datei": "e016.json",
+   "atmo": "wind",
+   "geraeusche": [],
+   "akkord": [
+    "Bb2",
+    "F3",
+    "D4"
+   ]
+  },
+  {
+   "nr": "017",
+   "datei": "e017.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "018",
+   "datei": "e018.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "019",
+   "datei": "e019.json",
+   "atmo": "hain",
+   "geraeusche": [
+    {
+     "art": "klirren",
+     "zeit": 1.3,
+     "staerke": 0.6
+    }
+   ],
+   "akkord": [
+    "Bb2",
+    "F3",
+    "D4"
+   ]
+  },
+  {
+   "nr": "020",
+   "datei": "e020.json",
+   "atmo": "fels",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "021",
+   "datei": "e021.json",
+   "atmo": "fels",
+   "geraeusche": [],
+   "akkord": [
+    "A2",
+    "E3",
+    "C4"
+   ]
+  },
+  {
+   "nr": "022",
+   "datei": "e022.json",
+   "atmo": "fels",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  }
+ ],
+ "ton": {
+  "lautheit": -16
+ }
+}

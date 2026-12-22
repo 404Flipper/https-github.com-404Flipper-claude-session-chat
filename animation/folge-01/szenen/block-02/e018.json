@@ -1,0 +1,92 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.6,
+   1.6
+  ],
+  "zentrum": [
+   [
+    0.42,
+    0.38
+   ],
+   [
+    0.42,
+    0.38
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/hain-der-wacht_00.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.04,
+    -0.04,
+    1.04,
+    1.04
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/cali/cali_ansicht1.png",
+   "pos": [
+    0.42,
+    0.99
+   ],
+   "hoehe": 0.92,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "wind": 0.35,
+   "wind_ab": 0.4,
+   "flaechenschatten": [
+    {
+     "ellipse": [
+      0.53,
+      0.17,
+      0.13,
+      0.05
+     ],
+     "staerke": 0.82,
+     "farbe": [
+      46,
+      42,
+      52
+     ]
+    }
+   ],
+   "umfaerben": [],
+   "ausblenden": [
+    [
+     0.0,
+     0.52,
+     0.25,
+     0.86
+    ]
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Max kommt immer.",
+   "start": 0.8,
+   "ende": 2.9,
+   "kursiv": false
+  }
+ ]
+}

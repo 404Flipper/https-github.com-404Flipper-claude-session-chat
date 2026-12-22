@@ -1,0 +1,90 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/donnerfelsen_05_fels_sauber.png",
+   "tiefe": 0.6,
+   "box": [
+    0.275,
+    0.5667,
+    1.0,
+    1.3167
+   ],
+   "alpha_einziehen": 4,
+   "helligkeit": 1.5
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/selin/selin_ansicht2.png",
+   "pos": [
+    0.6,
+    0.98
+   ],
+   "hoehe": 0.85,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "wind": 0.2,
+   "wind_ab": 0.75,
+   "flaechenschatten": [
+    {
+     "ellipse": [
+      0.5,
+      0.5,
+      0.7,
+      0.6
+     ],
+     "staerke": 0.35,
+     "farbe": [
+      30,
+      26,
+      40
+     ]
+    }
+   ],
+   "spiegeln": true
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Cali kommt bestimmt zuerst. Wie immer.",
+   "start": 0.6,
+   "ende": 3.7,
+   "kursiv": false
+  }
+ ]
+}

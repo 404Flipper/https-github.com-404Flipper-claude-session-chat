@@ -1,0 +1,101 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/donnerfelsen_05_fels_sauber.png",
+   "tiefe": 0.6,
+   "box": [
+    0.275,
+    0.5667,
+    1.0,
+    1.3167
+   ],
+   "alpha_einziehen": 4,
+   "helligkeit": 1.5
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/grimm/grimm_ansicht2.png",
+   "pos": [
+    0.55,
+    0.98
+   ],
+   "hoehe": 0.85,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "rig": "../../szenen/block-02/rig_grimm_profil.json",
+   "posen": [
+    {
+     "t": 0,
+     "pose": {}
+    },
+    {
+     "t": 2.6,
+     "pose": {}
+    },
+    {
+     "t": 2.8,
+     "pose": {
+      "ohr": [
+       0.0,
+       -0.012
+      ]
+     }
+    },
+    {
+     "t": 3.0,
+     "pose": {}
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Grimm fragt nie was. Deshalb mag ich ihn.",
+   "start": 0.4,
+   "ende": 3.3,
+   "kursiv": true
+  },
+  {
+   "text": "Hm.",
+   "start": 3.6,
+   "ende": 4.7,
+   "kursiv": false
+  }
+ ]
+}

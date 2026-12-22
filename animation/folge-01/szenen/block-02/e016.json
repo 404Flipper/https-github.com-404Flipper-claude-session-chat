@@ -1,0 +1,76 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.0,
+   2.0
+  ],
+  "zentrum": [
+   [
+    0.86,
+    0.33
+   ],
+   [
+    0.86,
+    0.33
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v8.png",
+   "tiefe": 0.55
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/toni/toni_ansicht2.png",
+   "pos": [
+    0.86,
+    0.4
+   ],
+   "hoehe": 0.17,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "rig": "../../szenen/block-02/rig_toni_profil.json",
+   "posen": [
+    {
+     "t": 0,
+     "pose": {}
+    },
+    {
+     "t": 1.0,
+     "pose": {}
+    },
+    {
+     "t": 3.0,
+     "pose": {
+      "ohr": [
+       0.0,
+       0.035
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}

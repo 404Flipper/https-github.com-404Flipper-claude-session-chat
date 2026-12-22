@@ -140,6 +140,36 @@ class Kamera:
         return np.float32([[sx, 0, bx], [0, sy, by]])
 
 
+def _umfaerben(rgba, liste):
+    rgba = rgba.copy()
+    hsv = cv2.cvtColor(rgba[:, :, :3], cv2.COLOR_RGB2HSV).astype(np.int32)
+    h, w = rgba.shape[:2]
+    for u in liste:
+        x0, y0, x1, y1 = [int(v * s) for v, s in zip(u.get("bereich", [0, 0, 1, 1]), (w, h, w, h))]
+        a, b = u["von_farbton"]  # OpenCV-Farbton 0..179
+        m = np.zeros((h, w), bool)
+        sub = hsv[y0:y1, x0:x1]
+        m[y0:y1, x0:x1] = (sub[..., 0] >= a) & (sub[..., 0] <= b) & (sub[..., 1] > u.get("min_saettigung", 50))
+        hsv[..., 0][m] = u["nach"]
+        if "saettigung" in u:
+            hsv[..., 1][m] = np.clip(hsv[..., 1][m] * u["saettigung"], 0, 255)
+    rgba[:, :, :3] = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2RGB)
+    return rgba
+
+
+def _flaechenschatten(rgba, liste):
+    rgba = rgba.copy()
+    h, w = rgba.shape[:2]
+    for sch in liste:
+        m = np.zeros((h, w), np.float32)
+        cx, cy, rx, ry = sch["ellipse"]
+        cv2.ellipse(m, (int(cx * w), int(cy * h)), (int(rx * w), int(ry * h)), sch.get("winkel", 0), 0, 360, 1.0, -1)
+        m = cv2.GaussianBlur(m, (0, 0), max(1, w * 0.004))[..., None] * sch.get("staerke", 0.7)
+        farbe = np.array(sch.get("farbe", [38, 34, 48]), np.float32)
+        rgba[:, :, :3] = (rgba[:, :, :3] * (1 - m) + farbe * m).astype(np.uint8)
+    return rgba
+
+
 class Figur:
     def __init__(self, spez, H):
         self.s = spez
@@ -157,6 +187,16 @@ class Figur:
             roh = cv2.resize(roh, None, fx=fak, fy=fak, interpolation=cv2.INTER_LANCZOS4)
             weich = cv2.GaussianBlur(roh[:, :, :3], (0, 0), 1.2)
             roh[:, :, :3] = cv2.addWeighted(roh[:, :, :3], 1.6, weich, -0.6, 0)
+        if spez.get("ausblenden"):  # Requisiten aus der Figur nehmen (z. B. Calis Schleuder): Rechtecke [x0,y0,x1,y1] transparent
+            hh, ww = roh.shape[:2]
+            roh = roh.copy()
+            for x0, y0, x1, y1 in spez["ausblenden"]:
+                roh[int(y0 * hh):int(y1 * hh), int(x0 * ww):int(x1 * ww), 3] = 0
+            roh = farbe_ausbluten(roh)
+        if spez.get("umfaerben"):  # Farbton in einem Bereich ändern, z. B. Pips Trank Lila -> Orange (Serienregel)
+            roh = _umfaerben(roh, spez["umfaerben"])
+        if spez.get("flaechenschatten"):  # flache Schattenfläche (eine Stufe), z. B. Kapuzenschatten über Mund und Nase
+            roh = _flaechenschatten(roh, spez["flaechenschatten"])
         if spez.get("spiegeln"):
             roh = roh[:, ::-1].copy()
         variante = spez.get("variante", "normal")
@@ -435,7 +475,8 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
                     _ueber(bild, b, m)
             else:
                 z = obj.zeichnung(round(t_zeichnung, 4))
-                m = kamera.matrix(p, tiefe, z.shape[1], z.shape[0], obj.welt_box(W, H, p))
+                p_folie = min(1.0, (t_zeichnung * fps) / max(1, gesamt - 1))  # Figurenwege auf der Stufe (12 Bilder/s)
+                m = kamera.matrix(p, tiefe, z.shape[1], z.shape[0], obj.welt_box(W, H, p_folie))
                 if obj.s.get("schatten", 0.45):  # weicher Bodenschatten unter den Füßen
                     fx, fy = m @ np.array([z.shape[1] / 2, z.shape[0] * 0.985, 1])
                     sb = z.shape[1] * m[0, 0] * obj.s.get("schatten_breite", 0.42)

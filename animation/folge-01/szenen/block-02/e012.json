@@ -1,0 +1,100 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   0.92,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.55
+   ],
+   [
+    0.5,
+    0.57
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/donnerfelsen_05_fels_sauber.png",
+   "tiefe": 0.6,
+   "box": [
+    0.275,
+    0.5667,
+    1.0,
+    1.3167
+   ],
+   "alpha_einziehen": 4,
+   "helligkeit": 1.5
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/max/max_ansicht1.png",
+   "pos": [
+    0.5,
+    1.25
+   ],
+   "hoehe": 1.6,
+   "tiefe": 0.61,
+   "atmen": 0,
+   "schatten": 0,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "ausschnitt": [
+    0.05,
+    0.42,
+    0.95,
+    0.7
+   ],
+   "hochrechnen": 2.5
+  },
+  {
+   "bild": "../../assets/figurteile/max_bueschel.png",
+   "pos": [
+    0.43,
+    0.56
+   ],
+   "hoehe": 0.34,
+   "tiefe": 0.62,
+   "atmen": 0,
+   "schatten": 0
+  },
+  {
+   "bild": "../../assets/figurteile/max_bueschel.png",
+   "pos": [
+    0.6,
+    0.57
+   ],
+   "hoehe": 0.34,
+   "tiefe": 0.62,
+   "atmen": 0,
+   "schatten": 0
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Sechs Büschel. Mehr gab die Hecke nicht her.",
+   "start": 0.6,
+   "ende": 3.9,
+   "kursiv": false
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 6,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/hain-der-wacht_00.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.04,
+    -0.04,
+    1.04,
+    1.04
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/pip/pip_ansicht2.png",
+   "pos": [
+    0.45,
+    0.88
+   ],
+   "hoehe": 0.6,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "umfaerben": [
+    {
+     "von_farbton": [
+      115,
+      165
+     ],
+     "nach": 12,
+     "bereich": [
+      0.6,
+      0.12,
+      1.0,
+      0.32
+     ],
+     "saettigung": 1.1
+    }
+   ],
+   "rig": "../../szenen/block-02/rig_pip_profil.json",
+   "posen": [
+    {
+     "t": 0,
+     "pose": {}
+    },
+    {
+     "t": 0.6,
+     "pose": {}
+    },
+    {
+     "t": 1.4,
+     "pose": {
+      "kopf": [
+       0.01,
+       0.02
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Früher hat er mir die Tränke getragen.",
+   "start": 0.6,
+   "ende": 3.4,
+   "kursiv": false
+  },
+  {
+   "text": "Früher.",
+   "start": 4.0,
+   "ende": 5.6,
+   "kursiv": true
+  }
+ ]
+}
