@@ -113,3 +113,24 @@ Prüfung: Ausschnitt 5,8 s oben (x 860–1060, y 15–165), 4-fach: klarer Rand,
 - Stichproben: 42 Ausschnitte plus 4 Bildfolgen à 24 Bilder, keine lückenlose Prüfung jedes Bildpunkts.
 - Die Koordinaten der Einstellungen 1 und 3 gelten für den genannten Zeitpunkt; durch Zoom bzw. Schwenk wandern die Stellen.
 - Die Ausschnitte im Ordner sind PNG ohne Glättung. Die Montage-Vorschauen habe ich nicht abgelegt.
+
+## Nachtrag: Einst. 5 in v7 (Commit 229fe51)
+
+Laut Koordination ändert v7 gegenüber v6 nur Einst. 5. Die Einstellungen 1–4 gelten deshalb wie oben geprüft; Einst. 5 habe ich an v7 nachgeprüft: 22,3 / 24,5 / 26,4 s, 4-fach ohne Glättung. Ausschnitte `v6-konturen/v7_*.png`.
+
+| Befund | Status in v7 | Befund v7 |
+|---|---|---|
+| 11 Felsstück-Naht (Sollte) | **teilweise** | Keine senkrechte Kante mehr; das Felsstück läuft schräg nach links aus und folgt dem Grat. **Offen:** ein schmaler, weicher, blaugrauer Keil zwischen Felsstück und Himmel bei x 1457–1500, y 708–735, unscharf auslaufend, in allen drei Zeitpunkten gleich. Das ist der Rest, den das Studio selbst als offen meldet. Ausschnitt v7_11. |
+| 5 Doppelkante Felsoberkante (Muss) | **offen** | Unverändert: heller Saum mit Fransen und darunter ein blaugrauer Streifen entlang des Grats, rechts von Max (x 1700–1900, y≈630–700) und links unterhalb (x 1200–1400, y≈745–790). Ausschnitte v7_13, v7_13b. |
+| 12 Lichtsaum unter den Sohlen (Sollte) | **offen** | Heller Strich weiter unter dem vorderen Stiefel (x 1497–1557, y 708–722). Ausschnitt v7_12. |
+
+Zusätzliche Anweisung für v7:
+
+```
+[Folge 1 · Einst. 5 · Sollte]  Befund 11 (Rest)
+Ist: blaugrauer, weich auslaufender Keil zwischen Felsstück und Himmel (x 1457–1500, y 708–735 bei 24,5 s).
+Soll: Keil im Himmel-Layer donnerfelsen_00_himmel.png mit dem angrenzenden Himmelton (Creme-Gold) übermalen, harte Kante am Felsstück, kein Weichzeichner.
+Prüfung: Ausschnitt 24,5 s, 4-fach: zwischen Fels und Himmel nur eine Kante, keine bläuliche Fläche.
+```
+
+Urteil unverändert: **Nacharbeit (Konturen)**. Die Muss-Befunde 1, 3, 4 (Einst. 1–4, v6) und 5 (Einst. 5, v7) sind offen.
