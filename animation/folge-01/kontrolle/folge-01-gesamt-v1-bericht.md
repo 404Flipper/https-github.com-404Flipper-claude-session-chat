@@ -48,3 +48,15 @@ Prüfung: teil2 Bild 0 = Block 05 Bild 0; Bild 300 = Prolog Bild 300; Explosion 
 ## D) Urteil
 
 **Gesamtfassung v1: Nacharbeit.** Es ist nur der Bildversatz zu beheben. Danach erwarte ich eine schnelle Nachprüfung (Bildnummern-Abgleich, teil2-Start, Sync).
+
+## Nachprüfung v2 (Commit 392f6ac)
+
+| Punkt | Messung | Urteil |
+|---|---|---|
+| Bildzahlen | `teil1` 5088, `teil2` 5472, `720p` 10 560 (gezählt) | erfüllt |
+| Bildversatz | Bildgenaue Stichproben: Prolog 300, B02 700, B04 1170, B05 2, B06 800 (720p), B07 500, B08 830. Versatz 0, PSNR 43–47 dB. Wo ±1 auftritt, ist es ein Hold mit gleichem Bild. | erfüllt |
+| teil2-Start | Bild 0–2 = Block 05 Bild 0–2 (48,7 / 48,4 / 47,0 dB), **kein Blitzbild**. Das letzte Bild von `teil1` = das letzte Bild von Block 04 (44,4 dB). | erfüllt |
+| Sync | Explosion 55: Bild 17 ms nach dem Ton-Einsatz, gleich wie in der Blockdatei (< 1 Bild) | erfüllt |
+| Ton 720p | −16,5 LUFS, Spitze −1,2 dBFS | OK |
+
+**Gesamtfassung v2: FREIGEGEBEN.** Folge 1 ist damit abgenommen.
