@@ -69,20 +69,24 @@
     0.3,
     1.25
    ],
-   "x": 0.42,
+   "x": 0.56,
    "von_y": 0.0,
-   "bis_y": 0.55,
-   "saat": 4
+   "bis_y": 0.745,
+   "saat": 4,
+   "kern": 8,
+   "x_ende": 0.66
   },
   {
    "art": "blitzstrahl",
    "zeiten": [
     0.9
    ],
-   "x": 0.85,
+   "x": 0.84,
    "von_y": 0.0,
-   "bis_y": 0.5,
-   "saat": 9
+   "bis_y": 0.6,
+   "saat": 9,
+   "kern": 8,
+   "x_ende": 0.92
   }
  ],
  "nachbearbeitung": {

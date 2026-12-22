@@ -184,6 +184,9 @@ def block_ton(einstellungen, ausgabe, ton=None):
     for i, e in enumerate(einstellungen):
         a0 = int(round(t0 * SR)); m = int(round(e["dauer"] * SR))
         at = atmo(e.get("atmo", "wind"), e["dauer"] + 0.3, 100 + i)
+        rms = float(np.sqrt(np.mean(at ** 2))) if len(at) else 0.0
+        if rms > 1e-5:  # Atmo über die Schnitte auf gleichen Pegel bringen (das Bett springt nicht)
+            at = at * (ATMO_RMS / rms) * e.get("atmo_pegel", 1.0)
         # weicher Übergang 0,15 s an den Schnitten
         f = np.ones(len(at), np.float32); r = int(0.15 * SR)
         f[:r] = np.linspace(0, 1, r); f[-r:] = np.linspace(1, 0, r)
@@ -205,7 +208,7 @@ def block_ton(einstellungen, ausgabe, ton=None):
         t0 += e["dauer"]
     # weiche Absenkung (Attack/Release ~0,15 s)
     absenkung = np.convolve(absenkung, np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same").astype(np.float32)
-    fx_ab = 1 - (1 - absenkung) * 0.5  # Geräusche unter Sätzen nur halb so weit absenken
+    fx_ab = absenkung  # Geräusche unter Sätzen ebenso weit absenken (Platz für die Stimme)
     mix = bett * absenkung[:, None] + (musik * absenkung)[:, None] * 0.8 + fx * fx_ab[:, None]
     fade = int(0.5 * SR)
     mix[:fade] *= np.linspace(0, 1, fade)[:, None]; mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
@@ -218,6 +221,7 @@ def block_ton(einstellungen, ausgabe, ton=None):
 
 
 ABSENKUNG = 10 ** (-12 / 20)
+ATMO_RMS = 0.022
 
 
 def normieren(quelle, ausgabe, ziel=-16.0, roh=False):

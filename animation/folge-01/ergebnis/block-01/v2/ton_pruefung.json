@@ -1,7 +1,7 @@
 {
  "lufs": -16.7,
  "true_peak": -2.6,
- "absenkung_min_db": 9.5,
+ "absenkung_min_db": 9.1,
  "saetze": [
   {
    "satz": "Dann ist er gegangen. Einfach so.",
@@ -11,17 +11,17 @@
   {
    "satz": "Einer musste ja gehen.",
    "start": 5.7,
-   "absenkung_db": 10.3
+   "absenkung_db": 9.1
   },
   {
    "satz": "Jetzt ist er der Feind.",
    "start": 12.8,
-   "absenkung_db": 14.4
+   "absenkung_db": 14.0
   },
   {
    "satz": "Jetzt bin ich der Feind.",
    "start": 16.7,
-   "absenkung_db": 17.4
+   "absenkung_db": 16.0
   }
  ]
 }

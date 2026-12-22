@@ -42,7 +42,7 @@
  ],
  "figuren": [
   {
-   "bild": "../../figuren/selin/selin_ansicht1.png",
+   "bild": "../../assets/korrigiert/selin_ansicht1_v9.png",
    "pos": [
     0.5,
     1.55
@@ -84,36 +84,59 @@
      "pose": {}
     }
    ]
-  }
- ],
- "effekte": [
-  {
-   "art": "gegenlicht",
-   "x": 0.45,
-   "y": 0.36,
-   "staerke": 0.25,
-   "farbe": [
-    255,
-    150,
-    40
-   ],
-   "von": 2.0,
-   "bis": 2.7
   },
   {
-   "art": "gegenlicht",
-   "x": 0.55,
-   "y": 0.36,
-   "staerke": 0.25,
-   "farbe": [
-    255,
-    150,
-    40
+   "bild": "../../assets/korrigiert/selin_ansicht1_v9_iris_leuchten.png",
+   "pos": [
+    0.5,
+    1.55
    ],
-   "von": 2.0,
-   "bis": 2.7
+   "hoehe": 1.6,
+   "tiefe": 0.611,
+   "atmen": 1,
+   "schatten": 0,
+   "ausschnitt": [
+    0.0,
+    0.0,
+    1.0,
+    0.5
+   ],
+   "hochrechnen": 2,
+   "rig": "../../szenen/block-03/rig_selin_front.json",
+   "posen": [
+    {
+     "t": 0,
+     "pose": {}
+    },
+    {
+     "t": 1.0,
+     "pose": {}
+    },
+    {
+     "t": 1.4,
+     "pose": {
+      "kopf": [
+       0,
+       0.02
+      ]
+     }
+    },
+    {
+     "t": 1.8,
+     "pose": {}
+    }
+   ],
+   "additiv": true,
+   "puls": {
+    "basis": 0.0,
+    "schwingen": 0.0,
+    "zeit": 2.0,
+    "spitze": 1.0,
+    "abklingen": 0.28
+   }
   }
  ],
+ "effekte": [],
  "nachbearbeitung": {
   "waerme": 0.9,
   "korn": 0.0175

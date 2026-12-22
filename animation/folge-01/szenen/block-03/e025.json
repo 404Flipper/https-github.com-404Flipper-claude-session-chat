@@ -42,38 +42,22 @@
  ],
  "figuren": [
   {
-   "bild": "../../figuren/selin/selin_ansicht1.png",
+   "bild": "../../assets/korrigiert/selin_ansicht1_schatten_v9.png",
    "pos": [
-    0.36,
-    0.82
+    0.86,
+    0.69
    ],
-   "hoehe": 0.55,
-   "tiefe": 0.6,
+   "hoehe": 0.42,
+   "tiefe": 0.61,
    "atmen": 1,
    "schatten": 0.3,
    "alpha_einziehen": 2,
-   "kante_haerten": 2,
-   "flaechenschatten": [
-    {
-     "ellipse": [
-      0.5,
-      0.5,
-      0.7,
-      0.6
-     ],
-     "staerke": 0.35,
-     "farbe": [
-      30,
-      26,
-      40
-     ]
-    }
-   ]
+   "kante_haerten": 2
   },
   {
-   "bild": "../../figuren/max/max_rueck.png",
+   "bild": "../../assets/korrigiert/max_rueck_v9.png",
    "pos": [
-    0.62,
+    0.5,
     1.12
    ],
    "hoehe": 1.05,
@@ -92,11 +76,11 @@
      "t": 1.0,
      "pose": {
       "kopf": [
-       -0.05,
+       0.05,
        0.04
       ],
-      "schulter_l": [
-       -0.02,
+      "schulter_r": [
+       0.02,
        0.02
       ]
      }
@@ -105,11 +89,11 @@
      "t": 4.0,
      "pose": {
       "kopf": [
-       -0.05,
+       0.05,
        0.04
       ],
-      "schulter_l": [
-       -0.02,
+      "schulter_r": [
+       0.02,
        0.02
       ]
      }

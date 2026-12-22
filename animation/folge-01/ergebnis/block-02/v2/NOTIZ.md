@@ -16,6 +16,6 @@ Datei: `block-02.mp4` (60 s, 40 MB). Ton: −16,2 LUFS, True Peak −3,1 dBTP. D
 | 9/10 Sollte | 20: Grimm steht hinter dem Rundschild (Frontschild-Asset). Zu sehen sind nur Stirn, Augen und Bärenohren, die Augen blinzeln. Das Papierweiß zwischen den Beinen ist damit nicht mehr im Bild. |
 | 11 Sollte | 17 ist näher (Zoom 1,8), Pip hebt den Kopf und blickt nach oben. 19 ist nah auf Hände und Fläschchen (Zoom 2,2), der Kopf ist gesenkt. |
 | 12 Sollte | 21: `selin_ansicht2_schatten_v9.png` als flache Schattenstufe. Selin steht auf der Fußlinie des Felsens. |
-| 13 Sollte | Ton nach dem Standard: Bett −12 dB unter jedem Satz, −16 LUFS, Limiter mit Überabtastung. |
+| 13 Sollte | Ton nach dem Standard: Atmo auf gleichem Pegel über die Schnitte, Bett und Geräusche −12 dB unter jedem Satz, −16,2 LUFS, True Peak −3,2 dBTP. Absenkung gegen das Bett davor: 9,8–13,1 dB je Satz. |
 | 14 Sollte | Untertitel nach dem Standard (Inter 46 px). |
 | 15 Kann | 12: Der Zoom endet bei 0,95 statt 1,0, alle Büschel bleiben bis zum Schluss im Bild. |

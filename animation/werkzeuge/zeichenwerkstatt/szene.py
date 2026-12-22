@@ -448,30 +448,42 @@ def _zeichnung(img, e, nr, stufe, fps):
 
 
 def _blitzstrahl(img, e, nr, stufe, fps):
-    """{"zeiten": [s,...], "x": 0.5, "von_y": 0.0, "bis_y": 0.6, "saat": 1} – gezackter Blitz, je 2 Bilder sichtbar."""
-    t = nr / fps
+    """{"zeiten": [s,...], "x": 0.5, "von_y": 0.0, "bis_y": 0.6, "saat": 1, "kern": 8}
+    Blitz vom Himmel bis zum Einschlag (bis_y): weißer Kern ("kern" px bei 1080), hellblaues Glühen,
+    beim Einschlag 1 Bild Weißblitz über das ganze Bild, danach 3 Bilder Nachglühen (auf Einsen)."""
     H, W = img.shape[:2]
     for i, z in enumerate(e.get("zeiten", [])):
-        if not (z <= t < z + 2.5 / fps):
+        f = nr - int(round(z * fps))
+        if not 0 <= f <= 3:
             continue
         rng = np.random.default_rng(e.get("saat", 1) + i)
         x, y = e.get("x", 0.5) * W, e.get("von_y", 0.0) * H
-        pts = [(x, y)]
         ende = e.get("bis_y", 0.6) * H
+        pts = [(x, y)]
         while y < ende:
-            y += rng.uniform(0.04, 0.09) * H; x += rng.uniform(-0.05, 0.05) * W; pts.append((x, min(y, ende)))
-        pil = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
-        d = ImageDraw.Draw(pil)
-        d.line(pts, fill=(255, 236, 170), width=int(H * 0.012), joint="curve")
-        d.line(pts, fill=(255, 255, 245), width=int(H * 0.004), joint="curve")
-        img[:] = np.array(pil, np.float32)
-        img += 40  # kurzes Aufhellen des ganzen Bildes
+            y += rng.uniform(0.04, 0.09) * H; x += rng.uniform(-0.04, 0.04) * W; pts.append((x, min(y, ende)))
+        x_ende = e.get("x_ende")
+        if x_ende is not None:  # Einschlagspunkt genau setzen
+            dx = x_ende * W - pts[-1][0]
+            pts = [(px + dx * k / (len(pts) - 1), py) for k, (px, py) in enumerate(pts)]
+        staerke = 1.0 if f <= 1 else (0.55 if f == 2 else 0.25)
+        kern = max(2, int(e.get("kern", 8) * H / 1080))
+        glut = np.zeros((H, W), np.uint8)
+        cv2.polylines(glut, [np.array(pts, np.int32)], False, 255, kern * 5, cv2.LINE_AA)
+        glut = cv2.GaussianBlur(glut.astype(np.float32) / 255, (0, 0), kern * 3)
+        img += glut[..., None] * np.array([150, 200, 255], np.float32) * staerke
+        k = np.zeros((H, W), np.uint8)
+        cv2.polylines(k, [np.array(pts, np.int32)], False, 255, kern, cv2.LINE_AA)
+        a = k.astype(np.float32)[..., None] / 255 * staerke
+        img[:] = img * (1 - a) + 255 * a
+        if f == 0:  # ein Bild Weißblitz
+            img[:] = img * 0.25 + 255 * 0.75
 
 
 def _effekte(bild, liste, p, nr, stufe, dauer, fps):
     for e in liste:
-        if not (e.get("von", 0) <= nr / fps <= e.get("bis", 1e9)):
-            continue
+        if not (e.get("von", 0) <= nr / fps <= e.get("bis", 1e9)) and not (e["art"] == "zeichnung" and nr / fps > e.get("bis", 1e9)):
+            continue  # Zeichnungen bleiben nach "bis" stehen (fertig gezogen)
         if e["art"] == "gegenlicht":
             _gegenlicht(bild, e, p, nr // stufe)
         elif e["art"] == "partikel":
@@ -569,10 +581,22 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
                 else:
                     _ueber(bild, b, m)
             else:
+                if obj.s.get("sichtbar") and not (obj.s["sichtbar"][0] <= t_zeichnung < obj.s["sichtbar"][1]):
+                    continue  # Figur nur in diesem Zeitfenster (z. B. Wechsel der Blickrichtung beim Landen)
                 z = obj.zeichnung(round(t_zeichnung, 4))
                 p_folie = min(1.0, (t_zeichnung * fps) / max(1, gesamt - 1))  # Figurenwege auf der Stufe (12 Bilder/s)
                 m = kamera.matrix(p, tiefe, z.shape[1], z.shape[0], obj.welt_box(W, H, p_folie, t_zeichnung))
-                if obj.s.get("smear") and obj.s.get("weg"):  # Smear: zwei blasse Nachbilder entlang des Weges (schnelle Bewegung)
+                if obj.s.get("smear") == "streck" and obj.s.get("weg"):  # gestreckte Smear-Form: bei schneller Bewegung länger und schmaler
+                    alt = obj.welt_box(W, H, p_folie, max(0.0, t_zeichnung - stufe / fps))
+                    neu = obj.welt_box(W, H, p_folie, t_zeichnung)
+                    v = abs(alt[0] - neu[0]) + abs(alt[1] - neu[1])
+                    if v > 0.015:
+                        sy = 1 + min(0.7, v * 5); sx = 1 / math.sqrt(sy)
+                        hh, ww = z.shape[:2]
+                        z = cv2.resize(z, (max(1, int(ww * sx)), max(1, int(hh * sy))), interpolation=cv2.INTER_LINEAR)
+                        versatz = np.array([[1, 0, -(z.shape[1] - ww) / 2], [0, 1, -(z.shape[0] - hh) / 2], [0, 0, 1]], np.float32)
+                        m = (np.vstack([m, [0, 0, 1]]) @ versatz)[:2]
+                elif obj.s.get("smear") and obj.s.get("weg"):  # Smear: zwei blasse Nachbilder entlang des Weges (schnelle Bewegung)
                     for k, alpha in ((2, 0.22), (1, 0.4)):
                         tv = max(0.0, t_zeichnung - k * stufe / fps)
                         alt = obj.welt_box(W, H, p_folie, tv)
@@ -580,6 +604,9 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
                         if abs(alt[0] - neu[0]) + abs(alt[1] - neu[1]) > 0.02:
                             zz = z.copy(); zz[:, :, 3] = (zz[:, :, 3] * alpha).astype(np.uint8)
                             _ueber(bild, zz, kamera.matrix(p, tiefe, z.shape[1], z.shape[0], alt))
+                if obj.s.get("additiv"):  # Leuchtfigur (z. B. Iris-Glanz): Licht wird aufaddiert, optional mit "puls"
+                    _leuchten(bild, z, m, _puls(obj.s["puls"], t_zeichnung) if obj.s.get("puls") else obj.s.get("staerke", 1.0))
+                    continue
                 if obj.s.get("schatten", 0.45):  # weicher Bodenschatten unter den Füßen
                     fx, fy = m @ np.array([z.shape[1] / 2, z.shape[0] * 0.985, 1])
                     sb = z.shape[1] * m[0, 0] * obj.s.get("schatten_breite", 0.42)

@@ -38,10 +38,10 @@
   {
    "bild": "../../figuren/fenja/fenja_ansicht2.png",
    "pos": [
-    0.48,
-    0.74
+    0.33,
+    0.7
    ],
-   "hoehe": 0.46,
+   "hoehe": 0.42,
    "tiefe": 0.61,
    "atmen": 1,
    "schatten": 0.3,

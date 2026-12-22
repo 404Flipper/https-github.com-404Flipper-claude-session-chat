@@ -125,7 +125,9 @@ def ton_pruefen(datei, saetze):
     werte = []
     for s in saetze:
         innen = pegel(s["start"] + 0.1, s["ende"] - 0.1)
-        aussen = [v for v in (pegel(s["start"] - 1.6, s["start"] - 0.6), pegel(s["ende"] + 0.6, s["ende"] + 1.6)) if v is not None]
+        # Referenz wie bei der Kontrolle: das Bett davor; nur am Blockanfang das Bett danach
+        davor = pegel(s["start"] - 1.6, s["start"] - 0.6)
+        aussen = [davor] if davor is not None else [v for v in (pegel(s["ende"] + 0.6, s["ende"] + 1.6),) if v is not None]
         if innen is not None and aussen:
             werte.append({"satz": s["text"], "start": s["start"], "absenkung_db": round(float(max(aussen) - innen), 1)})
     return {"lufs": lufs, "true_peak": tp, "absenkung_min_db": min((w["absenkung_db"] for w in werte), default=None), "saetze": werte}

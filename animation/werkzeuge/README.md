@@ -125,3 +125,15 @@ Alle Effekte zeichnen mit doppelter Auflösung und rechnen dann herunter. Dadurc
 Für Nahaufnahmen (Augen, Hand, Gürtel) gibt es dieses Werkzeug:
 `python3 -m zeichenwerkstatt.effekte_kampf nah QUELLE.png x0 y0 x1 y1 FAKTOR AUS.png`
 Es rechnet mit Lanczos hoch, glättet kantenerhaltend, verteilt die Zellflächen neu auf 16 Töne und zieht die Tusche nach. Die Alphakante wird hart und um 1 px eingezogen, die Farbe transparenter Pixel aufgefüllt.
+
+## Ergänzungen (Korrekturrunde Block 01–03)
+| Option | Wirkung |
+|---|---|
+| Figur `"additiv": true` (+ `"puls"` wie bei Ebenen oder `"staerke"`) | Die Figur wird als Licht aufaddiert statt deckend gelegt, z. B. `selin_ansicht1_v9_iris_leuchten.png` über dem Gesicht: nur die Iris leuchtet auf. |
+| Figur `"smear": "streck"` | Gestreckte Smear-Form bei schnellen Wegen: Die Figur wird je nach Tempo bis zu 70 % länger und entsprechend schmaler, ohne Nachbilder. |
+| Figur `"sichtbar": [von, bis]` | Figur nur in diesem Zeitfenster, z. B. für einen Wechsel der Blickrichtung beim Landen (zwei Einträge, einer gespiegelt). |
+| Effekt `zeichnung` | Fertig gezogene Linien bleiben nach `bis` stehen. |
+| Effekt `blitzstrahl` (`zeiten`, `x`, `x_ende`, `von_y`, `bis_y`, `kern`) | Blitz bis zum Einschlag: weißer Kern (`kern` px bei 1080), hellblaues Glühen, 1 Bild Weißblitz, 3 Bilder Nachglühen. |
+| Untertitel-Standard | Inter SemiBold 46 px (bei 1080), Kontur 3 px, unten mittig, `"kursiv": true` für Off-Sätze. |
+| Ton-Standard (ton.py) | Atmo über alle Schnitte auf gleichen Pegel, Bett, Musik und Geräusche −12 dB unter jedem Satz, lineare Normierung auf −16 LUFS, Limiter mit 4-fach Überabtastung (True Peak ≤ −1 dBTP nach AAC). |
+| `block` → `ton_pruefung.json` | Misst LUFS, True Peak und die Absenkung je Satz bzw. Satzgruppe (Abstand < 1,5 s) gegen das Bett 0,6–1,6 s davor. |

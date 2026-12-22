@@ -70,12 +70,13 @@
    "atmo": "fels",
    "geraeusche": [
     {
-     "art": "wusch",
-     "zeit": 0.9
+     "art": "trommel",
+     "zeit": 0.45,
+     "staerke": 0.6
     },
     {
-     "art": "trommel",
-     "zeit": 1.1
+     "art": "wusch",
+     "zeit": 0.62
     }
    ],
    "akkord": [
