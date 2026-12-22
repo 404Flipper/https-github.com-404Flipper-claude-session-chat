@@ -13,6 +13,7 @@ const { DURATION, ev, vo, S } = sc;
 const N = Math.ceil(DURATION * SR);
 const bus = () => new Bus(N);
 const voice = bus(), music = bus(), wind = bus(), nature = bus(), fx = bus();
+const treffer = bus(); // nur zum Messen: die Träger der Trefferpunkte allein (wird nicht gemischt)
 
 const smooth = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 const inShot = (t, [a, b], f = 0.15) => smooth(a - f, a + f, t) * (1 - smooth(b - f, b + f, t));
@@ -24,19 +25,34 @@ for (const v of vo) {
 }
 
 // ---------- Wind: rosa Rauschen, langsam atmendes Bandpass-Filter, Stärke je Einstellung ----------
+// Der Wind kommt von links (Bildregel): Grundwind 3 dB nach links, dazu ein heller Hauch (3–9 kHz) links.
+// Jede Böe (Banner, Umhang) wandert in 0,8 s von 40 % links nach 30 % rechts, wie der Stoff im Bild.
 {
-  const r = rng(11), r2 = rng(12), fl = new SVF(), fr = new SVF();
-  let pl = 0, pr = 0;
-  const level = (t) => 0.55 * inShot(t, S.s1, 0.3) + 0.4 * inShot(t, S.s2, 0.05) + 0.85 * inShot(t, S.s3, 0.05) + 0.7 * inShot(t, S.s4, 0.05) + 0.6 * inShot(t, S.s5, 0.05);
-  const gust = (t) => ev.gusts.concat(ev.capeGusts).reduce((a, g) => a + 0.6 * Math.exp(-(((t - g - 0.4) / 0.7) ** 2)), 0);
+  const r = rng(11), r2 = rng(12), r3 = rng(13), r4 = rng(14), fl = new SVF(), fr = new SVF(), fg = new SVF(), hl = new SVF(), hr = new SVF();
+  let pl = 0, pr = 0, pg = 0;
+  const level = (t) => 0.55 * inShot(t, S.s1, 0.3) + 0.4 * inShot(t, S.s2, 0.05) + 0.85 * inShot(t, S.s3, 0.05) + 0.7 * inShot(t, S.s4, 0.05) + 1.0 * inShot(t, S.s5, 0.05);
+  const allGusts = ev.gusts.concat(ev.capeGusts);
+  const gustEnv = (t, g) => 0.6 * Math.exp(-(((t - g - 0.4) / 0.7) ** 2));
+  const gust = (t) => allGusts.reduce((a, g) => a + gustEnv(t, g), 0);
+  const gustPan = (t) => { let best = 0, p = -0.4; for (const g of allGusts) { const e = gustEnv(t, g); if (e > best) { best = e; p = -0.4 + 0.7 * Math.min(1, Math.max(0, (t - g) / 0.8)); } } return p; };
+  const GL = 1.0, GR = 0.708; // −3 dB rechts
   for (let i = 0; i < N; i++) {
     const t = i / SR;
-    pl = 0.985 * pl + 0.12 * r(); pr = 0.985 * pr + 0.12 * r2();
+    pl = 0.985 * pl + 0.12 * r(); pr = 0.985 * pr + 0.12 * r2(); pg = 0.985 * pg + 0.12 * r3();
     const breathe = 0.6 + 0.4 * Math.sin(TAU * t / 5.3) * Math.sin(TAU * t / 2.9 + 1);
-    const cf = 380 + 520 * breathe + 600 * gust(t);
-    const g = level(t) * (0.55 + 0.45 * breathe + gust(t)) * Math.min(1, t / 0.8);
-    wind.L[i] = fl.bp(pl, cf, 0.9) * g;
-    wind.R[i] = fr.bp(pr, cf * 1.07, 0.9) * g;
+    const gu = gust(t);
+    const cf = 380 + 520 * breathe + 600 * gu;
+    const lv = level(t) * Math.min(1, t / 0.8);
+    const base = lv * (0.55 + 0.45 * breathe);
+    wind.L[i] = fl.bp(pl, cf, 0.9) * base * GL;
+    wind.R[i] = fr.bp(pr, cf * 1.07, 0.9) * base * GR;
+    // Böe als eigene, wandernde Schicht (gleichleistungs-Panorama)
+    const gx = fg.bp(pg, cf * 1.15, 0.9) * lv * gu, a = (gustPan(t) + 1) * Math.PI / 4;
+    wind.L[i] += gx * Math.cos(a) * 1.414; wind.R[i] += gx * Math.sin(a) * 1.414;
+    // heller Hauch: Grundanteil links, der Böen-Anteil wandert mit der Böe von links nach rechts
+    const nl = hl.hp(r4(), 3800, 0.7), nr = hr.hp(r(), 3800, 0.7);
+    const h = 0.22 * Math.max(lv, 0.5 * inShot(t, [S.s1[0], S.s2[1]], 0.3)) * (0.5 + 0.5 * breathe), hg = 0.5 * lv * gu;
+    wind.L[i] += nl * (h + hg * Math.cos(a) * 1.414); wind.R[i] += nr * (h * 0.3 + hg * Math.sin(a) * 1.414);
   }
 }
 
@@ -44,7 +60,7 @@ for (const v of vo) {
 {
   const r = rng(21);
   const chirp = (f) => { const len = 0.2, out = new Float32Array(Math.ceil(len * SR)); for (let i = 0; i < out.length; i++) { const t = i / SR, k = Math.floor(t / 0.045), u = (t - k * 0.045) / 0.022; out[i] = k < 3 && u < 1 ? Math.sin(TAU * f * t) * Math.sin(Math.PI * u) : 0; } return out; };
-  for (const [pan, f, seed] of [[-0.6, 4600, 1], [0.55, 4950, 2]]) {
+  for (const [pan, f, seed] of [[-0.6, 4600, 1], [0.3, 4950, 2]]) {
     let t = 0.4 + seed * 0.21;
     while (t < S.s2[1]) {
       const amp = t < S.s1[1] ? 0.05 : 0.025;
@@ -62,7 +78,7 @@ for (const v of vo) {
     const t = i / SR, sway = Math.abs(Math.cos(TAU * (t - a) / 2.4));
     const g = 0.05 * (0.3 + sway * sway) * inShot(t, S.s2, 0.08);
     const x = hp.hp(r(), 3800, 0.8) * g;
-    nature.L[i] += x * 0.9; nature.R[i] += x * 1.1;
+    nature.L[i] += x * 1.1; nature.R[i] += x * 0.45; // Wind von links
   }
 }
 
@@ -78,18 +94,20 @@ function flutter(range, rate, cf, amp, gusts, seed) {
   }
 }
 flutter(S.s3, 4.2, 900, 0.35, ev.gusts, 41);
-flutter(S.s4, 3.1, 650, 0.3, ev.capeGusts, 42);
+flutter(S.s4, 3.1, 650, 0.45, ev.capeGusts, 42); // +3,5 dB (Kontrolle v7-musik, Punkt 4)
 
 // ---------- Trommelschlag (Einst. 1) ----------
-fx.addMono(I.timpani(sc.m('D2'), { decay: 1.6 }), ev.drum, 0.75, -0.05);
-fx.addMono(I.tom(62, 0.5, 9), ev.drum, 0.5, 0.05);
-fx.addMono(I.thud(55, 0.25), ev.drum, 0.6);
+// −7 dB gegenüber v7 (Kontrolle v7-musik, Punkt 1): der zweite Donner soll der lauteste Moment des Prologs sein
+const TROMMEL = 0.45;
+fx.addMono(I.timpani(sc.m('D2'), { decay: 1.6 }), ev.drum, 0.75 * TROMMEL, -0.05);
+fx.addMono(I.tom(62, 0.5, 9), ev.drum, 0.5 * TROMMEL, 0.05);
+fx.addMono(I.thud(55, 0.25), ev.drum, 0.6 * TROMMEL);
 
 // ---------- Glitzern (Einst. 2) ----------
 ev.glints.forEach((t, k) => {
   const midi = [93, 96, 100][k % 3];
   fx.addMono(I.bell(440 * Math.pow(2, (midi - 69) / 12), 0.5, 1.4, 3.5), t, 0.1, -0.2 + 0.25 * k);
-  fx.addMono(I.musicBox(midi, { decay: 1.2 }), t, 0.06, 0.2);
+  fx.addMono(I.musicBox(midi, { decay: 1.2 }), t, 0.06, 0);
 });
 
 // ---------- Donnergrollen (Einst. 5) ----------
@@ -100,17 +118,17 @@ ev.glints.forEach((t, k) => {
   for (let i = Math.floor((a - 0.05) * SR); i < N; i++) {
     const t = i / SR;
     br = 0.995 * br + 0.05 * r();
-    const env = ev.thunder.reduce((acc, x, k) => acc + (k ? 1.4 : 0.8) * (t >= x ? (1 - Math.exp(-(t - x) / 0.25)) * Math.exp(-(t - x) / (k ? 1.6 : 0.7)) : 0), 0)
+    const env = ev.thunder.reduce((acc, x, k) => acc + (k ? 2.0 : 1.6) * (t >= x ? (1 - Math.exp(-(t - x) / 0.25)) * Math.exp(-(t - x) / (k ? 1.6 : 0.7)) : 0), 0)
       * (0.75 + 0.25 * Math.sin(TAU * 1.7 * t) * Math.sin(TAU * 0.9 * t + 2));
     const x = lp2.lp(lp1.lp(br, 140), 220) * env * 0.8;
     fx.L[i] += x; fx.R[i] += x;
   }
-  fx.addMono(I.subBoom(2.6, 48, 26), ev.thunder[1], 0.35);
+  fx.addMono(I.subBoom(2.6, 48, 26), ev.thunder[1], 0.5);
 }
 
 // ---------- Filmmusik (Musikabteilung, Leitmotive aus score.js) ----------
 // 1M1 Der Alte Baum (0–11): Liegeton, Harfe, Flöte mit dem Hauptthema, Chor und Taiko auf den Trommelschlag,
-//     Antwort in den Streichern. 1M2 Niemandsland (11–17): Spiccato-Ostinato, steigende Shepard-Spannung.
+//     Antwort in den Streichern. 1M2 Niemandsland (11–17): Spiccato-Ostinato, Streicher-Crescendo, Paukenwirbel.
 // 1M3 Wacht vom Hain (17–22): hell, Harfe auf die Böen, Calis Motiv auf der Flöte.
 // 1M4 Donnersippe (22–27): Braam auf den Donner, Taiko-Puls unter Max, Orchesterschlag auf den zweiten Donner.
 {
@@ -123,50 +141,54 @@ ev.glints.forEach((t, k) => {
   for (const c of M.chords) {
     const quiet = c.t0 >= S.s3[0] && c.t0 < S.s3[1] ? 0.5 : 1;
     if (c.t0 >= ev.thunder[0]) continue; // 1M4 trägt Braam und Chor
-    add(C.swell(c.midi, c.t1 - c.t0 + 0.3, { peak: 0.45, bright: 0.55, seed: Math.round(c.t0 * 10) }), c.t0 - 0.15, 0.09 * quiet);
+    add(C.swell(c.midi, c.t1 - c.t0 + 0.3, { peak: 0.45, bright: 0.55, seed: Math.round(c.t0 * 10) }), c.t0, 0.09 * quiet); // setzt auf dem Schnitt ein, nicht davor
   }
   // Liegeton D unter 1M1 und 1M2
   add(C.pedal(sc.m('D2'), S.s1[1] - S.s1[0] + 0.2, { tremolo: 0, depth: 0, attack: 1.5 }), S.s1[0], 0.06);
   add(C.pedal(sc.m('D2'), S.s3[1] - S.s3[0] + 0.2, { tremolo: 12, depth: 0.45, attack: 0.8, seed: 4 }), S.s3[0], 0.08);
 
   // 1M1: Harfe, Hauptthema auf der Flöte, Chor und Taiko auf den Trommelschlag, Streicher-Antwort
-  C.arpeggio(music, [50, 57, 62, 64, 65, 69], S.s1[0] + 0.25, { gap: 0.14, gain: 0.12, pan: 0.35 });
-  C.arpeggio(music, [46, 53, 58, 62, 65, 70], S.s2[0] + 0.05, { gap: 0.14, gain: 0.1, pan: 0.35, seed: 7 });
+  C.arpeggio(music, [50, 57, 62, 64, 65, 69], S.s1[0] + 0.25, { gap: 0.14, gain: 0.12, pan: 0 }); // der Alte Baum steht in der Mitte
+  for (const b of [music, treffer]) C.arpeggio(b, [46, 53, 58, 62, 65, 70], S.s2[0] + 0.05, { gap: 0.14, gain: 0.1, pan: 0, seed: 7 });
   const fl1 = C.flute(M.baumThema.map(([n, t, d]) => [n, t - M.baumThema[0][1], d]), { seed: 3 });
   music.addMono(fl1, M.baumThema[0][1], 0.22, -0.15);
-  music.addMono(C.taiko(1.2, { seed: 2 }), ev.drum, 0.35, 0);
-  add(C.braam(sc.m('D2'), 2.6, { swell: 0.5, bright: 0.45, seed: 2 }), ev.drum - 0.25, 0.1);
-  add(C.choir([sc.m('D4'), sc.m('F4'), sc.m('A4')], 2.6, { syl: 'u', voices: 4, attack: 0.9, seed: 5 }), ev.drum, 0.18);
+  // Trommelschlag: Taiko + Becken + kurzer Streicher-Swell (kein Braam: Kino-Mittel nur beim Donner)
+  for (const b of [music, treffer]) b.addMono(C.taiko(1.0, { seed: 2 }), ev.drum, 0.12, 0);
+  music.addMono(I.crash(3), ev.drum, 0.04, -0.1);
+  add(C.swell([sc.m('D3'), sc.m('A3'), sc.m('D4'), sc.m('F4')], 0.9, { peak: 0.15, bright: 0.7, seed: 2 }), ev.drum, 0.12);
+  add(C.choir([sc.m('D4'), sc.m('F4'), sc.m('A4')], 2.6, { syl: 'u', voices: 4, attack: 0.9, seed: 5 }), ev.drum, 0.14);
   for (const [n, t, d] of M.baumAntwort) {
     for (const [o, g] of [[0, 0.11], [-12, 0.07]]) add(C.swell([n + o], d + 0.15, { peak: 0.15, bright: 0.9, seed: n + o }), t, g);
   }
 
   // 1M2: Ostinato mit Crescendo, darunter steigende Shepard-Spannung
   const O = M.ostinato;
-  C.ostinato(music, {
-    t0: O.t0, t1: O.t1, step: O.step, chordAt: M.chordAt, gain: 0.13,
-    gainAt: (t) => 0.45 + 0.55 * ((t - O.t0) / (O.t1 - O.t0)),
+  for (const b of [music, treffer]) C.ostinato(b, {
+    t0: O.t0, t1: O.t1 - 0.3, step: O.step, chordAt: M.chordAt, gain: 0.13, // endet 0,3 s vor dem Schnitt (Luft vor der Wacht)
+    gainAt: (t) => 0.45 + 0.3 * ((t - O.t0) / (O.t1 - O.t0)),
     pattern: [[0, 0, 1], [2, 0, 0.4], [1, 0, 0.4], [2, 0, 0.4], [0, 1, 0.8], [2, 0, 0.4], [1, 0, 0.4], [2, 0, 0.5]],
   });
-  add(C.shepard(O.t1 - O.t0 + 0.3, { dir: 1, rate: 0.16, center: 330, seed: 9 }), O.t0, 0.07);
-  C.ostinato(music, { t0: O.verdichtung, t1: O.t1, step: O.step * 2, chordAt: (t) => M.chordAt(t).map((n) => n - 12), gain: 0.12, pattern: [[0, 0, 1], [0, 0, 0.6]] });
+  // Spannung: Streicher-Crescendo über den ganzen Schwenk und ein Paukenwirbel in der zweiten Hälfte (statt Shepard)
+  add(C.swell([sc.m('D3'), sc.m('A3'), sc.m('D4')], O.t1 - O.t0, { peak: 0.95, bright: 0.6, seed: 9 }), O.t0, 0.03);
+  { const w0 = (O.t0 + O.t1) / 2; const w1 = O.t1 - 0.3; for (let t = w0, k = 0; t < w1; t += 0.07, k++) { const u = (t - w0) / (w1 - w0); music.addMono(I.timpani(sc.m('D2'), { decay: 0.5, seed: 60 + k }), t, 0.012 + 0.02 * u * u, k % 2 ? 0.08 : -0.08); } } // Wirbel endet 0,3 s vor dem Schnitt
+  for (const b of [music, treffer]) C.ostinato(b, { t0: O.verdichtung, t1: O.t1 - 0.3, step: O.step * 2, chordAt: (t) => M.chordAt(t).map((n) => n - 12), pattern: [[0, 0, 1], [0, 0, 0.6]], gain: 0.08 });
 
   // 1M3: Harfe auf die Umhang-Böen, Calis Motiv
-  ev.capeGusts.forEach((g, k) => C.arpeggio(music, at(g).midi.concat(at(g).midi.map((n) => n + 12)), g, { gap: 0.1, gain: 0.06, pan: -0.3 + 0.6 * k, seed: 20 + k }));
+  for (const b of [music, treffer]) ev.capeGusts.forEach((g, k) => C.arpeggio(b, at(g).midi.concat(at(g).midi.map((n) => n + 12)), g, { gap: 0.1, gain: 0.045, pan: -0.3 + 0.6 * k, seed: 20 + k }));
   const fl2 = C.flute(M.wachtMotiv.map(([n, t, d]) => [n, t - M.wachtMotiv[0][1], d]), { bright: 0.7, seed: 6 });
-  music.addMono(fl2, M.wachtMotiv[0][1], 0.08, -0.2); // Wacht: leicht links, leise genug für den Umhang
+  music.addMono(fl2, M.wachtMotiv[0][1], 0.05, -0.2); // Wacht: leicht links, leise genug für den Umhang
 
   // 1M4: Der erste Donner gehört dem Grollen: leiser Taiko darauf, der Braam schwillt erst danach an.
   // Puls unter Max' Satz (Donnersippe leicht rechts), dann Luft, dann der Schlag auf den zweiten Donner.
   const nachDonner = ev.thunder[0] + 0.5; // erst grollt es allein, dann antwortet die Donnersippe
   add(C.braam(sc.m('D2'), ev.thunder[1] - nachDonner - 0.5, { swell: 0.6, bright: 0.6, seed: 11 }), nachDonner, 0.08);
-  music.addMono(C.taiko(1.2, { seed: 12 }), ev.thunder[0], 0.035, 0.15); // nur eine Verstärkung des Grollens
+  for (const b of [music, treffer]) b.addMono(C.taiko(1.2, { seed: 12 }), ev.thunder[0], 0.035, 0.15); // nur eine Verstärkung des Grollens
   // tiefer Chor auf „o“ unter Max' Satz: D2/A2, also unter der Stimmlage (Grundton < 200 Hz)
   add(C.choir([sc.m('D2'), sc.m('A2')], ev.thunder[1] - nachDonner - 0.5, { syl: 'o', voices: 5, attack: 1.2, seed: 13 }), nachDonner + 0.1, 0.18);
   const P = M.donnerPuls;
   for (let t = P.t0 + P.step, k = 1; t < P.t1; t += P.step, k++) music.addMono(C.taiko(k % 4 === 0 ? 1.1 : 0.8, { seed: 30 + k }), t, k % 4 === 0 ? 0.16 : 0.09, k % 2 ? 0.1 : 0.3);
-  add(C.hit(sc.m('D2'), { len: 1.4, seed: 14 }), ev.thunder[1], 0.28);
-  add(C.choir([sc.m('D4'), sc.m('F4'), sc.m('A4'), sc.m('D5')], 1.2, { syl: 'a', voices: 5, attack: 0.08, seed: 15 }), ev.thunder[1], 0.2);
+  { const h = C.hit(sc.m('D2'), { len: 1.4, seed: 14 }); add(h, ev.thunder[1], 0.5); treffer.addStereo(h.L, h.R, ev.thunder[1], 0.5); }
+  add(C.choir([sc.m('D4'), sc.m('F4'), sc.m('A4'), sc.m('D5')], 1.2, { syl: 'a', voices: 5, attack: 0.08, seed: 15 }), ev.thunder[1], 0.3);
 }
 // Konzertsaal-Hall auf die Musik (vor dem Ducking, damit der Hall mit abtaucht)
 {
@@ -202,6 +224,7 @@ if (STEMS_DIR()) { // Stems mit derselben Verstärkung wie der Master (vor dem L
   const g = MR.drive;
   for (const [k, b] of Object.entries({ voice, music, wind, nature, fx })) { const s = new Bus(N); for (let i = 0; i < N; i++) { s.L[i] = b.L[i] * GAIN[k] * g; s.R[i] = b.R[i] * GAIN[k] * g; } MIX.writeWav(path.join(out, `stem-${k}.wav`), s); }
 }
+if (STEMS_DIR()) MIX.writeWav(path.join(out, 'stem-treffer.wav'), treffer);
 function STEMS_DIR() { return !!process.env.STEMS; }
 let mix = ref, NAME = 'music_mit_stimme.wav';
 if (!MIT_STIMME) {

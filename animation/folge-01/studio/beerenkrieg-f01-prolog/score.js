@@ -75,7 +75,7 @@
   // 1M1 Antwort (8 Achtel) nach m2, bis zum Schnitt auf Einst. 3
   const antwT0 = voEnd('m2') + 0.13;
   // 1M3 Wacht-Motiv nach c4; der erste Donner bricht es ab (die Donnersippe fällt der Wacht ins Wort)
-  const wachtT0 = voEnd('c4') + 0.1, wachtBis = ev.thunder[0] - 0.2;
+  const wachtT0 = voEnd('c4') + 0.1, wachtBis = ev.thunder[0]; // hart abgebrochen genau auf dem Donner
   const mid = (a, b) => (a + b) / 2;
   const [s3a, s3b] = S.s3, q = (s3b - s3a) / 4;
 

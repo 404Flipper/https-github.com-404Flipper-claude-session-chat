@@ -31,6 +31,10 @@ Wacht vom Hain links im Bild, Donnersippe rechts: Wacht-Motive leicht links, Don
 
 | Folge | Cues | Stand |
 |---|---|---|
-| 1, Prolog (Einst. 1–5) | 1M1 Der Alte Baum (0–11 s) · 1M2 Niemandsland (11–17 s) · 1M3 Wacht vom Hain (17–21,75 s) · 1M4 Donnersippe (21,75–27 s) | Auf Bild v7 (Studio 229fe51) gelegt, Zeiten aus `ev`/`S`/`vo` abgeleitet. Ohne Stimmen, Ducking über die geplanten Satzzeiten. −19,8 LUFS ohne Stimme (Referenz mit Platzhaltern −16,0), TP −1,5 dBTP. Vorschau: `folge-01/ergebnis/v7-musik/beerenkrieg-f01-prolog-v7-musik.mp4`, Messwerte und Notiz daneben. Bei der Qualitätskontrolle zur Prüfung. |
+| 1, Prolog (Einst. 1–5) | 1M1 Der Alte Baum (0–11 s) · 1M2 Niemandsland (11–17 s) · 1M3 Wacht vom Hain (17–21,75 s) · 1M4 Donnersippe (21,75–27 s) | Bild v7 (229fe51), Runde 2 nach Kontrollbericht `v7-musik-bericht.md` (freigegeben mit Auflagen, Auflagen eingearbeitet). Ohne Stimmen; Ducking über die geplanten Satzzeiten. −19,3 LUFS ohne Stimme (Referenz mit Platzhaltern −16,0), TP −2,6 dBTP. Vorschau: `folge-01/ergebnis/v7-musik-2/`. |
 
-Neu in dieser Fassung: Der erste Donner bricht das Wacht-Motiv ab (die Donnersippe fällt der Wacht ins Wort); vor dem zweiten Donner bleiben 0,45 s ohne Taiko-Puls.
+Festgelegt in dieser Fassung:
+- Kino-Mittel (Braam, Orchesterschlag, Shepard) nur beim Donner. Der Trommelschlag in Einst. 1 bekommt Taiko, Becken und Streicher-Swell. Spannung in 1M2 entsteht aus Streicher-Crescendo und Paukenwirbel.
+- Der erste Donner bricht das Wacht-Motiv hart ab: Die Donnersippe fällt der Wacht ins Wort. Der zweite Donner ist der lauteste Moment des Prologs.
+- Nichts schlägt vor einem Schnitt an. Flächen setzen auf dem Schnitt ein, Ostinati enden 0,3 s davor.
+- Der Wind kommt von links (Grundwind und heller Hauch links), Böen wandern mit dem Stoff von links nach rechts.
