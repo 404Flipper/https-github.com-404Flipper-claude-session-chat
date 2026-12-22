@@ -1,8 +1,11 @@
 # Beerenkrieg F01 – Prolog · v7 mit Filmmusik, Runde 7 (Kann-Punkt nach Freigabe von Runde 6)
 
 Runde 6 ist freigegeben (`kontrolle/v7-musik-5-bericht.md`, Nachprüfung Runde 6). Runde 7 ändert nur zwei Dinge:
-- **Ausklang Donner 2:** Die Kompression ist ab Donner 2 bis zum Ende ausgenommen, nicht nur 1,2 s danach. Der Ausklang fällt jetzt
-  gleichmäßig ab (100-ms-RMS 26,0–27,0 s: −12,2 / −11,3 / −15,7 / −18,5 / −28,3 dB) statt nach 1,2 s um ≈ 4 dB wieder zu steigen.
+- **Ausklang Donner 2: ohne Wirkung (Berichtigung).** Die Ausnahme von der Kompression reichte schon in Runde 6 bis zum Ende
+  (Donner 2 bei 25,95 s + 1,2 s ≥ 27 s). Die Hauptspur ist deshalb bitgleich mit Runde 6. Der Wiederanstieg im Ausklang
+  (100 ms ab 25,9 s: −16,4 · −11,4 · −13,2 · −10,1 · −13,1 · −16,7 · −15,0 · −16,6 · −22,1 · −25,9 dB, Messung der Kontrolle) kommt nicht von
+  der Kompression. Er stammt aus dem Material: Das Donnergrollen ist mit 1,7 Hz amplitudenmoduliert, dazu kommt der Chor auf „a“. Meine frühere Angabe
+  „fällt gleichmäßig“ beruhte auf 0,2-s-Schritten, die diese Schwankung glätten.
 - **Prüf-Mischung mit Platzhalter-Stimmen** (`pruef-mit-platzhalterstimme.mp4`, erzeugt mit `PRUEF_VO=1 node song.js`). Das ist die fertige
   Spur plus die Stimmen aus `assets/vo` in eingemessener Lautstärke, auf −16 LUFS normalisiert. Gemessen: **−15,7 LUFS, LRA 6,6 LU, TP −1,3 dBTP**.
   Stimme gegen Bett je Satz: 10,5 (c4) bis 18,3 dB (m2), gemessen vor der Normalisierung auf −16 LUFS.
