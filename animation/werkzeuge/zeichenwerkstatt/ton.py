@@ -210,7 +210,7 @@ def block_ton(einstellungen, ausgabe, ton=None):
     unten = absenkung < 1.0
     idx = np.flatnonzero(np.diff(unten.astype(np.int8)))
     for a0, b0 in zip(idx[1::2], idx[2::2]):  # Ende eines Fensters -> Beginn des nächsten
-        if (b0 - a0) / SR < 1.5:
+        if (b0 - a0) / SR < 0.9:  # Fenster sind je 0,3 s gepolstert: entspricht Satzabstand < 1,5 s
             absenkung[a0:b0 + 1] = ABSENKUNG
     # weiche Absenkung (Attack/Release ~0,15 s)
     absenkung = np.convolve(absenkung, np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same").astype(np.float32)

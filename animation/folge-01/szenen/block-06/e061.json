@@ -37,13 +37,25 @@
  ],
  "figuren": [
   {
+   "bild": "../../assets/korrigiert/kessel_v9.png",
+   "pos": [
+    0.3865,
+    1.195
+   ],
+   "hoehe": 0.0607,
+   "tiefe": 0.612,
+   "atmen": 0,
+   "schatten": 0.35,
+   "alpha_einziehen": 1
+  },
+  {
    "bild": "../../figuren/cali/cali_rueck34_v8.png",
    "pos": [
-    0.4,
+    0.47,
     1.3
    ],
    "hoehe": 0.42,
-   "tiefe": 0.6,
+   "tiefe": 0.615,
    "atmen": 1,
    "schatten": 0.3,
    "alpha_einziehen": 2,
@@ -54,11 +66,11 @@
   {
    "bild": "../../assets/figurteile/cali_wurfarm_v2.png",
    "pos": [
-    0.425,
+    0.495,
     1.13
    ],
    "hoehe": 0.34,
-   "tiefe": 0.6,
+   "tiefe": 0.616,
    "atmen": 0,
    "schatten": 0,
    "alpha_einziehen": 1,
@@ -103,15 +115,15 @@
    "bis": 3.6,
    "punkte": [
     [
-     0.47,
+     0.5599999999999999,
      0.43
     ],
     [
-     0.75,
+     0.84,
      0.38
     ],
     [
-     1.05,
+     1.1400000000000001,
      0.36
     ]
    ]

@@ -37,21 +37,21 @@
  ],
  "figuren": [
   {
-   "bild": "../../assets/korrigiert/broekk_ansicht1_haengend_spritzer_v9.png",
+   "bild": "../../assets/korrigiert/broekk_ansicht1_ohne_kessel_spritzer_v9.png",
    "pos": [
     0.5,
-    1.55
+    1.12
    ],
-   "hoehe": 1.3,
+   "hoehe": 1.22,
    "tiefe": 0.61,
    "atmen": 1,
    "schatten": 0,
    "alpha_einziehen": 2,
    "kante_haerten": 2,
    "ausschnitt": [
-    0.0,
-    0.3,
-    1.0,
+    0.17,
+    0.32,
+    0.83,
     0.8
    ],
    "hochrechnen": 1

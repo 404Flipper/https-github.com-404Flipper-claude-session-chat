@@ -86,7 +86,8 @@
      "t": 0.6,
      "pose": {}
     }
-   ]
+   ],
+   "spiegeln": true
   }
  ],
  "effekte": [
