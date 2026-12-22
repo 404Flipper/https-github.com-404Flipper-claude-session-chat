@@ -55,3 +55,13 @@ Soll: Ein unscharfer Ausschnitt von HG8 (Wiese, Graben) wie in 69/70.
 ## E) Urteil
 
 **Block 07 v1: FREIGABE mit Auflage** (die zwei Sollte-Punkte; ein neuer Durchlauf von 71 und 76 genügt).
+
+## F) Nachprüfung v2 (Commit 026ed56)
+
+| Einst. | Auflage | Ist | Urteil |
+|---|---|---|---|
+| 76 | Max' Kopf ≤ 40 px | Gemessen ca. 37 px; der Mund ist nicht mehr zu erkennen. Bild `v2_e76_max_2fach.png`. | erfüllt |
+| 71 | HG8 unscharf hinter der Hand | Unscharfe Wiese in Ocker und Grün, kein Birkenhain. Bild `v2_e71_e76.png`. | erfüllt |
+| – | Ton | −16,6 LUFS, Spitze −2,5 dBFS | OK |
+
+**Block 07 v2: FREIGEGEBEN.**
