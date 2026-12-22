@@ -66,6 +66,8 @@ def main():
     g[innen, :3] = (34, 30, 32)
     g[innen, 3] = 255
     form &= ~(yy_ < 286)  # über dem Rand nur Haufen und Öffnung (keine Ösen-/Riemensplitter)
+    xx_ = np.mgrid[0:H, 0:W][1] / F
+    form &= ~((np.abs(xx_ - 245) > 150) & (yy_ < 340))  # Reste außerhalb des Rands (alter Henkeldraht)
     form |= haufen | oeff.astype(bool)
     # Hände/Arme (Haut, Ärmel) innerhalb der Form ersetzen
     hsv = cv2.cvtColor(g[..., :3], cv2.COLOR_RGB2HSV)
@@ -116,11 +118,20 @@ def main():
         behalten = [i + 1 for i in range(n_) if gr_[i] > 2000]
         neu[~np.isin(lab_, behalten), 3] = 0
     Lr = Leinwand(W, H)
-    for sx in (-1, 1):  # beide Henkelringe hängen geschlossen in den Ösen am Rand
-        ox, oy = (cx + sx * 147) * F, 306 * F
-        Lr.ellipse(ox, oy, 5 * F, 5 * F, (40, 38, 40))                       # Öse
-        Lr.ellipse(ox + sx * 4 * F, oy + 13 * F, 8 * F, 12 * F, None, (40, 38, 40), 3.4 * F)  # Ring
-        Lr.ellipse(ox + sx * 4 * F, oy + 13 * F, 8 * F, 12 * F, None, (110, 104, 100), 1.2 * F)
+    for sx in (-1, 1):  # gemalte Öse an der Kesselwand, der Ring hängt hindurch (kein Draht)
+        ox, oy = (cx + sx * 141) * F, 328 * F
+        # Ring hinten (oberer Bogen hinter der Öse)
+        Lr.ellipse(ox + sx * 10 * F, oy + 8 * F, 9 * F, 13 * F, None, (40, 38, 40), 3.4 * F)
+        Lr.ellipse(ox + sx * 10 * F, oy + 8 * F, 9 * F, 13 * F, None, (112, 106, 100), 1.2 * F)
+        # Öse: eiserne Lasche, an der Wand angesetzt, mit Loch
+        las = [(ox - sx * 22 * F, oy - 6 * F), (ox - sx * 2 * F, oy - 8 * F), (ox + sx * 9 * F, oy - 7 * F), (ox + sx * 12 * F, oy), (ox + sx * 9 * F, oy + 7 * F),
+               (ox - sx * 2 * F, oy + 8 * F), (ox - sx * 22 * F, oy + 6 * F)]
+        Lr.poly(las, (58, 54, 56), (30, 26, 28), 2.4 * F)
+        Lr.ellipse(ox + sx * 6 * F, oy, 3 * F, 3 * F, (24, 22, 24))
+        # Ring vorn (unterer Bogen vor der Lasche)
+        vorn = [(ox + sx * 10 * F + 9 * F * np.cos(t), oy + 8 * F + 13 * F * np.sin(t)) for t in np.linspace(0.1, np.pi - 0.1, 20)]
+        Lr.linie(vorn, (40, 38, 40), 3.4 * F)
+        Lr.linie(vorn, (112, 106, 100), 1.2 * F)
     neu = auftragen(neu, Lr.ergebnis())
     neu[..., 3] = cv2.GaussianBlur(np.where(neu[..., 3] > 127, 255, 0).astype(np.uint8), (3, 3), 0.5)
     # zuschneiden

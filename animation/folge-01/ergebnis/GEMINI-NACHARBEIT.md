@@ -19,3 +19,4 @@ Einstellungen, die in der Werkstatt-Fassung eine saubere Notlösung haben. Sobal
 | 48 | 05 | Cali von hinten, gezeichneter Wurfarm dreht um die Schulter (Ausholen über rechts, Wurf nach rechts) | Cali im Profil, Zeitlupen-Handwurf mit lesbarem Ausholen (Plan) |
 | 53 | 05 | Max-Rückansicht mit Rig-Warp, Büschel als Einzelteil in der Hand | Max von hinten holt mit dem Büschel aus, Zündschnur glimmt |
 | 44a/44b | 05 | Strom als flache gemalte Fläche, Figuren gleiten | Grimm stapft durch die Gischt, Toni hüpft (Sprungposen) |
+| 40–84 | 04–08 | Brökk ohne Kessel als Retusche (`assets/korrigiert/broekk_ansicht1_haengend_v9.png`, Hände hinter dem Rücken, Unterarm-Stück gemalt) – nur in der Totale (Figur ≤ ⅓ Bildhöhe) | Brökk von vorn ohne Kessel, Hände hinter dem Rücken oder Arme locker hängend, Schürze, senfgelbes Hemd |
