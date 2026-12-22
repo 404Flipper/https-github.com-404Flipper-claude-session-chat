@@ -117,6 +117,13 @@ def main():
         gr_ = nd.sum(a_, lab_, range(1, n_ + 1))
         behalten = [i + 1 for i in range(n_) if gr_[i] > 2000]
         neu[~np.isin(lab_, behalten), 3] = 0
+    hsv_n = cv2.cvtColor(neu[..., :3], cv2.COLOR_RGB2HSV)
+    gold = (hsv_n[..., 0] < 30) & (hsv_n[..., 1] > 70) & (neu[..., :3].mean(2) > 70) & ~haufen
+    xx_n = np.mgrid[0:H, 0:W][1] / F
+    gold &= (np.abs(xx_n - 245) > 110) & (yy_ < 345)
+    bgr_n = cv2.cvtColor(neu[..., :3], cv2.COLOR_RGB2BGR)
+    neu[..., :3] = cv2.cvtColor(cv2.inpaint(bgr_n, cv2.dilate(gold.astype(np.uint8), np.ones((5, 5), np.uint8)) * 255, 5,
+                                            cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB)
     Lr = Leinwand(W, H)
     for sx in (-1, 1):  # gemalte Öse an der Kesselwand, der Ring hängt hindurch (kein Draht)
         ox, oy = (cx + sx * 141) * F, 328 * F
@@ -128,6 +135,8 @@ def main():
                (ox - sx * 2 * F, oy + 8 * F), (ox - sx * 22 * F, oy + 6 * F)]
         Lr.poly(las, (58, 54, 56), (30, 26, 28), 2.4 * F)
         Lr.ellipse(ox + sx * 6 * F, oy, 3 * F, 3 * F, (24, 22, 24))
+        Lr.linie([(ox - sx * 16 * F, oy - 3 * F), (ox - sx * 6 * F, oy - 4 * F)], (92, 88, 88), 1.2 * F)
+        Lr.linie([(ox - sx * 14 * F, oy + 3 * F), (ox - sx * 8 * F, oy + 2 * F)], (80, 76, 78), 1.0 * F)
         # Ring vorn (unterer Bogen vor der Lasche)
         vorn = [(ox + sx * 10 * F + 9 * F * np.cos(t), oy + 8 * F + 13 * F * np.sin(t)) for t in np.linspace(0.1, np.pi - 0.1, 20)]
         Lr.linie(vorn, (40, 38, 40), 3.4 * F)
@@ -139,32 +148,62 @@ def main():
     y0, y1, x0, x1 = ys.min() - 6, ys.max() + 6, xs.min() - 6, xs.max() + 6
     kessel = neu[y0:y1, x0:x1].copy()
     speichere(kessel, os.path.join(KORR, "kessel_v9.png"))
-    # 42: Haufen aus einzelnen Beeren des Sheets als Kuppel gestapelt (hinten oben zuerst, vorne unten zuletzt)
-    beere = lade(pfad("assets", "figurteile", "beere_einzeln.png"))
+    # 42: gemalte Beeren aus dem Haufen von kessel_v9 ausschneiden und variiert als Kuppel stapeln
+    hk = cv2.cvtColor(kessel[..., :3], cv2.COLOR_RGB2HSV)
+    orange_k = (hk[..., 0] < 20) & (hk[..., 1] > 110) & (hk[..., 2] > 120) & (kessel[..., 3] > 0)
+    # runde Ausschnitte um die Mittelpunkte einzelner Beeren (Maxima der Abstandstransformation)
+    dist = nd.distance_transform_edt(orange_k)
+    maxi = (dist == nd.maximum_filter(dist, size=11 * F)) & (dist >= 4.5 * F)
+    beeren = []
+    for cy_, cx_ in zip(*np.where(maxi)):
+        r_ = int(dist[cy_, cx_]) + 2 * F
+        y0_, x0_ = cy_ - r_ - 2, cx_ - r_ - 2
+        if y0_ < 0 or x0_ < 0 or cy_ + r_ + 2 > kessel.shape[0] or cx_ + r_ + 2 > kessel.shape[1]:
+            continue
+        st_ = kessel[y0_:cy_ + r_ + 3, x0_:cx_ + r_ + 3].copy()
+        yy_b, xx_b = np.mgrid[0:st_.shape[0], 0:st_.shape[1]]
+        kreis_b = ((yy_b - (r_ + 2)) ** 2 + (xx_b - (r_ + 2)) ** 2) <= r_ ** 2
+        st_[..., 3] = kreis_b * 255
+        ring = kreis_b & (((yy_b - (r_ + 2)) ** 2 + (xx_b - (r_ + 2)) ** 2) > (r_ - 2.5) ** 2)
+        st_[ring, :3] = (86, 28, 20)  # Tuschekontur, kein Glanzrand
+        beeren.append(st_)
+    print("Beeren aus dem Haufen:", len(beeren))
     rng = np.random.default_rng(42)
     hoehe_extra = 46 * F
     voll = np.zeros((kessel.shape[0] + hoehe_extra, kessel.shape[1], 4), np.uint8)
     voll[hoehe_extra:] = kessel
     mx = kessel.shape[1] / 2
-    rand_y = hoehe_extra + (292 - 6) * F - y0  # Höhe der Öffnung im Ausschnitt
+    rand_y = hoehe_extra + (292 - 6) * F - y0
     lagen = []
     for reihe in range(8):
-        breite = (138 - reihe * 15) * F
-        yb = rand_y - reihe * 8 * F
-        n = max(2, int(breite * 2 / (20 * F)))
+        breite = (130 - reihe * 15) * F
+        yb = rand_y - reihe * 7.5 * F
+        n = max(2, int(breite * 2 / (15 * F)))
         for i in range(n):
             x = mx - breite + (i + 0.5) * (2 * breite / n) + rng.uniform(-4, 4) * F
-            lagen.append((yb + rng.uniform(-3, 3) * F, x, rng.uniform(19, 23) * F))
-    for yb, x, gr in sorted(lagen):
-        bb = cv2.resize(beere, (int(gr), int(gr)), interpolation=cv2.INTER_AREA)
+            lagen.append((yb + rng.uniform(-3, 3) * F, x, rng.uniform(0.9, 1.1)))
+    # Kuppel dahinter im dunklen Beerenton (Lücken zwischen den Beeren sind Schatten im Haufen, nicht Himmel)
+    basis_voll = voll
+    voll = np.zeros_like(basis_voll)
+    for yb, x, sk in sorted(lagen):
+        bb = beeren[rng.integers(0, len(beeren))]
+        bb = cv2.resize(bb, None, fx=sk, fy=sk, interpolation=cv2.INTER_AREA)
         if rng.random() < 0.5:
             bb = bb[:, ::-1]
+        gr = bb.shape[0]
         sub = np.zeros_like(voll)
-        y_, x_ = int(yb - gr / 2), int(x - gr / 2)
+        y_, x_ = int(yb - gr / 2), int(x - bb.shape[1] / 2)
         if y_ < 0 or x_ < 0 or y_ + bb.shape[0] > voll.shape[0] or x_ + bb.shape[1] > voll.shape[1]:
             continue
         sub[y_:y_ + bb.shape[0], x_:x_ + bb.shape[1]] = bb
         voll = auftragen(voll, sub)
+    # Schatten im Haufen: Fläche unter den Beeren (geschlossene Hülle) im dunklen Beerenton
+    huelle = cv2.morphologyEx((voll[..., 3] > 127).astype(np.uint8), cv2.MORPH_CLOSE,
+                              cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21)))
+    huelle = nd.binary_fill_holes(huelle)
+    dunkel_l = np.zeros_like(voll)
+    dunkel_l[huelle] = (110, 34, 22, 255)
+    voll = auftragen(auftragen(basis_voll, dunkel_l), voll)
     voll[..., 3] = np.where(voll[..., 3] > 127, 255, 0).astype(np.uint8)
     voll[..., 3] = cv2.GaussianBlur(voll[..., 3], (3, 3), 0.5)
     speichere(voll, os.path.join(KORR, "kessel_42_v9.png"))
