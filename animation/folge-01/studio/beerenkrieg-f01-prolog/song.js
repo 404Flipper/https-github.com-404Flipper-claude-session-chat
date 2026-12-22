@@ -247,6 +247,47 @@ function einheitlich(b, { win = 0.4, hop = 0.01, smooth = 0.35, maxCut = 15, max
   for (let pass = 0; pass < 2; pass++) { const c = new Float64Array(F + 1); for (let f = 0; f < F; f++) c[f + 1] = c[f] + g[f]; g = g.map((_, f) => { const i0 = Math.max(0, f - S), i1 = Math.min(F, f + S + 1); return (c[i1] - c[i0]) / (i1 - i0); }); }
   for (let i = 0; i < n; i++) { const x = i / H, f = Math.min(F - 2, Math.floor(x)), u = x - f, gl = 10 ** (((1 - u) * g[f] + u * g[f + 1]) / 20); b.L[i] *= gl; b.R[i] *= gl; }
 }
+// Runde 6 (Vorschlag der Kontrolle, v7-musik-5-bericht.md): Einheitlichkeit ohne Pumpen.
+// (1) Leise Einstellungen statisch anheben: Lautheit je Einstellung außerhalb der Satzfenster gemessen, auf die lauteste
+//     hin angehoben (höchstens +6 dB, nur anheben), Übergang 0,2 s um den Schnitt. Die Satzlücken bleiben erhalten.
+// (2) Sanfte Kompression 2:1, Attack 30 ms, Release 400 ms, höchstens 6 dB Hub. Unter den Sätzen und auf den Treffern
+//     (Trommelschlag, Donner) ist sie per Seitenkette ausgenommen, damit Lücken und Schläge stehen bleiben.
+// Abschnitte für den statischen Ausgleich: die Einstellungen, zusätzlich geteilt am Trommelschlag, in der Mitte des
+// Schwenks (Crescendo) und am ersten Donner (Beginn der Donnersippe). Je Abschnitt EIN fester Wert (kein Regeln),
+// Übergang ≥ 0,4 s und ≤ 3 dB/s, endet an der Grenze. Gemessen außerhalb der Satzfenster; ausgeglichen auf den Median der Abschnitte, ±6 dB.
+const shotsS = (() => { const g = [0, ev.drum - 0.3, S.s2[0], S.s3[0], (S.s3[0] + S.s3[1]) / 2, S.s4[0], ev.thunder[0] - 0.3, DURATION]; return g.slice(0, -1).map((a, k) => [a, g[k + 1]]); })();
+const fenster = (t) => sc.musik.voFenster.some((f) => t >= f.t0 - 0.3 && t < f.t1 + 0.3);
+const treffZeiten = [ev.drum, ...ev.thunder];
+function anheben(b, { maxDb = 6, ramp = 0.4 } = {}) {
+  const lev = shotsS.map(([a, c]) => { let e = 0, k = 0; for (let i = Math.floor(Math.max(a, 0.7) * SR); i < Math.floor(Math.min(c, DURATION - 0.9) * SR); i++) { if (fenster(i / SR)) continue; e += (b.L[i] ** 2 + b.R[i] ** 2) / 2; k++; } return k ? 10 * Math.log10(e / k + 1e-12) : null; });
+  const ok = lev.filter((x) => x !== null).sort((x, y) => x - y), med = ok[Math.floor(ok.length / 2)];
+  const gdb = lev.map((l) => (l === null ? 0 : Math.max(-maxDb, Math.min(maxDb, med - l))));
+  anheben.info = shotsS.map(([a, c], k) => `${a.toFixed(1)}–${c.toFixed(1)} s ${gdb[k] >= 0 ? '+' : ''}${gdb[k].toFixed(1)}`).join(' · ');
+  // Übergang endet genau an der Grenze (Schnitt bzw. kurz vor Trommel/Donner) und ist höchstens 3 dB/s steil
+  const gAt = (t) => { let k = shotsS.findIndex(([a, c]) => t >= a && t < c); if (k < 0) k = shotsS.length - 1;
+    if (k < shotsS.length - 1) { const c = shotsS[k][1], d = gdb[k + 1] - gdb[k], len = Math.max(ramp, Math.abs(d) / 3); if (t > c - len) return gdb[k] + d * smooth(c - len, c, t); }
+    return gdb[k]; };
+  for (let i = 0; i < b.n; i++) { const x = 10 ** (gAt(i / SR) / 20); b.L[i] *= x; b.R[i] *= x; }
+}
+function verdichten(b, { ratio = 2, attack = 0.03, release = 0.4, maxRed = 6, knee = 0 } = {}) {
+  // Schwelle: Lautheit der Spur außerhalb der Sätze (RMS 50 ms), damit nur das obere Drittel verdichtet wird
+  const n = b.n, W = Math.round(0.05 * SR);
+  const p = new Float64Array(n + 1); for (let i = 0; i < n; i++) p[i + 1] = p[i] + (b.L[i] ** 2 + b.R[i] ** 2) / 2;
+  const lvl = (i) => { const i0 = Math.max(0, i - W), i1 = Math.min(n, i + 1); return 10 * Math.log10((p[i1] - p[i0]) / (i1 - i0) + 1e-12); };
+  const vals = []; for (let i = Math.floor(0.7 * SR); i < Math.floor((DURATION - 0.9) * SR); i += 480) if (!fenster(i / SR)) vals.push(lvl(i));
+  vals.sort((x, y) => x - y); const thr = vals[Math.floor(vals.length * (process.env.QUANTIL ? +process.env.QUANTIL : 0.6))] + knee;
+  const aA = Math.exp(-1 / (attack * SR)), aR = Math.exp(-1 / (release * SR));
+  // Ausnahme-Hüllkurve (0 = verdichten, 1 = ausnehmen), weich mit 0,15 s
+  const aus = (t) => Math.max(sc.musik.voFenster.reduce((m, f) => Math.max(m, inShot(t, [f.t0, f.t1], 0.15)), 0), treffZeiten.reduce((m, x) => Math.max(m, inShot(t, [x - 0.05, x + 1.2], 0.15)), 0));
+  let red = 0, maxR = 0;
+  for (let i = 0; i < n; i++) {
+    const over = Math.max(0, lvl(i) - thr), want = Math.min(maxRed, over * (1 - 1 / ratio)) * (1 - aus(i / SR));
+    red = want > red ? aA * red + (1 - aA) * want : aR * red + (1 - aR) * want;
+    maxR = Math.max(maxR, red);
+    const x = 10 ** (-red / 20); b.L[i] *= x; b.R[i] *= x;
+  }
+  verdichten.info = `Schwelle ${thr.toFixed(1)} dB, größte Absenkung ${maxR.toFixed(1)} dB`;
+}
 // PLATZ_FUER_STIMME=1: die bisherige Fassung (Master an der Referenz mit Stimme eingemessen, Satzlücken abgesenkt),
 // als Grundlage für die Endmischung mit Phils Aufnahmen. Standard ist jetzt die einheitliche Fassung.
 const PLATZ = !!process.env.PLATZ_FUER_STIMME;
@@ -256,11 +297,12 @@ if (!MIT_STIMME) {
   if (PLATZ) { finish(mix); MIX.master(mix, MR.drive); NAME = 'music_platz_fuer_stimme.wav'; }
   else {
     MIX.highpass(mix, 30);
-    einheitlich(mix); einheitlich(mix, { win: 0.3, smooth: 0.25, maxCut: 6, maxBoost: 6 });
+    if (process.env.RADIKAL) { einheitlich(mix); einheitlich(mix, { win: 0.3, smooth: 0.25, maxCut: 6, maxBoost: 6 }); } // Runde 5, nicht freigegeben
+    else { anheben(mix); verdichten(mix); } // Runde 6
     finish(mix);
     // Ziel −16 LUFS im fertigen MP4. Das AAC-MP4 misst bei dieser Spur 0,5 LU leiser als die WAV (ffmpeg ebur128), daher −15,5.
     const M2 = MIX.master(mix, 0.8, undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : -15.5 });
-    info = `, einheitlich gemastert: ${M2.lufs.toFixed(1)} LUFS`;
+    info = `, gemastert: ${M2.lufs.toFixed(1)} LUFS${anheben.info ? `; anheben: ${anheben.info}; verdichten: ${verdichten.info}` : ''}`;
     NAME = 'music.wav';
   }
 }
