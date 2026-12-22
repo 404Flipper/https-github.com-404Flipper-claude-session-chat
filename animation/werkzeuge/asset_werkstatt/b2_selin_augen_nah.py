@@ -1,4 +1,4 @@
-"""Asset B2 v2: Selins Augenpartie für die Großaufnahme (Einst. 86) – aus dem Sheet abgeleitet.
+"""Asset B2 v3 (Cel über asset_werkstatt/nah_cel.py: entrauschen, Haut 2 Töne + Schattenstufe, Tusche deckend #2A1E28, Iris mit Tuschekante). Vorher v2: Selins Augenpartie für die Großaufnahme (Einst. 86) – aus dem Sheet abgeleitet.
 
 v1 war frei als Vektor gezeichnet (Clip-Art-Look, abgelehnt). v2:
 1) Ausschnitt aus selin_ansicht1_v9.png (2-fach, lila Haut) mit dem Werkstatt-Werkzeug
@@ -33,45 +33,52 @@ AUGEN_2X = [((128.5 * 2, 123.5 * 2), 7.2 * 2, -1), ((191.5 * 2, 123.0 * 2), 7.2 
 
 def main():
     quelle = os.path.join(KORR, "selin_ansicht1_v9.png")
-    tmp = os.path.join(KORR, "_selin_nah_tmp.png")
-    nah_hochrechnen(quelle, BOX, FAK, tmp, linie=0.3)
-    bild = lade(tmp)
-    os.remove(tmp)
+    from nah_cel import nah_cel, TUSCHE as TUSCHE_CEL
+    bild, linie_a, haut = nah_cel(lade(quelle), BOX, FAK)
     H, W = bild.shape[:2]
     bild[..., 3] = 255
-    # Tuschepunkte, die das Werkzeug aus Papier- und Malstruktur erzeugt (im Sheet nicht dunkel), entfernen
-    q_gross = cv2.resize(lade(quelle)[BOX[1]:BOX[3], BOX[0]:BOX[2], :3], (W, H), interpolation=cv2.INTER_LANCZOS4)
-    q_lum = cv2.GaussianBlur(q_gross.astype(np.float32).mean(2), (0, 0), 2.0)
+    # Sommersprossen wie im Sheet: kleine dunkle Punkte auf der Haut als saubere Punkte (3–5 px)
+    q = lade(quelle)[BOX[1]:BOX[3], BOX[0]:BOX[2], :3].astype(np.float32)
+    ql = q.mean(2)
+    umg = cv2.GaussianBlur(ql, (0, 0), 3.0)
+    punkt = ((umg - ql) > 34) & (ql > 60)
     from scipy import ndimage as nd
-    flaeche = cv2.medianBlur(bild[..., :3], 21)
-    weg_gesamt = 0
-    for schwelle, max_gr, q_min in ((110, 400, 120), (165, 260, 170)):
-        lum = bild[..., :3].astype(np.float32).mean(2)
-        dunkel_neu = (lum < schwelle).astype(np.uint8)
-        lab, n = nd.label(dunkel_neu)
-        groesse = nd.sum(dunkel_neu, lab, range(1, n + 1))
-        q_mittel = nd.mean(q_lum, lab, range(1, n + 1))
-        weg_ids = [i + 1 for i in range(n) if groesse[i] < max_gr and q_mittel[i] > q_min]
-        weg = cv2.dilate(np.isin(lab, weg_ids).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
-        bild[..., :3][weg] = flaeche[weg]
-        weg_gesamt += len(weg_ids)
-    weg_ids = range(weg_gesamt)
-    print("entfernte Punkte:", len(weg_ids))
-    # Tusche eine Stufe nachschärfen (nur dunkle Linien)
-    rgb = bild[..., :3].astype(np.float32)
-    weich = cv2.GaussianBlur(rgb, (0, 0), 1.4)
-    scharf = np.clip(rgb + 0.8 * (rgb - weich), 0, 255)
-    dunkel = (cv2.GaussianBlur(rgb.mean(2), (0, 0), 1.0) < 95)[..., None]
-    rgb = np.where(dunkel, np.minimum(scharf, rgb), rgb)
-    bild[..., :3] = rgb.astype(np.uint8)
-    # Iris-Maske des Sheets, geglättet hochgerechnet
-    m = lade(os.path.join(KORR, "selin_ansicht1_v9_iris_maske.png"))[..., 3]
+    lab, n = nd.label(punkt)
+    Lp = Leinwand(W, H)
+    zahl = 0
+    kandidaten = []
+    for i, (sl_y, sl_x) in enumerate(nd.find_objects(lab)):
+        kandidaten.append(((umg - ql)[sl_y, sl_x].max(), i, sl_y, sl_x))
+    kandidaten.sort(reverse=True)
+    erlaubt = {k[1] for k in kandidaten[:14]}
+    for i, (sl_y, sl_x) in enumerate(nd.find_objects(lab)):
+        if i not in erlaubt:
+            continue
+        gr = (lab[sl_y, sl_x] == i + 1).sum()
+        cy, cx = (sl_y.start + sl_y.stop) / 2 * FAK, (sl_x.start + sl_x.stop) / 2 * FAK
+        if gr <= 4 and 0 <= int(cy) < H and 0 <= int(cx) < W and haut[int(cy), int(cx)] and linie_a[int(cy), int(cx)] < 0.2:
+            Lp.ellipse(cx, cy, 2.2, 2.0, (120, 84, 116))
+            zahl += 1
+    pl = Lp.ergebnis()
+    pa = pl[..., 3:4] / 255.0
+    bild[..., :3] = (bild[..., :3] * (1 - pa) + pl[..., :3] * pa).astype(np.uint8)
+    print("Sommersprossen:", zahl)
+    # Iris-Maske: Kreis je Auge, beschnitten mit der Augenöffnung (Nicht-Tusche-Fläche um die Iris)
     x0, y0, x1, y1 = BOX
-    m = m[y0:y1, x0:x1].astype(np.float32) / 255
-    m = cv2.resize(m, (W, H), interpolation=cv2.INTER_CUBIC)
-    m = cv2.GaussianBlur(m, (0, 0), 4.0)
-    maske = (m > 0.5).astype(np.float32)
-    maske = cv2.GaussianBlur(maske, (0, 0), 0.8)  # Kante kantengeglättet
+    offen = (linie_a < 0.5).astype(np.uint8)
+    maske = np.zeros((H, W), np.float32)
+    for (cx2, cy2), r2, s_ in AUGEN_2X:
+        cx, cy, r = (cx2 - x0) * FAK, (cy2 - y0) * FAK, r2 * FAK * 1.05
+        lab_o, _ = nd.label(offen)
+        k = lab_o[int(cy), int(cx)]
+        if k == 0:
+            continue
+        auge_m = (lab_o == k).astype(np.uint8)
+        kreis = np.zeros((H, W), np.uint8)
+        cv2.circle(kreis, (int(cx), int(cy)), int(r), 1, -1)
+        auge_m = cv2.dilate(auge_m, np.ones((5, 5), np.uint8))  # bis unter die Lidlinie
+        maske = np.maximum(maske, (kreis & auge_m).astype(np.float32))
+    maske = cv2.GaussianBlur(maske, (0, 0), 0.8)
     # Iris zeichnen (überabgetastet) und mit der Maske beschneiden
     L = Leinwand(W, H)
     for (cx, cy), r2, s in AUGEN_2X:
@@ -92,6 +99,16 @@ def main():
     iris = L.ergebnis().astype(np.float32)
     a = (iris[..., 3:4] / 255) * maske[..., None]
     bild[..., :3] = (bild[..., :3] * (1 - a) + iris[..., :3] * a).astype(np.uint8)
+    # Iris mit 1 px dunkler Tuschekante (Kontur der Maske)
+    kont, _ = cv2.findContours((maske > 0.5).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    Lk = Leinwand(W, H)
+    for c in kont:
+        pts = [tuple(map(float, p)) for p in c[:, 0, :]]
+        if len(pts) > 20:
+            Lk.linie(pts + [pts[0]], TUSCHE_CEL, 1.6)
+    kl = Lk.ergebnis()
+    ka = kl[..., 3:4] / 255.0
+    bild[..., :3] = (bild[..., :3] * (1 - ka) + kl[..., :3] * ka).astype(np.uint8)
     speichere(bild, os.path.join(KORR, "selin_augen_nah_v9.png"), ausbluten=False)
     mk = np.zeros((H, W, 4), np.uint8)
     mk[..., :3] = 255
