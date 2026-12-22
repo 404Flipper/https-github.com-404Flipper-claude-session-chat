@@ -32,7 +32,13 @@
     1,
     1
    ],
-   "malerei": false
+   "malerei": false,
+   "alpha_einziehen": 2,
+   "lichtkante_oben": {
+    "farbe": "#FFAD66",
+    "breite": 2.5,
+    "deckkraft": 0.9
+   }
   },
   {
    "bild": "../../kulissen-ebenen/donnerfelsen_05_fels_sauber.png",
@@ -42,7 +48,13 @@
     0.5667,
     1.0,
     1.3167
-   ]
+   ],
+   "alpha_einziehen": 4,
+   "lichtkante_oben": {
+    "farbe": "#FFAD66",
+    "breite": 2.5,
+    "deckkraft": 0.9
+   }
   },
   {
    "bild": "../../kulissen-ebenen/donnerfelsen_06_felsstueck_sauber.png",
@@ -52,7 +64,14 @@
     0.6351851851851852,
     0.8229166666666666,
     0.7564814814814815
-   ]
+   ],
+   "alpha_einziehen": 2,
+   "lichtkante_oben": {
+    "farbe": "#FFAD66",
+    "breite": 2.5,
+    "deckkraft": 0.9
+   },
+   "kante_haerten": 2
   }
  ],
  "figuren": [
@@ -96,7 +115,8 @@
     ]
    ],
    "atmen": 0,
-   "schatten": 0
+   "schatten": 0,
+   "saum_aus_unten": 0.06
   }
  ],
  "nachbearbeitung": {

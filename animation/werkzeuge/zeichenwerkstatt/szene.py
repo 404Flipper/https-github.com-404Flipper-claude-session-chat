@@ -40,8 +40,72 @@ def _wert(spur, p):
     return spur
 
 
-def _lade(pfad):
-    return np.array(Image.open(pfad).convert("RGBA"))
+def farbe_ausbluten(rgba):
+    """Transparente Pixel bekommen die Farbe der nächsten deckenden Pixel. Sonst ziehen Skalieren, Verformen und
+    Weichzeichnen die (oft grauen oder weißen) Farbwerte unsichtbarer Pixel als Saum an die Kontur."""
+    a = rgba[:, :, 3].astype(np.float32) / 255
+    if a.min() > 0.99:
+        return rgba
+    rgb = rgba[:, :, :3].astype(np.float32)
+    deck = (a > 0.5).astype(np.float32)
+    aus = rgb.copy()
+    offen = deck < 0.5
+    for sigma in (2, 6, 18, 54):
+        z = cv2.GaussianBlur(rgb * deck[..., None], (0, 0), sigma)
+        n = cv2.GaussianBlur(deck, (0, 0), sigma)
+        gut = offen & (n > 1e-3)
+        aus[gut] = z[gut] / n[gut][:, None]
+        offen &= ~gut
+        if not offen.any():
+            break
+    rgba = rgba.copy()
+    rgba[:, :, :3] = np.clip(aus, 0, 255).astype(np.uint8)
+    return rgba
+
+
+def _farbe(hexwert):
+    f = hexwert.lstrip("#")
+    return np.array([int(f[i:i + 2], 16) for i in (0, 2, 4)], np.float32)
+
+
+def kontur(rgba, einziehen=0, haerten=0, tusche=None, oberkante=None):
+    """Konturregeln für freigestellte Ebenen und Figuren:
+    einziehen: Alpha um n px nach innen ziehen (entfernt helle/dunkle Säume der Freistellung);
+    haerten: Breite der weichen Alpha-Kante auf höchstens n px begrenzen;
+    tusche: {"farbe": "#2F3A24", "breite": 1.5} zeichnet eine Tuschelinie innen an der Kontur."""
+    a = rgba[:, :, 3]
+    if einziehen:
+        a = cv2.erode(a, np.ones((2 * einziehen + 1, 2 * einziehen + 1), np.uint8))
+    if haerten:
+        a = np.clip((a.astype(np.float32) - 128) * (255 / (haerten * 32)) + 128, 0, 255).astype(np.uint8)
+        a = cv2.GaussianBlur(a, (3, 3), 0.6)
+    rgba = rgba.copy()
+    rgba[:, :, 3] = a
+    if tusche:
+        farbe = _farbe(tusche.get("farbe", "#2F3A24"))
+        b = max(1, int(round(tusche.get("breite", 1.5))))
+        innen = cv2.erode((a > 128).astype(np.uint8), np.ones((2 * b + 1, 2 * b + 1), np.uint8))
+        linie = ((a > 128) & (innen == 0)).astype(np.float32)
+        linie = cv2.GaussianBlur(linie, (3, 3), 0.5)[..., None] * tusche.get("deckkraft", 0.9)
+        rgba[:, :, :3] = (rgba[:, :, :3] * (1 - linie) + farbe * linie).astype(np.uint8)
+    if oberkante:  # gemalte Lichtkante nur an der Oberseite (Licht von oben/hinten), innen auf der Fläche
+        b = max(1, int(round(oberkante.get("breite", 2.5))))
+        deck = (rgba[:, :, 3] > 128).astype(np.uint8)
+        oben = np.zeros_like(deck)
+        for k in range(1, b + 1):
+            oben |= (deck == 1) & (np.roll(deck, k, axis=0) == 0)
+        oben[:b] = 0
+        lin = cv2.GaussianBlur(oben.astype(np.float32), (3, 3), 0.5)[..., None] * oberkante.get("deckkraft", 0.9)
+        rgba[:, :, :3] = (rgba[:, :, :3] * (1 - lin) + _farbe(oberkante.get("farbe", "#FFAD66")) * lin).astype(np.uint8)
+    return farbe_ausbluten(rgba)
+
+
+def _lade(pfad, spez=None):
+    rgba = np.array(Image.open(pfad).convert("RGBA"))
+    spez = spez or {}
+    if spez.get("alpha_einziehen") or spez.get("kante_haerten") or spez.get("tuschelinie") or spez.get("lichtkante_oben"):
+        return kontur(rgba, spez.get("alpha_einziehen", 0), spez.get("kante_haerten", 0), spez.get("tuschelinie"), spez.get("lichtkante_oben"))
+    return farbe_ausbluten(rgba)
 
 
 def _ueber(ziel, rgba, matrix):
@@ -79,7 +143,7 @@ class Kamera:
 class Figur:
     def __init__(self, spez, H):
         self.s = spez
-        roh = _lade(spez["bild"])
+        roh = _lade(spez["bild"], spez)
         if spez.get("spiegeln"):
             roh = roh[:, ::-1].copy()
         variante = spez.get("variante", "normal")
@@ -90,7 +154,7 @@ class Figur:
         if variante == "silhouette":
             roh = figuren.silhouette(roh, licht_von=tuple(spez.get("licht_von", (1, -0.3))))
         if variante == "silhouette_muster":
-            roh = figuren.silhouette_muster(roh, licht=tuple(spez.get("licht_von", (-1, -0.5))))
+            roh = figuren.silhouette_muster(roh, licht=tuple(spez.get("licht_von", (-1, -0.5))), saum_aus_unten=spez.get("saum_aus_unten", 0.0))
         # Arbeitsgröße: so groß wie auf dem Bild maximal nötig (spart Rechenzeit)
         ziel_h = int(H * spez.get("hoehe", 0.6) * max(1.0, spez.get("max_zoom", 1.4)))
         f = min(1.0, ziel_h / roh.shape[0])
@@ -272,10 +336,19 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
     kamera = Kamera(s.get("kamera"), W, H)
     ebenen = []
     for e in s.get("ebenen", []):
-        bild = _lade(pfad(e["bild"]))
+        bild = _lade(pfad(e["bild"]), e)
         if e.get("malerei", True):
             bild = np.dstack([stil.hintergrund_malerei(bild[:, :, :3], e.get("malerei_staerke", 1.0)), bild[:, :, 3]])
-        if "helligkeit" in e or "toenung" in e:  # z. B. Felsen im Gegenlicht abdunkeln, dunkle Ausschnitte aufhellen
+        if e.get("lichter_max"):  # Aufhellung mit weichem Knie: Lichter höchstens lichter_max, Konturen bleiben
+            lm = float(e["lichter_max"]); knie = lm - 45
+            v = bild[:, :, :3].astype(np.float32)
+            if "helligkeit" in e or "toenung" in e:
+                v = v * np.array(e.get("toenung", [1, 1, 1]), np.float32) * e.get("helligkeit", 1.0)
+            mx = v.max(-1, keepdims=True)  # farbtonerhaltend: nach dem hellsten Kanal skalieren (kein Gelbstich)
+            neu = np.where(mx > knie, knie + (lm - knie) * np.tanh((mx - knie) / (lm - knie)), mx)
+            v = v * (neu / np.maximum(mx, 1e-3))
+            bild = np.dstack([np.clip(v, 0, 255).astype(np.uint8), bild[:, :, 3]])
+        elif "helligkeit" in e or "toenung" in e:  # z. B. Felsen im Gegenlicht abdunkeln, dunkle Ausschnitte aufhellen
             f = np.array(e.get("toenung", [1, 1, 1]), np.float32) * e.get("helligkeit", 1.0)
             bild = np.dstack([np.clip(bild[:, :, :3].astype(np.float32) * f, 0, 255).astype(np.uint8), bild[:, :, 3]])
         rand = e.get("rand", 0.08)

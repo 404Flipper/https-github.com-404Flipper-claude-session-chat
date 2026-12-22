@@ -240,7 +240,7 @@ def rueckansicht(rgba, stoff_bereich=None, toene=3):
 
 
 def silhouette_muster(rgba, fuellung=(38, 24, 34), linie=0.30, saum=(255, 214, 150), beeren=(120, 40, 22),
-                      licht=(-1, -0.5), hof=0.35, saum_px=None):
+                      licht=(-1, -0.5), hof=0.35, saum_px=None, saum_aus_unten=0.0):
     """Gegenlicht-Silhouette nach dem Muster der Qualitätskontrolle (einst5-muster.py): dunkles Violettbraun,
     Tuschelinien des Sheets innen mit ~30 % sichtbar, Beeren durchscheinend dunkelrot, Lichtsaum nur an den
     Kanten zur Sonne, flacher Lichthof (35 %) hinter der Figur. Gibt ein gepolstertes RGBA zurück."""
@@ -263,10 +263,15 @@ def silhouette_muster(rgba, fuellung=(38, 24, 34), linie=0.30, saum=(255, 214, 1
     dx, dy = -lx / n * k, -ly / n * k
     sh = cv2.warpAffine(m.astype(np.uint8) * 255, np.float32([[1, 0, dx], [0, 1, dy]]), (w, h))
     rim = (m & (sh < 128)).astype(np.float32)
+    if saum_aus_unten:  # Kontaktfläche (Sohlen): dort kein Lichtsaum und kein Lichthof
+        rim[int(pad + (h - 2 * pad) * (1 - saum_aus_unten)):, :] = 0
     rim = cv2.GaussianBlur(rim, (0, 0), 0.8)
     col = col * (1 - rim[..., None]) + np.array(saum, np.float32) * rim[..., None]
     hofm = cv2.dilate(m.astype(np.uint8) * 255, np.ones((9, 9), np.uint8))
     hofm = cv2.GaussianBlur(hofm, (0, 0), 6).astype(np.float32) / 255 * hof
+    if saum_aus_unten:
+        y0 = int(pad + (h - 2 * pad) * (1 - saum_aus_unten))
+        hofm[y0:, :] = 0
     aus = np.zeros((h, w, 4), np.float32)
     aus[..., :3] = np.where(m[..., None], col, np.array([255, 220, 160], np.float32))
     aus[..., 3] = np.maximum(al, hofm) * 255

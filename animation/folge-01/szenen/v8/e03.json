@@ -25,22 +25,25 @@
  "ebenen": [
   {
    "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
-   "tiefe": 0.05
+   "tiefe": 0.05,
+   "alpha_einziehen": 2
   },
   {
-   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_ohne-wimpel.png",
-   "tiefe": 0.55
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v8.png",
+   "tiefe": 0.55,
+   "alpha_einziehen": 2
   },
   {
    "bild": "../../kulissen-ebenen/wiese-mauer-baum_02_mauer.png",
-   "tiefe": 1.0
+   "tiefe": 1.0,
+   "alpha_einziehen": 2
   }
  ],
  "figuren": [
   {
    "bild": "../../requisiten/wimpel.png",
    "pos": [
-    0.525,
+    0.5188,
     0.443
    ],
    "hoehe": 0.074,

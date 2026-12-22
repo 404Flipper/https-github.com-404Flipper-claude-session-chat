@@ -34,23 +34,29 @@
    ]
   },
   {
-   "bild": "../../kulissen-ebenen/alter-baum-totale_01_baum.png",
+   "bild": "../../kulissen-ebenen/alter-baum-totale_01_baum_v8.png",
    "tiefe": 1.0,
    "box": [
-    0.2865,
+    0.24480078125,
     0.1222,
     0.7135,
     0.8815
    ],
    "wind": 0.08,
    "wind_achse": "oben",
-   "wind_ab": 0.45
+   "wind_ab": 0.45,
+   "kante_haerten": 2,
+   "tuschelinie": {
+    "farbe": "#2F3A24",
+    "breite": 1.5,
+    "deckkraft": 0.85
+   }
   },
   {
-   "bild": "../../kulissen-ebenen/alter-baum-totale_02_beeren-glanz.png",
+   "bild": "../../kulissen-ebenen/alter-baum-totale_02_beeren-glanz_v8.png",
    "tiefe": 1.0,
    "box": [
-    0.2865,
+    0.24480078125,
     0.1222,
     0.7135,
     0.8815
@@ -74,12 +80,6 @@
    "x": 0.53,
    "y": 0.33,
    "staerke": 0.8
-  },
-  {
-   "art": "partikel",
-   "farbe": "blaetter",
-   "anzahl": 8,
-   "stufe": 2
   }
  ],
  "blende": {

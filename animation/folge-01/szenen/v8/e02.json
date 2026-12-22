@@ -26,7 +26,8 @@
   {
    "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
    "tiefe": 0.1,
-   "helligkeit": 1.15
+   "helligkeit": 1.15,
+   "lichter_max": 235
   },
   {
    "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
@@ -34,12 +35,13 @@
    "wind": 0.1,
    "wind_achse": "oben",
    "wind_ab": 0.0,
-   "helligkeit": 1.85
+   "helligkeit": 1.85,
+   "lichter_max": 235
   }
  ],
  "figuren": [
   {
-   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_bueschel.png",
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_bueschel_v8.png",
    "pos": [
     0.3,
     0.5800000000000001

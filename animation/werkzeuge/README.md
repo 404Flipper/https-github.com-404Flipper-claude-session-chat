@@ -71,3 +71,17 @@ Hinweise: Eine **feste** Kamera als `"zoom": [z, z]`, `"zentrum": [[x, y], [x, y
 | Figur `"wind_bereiche": [[x0, y0, x1, y1, stärke], …]` | Wind nur in diesen Rechtecken (Anteile des Figurbildes), weich ausgeblendet; z. B. Haarspitzen, Westensaum und Beutel bewegen sich, der Körper steht. |
 | `rueck_retusche.py`: `"auffuellen"`, `"papier_weg_ab"`, `"papier_probe"`, `"naehte"` | Details wie Schnürung per großem Medianfilter aus dem Leder entfernen; Papierreste unterhalb einer Höhe transparent machen; zusätzliche Tuschelinien (Schaftnaht, Absatz). |
 
+## Konturregeln (Studio, Folge 1 v8)
+
+Alle Ebenen und Figuren laufen beim Laden durch `farbe_ausbluten`: Transparente Pixel erhalten die Farbe der nächsten deckenden Pixel, damit Skalieren, Verformen und Weichzeichnen keine Säume aus unsichtbaren Farbwerten erzeugen. Zusätzlich gibt es für Ebenen und Figuren diese Schlüssel:
+
+| Schlüssel | Wirkung |
+|---|---|
+| `"alpha_einziehen": n` | Alpha um n px nach innen ziehen (Freistellungssäume entfernen). |
+| `"kante_haerten": n` | weiche Alpha-Kante auf höchstens ca. n px begrenzen. |
+| `"tuschelinie": {"farbe": "#2F3A24", "breite": 1.5, "deckkraft": 0.85}` | Tuschelinie innen an der Kontur. |
+| `"lichtkante_oben": {"farbe": "#FFAD66", "breite": 2.5}` | gemalte Lichtkante nur an der Oberseite (z. B. Felsgrat im Gegenlicht). |
+| `"saum_aus_unten": 0.06` (Figur mit `silhouette_muster`) | kein Lichtsaum und kein Lichthof im untersten Anteil der Figur (Kontaktfläche, Sohlen). |
+| Ebene `"lichter_max": 235` | Aufhellung mit weichem Knie nach dem hellsten Kanal (farbtonerhaltend, kein Gelbstich). |
+| `rueck_retusche.py`: `"auffuellen_flach": true`, `"kopf_bogen": [cx, cy, rx, ry, y0, y1, x_ab]` | Retusche-Flächen flach mit einer Schattenstufe (Kontur bleibt); Kapuze hinten als runden Bogen mit Tuschelinie schließen. |
+

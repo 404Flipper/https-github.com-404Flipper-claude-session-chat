@@ -78,7 +78,21 @@ def retusche(rgba, spez):
         mm = mm > 0
         # großer Medianfilter entfernt dünne Linien (Schnürung), Lederton und Helligkeitsverlauf bleiben
         glatt = cv2.medianBlur(np.clip(img, 0, 255).astype(np.uint8), 15).astype(np.float32)
-        img[mm] = glatt[mm]
+        if spez.get("auffuellen_flach"):  # flach im Lederton mit genau einer Schattenstufe (Cel-Look)
+            for p in spez["auffuellen"]:
+                pm = np.zeros((h, w), np.uint8); _poly(pm, p, w, h); pm = (pm > 0) & mm & (a > 128)
+                # nur innen füllen: die Außenkontur (ca. 3 px) bleibt als durchgehende Tuschelinie stehen
+                pm &= cv2.erode((a > 128).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+                if not pm.any():
+                    continue
+                lum = glatt[pm].mean(-1); schwelle = np.median(lum)
+                hell = np.median(glatt[pm][lum >= schwelle], axis=0); dunkel = np.median(glatt[pm][lum < schwelle], axis=0)
+                xs = np.where(pm.any(axis=0))[0]; xm = xs.min() + 0.62 * (xs.max() - xs.min())
+                spalte = np.arange(w)[None, :] * np.ones((h, 1))
+                img[pm] = hell
+                img[pm & (spalte >= xm)] = dunkel   # eine Schattenstufe auf der lichtabgewandten Seite
+        else:
+            img[mm] = glatt[mm]
     for p in spez.get("entfernen", []):
         r = np.zeros((h, w), np.uint8)
         _poly(r, p, w, h)
@@ -92,7 +106,19 @@ def retusche(rgba, spez):
     kontur = cv2.morphologyEx((a > 127).astype(np.uint8), cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8))
     img[(kontur > 0) & m] = (40, 34, 30)
     aus = np.dstack([np.clip(img, 0, 255).astype(np.uint8), a])
-    return aus[:, ::-1].copy() if spez.get("spiegeln", True) else aus
+    aus = aus[:, ::-1].copy() if spez.get("spiegeln", True) else aus
+    if spez.get("kopf_bogen"):  # Kapuze hinten als runder Bogen schließen (Anteile im fertigen Bild): [cx, cy, rx, ry, y0, y1, x_ab]
+        cx, cy, rx, ry, y0, y1, xab = spez["kopf_bogen"]
+        H2, W2 = aus.shape[:2]
+        yy, xx = np.mgrid[0:H2, 0:W2].astype(np.float32)
+        q = np.clip(1 - ((yy / H2 - cy) / ry) ** 2, 0, 1)
+        xmax = (cx + rx * np.sqrt(q)) * W2
+        weg = (yy >= y0 * H2) & (yy <= y1 * H2) & (xx > xmax) & (xx > xab * W2)
+        aus[..., 3][weg] = 0
+        rand = cv2.morphologyEx((aus[..., 3] > 127).astype(np.uint8), cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8))
+        band = (yy >= y0 * H2 - 4) & (yy <= y1 * H2 + 4) & (xx > xab * W2)
+        aus[(rand > 0) & band & (aus[..., 3] > 0), :3] = (40, 34, 30)
+    return aus
 
 
 if __name__ == "__main__":
