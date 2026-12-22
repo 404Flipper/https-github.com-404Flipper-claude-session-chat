@@ -14,4 +14,5 @@ Datei: `block-01.mp4` (23 s). Ton: −16,7 LUFS, True Peak −2,6 dBTP, Bett unt
 | 7 Sollte | Einst. 6: alpha_einziehen 3. Die Hand ist so skaliert, dass sie den linken Rand überdeckt und kein Hain-Saum bleibt. |
 | 8 Sollte | Einst. 9: Der Ausschnitt ist höher skaliert, kein HG12-Streifen an der Oberkante. Nase und Mund bleiben außerhalb. |
 | 9 Sollte | Ton nach dem festen Standard in ton.py: Bett und Musik −9 dB unter jedem Satz, lineare Normierung, Limiter mit Überabtastung. |
+| D | Einst. 7: abgenommenes HG10-Asset `donnerfelsen_05_fels_v9.png` eingesetzt (auch schon in den Szenen von Block 02/03 getauscht). |
 | 10 Kann | Richtigstellung: In Einst. 7 ist `max_ansicht2.png` eingesetzt. Laut Kontrolle zeigt diese Datei die Vorderansicht. |
