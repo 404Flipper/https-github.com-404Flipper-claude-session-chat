@@ -1,11 +1,11 @@
 {
  "drehpunkt_l": [
-  0.1066,
-  0.4055
+  0.123,
+  0.397
  ],
  "drehpunkt_r": [
-  0.8934,
-  0.4055
+  0.877,
+  0.397
  ],
  "winkel_halten": 0,
  "winkel_haengend_l": -48,

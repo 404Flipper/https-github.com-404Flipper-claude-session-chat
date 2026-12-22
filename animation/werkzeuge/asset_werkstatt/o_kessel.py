@@ -77,22 +77,26 @@ def main():
     wand = np.where((np.mgrid[0:H, 0:W][1] < W // 2)[..., None], wl, wr)
     neu = np.zeros_like(g)
     neu[form] = g[form]
-    fw = cv2.GaussianBlur(fremd.astype(np.float32), (0, 0), 5)
-    fw = np.where(fremd, np.maximum(fw, 0.0), 0.0)
-    fw = np.clip(fw * 1.6, 0, 1)[..., None]
+    # Übergang zur Originalwand über ≥ 40 px (Abstand zum Rand der ersetzten Fläche, nach außen auslaufend)
+    dist_aussen = nd.distance_transform_edt(~fremd)
+    fw = np.where(fremd, 1.0, np.clip(1 - dist_aussen / (24.0 * F), 0, 1)) * form
+    fw = cv2.GaussianBlur(fw.astype(np.float32), (0, 0), 6)[..., None]
     # Handbereiche: Wand per Inpainting (glatt, dunkel) plus Körnung aus der Nachbarwand
     bgr = cv2.cvtColor(g[..., :3], cv2.COLOR_RGB2BGR)
     glatt = cv2.cvtColor(cv2.inpaint(bgr, (fremd | ~form).astype(np.uint8) * 255, 21, cv2.INPAINT_TELEA), cv2.COLOR_BGR2RGB).astype(np.float32)
     korn = wand.mean(2, keepdims=True) / max(1.0, wand[fremd].mean()) if fremd.any() else 1.0
-    wand = np.clip(glatt * (0.75 + 0.25 * korn), 0, 255)
+    # Struktur: Hochpass der Originalwand (Flecken, Kratzer) aus der Kesselmitte, eingeblendet
+    mitte = rgb[380 * F:500 * F, 190 * F:300 * F]
+    hp = mitte - cv2.GaussianBlur(mitte, (0, 0), 6)
+    reps = (H // hp.shape[0] + 2, W // hp.shape[1] + 2, 1)
+    struktur = np.tile(np.concatenate([hp, np.roll(hp, hp.shape[1] // 3, axis=1)], 0), reps)[:H, :W]
+    wand = np.clip(glatt + 0.9 * struktur, 0, 255)
     neu[..., :3] = (neu[..., :3] * (1 - fw) + wand * fw).astype(np.uint8)
     neu[..., 3] = np.where(form, 255, 0).astype(np.uint8)
     # Kontur: Bauch-Ellipse unten und seitlich als Tusche, Henkelösen
     L = Leinwand(W, H)
     pts = [(cx * F + rx * F * np.cos(t), cy * F + ry * F * np.sin(t)) for t in np.linspace(-0.25, np.pi + 0.25, 80)]
     L.linie(pts, TUSCHE, 3.0 * F)
-    for sx in (-1, 1):
-        L.ellipse((cx + sx * 140) * F, 314 * F, 8 * F, 11 * F, None, (40, 38, 40), 3 * F)
     neu = auftragen(neu, L.ergebnis())
     a_ = (neu[..., 3] > 127).astype(np.uint8)
     lab_, n_ = nd.label(a_)
@@ -100,6 +104,11 @@ def main():
         gr_ = nd.sum(a_, lab_, range(1, n_ + 1))
         behalten = [i + 1 for i in range(n_) if gr_[i] > 2000]
         neu[~np.isin(lab_, behalten), 3] = 0
+    Lr = Leinwand(W, H)
+    for sx in (-1, 1):  # beide Henkelringe, an der Öse am Rand
+        Lr.ellipse((cx + sx * 141) * F, 312 * F, 8 * F, 11 * F, None, (40, 38, 40), 3.2 * F)
+        Lr.ellipse((cx + sx * 141) * F, 312 * F, 8 * F, 11 * F, None, (96, 92, 90), 1.2 * F)
+    neu = auftragen(neu, Lr.ergebnis())
     neu[..., 3] = cv2.GaussianBlur(np.where(neu[..., 3] > 127, 255, 0).astype(np.uint8), (3, 3), 0.5)
     # zuschneiden
     ys, xs = np.where(neu[..., 3] > 0)
