@@ -35,3 +35,9 @@ Anweisungen an die Asset-Werkstatt:
 3. Faust als leere, geschlossene Faust zeichnen (Finger eingerollt, eine Fingerlinie mehr). Die lose Linie links und den Griffrest rechts übermalen.
 4. Papierweiß zwischen den Stiefeln transparent machen (farbe_ausbluten, alpha_einziehen 2 px).
 5. Prüfung: Hüfte 4-fach ohne Glättung: keine Fläche ohne Struktur über 40×40 px, keine Linie, die nirgends hinführt. Zwischen den Stiefeln kein Pixel über 240.
+
+## Nachtrag: Iris grau (Commit 2496a95)
+
+Geprüft wurde nur die Iris von `cali_front_kapuze_v9.png` und `cali_front_v9.png` gegen `cali.png` (Tafel `A_iris_grau_tafel.png`). Die Iris ist grau mit Glanzpunkt wie im Sheet, im Augenbereich gibt es 0 grüne Pixel, keine grüne Randlinie bleibt. Der Rest des Assets ist unverändert.
+
+**Iris: ABGENOMMEN.** Gilt nach der vorläufigen Entscheidung „grau“ (c6884f1/eafc3de), Phils Bestätigung steht aus.
