@@ -32,6 +32,12 @@ def main():
     a.add_argument("spez")
     a.add_argument("ausgabe")
 
+    a = sub.add_parser("block", help="Block aus mehreren Einstellungen rendern, schneiden und vertonen")
+    a.add_argument("block")
+    a.add_argument("ausgabe")
+    a.add_argument("--parallel", type=int, default=3)
+    a.add_argument("--neu", action="store_true")
+
     a = sub.add_parser("gemini", help="neue Zeichnung aus Referenzen (braucht API-Schlüssel)")
     a.add_argument("auftrag")
     a.add_argument("ausgabe")
@@ -57,6 +63,9 @@ def main():
         Image.fromarray(out).save(x.ausgabe)
     elif x.befehl == "szene":
         print(szene.rendern(x.spez, x.ausgabe))
+    elif x.befehl == "block":
+        from . import block
+        print(block.rendern(x.block, x.ausgabe, x.parallel, x.neu))
     elif x.befehl == "gemini":
         from . import gemini
         print(gemini.zeichnen(x.auftrag, x.ref, x.ausgabe, x.modell, x.format))

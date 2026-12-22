@@ -276,3 +276,19 @@ def silhouette_muster(rgba, fuellung=(38, 24, 34), linie=0.30, saum=(255, 214, 1
     aus[..., :3] = np.where(m[..., None], col, np.array([255, 220, 160], np.float32))
     aus[..., 3] = np.maximum(al, hofm) * 255
     return np.clip(aus, 0, 255).astype(np.uint8)
+
+
+def lider(rgba, y, hoehe, zu):
+    """Augen verengen: Das Band [y-hoehe/2, y+hoehe/2] (Anteile der Bildhöhe) wird zur Augenlinie hin gestaucht,
+    darüber und darunter bleibt alles stehen. zu=0 offen, zu=0.5 halb zu."""
+    if zu <= 0:
+        return rgba
+    h, w = rgba.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    yc, b = y * h, hoehe * h / 2
+    d = (yy - yc) / b
+    innen = np.abs(d) < 1
+    # Quelle: Lidbereich wird von außen nach innen "zugezogen" (oberes Lid wandert nach unten)
+    quelle = yy.copy()
+    quelle[innen] = yc + np.sign(d[innen]) * b * (np.abs(d[innen]) ** (1 - zu * 0.9))
+    return cv2.remap(rgba, xx, quelle.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)

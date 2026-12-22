@@ -85,3 +85,21 @@ Alle Ebenen und Figuren laufen beim Laden durch `farbe_ausbluten`: Transparente 
 | Ebene `"lichter_max": 235` | Aufhellung mit weichem Knie nach dem hellsten Kanal (farbtonerhaltend, kein Gelbstich). |
 | `rueck_retusche.py`: `"auffuellen_flach": true`, `"kopf_bogen": [cx, cy, rx, ry, y0, y1, x_ab]` | Retusche-Flächen flach mit einer Schattenstufe (Kontur bleibt); Kapuze hinten als runden Bogen mit Tuschelinie schließen. |
 
+## Block-Produktion (Studio, Folge 1)
+
+```
+python3 -m zeichenwerkstatt block ../folge-01/szenen/block-NN/block.json ../folge-01/ergebnis/block-NN/vN [--parallel 3] [--neu]
+```
+Rendert alle Szenen eines Blocks (nur geänderte neu, Zwischenstand in `szenen/block-NN/arbeit/`), hängt sie aneinander, erzeugt die Tonspur (`ton.py`: Atmo je Einstellung, Geräusche, leise Streicher, ohne Sprechausgabe, Absenkung an den Untertiteln, Lautheit −16 LUFS) und komprimiert auf < 50 MB. Dazu `keyframes/` (Anfang, Mitte, Ende je Einstellung) und `zeiten.json` (Satzzeiten im Block).
+
+`block.json`: `{"name", "datei", "szenen": [{"nr", "datei", "atmo": "wind|hain|fels|wiese|stille|realitaet|rueckblende", "geraeusche": [{"art", "zeit", "staerke", "pan"}], "akkord": ["D3","A3","F4"], "musik": true}], "ton": {"lautheit": -16}}`.
+Geräusche: herzschlag, orchesterschlag, trommel, gong, donner, explosion, wusch, ziing, glitzer, rascheln, rad, plopp, aufprall, klirren, wasser, kichern.
+
+Neue Szenen-Optionen:
+
+| Schlüssel | Wirkung |
+|---|---|
+| Figur `"ausschnitt": [x0, y0, x1, y1]`, `"hochrechnen": 3` | Teil einer Figur (Hand, Augen) für Nahaufnahmen; Lanczos-Hochrechnen und Nachschärfen. Den Ausschnitt so groß ins Bild setzen, dass seine Ränder außerhalb liegen. |
+| Figur `"lider": {"y", "hoehe", "zu", "von", "bis"}` | Augen verengen: Lidband (Anteile des Figurbildes) wird über die Zeit gestaucht. |
+| Effekt `{"art": "schrift", "text", "x", "y", "groesse", "farbe", "kontur", "von", "einblenden"}` | Titelschrift mit Kontur. |
+

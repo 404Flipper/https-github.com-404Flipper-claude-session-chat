@@ -144,6 +144,19 @@ class Figur:
     def __init__(self, spez, H):
         self.s = spez
         roh = _lade(spez["bild"], spez)
+        if spez.get("ausschnitt"):  # Teil der Figur (Hand, Augen) für Nahaufnahmen; Hochrechnen mit Lanczos und Nachschärfen
+            x0, y0, x1, y1 = spez["ausschnitt"]
+            hh, ww = roh.shape[:2]
+            roh = roh[int(y0 * hh):int(y1 * hh), int(x0 * ww):int(x1 * ww)].copy()
+            if spez.get("ausschnitt_rand_weich", True):  # Bildränder des Ausschnitts weich auslaufen lassen, wo Inhalt anstößt
+                r = max(2, int(min(roh.shape[:2]) * 0.04))
+                yy, xx = np.mgrid[0:roh.shape[0], 0:roh.shape[1]].astype(np.float32)
+                f = np.clip(np.minimum.reduce([xx, yy, roh.shape[1] - 1 - xx, roh.shape[0] - 1 - yy]) / r, 0, 1)
+                roh[:, :, 3] = (roh[:, :, 3] * f).astype(np.uint8)
+            fak = spez.get("hochrechnen", 3)
+            roh = cv2.resize(roh, None, fx=fak, fy=fak, interpolation=cv2.INTER_LANCZOS4)
+            weich = cv2.GaussianBlur(roh[:, :, :3], (0, 0), 1.2)
+            roh[:, :, :3] = cv2.addWeighted(roh[:, :, :3], 1.6, weich, -0.6, 0)
         if spez.get("spiegeln"):
             roh = roh[:, ::-1].copy()
         variante = spez.get("variante", "normal")
@@ -178,6 +191,10 @@ class Figur:
             pose = {n: [(1 - q) * vor["pose"].get(n, [0, 0])[i] + q * nach["pose"].get(n, [0, 0])[i] for i in (0, 1)]
                     for n in set(vor["pose"]) | set(nach["pose"])}
             img = figuren.pose_anwenden(img, self.rig, pose)
+        if s.get("lider"):  # Augen verengen: Band um die Augenlinie senkrecht stauchen (Lider senken sich)
+            ld = s["lider"]
+            q = _weich((t - ld.get("von", 0.5)) / max(0.01, ld.get("bis", 1.5) - ld.get("von", 0.5)))
+            img = figuren.lider(img, ld["y"], ld.get("hoehe", 0.08), ld.get("zu", 0.35) * q)
         if s.get("atmen", 1):
             img = figuren.atmen(img, t, s.get("atmen", 1))
         if s.get("wind", 0):
@@ -307,6 +324,28 @@ def _glitzer(img, e, nr, stufe, fps):
         img[:] = np.array(pil, np.float32)
 
 
+def _schrift_effekt(img, e, nr, stufe, fps):
+    """Titelschrift: {"text", "x", "y", "groesse" (Anteil Bildhöhe), "farbe", "kontur", "von", "bis", "einblenden"}"""
+    t = (nr // stufe) * stufe / fps
+    a = 1.0
+    if e.get("einblenden"):
+        a = min(1.0, max(0.0, (t - e.get("von", 0)) / e["einblenden"]))
+    if a <= 0:
+        return
+    H, W = img.shape[:2]
+    pil = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+    ebene = Image.new("RGBA", pil.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ebene)
+    font = ImageFont.truetype(e.get("schrift", SCHRIFT), int(H * e.get("groesse", 0.16)))
+    tw = d.textlength(e["text"], font=font)
+    x, y = e.get("x", 0.5) * W - tw / 2, e.get("y", 0.4) * H
+    farbe = tuple(e.get("farbe", [255, 160, 60])) + (int(255 * a),)
+    kontur = tuple(e.get("kontur", [40, 20, 10])) + (int(255 * a),)
+    d.text((x, y), e["text"], font=font, fill=farbe, stroke_width=int(H * e.get("konturbreite", 0.012)), stroke_fill=kontur)
+    pil = Image.alpha_composite(pil.convert("RGBA"), ebene).convert("RGB")
+    img[:] = np.array(pil, np.float32)
+
+
 def _effekte(bild, liste, p, nr, stufe, dauer, fps):
     for e in liste:
         if not (e.get("von", 0) <= nr / fps <= e.get("bis", 1e9)):
@@ -317,6 +356,8 @@ def _effekte(bild, liste, p, nr, stufe, dauer, fps):
             _partikel(bild, e, p, nr, dauer, fps)
         elif e["art"] == "speedlines":
             _speedlines(bild, e, nr)
+        elif e["art"] == "schrift":
+            _schrift_effekt(bild, e, nr, stufe, fps)
         elif e["art"] == "glitzer":
             _glitzer(bild, e, nr, stufe, fps)
         elif e["art"] == "blitz":

@@ -1,0 +1,56 @@
+[
+ {
+  "nr": "006",
+  "start": 0.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Dann ist er gegangen. Einfach so.",
+    "start": 0.6,
+    "ende": 3.6
+   }
+  ]
+ },
+ {
+  "nr": "007",
+  "start": 5.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Einer musste ja gehen.",
+    "start": 5.7,
+    "ende": 8.2
+   }
+  ]
+ },
+ {
+  "nr": "008",
+  "start": 10.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Jetzt ist er der Feind.",
+    "start": 12.8,
+    "ende": 14.7
+   }
+  ]
+ },
+ {
+  "nr": "009",
+  "start": 15.0,
+  "dauer": 4,
+  "saetze": [
+   {
+    "text": "Jetzt bin ich der Feind.",
+    "start": 16.7,
+    "ende": 18.8
+   }
+  ]
+ },
+ {
+  "nr": "010",
+  "start": 19.0,
+  "dauer": 4,
+  "saetze": []
+ }
+]

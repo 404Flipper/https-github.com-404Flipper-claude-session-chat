@@ -1,0 +1,217 @@
+"""Tonspur für einen Block: Atmo je Einstellung, Geräusche zu festen Zeiten, leise Musik.
+Ohne Sprechausgabe (Vorgabe von Phil): an den Satzstellen (Untertiteln) werden Musik und Atmo abgesenkt,
+damit die späteren Aufnahmen Platz haben. Alles synthetisch und deterministisch (feste Saat).
+
+Beschreibung im Block-JSON unter "ton":
+  {"musik": [["D3","A3","F4"], ...]  (ein Akkord je Einstellung, optional; sonst d-Moll-Kadenz),
+   "lautheit": -16}
+Je Einstellung im Block: "atmo": "wind" | "hain" | "fels" | "wiese" | "stille" | "realitaet" | "rueckblende",
+  "geraeusche": [{"art": "herzschlag"|"orchesterschlag"|"trommel"|"donner"|"wusch"|"ziing"|"glitzer"|
+                  "gong"|"rascheln"|"plopp"|"klirren"|"explosion"|"aufprall"|"wasser"|"kichern"|"rad",
+                  "zeit": s (relativ zur Einstellung), "staerke": 1.0}]
+"""
+import math
+import subprocess
+
+import numpy as np
+
+SR = 48000
+NOTEN = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
+
+
+def _midi(name):
+    n = NOTEN[name[0]] + (1 if "#" in name else -1 if name[1:2] == "b" and len(name) > 2 else 0)
+    return 12 * (int(name[-1]) + 1) + n
+
+
+def _hz(name):
+    return 440.0 * 2 ** ((_midi(name) - 69) / 12)
+
+
+def _rausch(n, saat):
+    return np.random.default_rng(saat).standard_normal(n).astype(np.float32)
+
+
+def _tiefpass(x, hz):
+    a = math.exp(-2 * math.pi * hz / SR)
+    y = np.empty_like(x)
+    z = 0.0
+    for i in range(len(x)):  # kurz genug für Blöcke < 2 min; vektorisiert über lfilter wäre schneller
+        z = x[i] * (1 - a) + z * a
+        y[i] = z
+    return y
+
+
+def _tp(x, hz):
+    try:
+        from scipy.signal import lfilter
+        a = math.exp(-2 * math.pi * hz / SR)
+        return lfilter([1 - a], [1, -a], x).astype(np.float32)
+    except ImportError:
+        return _tiefpass(x, hz)
+
+
+def _hp(x, hz):
+    return (x - _tp(x, hz)).astype(np.float32)
+
+
+def _bp(x, lo, hi):
+    return _hp(_tp(x, hi), lo)
+
+
+def _env(n, a, r):
+    t = np.arange(n) / SR
+    return (np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / max(r, 1e-4))).astype(np.float32)
+
+
+# ---------------------------------------------------------------- Atmo
+def atmo(art, dauer, saat):
+    n = int(dauer * SR)
+    t = np.arange(n) / SR
+    out = np.zeros((n, 2), np.float32)
+    if art in ("stille", None):
+        return out
+    rosa = _tp(_rausch(n, saat), 900) * 3
+    rosa2 = _tp(_rausch(n, saat + 1), 900) * 3
+    atem = 0.6 + 0.4 * np.sin(2 * np.pi * t / 5.3 + saat) * np.sin(2 * np.pi * t / 2.9)
+    stark = {"wind": 0.09, "fels": 0.11, "wiese": 0.08, "hain": 0.05, "realitaet": 0.04, "rueckblende": 0.03}.get(art, 0.06)
+    out[:, 0] += _bp(rosa, 250, 1400) * atem * stark
+    out[:, 1] += _bp(rosa2, 270, 1500) * atem * stark
+    if art in ("hain", "wiese"):  # Grillen
+        rng = np.random.default_rng(saat + 7)
+        z = 0.3
+        while z < dauer - 0.3:
+            f = 4600 + rng.integers(0, 500)
+            for k in range(3):
+                a0 = int((z + k * 0.045) * SR)
+                m = int(0.022 * SR)
+                if a0 + m < n:
+                    s = np.sin(2 * np.pi * f * np.arange(m) / SR) * np.sin(np.pi * np.arange(m) / m) * 0.02
+                    out[a0:a0 + m, rng.integers(0, 2)] += s
+            z += 0.4 + rng.random() * 0.4
+    if art == "hain":  # Blätterrauschen
+        out += (_hp(_rausch(n, saat + 3), 3500) * 0.01 * atem)[:, None]
+    if art == "realitaet":  # ferne Straße
+        out += (_tp(_rausch(n, saat + 4), 300) * 0.05)[:, None]
+    return out
+
+
+# ---------------------------------------------------------------- Geräusche
+def geraeusch(art, saat=1):
+    rng = np.random.default_rng(saat)
+    if art == "herzschlag":
+        n = int(0.9 * SR); x = np.zeros(n, np.float32)
+        for d, g in ((0.0, 1.0), (0.22, 0.7)):
+            a0 = int(d * SR); m = int(0.25 * SR); tt = np.arange(m) / SR
+            x[a0:a0 + m] += np.sin(2 * np.pi * (48 + 30 * np.exp(-tt / 0.03)) * tt) * np.exp(-tt / 0.09) * g
+        return x * 0.9
+    if art in ("orchesterschlag", "trommel", "gong"):
+        n = int(2.5 * SR); tt = np.arange(n) / SR
+        if art == "gong":
+            x = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt / (1.8 / (k + 1))) * (0.6 / (k + 1)) for k, f in enumerate((110, 167, 231, 297, 415)))
+            return (x * np.minimum(1, tt / 0.005)).astype(np.float32) * 0.6
+        x = np.sin(2 * np.pi * (70 + 40 * np.exp(-tt / 0.05)) * tt) * np.exp(-tt / 0.35)
+        x += _tp(_rausch(n, saat), 1500) * np.exp(-tt / 0.08) * 0.8
+        if art == "orchesterschlag":
+            for f in (_hz("D3"), _hz("A3"), _hz("D4"), _hz("F4")):  # Blech-Akkord
+                x += np.sign(np.sin(2 * np.pi * f * tt)) * 0.12 * np.exp(-tt / 0.6) * np.minimum(1, tt / 0.01)
+            x = _tp(x.astype(np.float32), 2500)
+        return x.astype(np.float32) * 0.8
+    if art in ("donner", "explosion"):
+        n = int((3.0 if art == "donner" else 2.2) * SR); tt = np.arange(n) / SR
+        br = np.cumsum(_rausch(n, saat)) / 300
+        br -= _tp(br, 5)
+        x = _tp(br, 160 if art == "donner" else 500) * np.exp(-tt / (1.2 if art == "donner" else 0.5)) * np.minimum(1, tt / (0.25 if art == "donner" else 0.004))
+        if art == "explosion":
+            x += _tp(_rausch(n, saat + 1), 3000) * np.exp(-tt / 0.15) * 0.6
+        return (x / (np.abs(x).max() + 1e-6) * 0.9).astype(np.float32)
+    if art in ("wusch", "ziing"):
+        n = int(0.6 * SR); tt = np.arange(n) / SR
+        if art == "ziing":
+            f = 2500 + 3000 * tt / 0.6
+            return (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / 0.6) * 0.25).astype(np.float32)
+        return (_bp(_rausch(n, saat), 300, 3000) * np.sin(np.pi * tt / 0.6) ** 2 * 1.2).astype(np.float32)
+    if art == "glitzer":
+        n = int(1.2 * SR); tt = np.arange(n) / SR
+        return (np.sin(2 * np.pi * 2093 * tt) * np.exp(-tt / 0.4) * 0.15 + np.sin(2 * np.pi * 3136 * tt) * np.exp(-tt / 0.25) * 0.08).astype(np.float32)
+    if art in ("rascheln", "rad"):
+        n = int((0.8 if art == "rascheln" else 2.0) * SR); tt = np.arange(n) / SR
+        x = _hp(_rausch(n, saat), 2500 if art == "rascheln" else 200) * (np.sin(np.pi * tt / tt[-1]) ** 2)
+        if art == "rad":
+            x = _tp(x, 1200) * (1 + 0.5 * np.sin(2 * np.pi * 9 * tt))
+        return (x * 0.25).astype(np.float32)
+    if art in ("plopp", "aufprall", "klirren"):
+        n = int(0.5 * SR); tt = np.arange(n) / SR
+        if art == "klirren":
+            return sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.12) * 0.08 for f in (2800, 3510, 4220, 5100)).astype(np.float32)
+        f0 = 180 if art == "plopp" else 70
+        return (np.sin(2 * np.pi * f0 * tt) * np.exp(-tt / 0.06) * 0.8 + _tp(_rausch(n, saat), 2000) * np.exp(-tt / 0.02) * 0.3).astype(np.float32)
+    if art == "wasser":
+        n = int(2.0 * SR)
+        return (_bp(_rausch(n, saat), 400, 4000) * 0.3 * (0.7 + 0.3 * np.sin(np.arange(n) / SR * 13))).astype(np.float32)
+    if art == "kichern":
+        n = int(0.8 * SR); tt = np.arange(n) / SR
+        am = (np.sin(2 * np.pi * 7 * tt) > 0.2).astype(np.float32)
+        return (np.sin(2 * np.pi * (520 + 60 * np.sin(2 * np.pi * 7 * tt)) * tt) * am * np.sin(np.pi * tt / 0.8) * 0.12).astype(np.float32)
+    return np.zeros(1, np.float32)
+
+
+# ---------------------------------------------------------------- Musik
+def akkord(noten, dauer, saat):
+    n = int(dauer * SR); tt = np.arange(n) / SR
+    x = np.zeros(n, np.float32)
+    for k, name in enumerate(noten):
+        f = _hz(name)
+        for v in (-0.12, 0.0, 0.13):  # sanft verstimmte Streicherstimmen
+            ph = np.random.default_rng(saat + k).random() * 6.28
+            x += (2 * ((f * (1 + v / 100) * tt + ph / 6.28) % 1) - 1) * 0.05
+    x = _tp(x, 1100)
+    hull = np.minimum(1, tt / 1.0) * np.minimum(1, (dauer - tt) / 0.8)
+    return (x * hull).astype(np.float32)
+
+
+def block_ton(einstellungen, ausgabe, ton=None):
+    """einstellungen: [{"dauer", "atmo", "geraeusche", "untertitel": [{"start","ende"}], "akkord"}]"""
+    ton = ton or {}
+    gesamt = sum(e["dauer"] for e in einstellungen)
+    n = int(round(gesamt * SR))
+    bett = np.zeros((n, 2), np.float32)
+    musik = np.zeros(n, np.float32)
+    fx = np.zeros((n, 2), np.float32)
+    absenkung = np.ones(n, np.float32)
+    standard = [["D3", "A3", "F4"], ["Bb2", "F3", "D4"], ["F3", "C4", "A4"], ["C3", "G3", "E4"]]
+    t0 = 0.0
+    for i, e in enumerate(einstellungen):
+        a0 = int(round(t0 * SR)); m = int(round(e["dauer"] * SR))
+        at = atmo(e.get("atmo", "wind"), e["dauer"] + 0.3, 100 + i)
+        # weicher Übergang 0,15 s an den Schnitten
+        f = np.ones(len(at), np.float32); r = int(0.15 * SR)
+        f[:r] = np.linspace(0, 1, r); f[-r:] = np.linspace(1, 0, r)
+        seg = at * f[:, None]
+        ende = min(n, a0 + len(seg))
+        bett[a0:ende] += seg[:ende - a0]
+        if e.get("musik", True):
+            mu = akkord(e.get("akkord", standard[i % 4]), e["dauer"] + 0.4, 7 + i)
+            ende = min(n, a0 + len(mu)); musik[a0:ende] += mu[:ende - a0]
+        for g in e.get("geraeusche", []):
+            x = geraeusch(g["art"], 31 + i)
+            b0 = a0 + int(g["zeit"] * SR); ende = min(n, b0 + len(x))
+            pan = g.get("pan", 0.0)
+            fx[b0:ende, 0] += x[:ende - b0] * g.get("staerke", 1.0) * (1 - max(0, pan))
+            fx[b0:ende, 1] += x[:ende - b0] * g.get("staerke", 1.0) * (1 + min(0, pan))
+        for u in e.get("untertitel", []):  # Platz für die Sprachaufnahme: Bett und Musik −6 dB
+            s0 = a0 + int((u["start"] - 0.15) * SR); s1 = a0 + int((u["ende"] + 0.2) * SR)
+            absenkung[max(0, s0):min(n, s1)] = 0.5
+        t0 += e["dauer"]
+    # weiche Absenkung (Attack/Release ~0,15 s)
+    absenkung = np.convolve(absenkung, np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same").astype(np.float32)
+    mix = bett * absenkung[:, None] + (musik * absenkung)[:, None] * 0.8 + fx
+    fade = int(0.5 * SR)
+    mix[:fade] *= np.linspace(0, 1, fade)[:, None]; mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    roh = ausgabe + ".roh.f32"
+    np.clip(mix, -1, 1).astype(np.float32).tofile(roh)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", roh,
+                    "-af", f"loudnorm=I={ton.get('lautheit', -16)}:TP=-1.5:LRA=11", "-ar", str(SR), ausgabe], check=True)
+    import os
+    os.remove(roh)
+    return ausgabe

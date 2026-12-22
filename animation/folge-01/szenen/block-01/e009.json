@@ -1,0 +1,81 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.08
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../assets/hg/hg12_fokus.png",
+   "tiefe": 0.2,
+   "box": [
+    -0.05,
+    -0.05,
+    1.05,
+    1.05
+   ],
+   "helligkeit": 0.75,
+   "toenung": [
+    1.1,
+    0.9,
+    0.85
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/max/max_ansicht1.png",
+   "ausschnitt": [
+    0.33,
+    0.105,
+    0.83,
+    0.197
+   ],
+   "hochrechnen": 4,
+   "pos": [
+    0.5,
+    1.02
+   ],
+   "hoehe": 1.04,
+   "tiefe": 0.62,
+   "atmen": 0,
+   "schatten": 0,
+   "lider": {
+    "y": 0.45,
+    "hoehe": 0.4,
+    "zu": 0.3,
+    "von": 0.8,
+    "bis": 1.8
+   }
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 1.4,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Jetzt bin ich der Feind.",
+   "start": 1.7,
+   "ende": 3.8
+  }
+ ]
+}

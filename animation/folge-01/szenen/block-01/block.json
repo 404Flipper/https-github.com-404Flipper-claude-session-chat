@@ -1,0 +1,84 @@
+{
+ "name": "Block 01 – Teil A Rest (6–10)",
+ "datei": "block-01",
+ "szenen": [
+  {
+   "nr": "006",
+   "datei": "e006.json",
+   "atmo": "hain",
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "007",
+   "datei": "e007.json",
+   "atmo": "fels",
+   "akkord": [
+    "Bb2",
+    "F3",
+    "D4"
+   ]
+  },
+  {
+   "nr": "008",
+   "datei": "e008.json",
+   "atmo": "stille",
+   "akkord": [
+    "D3",
+    "F3",
+    "A3"
+   ],
+   "geraeusche": [
+    {
+     "art": "herzschlag",
+     "zeit": 1.4
+    },
+    {
+     "art": "herzschlag",
+     "zeit": 2.4,
+     "staerke": 0.8
+    }
+   ]
+  },
+  {
+   "nr": "009",
+   "datei": "e009.json",
+   "atmo": "stille",
+   "akkord": [
+    "A2",
+    "E3",
+    "C#4"
+   ],
+   "geraeusche": [
+    {
+     "art": "herzschlag",
+     "zeit": 0.8,
+     "staerke": 1.1
+    }
+   ]
+  },
+  {
+   "nr": "010",
+   "datei": "e010.json",
+   "atmo": "stille",
+   "musik": false,
+   "geraeusche": [
+    {
+     "art": "wusch",
+     "zeit": 0.0
+    },
+    {
+     "art": "orchesterschlag",
+     "zeit": 1.0,
+     "staerke": 1.1
+    }
+   ]
+  }
+ ],
+ "ton": {
+  "lautheit": -16
+ }
+}

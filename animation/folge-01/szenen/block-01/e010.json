@@ -1,0 +1,88 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../assets/hg/hg12_fokus.png",
+   "tiefe": 0.2,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../kulissen-ebenen/alter-baum-totale_01_baum_v8.png",
+   "variante": "silhouette_muster",
+   "licht_von": [
+    0,
+    -1
+   ],
+   "pos": [
+    0.5,
+    1.0
+   ],
+   "hoehe": 0.78,
+   "tiefe": 0.6,
+   "atmen": 0,
+   "schatten": 0
+  }
+ ],
+ "effekte": [
+  {
+   "art": "speedlines",
+   "x": 0.5,
+   "y": 0.4,
+   "anzahl": 70,
+   "hinter_figuren": true
+  },
+  {
+   "art": "schrift",
+   "text": "BEERENKRIEG",
+   "x": 0.5,
+   "y": 0.02,
+   "groesse": 0.17,
+   "farbe": [
+    255,
+    150,
+    50
+   ],
+   "kontur": [
+    45,
+    20,
+    10
+   ],
+   "konturbreite": 0.012,
+   "von": 1.0,
+   "einblenden": 0.17
+  }
+ ],
+ "nachbearbeitung": {
+  "korn": 0.0175,
+  "waerme": 1.2
+ }
+}
