@@ -10,7 +10,7 @@ geschlossen. Die Hand, die den Griff hielt, wird als geschlossene Faust neu geze
 
 Kapuzenschatten: deckend, Hautton eine Stufe dunkler, nur unterhalb der Augen. Die Oberkante ist ein
 Bogen parallel zur Kapuzenöffnung (in der Mitte am höchsten, zu den Wangen hin tiefer), die Fläche reicht
-bis an die Gesichtskontur (kein heller Streifen am Wangenrand) und über den Hals. Augen frei, Iris grün.
+bis an die Gesichtskontur (kein heller Streifen am Wangenrand) und über den Hals. Augen frei, Iris grau wie im Sheet.
 
 Aufruf aus animation/werkzeuge/:  python3 asset_werkstatt/a_cali_front.py
 """
@@ -137,7 +137,7 @@ def main():
     gross = cv2.resize(q, None, fx=F, fy=F, interpolation=cv2.INTER_LANCZOS4)
     gross[..., 3] = np.where(gross[..., 3] > 127, 255, 0).astype(np.uint8)
     ohne = schleuder_weg(gross)
-    ohne = augen_gruen(ohne)
+    # Iris bleibt grau wie im Sheet cali.png (Entscheidung Phil/Zid, Commit c6884f1): keine Umfärbung
     ohne[..., 3] = cv2.GaussianBlur(np.where(ohne[..., 3] > 127, 255, 0).astype(np.uint8), (3, 3), 0.5)
     speichere(ohne, os.path.join(KORR, "cali_front_v9.png"))
     mit, flaeche, farbe = kapuzenschatten(ohne)
@@ -147,7 +147,7 @@ def main():
           [("Gesicht / Kapuzenschatten", [340, 180, 560, 420]),
            ("Robe links und Faust (ohne Kerbe)", [100, 850, 260, 1100])],
           os.path.join(PRUEF, "A_cali_front_kapuze_vergleich.png"), ganz_hoehe=760,
-          notiz=f"Schattenfarbe {'#%02X%02X%02X' % farbe} (Hautton eine Stufe dunkler), deckend; Augen frei; Schleuder, Holz und Messing entfernt.")
+          notiz=f"Schattenfarbe {'#%02X%02X%02X' % farbe} (Hautton eine Stufe dunkler), deckend; Augen frei, Iris grau wie im Sheet; Schleuder, Holz und Messing entfernt.")
     print("ok", farbe)
 
 
