@@ -210,6 +210,114 @@ def stiefel(L, schaft, absatz):
     L.linie(s(stulpe + [stulpe[0]]), TUSCHE, LW)
 
 
+# ---------------------------------------------------------------- Arm als eigenes Teil (Ausholen, Wurf)
+SCHULTER = (118, 230)  # Drehpunkt in der Vorderansicht (Quellpixel); gespiegelt im Rücken: (285, 230)
+KAPPE_R = 23
+ARM_LEINWAND = 1480  # quadratisch, 2-fach; Drehpunkt in der Mitte → Arm mit Büschel passt bei jedem Winkel
+
+
+def schulterkappe(L, mitte):
+    cx, cy = mitte
+    L.kreis(cx * F, cy * F, KAPPE_R * F, HEMD, TUSCHE, LW)
+    L.linie(s(bezier((cx - 14, cy + 6), (cx - 6, cy + 14), (cx + 4, cy + 16))), HEMD_SCH, LW * 0.9)
+
+
+def arm_zeichnen(mit_bueschel=None):
+    """Rechter Arm von hinten, hängend, Drehpunkt (Schulter) in der Leinwandmitte. Koordinaten in Quellpixeln
+    relativ zur Schulter, x nach außen positiv. Leichter Ellbogenknick, Ärmelfalten, Faust ohne Daumen."""
+    C = ARM_LEINWAND
+    L = Leinwand(C, C)
+    m = C / 2
+
+    def p(pts):
+        return [(m + x * F, m + y * F) for x, y in pts]
+    # Haut: Oberarm bis Ellbogen, Unterarm leicht nach außen (Breiten wie der Arm am Körper)
+    ober = [(-24, 60), (24, 60), (25, 138), (-20, 138)]
+    unter = [(-20, 134), (25, 134), (30, 208), (-11, 208)]
+    L.poly(p(ober), HAUT)
+    L.poly(p(unter), HAUT)
+    L.poly(p([(-24, 60), (-11, 60), (-8, 138), (-20, 138)]), HAUT_SCH)
+    L.poly(p([(-20, 134), (-8, 134), (-1, 208), (-11, 208)]), HAUT_SCH)
+    L.linie(p([(-24, 60), (-20, 138), (-11, 208)]), TUSCHE, LW)
+    L.linie(p([(24, 60), (25, 138), (30, 208)]), TUSCHE, LW)
+    L.linie(p(bezier((-16, 138), (-4, 145), (8, 139))), TUSCHE, LW * 0.75)  # Ellbogenfalte
+    # Faust von hinten, ohne Daumen
+    faust = bezier((-12, 222), (-20, 248), (-10, 272), (10, 274), n=14) + bezier((10, 274), (32, 276), (42, 250), (34, 222), n=14)[1:]
+    L.poly(p(faust + [(-12, 222)]), HAUT)
+    L.poly(p(bezier((-15, 250), (2, 270), (36, 264), n=10) + [(38, 256), (12, 276), (-10, 266)]), HAUT_SCH)
+    L.linie(p(bezier((-10, 256), (10, 266), (34, 256))), TUSCHE, LW * 0.8)  # Knöchelreihe
+    L.linie(p(faust + [(-12, 222)]), TUSCHE, LW)
+    # Armband
+    band = [(-14, 202), (35, 202), (37, 230), (-16, 230)]
+    L.poly(p(band), BAND)
+    L.poly(p([(-16, 222), (37, 222), (37, 230), (-16, 230)]), BAND_SCH)
+    L.linie(p(band + [band[0]]), TUSCHE, LW)
+    L.linie(p([(-15, 216), (36, 216)]), NAHT, LW * 0.7)
+    # Ärmel (kurz, weit, ausgefranster Saum) mit Falten; oben runde Schulterkappe ohne Innenlinie
+    aermel = [(-KAPPE_R, 0), (KAPPE_R, 0), (28, 50), (31, 82), (20, 76), (10, 88), (0, 78), (-10, 90), (-20, 78),
+              (-29, 84), (-27, 50)]
+    L.kreis(m, m, KAPPE_R * F, HEMD)
+    L.poly(p(aermel), HEMD)
+    L.poly(p(bezier((-KAPPE_R, 0), (-18, 30), (-14, 50), (-16, 86), n=10) + [(-20, 78), (-29, 84), (-27, 50)]), HEMD_SCH)
+    L.linie(p(aermel[1:] + [aermel[0]]), TUSCHE, LW)
+    L.linie(p(bezier((6, 30), (10, 50), (8, 70))), HEMD_SCH, LW * 0.9)  # Ärmelfalten
+    L.linie(p(bezier((-4, 40), (-2, 56), (-6, 74))), HEMD_SCH, LW * 0.8)
+    oben = [(KAPPE_R * np.cos(t), KAPPE_R * np.sin(t)) for t in np.linspace(0, -np.pi, 40)]
+    L.linie(p(oben), TUSCHE, LW)  # nur die obere Hälfte der Kappe als Kontur
+    lay = L.ergebnis()
+    if mit_bueschel is not None:  # Büschel in der Faust (Einst. 53): Stiel oben in der Faust, Beeren hängen darunter
+        bb = mit_bueschel
+        h, w = bb.shape[:2]
+        x0, y0 = int(m + 11 * F - w / 2), int(m + 242 * F)
+        sub = np.zeros_like(lay)
+        sub[y0:y0 + h, x0:x0 + w] = bb
+        unter_faust = sub
+        lay = auftragen(unter_faust, lay)
+    lay[..., 3] = cv2.GaussianBlur(np.where(lay[..., 3] > 127, 255, 0).astype(np.uint8), (3, 3), 0.5)
+    return lay
+
+
+def arm_teil(bueschel_bild, ohne, ohne5):
+    arm = arm_zeichnen()
+    arm_b = arm_zeichnen(bueschel_bild)
+    speichere(arm, os.path.join(KORR, "max_rueck_v9_rarm.png"))
+    speichere(arm_b, os.path.join(KORR, "max_rueck_v9_rarm_bueschel.png"))
+    # Prüfung: Arm auf dem Körper bei 0, 45, 90, 135, 150°, wie die Werkstatt dreht (cv2, positiv = unten nach rechts)
+    H, W = ohne.shape[:2]
+    C = ARM_LEINWAND
+    px, py = (403 - SCHULTER[0]) * F, SCHULTER[1] * F
+    pad = C // 2 + 20
+    from PIL import ImageDraw, ImageFont
+    from gemeinsam import SCHRIFT
+    kacheln = []
+    for winkel in (0, 45, 90, 135, 150):
+        grund = np.zeros((H + 2 * pad, W + 2 * pad, 4), np.uint8)
+        grund[..., :3] = (0x6E, 0x96, 0xC8)
+        grund[..., 3] = 255
+        grund = auftragen(grund, np.pad(ohne5 if winkel else ohne, ((pad, pad), (pad, pad), (0, 0))))
+        rot = cv2.warpAffine(arm_b if winkel else arm, cv2.getRotationMatrix2D((C / 2, C / 2), winkel, 1.0), (C, C),
+                             flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+        lage = np.zeros_like(grund)
+        x0, y0 = int(pad + px - C / 2), int(pad + py - C / 2)
+        lage[y0:y0 + C, x0:x0 + C] = rot
+        bild = auftragen(grund, lage)[..., :3]
+        ganz = cv2.resize(bild, None, fx=0.33, fy=0.33, interpolation=cv2.INTER_AREA)
+        sx, sy = pad + px, pad + py
+        nah = cv2.resize(bild[sy - 70:sy + 70, sx - 70:sx + 70], None, fx=4, fy=4, interpolation=cv2.INTER_NEAREST)
+        kacheln.append((winkel, ganz, nah))
+    kw = max(k[1].shape[1] for k in kacheln)
+    T = Image.new("RGB", (len(kacheln) * (kw + 20) + 20, 60 + kacheln[0][1].shape[0] + 30 + 560 + 20), (246, 240, 230))
+    d = ImageDraw.Draw(T)
+    d.text((20, 16), "Asset C · Max Rücken: rechter Arm als Pendel (Drehpunkt Schulter), 0°: ohne Büschel, ab 45°: Faust mit Büschel + 5 am Gürtel",
+           fill=TUSCHE, font=ImageFont.truetype(SCHRIFT, 20))
+    for i, (w_, g, n) in enumerate(kacheln):
+        x = 20 + i * (kw + 20)
+        d.text((x, 44), f"{w_}°", fill=TUSCHE, font=ImageFont.truetype(SCHRIFT, 18))
+        T.paste(Image.fromarray(g), (x, 66))
+        T.paste(Image.fromarray(n[:, :kw]), (x, 66 + g.shape[0] + 20))
+    T.save(os.path.join(PRUEF, "C_max_arm_pendel_pruefung.png"), optimize=True)
+
+
 def main():
     q = lade(pfad("figuren", "max", "max_ansicht1.png"))
     # Papierweiß weg, bevor gerechnet wird
@@ -268,12 +376,20 @@ def main():
         sub[y0:y0 + h, x0:x0 + w] = bb
         return auftragen(lay, sub)
 
-    def zusammen(mit_arm_r=True):
+    kappe_lay = male(lambda L_: schulterkappe(L_, SCHULTER))
+
+    def zusammen(mit_arm_r=True, fuenf=False):
         bild = unten.copy()
         bild = auftragen(bild, guertel_lay)
-        bild = bueschel(bild, 126, 418)
-        bild = bueschel(bild, 344, 418, True)
+        if fuenf:  # Einst. 53: 5 Büschel über die Hüfte verteilt (+1 in der Hand = 6 vor dem Wurf)
+            for x, sp in ((126, False), (168, False), (236, False), (302, True), (344, True)):
+                bild = bueschel(bild, x, 418, sp)
+        else:
+            bild = bueschel(bild, 126, 418)
+            bild = bueschel(bild, 344, 418, True)
         bild = auftragen(bild, arm_l_lay)
+        if not mit_arm_r:
+            bild = auftragen(bild, kappe_lay)
         bild = auftragen(bild, weste_lay)
         if mit_arm_r:
             bild = auftragen(bild, arm_r_lay)
@@ -287,11 +403,12 @@ def main():
 
     ganz = fertig(zusammen(True))
     ohne = fertig(zusammen(False))
-    # Schulter ohne Arm: Weste deckt die Armöffnung (Weste liegt über dem Arm, also schon geschlossen)
-    nur_arm = fertig(arm_r_lay)
+    ohne5 = fertig(zusammen(False, True))
     speichere(ganz, os.path.join(KORR, "max_rueck_v9.png"))
     speichere(ohne, os.path.join(KORR, "max_rueck_v9_ohne_rarm.png"))
-    speichere(nur_arm, os.path.join(KORR, "max_rueck_v9_rarm.png"))
+    speichere(fertig(zusammen(True, True)), os.path.join(KORR, "max_rueck_v9_5bueschel.png"))
+    speichere(ohne5, os.path.join(KORR, "max_rueck_v9_5bueschel_ohne_rarm.png"))
+    arm_teil(b, ohne, ohne5)
 
     # Silhouetten-Fassung über die Werkstatt
     from zeichenwerkstatt import figuren
