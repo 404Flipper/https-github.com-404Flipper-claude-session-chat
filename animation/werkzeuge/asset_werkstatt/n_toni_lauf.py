@@ -23,7 +23,7 @@ HUEFTE = (175, 640)
 NAH = np.array([(138, 690), (212, 690), (214, 782), (222, 800), (222, 928), (70, 928), (72, 896),
                 (86, 870), (114, 838), (142, 800), (148, 760)], np.int32)
 PAD = 420
-SCHATTEN_FAKTOR = np.array([0.72, 0.74, 0.80])
+SCHATTEN_FAKTOR = np.array([0.80, 0.84, 0.76])  # Cel-Schatten im Hautgrün, nicht grau
 
 
 def leer(s):
@@ -35,13 +35,34 @@ def teile():
     q = np.pad(q, ((PAD, PAD), (PAD, PAD), (0, 0)))
     o = PAD
     rumpf = q.copy()
+    # Saum nicht gerade abschneiden: unter SAUM bleiben die braunen Hosenfransen (bis +10 px) stehen
+    hsv_q = cv2.cvtColor(q[..., :3], cv2.COLOR_RGB2HSV)
+    fransen = (hsv_q[..., 0] < 26) & (hsv_q[..., 1] > 60) & (q[..., 3] > 0)
+    fransen[:o + SAUM] = False
+    fransen[o + SAUM + 10:] = False
+    unten = rumpf[o + SAUM:o + SAUM + 10].copy()
     rumpf[o + SAUM:] = 0
+    rumpf[o + SAUM:o + SAUM + 10][fransen[o + SAUM:o + SAUM + 10]] = unten[fransen[o + SAUM:o + SAUM + 10]]
     # unter dem Saum hängende Fransen behalten, aber Beine weg: nur Hosenfarbe (braun) bis SAUM+8
     m = np.zeros(q.shape[:2], np.uint8)
     cv2.fillPoly(m, [NAH + o], 255)
     bein = q.copy()
     bein[m == 0] = 0
     bein[:o + SAUM + 4] = 0  # keine Hosenfransen im Bein-Teil; der Saum des Rumpfs deckt die Fuge
+    # Haut der Unterschenkel an Arme/Gesicht angleichen (im Bogen etwas grauer)
+    hsv_b = cv2.cvtColor(bein[..., :3], cv2.COLOR_RGB2HSV)
+    haut = (hsv_b[..., 0] >= 25) & (hsv_b[..., 0] <= 55) & (hsv_b[..., 2] > 100) & (bein[..., 3] > 0)
+    bein[..., :3][haut] = np.clip(bein[..., :3][haut] * np.array([1.05, 1.06, 1.0]), 0, 255).astype(np.uint8)
+    # weiße Hintergrundsplitter zwischen Bein und Stiefel entfernen
+    weiss = (hsv_b[..., 2] > 215) & (hsv_b[..., 1] < 40)
+    bein[weiss] = 0
+    # Schnittkanten glätten und tuschen: Kanten des Bein-Teils, die im Bogen KEINE Außenkante waren
+    a = (cv2.GaussianBlur((bein[..., 3] > 0).astype(np.float32), (0, 0), 2.0) > 0.5)
+    bein[~a] = 0
+    rand = a & ~cv2.erode(a.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+    quelle_innen = cv2.erode((q[..., 3] > 0).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool)
+    schnitt = rand & quelle_innen
+    bein[..., :3][schnitt] = TUSCHE
     # Kniekappe: oberes Ende rund statt flach (Halbellipse), mit Tuschebogen
     xs = np.where(bein[o + SAUM + 6, :, 3] > 0)[0]
     if len(xs):
@@ -93,12 +114,19 @@ def setze_bein(bein, knie_neu, winkel, o, fuss_flach=False):
     hsv = cv2.cvtColor(bein[..., :3], cv2.COLOR_RGB2HSV)
     yy = np.arange(bein.shape[0])[:, None]
     leder = (yy >= o + STIEFEL_Y - 12) & ((hsv[..., 0] < 28) | (hsv[..., 2] < 80)) & (bein[..., 3] > 0)
-    leder = cv2.morphologyEx(leder.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) > 0
+    leder = cv2.morphologyEx(leder.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    leder = cv2.morphologyEx(leder, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    nz, lab, st_, _ = cv2.connectedComponentsWithStats(leder, 8)
+    leder = lab == (1 + int(np.argmax(st_[1:, cv2.CC_STAT_AREA]))) if nz > 1 else leder > 0
     leder &= bein[..., 3] > 0
     stiefel = bein.copy()
     stiefel[~leder] = 0
     schien = bein.copy()
     schien[o + STIEFEL_Y + 40:] = 0  # reicht tief in den Stiefel, der darüber liegt
+    nicht_haut = ~((hsv[..., 0] >= 25) & (hsv[..., 0] <= 60))
+    unten = np.zeros(bein.shape[:2], bool)
+    unten[o + STIEFEL_Y - 12:] = True
+    schien[unten & nicht_haut] = 0  # im Stiefelbereich nur Haut, keine Ledersplitter
     b, M = drehe(schien, k, winkel)
     kn = punkt(M, (KNOECHEL[0] + o, KNOECHEL[1] + o))
     st = verschiebe(stiefel, kn[0] - (KNOECHEL[0] + o), kn[1] - (KNOECHEL[1] + o))
@@ -125,23 +153,49 @@ def rennen():
 
 
 def rinde(breite, hoehe):
+    """Rindenstück, gemalt (Cel): Grundton aus dem Stamm der Kulisse alter-baum-totale_01_baum_v8 gemessen,
+    zwei Tonstufen, Längsrillen, aufgebogene Spitze links, helle Holz-Innenkante, Tuschekontur."""
     baum = lade(pfad("kulissen-ebenen", "alter-baum-totale_01_baum_v8.png"))
-    # Stammausschnitt (Rinde mit senkrechter Maserung) → quer gelegt für das liegende Rindenstück
-    tex = baum[1300:1580, 1110:1250, :3]
-    tex = cv2.rotate(tex, cv2.ROTATE_90_CLOCKWISE)
-    tex = cv2.resize(tex, (breite, hoehe), interpolation=cv2.INTER_AREA)
-    tex = np.clip(tex.astype(np.float32) * 0.92, 0, 255).astype(np.uint8)
-    form = leer((hoehe, breite))
-    pts = np.array([(6, hoehe * 0.55), (breite * 0.12, 4), (breite * 0.9, 2), (breite - 4, hoehe * 0.35),
-                    (breite * 0.93, hoehe - 4), (breite * 0.08, hoehe - 6)], np.int32)
-    cv2.fillPoly(form, [pts], 255)
-    r = np.zeros((hoehe, breite, 4), np.uint8)
-    r[..., :3] = tex
+    stamm = baum[1300:1580, 1110:1250, :3].reshape(-1, 3).astype(np.float32)
+    grund = np.median(stamm, 0)
+    grund = np.clip(grund * np.array([1.0, 0.92, 0.82]), 0, 255)          # etwas wärmer/brauner
+    schatt = grund * 0.68
+    hell = np.array([196, 150, 102], np.float32)                           # Holz innen
+    H = hoehe + 40
+    r = np.zeros((H, breite, 4), np.uint8)
+    # Unterkante leicht gebogen, Spitze links aufgebogen
+    xs = np.arange(breite)
+    t = xs / (breite - 1)
+    oben = 40 + 6 * np.sin(np.pi * t) - 34 * np.clip(1 - t / 0.22, 0, 1) ** 2
+    unten = oben + hoehe * (0.55 + 0.45 * np.clip(t / 0.22, 0, 1))
+    oben_pts = np.stack([xs, oben], 1)
+    unten_pts = np.stack([xs[::-1], unten[::-1]], 1)
+    poly = np.concatenate([oben_pts, unten_pts]).astype(np.int32)
+    form = leer((H, breite))
+    cv2.fillPoly(form, [poly], 255)
+    rgb = np.zeros((H, breite, 3), np.float32) + grund
+    # untere Hälfte im Schatten (eine harte Cel-Stufe)
+    mitte = (oben + unten) / 2 + 4
+    yy = np.arange(H)[:, None]
+    rgb[yy > mitte[None, :]] = schatt
+    # helle Holzkante oben (Innenseite der Rinde)
+    for x in range(breite):
+        y0 = int(oben[x]) + 1
+        rgb[y0:y0 + 6, x] = hell
+    r[..., :3] = rgb.astype(np.uint8)
     r[..., 3] = form
-    cv2.polylines(r, [pts], True, TUSCHE + (255,), 3, cv2.LINE_AA)
-    # helle Schnittkante oben (Holz)
-    cv2.line(r, tuple(pts[1]), tuple(pts[2]), (176, 132, 88, 255), 4)
-    cv2.line(r, tuple(pts[1] + [0, 4]), tuple(pts[2] + [0, 4]), TUSCHE + (255,), 2, cv2.LINE_AA)
+    # Längsrillen (Tusche, gewellt)
+    rng = np.random.default_rng(7)
+    for k in range(5):
+        f = 0.25 + 0.14 * k
+        x0, x1 = int(breite * rng.uniform(0.08, 0.3)), int(breite * rng.uniform(0.7, 0.95))
+        px = np.arange(x0, x1, 6)
+        py = oben[px] + 10 + (unten[px] - oben[px] - 14) * f + 2.5 * np.sin(px / 23.0 + k)
+        cv2.polylines(r, [np.stack([px, py], 1).astype(np.int32)], False, TUSCHE + (255,), 2, cv2.LINE_AA)
+    cv2.polylines(r, [oben_pts[:, None].astype(np.int32).reshape(-1, 2) + [0, 7]], False, TUSCHE + (255,), 2, cv2.LINE_AA)
+    cv2.polylines(r, [poly], True, TUSCHE + (255,), 3, cv2.LINE_AA)
+    r[..., 3] = np.maximum(form, (r[..., 3] > 0) * 0)  # Alpha = Form
+    r[..., 3] = form
     return r
 
 
@@ -160,7 +214,7 @@ def surfen():
     brett = rinde(int((xs.max() - xs.min()) * 1.35), 64)
     fuss = ys > unten - 60                     # nur die Stiefel bestimmen die Brettmitte
     bx = int((xs[fuss].min() + xs[fuss].max()) / 2 - brett.shape[1] / 2)
-    by = unten - 8  # Sohlen stehen auf der Brettoberkante
+    by = unten - 44  # Sohlen stehen auf der Brettoberkante (Oberkante in der Brettmitte bei ~46 px)
     lage = leer(fig.shape)
     lage[by:by + brett.shape[0], bx:bx + brett.shape[1]] = brett
     # Stiefelsohlen stehen IN der Oberkante: Figur über das Brett, Brettvorderkante über die Zehen
