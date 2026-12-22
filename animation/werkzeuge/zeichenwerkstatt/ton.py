@@ -157,7 +157,7 @@ def geraeusch(art, saat=1):
 
 
 # ---------------------------------------------------------------- Musik
-def akkord(noten, dauer, saat):
+def akkord(noten, dauer, saat, ein=1.0, aus=0.8):
     n = int(dauer * SR); tt = np.arange(n) / SR
     x = np.zeros(n, np.float32)
     for k, name in enumerate(noten):
@@ -166,7 +166,7 @@ def akkord(noten, dauer, saat):
             ph = np.random.default_rng(saat + k).random() * 6.28
             x += (2 * ((f * (1 + v / 100) * tt + ph / 6.28) % 1) - 1) * 0.05
     x = _tp(x, 1100)
-    hull = np.minimum(1, tt / 1.0) * np.minimum(1, (dauer - tt) / 0.8)
+    hull = np.sin(0.5 * np.pi * np.clip(tt / ein, 0, 1)) * np.sin(0.5 * np.pi * np.clip((dauer - tt) / aus, 0, 1))  # gleichleistende Überblendung
     return (x * hull).astype(np.float32)
 
 
@@ -193,9 +193,6 @@ def block_ton(einstellungen, ausgabe, ton=None):
         seg = at * f[:, None]
         ende = min(n, a0 + len(seg))
         bett[a0:ende] += seg[:ende - a0]
-        if e.get("musik", True):
-            mu = akkord(e.get("akkord", standard[i % 4]), e["dauer"] + 0.4, 7 + i)
-            ende = min(n, a0 + len(mu)); musik[a0:ende] += mu[:ende - a0]
         for g in e.get("geraeusche", []):
             x = geraeusch(g["art"], 31 + i)
             b0 = a0 + int(g["zeit"] * SR); ende = min(n, b0 + len(x))
@@ -203,19 +200,54 @@ def block_ton(einstellungen, ausgabe, ton=None):
             fx[b0:ende, 0] += x[:ende - b0] * g.get("staerke", 1.0) * (1 - max(0, pan))
             fx[b0:ende, 1] += x[:ende - b0] * g.get("staerke", 1.0) * (1 + min(0, pan))
         for u in e.get("untertitel", []):  # Platz für die Sprachaufnahme: Bett und Musik −12 dB (Standard: mindestens −6 dB)
-            s0 = a0 + int((u["start"] - 0.3) * SR); s1 = a0 + int((u["ende"] + 0.3) * SR)
+            s0 = a0 + int((u["start"] - 0.45) * SR); s1 = a0 + int((u["ende"] + 0.45) * SR)
             absenkung[max(0, s0):min(n, s1)] = ABSENKUNG
         t0 += e["dauer"]
+    # Musik als durchgehendes Bett: gleiche Akkorde laufen ohne Unterbrechung weiter, Wechsel werden 1,2 s überblendet
+    # (früher: eigener Akkord je Einstellung mit Ein-/Ausblendung -> die Musik schwoll an jedem Schnitt an und ab)
+    segmente, t0 = [], 0.0
+    for i, e in enumerate(einstellungen):
+        noten = e.get("akkord", standard[i % 4]) if e.get("musik", True) else None
+        if segmente and segmente[-1][0] == noten:
+            segmente[-1][2] += e["dauer"]
+        else:
+            segmente.append([noten, t0, e["dauer"], len(segmente)])
+        t0 += e["dauer"]
+    UEB = 1.2
+    for j, (noten, start, dauer, k) in enumerate(segmente):
+        if noten is None:
+            continue
+        vor = j > 0 and segmente[j - 1][0] is not None
+        nach = j + 1 < len(segmente) and segmente[j + 1][0] is not None
+        a = start - (UEB / 2 if vor else 0.0); d = dauer + (UEB / 2 if vor else 0.0) + (UEB / 2 if nach else 0.0)
+        mu = akkord(noten, d, 7 + k, ein=UEB if vor else 2.0, aus=UEB if nach else 1.5)
+        a0 = max(0, int(round(a * SR))); mu = mu[a0 - int(round(a * SR)):]
+        ende = min(n, a0 + len(mu)); musik[a0:ende] += mu[:ende - a0]
     # Lücken unter 1,5 s zwischen zwei Sätzen bleiben abgesenkt (kein kurzes Aufpumpen des Betts)
     unten = absenkung < 1.0
     idx = np.flatnonzero(np.diff(unten.astype(np.int8)))
     for a0, b0 in zip(idx[1::2], idx[2::2]):  # Ende eines Fensters -> Beginn des nächsten
-        if (b0 - a0) / SR < 0.9:  # Fenster sind je 0,3 s gepolstert: entspricht Satzabstand < 1,5 s
+        if (b0 - a0) / SR < 1.6:  # Fenster sind je 0,45 s gepolstert: entspricht Satzabstand < 2,5 s (kein Pumpen)
             absenkung[a0:b0 + 1] = ABSENKUNG
-    # weiche Absenkung (Attack/Release ~0,15 s)
-    absenkung = np.convolve(absenkung, np.ones(int(0.15 * SR)) / int(0.15 * SR), mode="same").astype(np.float32)
+    # weiche Absenkung (Attack/Release ~0,5 s, Kosinusfenster): kein hörbares Pumpen
+    fen = np.hanning(int(0.5 * SR)); fen /= fen.sum()
+    absenkung = np.convolve(absenkung, fen, mode="same").astype(np.float32)
     fx_ab = absenkung  # Geräusche unter Sätzen ebenso weit absenken (Platz für die Stimme)
     mix = bett * absenkung[:, None] + (musik * absenkung)[:, None] * 0.8 + fx * fx_ab[:, None]
+    # Langsamer Pegelausgleich über die ganze Strecke: gemessen am Mix OHNE Satzabsenkung (die bleibt so erhalten),
+    # Fenster 3 s, Ausgleich höchstens -7/+5 dB, weich geglättet (2 s). Laute und leise Passagen gleichen sich an.
+    if ton.get("ausgleich", True):
+        roh_mix = (bett + musik[:, None] * 0.8 + fx).mean(1)
+        sr2 = 100; schritt = SR // sr2
+        p = np.sqrt(np.add.reduceat(roh_mix ** 2, np.arange(0, n, schritt)) / schritt + 1e-10)
+        fen = np.hanning(3 * sr2); fen /= fen.sum()
+        pg = np.sqrt(np.convolve(p ** 2, fen, mode="same"))
+        ziel = np.median(pg[pg > 1e-4]) if np.any(pg > 1e-4) else 1.0
+        g_db = np.clip(20 * np.log10(ziel / np.maximum(pg, 1e-6)), -7.0, 5.0)
+        fen2 = np.hanning(2 * sr2); fen2 /= fen2.sum()
+        g_db = np.convolve(np.pad(g_db, len(fen2), mode="edge"), fen2, mode="same")[len(fen2):-len(fen2)]
+        g = np.interp(np.arange(n) / schritt, np.arange(len(g_db)), 10 ** (g_db / 20)).astype(np.float32)
+        mix *= g[:, None]
     fade = int(0.5 * SR)
     mix[:fade] *= np.linspace(0, 1, fade)[:, None]; mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
     roh = ausgabe + ".roh.f32"
@@ -226,8 +258,8 @@ def block_ton(einstellungen, ausgabe, ton=None):
     return ausgabe
 
 
-ABSENKUNG = 10 ** (-12 / 20)
-ATMO_RMS = 0.022
+ABSENKUNG = 10 ** (-8 / 20)  # Standard: mindestens 6 dB; 8 dB mit weichen Rampen statt 12 dB (Pumpen)
+ATMO_RMS = 0.0095  # Wind/Atmo deutlich unter der Musik (vorher 0,022: Wind zu laut)
 
 
 def normieren(quelle, ausgabe, ziel=-16.0, roh=False):
