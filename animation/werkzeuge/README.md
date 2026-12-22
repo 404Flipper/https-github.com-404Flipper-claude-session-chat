@@ -15,6 +15,7 @@ python3 -m zeichenwerkstatt <befehl> …
 | `kulisse BILD ZIEL [--ebenen JSON]` | Zerlegt eine Kulisse in Himmel, Land und optionale Vordergrund-Polygone. Verdeckte Stellen werden aufgefüllt, damit die Parallaxe keine Löcher zeigt. |
 | `variante silhouette\|rueck\|cel BILD AUS` | Erzeugt eine Gegenlicht-Silhouette mit Randlicht, eine Rückansicht (nur Notlösung, siehe unten) oder eine Cel-Fassung. |
 | `szene SPEZ.json AUS.mp4` | Rendert eine Einstellung mit Ton und legt drei Vorschaubilder ab. |
+| `szene SPEZ.json AUS.mp4 --bilder 1.0 2.5` | Rendert nur die genannten Zeitpunkte als PNG (`AUS_bildNNNN.png`), ohne Video – schnelle Probe. |
 | `gemini "AUFTRAG" AUS.png --ref BILD …` | Optional: zeichnet eine **neue** Pose oder Ansicht aus Referenzen mit der Bild-API von Google Gemini. Braucht einen API-Schlüssel, siehe `gemini.py`. |
 | `modelle` | Zeigt, welche Gemini-Bildmodelle der Schlüssel kennt. |
 
