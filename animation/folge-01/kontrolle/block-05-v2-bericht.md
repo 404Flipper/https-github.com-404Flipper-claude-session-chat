@@ -51,3 +51,14 @@ Soll: Dieselbe Orange-Beerenfarbe wie die Büschel am Gürtel
 ## E) Urteil
 
 **Block 05 v2: FREIGABE mit Auflage** (die beiden Sollte-Punkte in 53; ein neuer Durchlauf nur von 53 genügt).
+
+## F) Nachprüfung v3, Einst. 53 (Commit 1ff5f0d)
+
+| Punkt | Befund | Urteil |
+|---|---|---|
+| a) Glimmen | Bei 51,5 / 52,0 / 52,25 / 52,5 s sitzt am Büschel ein orange-gelber Funke, der zwischen zwei Größen wechselt. Klar sichtbar. Bild `v3_e53_glimmen.png`. | erfüllt |
+| b) Büschelfarbe | Orange wie am Gürtel | erfüllt |
+| Zählung | Nach dem Wurf 3 + 2 = 5 am Gürtel | OK |
+| Ton | −16,3 LUFS, Spitze −2,6 dBFS | OK |
+
+**Block 05 v3: FREIGEGEBEN** (Kann aus v2 zum Ärmel in 48 bleibt optional).
