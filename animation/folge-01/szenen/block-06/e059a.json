@@ -39,15 +39,15 @@
  ],
  "figuren": [
   {
-   "bild": "../../assets/figurteile/rinde.png",
+   "bild": "../../assets/korrigiert/toni_surft_rinde_v9.png",
    "pos": [
     0.8,
     0.225
    ],
-   "hoehe": 0.012,
-   "tiefe": 0.609,
+   "hoehe": 0.066,
+   "tiefe": 0.61,
    "atmen": 0,
-   "schatten": 0.2,
+   "schatten": 0.25,
    "alpha_einziehen": 2,
    "kante_haerten": 2,
    "weg": [
@@ -66,52 +66,10 @@
      ],
      "linear": true
     }
-   ]
-  },
-  {
-   "bild": "../../figuren/toni/toni_ansicht2.png",
-   "pos": [
-    0.8,
-    0.22
    ],
-   "hoehe": 0.06,
-   "tiefe": 0.61,
-   "atmen": 1,
-   "schatten": 0,
-   "alpha_einziehen": 2,
-   "kante_haerten": 2,
-   "weg": [
-    {
-     "t": 0,
-     "pos": [
-      0.8,
-      0.22
-     ]
-    },
-    {
-     "t": 3.0,
-     "pos": [
-      0.62,
-      0.34
-     ],
-     "linear": true
-    }
-   ],
-   "pendel": {
-    "punkt": [
-     0.5,
-     0.9
-    ],
-    "schluessel": [
-     [
-      0,
-      18
-     ],
-     [
-      99,
-      18
-     ]
-    ]
+   "wippen": {
+    "hoehe": 0.003,
+    "takt": 5
    }
   }
  ],
@@ -129,6 +87,123 @@
    "zeit": 0.2,
    "dauer": 2.6,
    "staerke": 0.006
+  },
+  {
+   "art": "spritzer",
+   "zeit": 0.3,
+   "x": 0.764,
+   "y": 0.273,
+   "groesse": 0.022,
+   "farbe": [
+    200,
+    182,
+    140
+   ],
+   "saat": 30
+  },
+  {
+   "art": "spritzer",
+   "zeit": 0.6,
+   "x": 0.73,
+   "y": 0.291,
+   "groesse": 0.022,
+   "farbe": [
+    200,
+    182,
+    140
+   ],
+   "saat": 31
+  },
+  {
+   "art": "spritzer",
+   "zeit": 0.9,
+   "x": 0.7,
+   "y": 0.319,
+   "groesse": 0.022,
+   "farbe": [
+    200,
+    182,
+    140
+   ],
+   "saat": 32
+  },
+  {
+   "art": "spritzer",
+   "zeit": 1.2,
+   "x": 0.67,
+   "y": 0.347,
+   "groesse": 0.022,
+   "farbe": [
+    200,
+    182,
+    140
+   ],
+   "saat": 33
+  },
+  {
+   "art": "spritzer",
+   "zeit": 1.5,
+   "x": 0.64,
+   "y": 0.375,
+   "groesse": 0.022,
+   "farbe": [
+    200,
+    182,
+    140
+   ],
+   "saat": 34
+  },
+  {
+   "art": "spritzer",
+   "zeit": 1.8,
+   "x": 0.614,
+   "y": 0.386,
+   "groesse": 0.022,
+   "farbe": [
+    200,
+    182,
+    140
+   ],
+   "saat": 35
+  },
+  {
+   "art": "spritzer",
+   "zeit": 2.1,
+   "x": 0.587,
+   "y": 0.397,
+   "groesse": 0.022,
+   "farbe": [
+    200,
+    182,
+    140
+   ],
+   "saat": 36
+  },
+  {
+   "art": "spritzer",
+   "zeit": 2.4,
+   "x": 0.561,
+   "y": 0.408,
+   "groesse": 0.022,
+   "farbe": [
+    200,
+    182,
+    140
+   ],
+   "saat": 37
+  },
+  {
+   "art": "spritzer",
+   "zeit": 2.7,
+   "x": 0.537,
+   "y": 0.419,
+   "groesse": 0.022,
+   "farbe": [
+    200,
+    182,
+    140
+   ],
+   "saat": 38
   }
  ],
  "nachbearbeitung": {

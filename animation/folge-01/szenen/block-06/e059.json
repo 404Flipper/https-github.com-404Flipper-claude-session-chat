@@ -34,12 +34,12 @@
  ],
  "figuren": [
   {
-   "bild": "../../figuren/toni/toni_ansicht2.png",
+   "bild": "../../assets/korrigiert/toni_rennt_geduckt_v9.png",
    "pos": [
     0.98,
     0.16
    ],
-   "hoehe": 0.07,
+   "hoehe": 0.068,
    "tiefe": 0.61,
    "atmen": 1,
    "schatten": 0.2,
@@ -65,22 +65,6 @@
    "wippen": {
     "hoehe": 0.004,
     "takt": 4
-   },
-   "pendel": {
-    "punkt": [
-     0.5,
-     0.7
-    ],
-    "schluessel": [
-     [
-      0,
-      14
-     ],
-     [
-      99,
-      14
-     ]
-    ]
    }
   }
  ],
