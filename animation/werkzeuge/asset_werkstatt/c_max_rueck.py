@@ -381,10 +381,16 @@ def main():
 
     kappe_lay = male(lambda L_: schulterkappe(L_, SCHULTER))
 
-    def schnur(lay, x, y0, y1):
+    KORDEL = (156, 137, 118)  # beige Kordel aus Max' Sheet
+
+    def schnur(lay, x, y0, y1, spiegeln=False):
+        """Kordel vom Gürtelknoten bis an den Stiel des Büschels (Stiel sitzt im Sprite links der Mitte)."""
+        xs = x + (8.1 if spiegeln else -8.1)
         L_ = Leinwand(W, H)
-        L_.linie(s([(x, y0), (x + 1, (y0 + y1) / 2), (x, y1)]), (92, 64, 48), 2.4)
-        L_.linie(s([(x - 3, y0), (x + 3, y0)]), TUSCHE, 2.0)  # Knoten am Gürtel
+        pts = s([(xs, y0), (xs + 1.2, (y0 + y1) / 2), (xs, y1)])
+        L_.linie(pts, TUSCHE, 5.6)  # dunkle Kontur
+        L_.linie(pts, KORDEL, 3.4)
+        L_.ellipse(xs * F, y0 * F, 4.5 * F / 2, 3.2 * F / 2, KORDEL, TUSCHE, 1.6)  # Knoten am Gürtel
         return auftragen(lay, L_.ergebnis())
 
     def zusammen(mit_arm_r=True, fuenf=False):
@@ -394,7 +400,7 @@ def main():
             oben = [(150, False), (235, False), (320, True)]
             tief = [(192, False), (278, True)] if fuenf == 5 else [(192, False)]
             for x, sp in tief:
-                bild = schnur(bild, x, 436, 486)
+                bild = schnur(bild, x, 437, 493, sp)
                 bild = bueschel(bild, x, 484, sp, True)
             for x, sp in oben:
                 bild = bueschel(bild, x, 416, sp, True)
