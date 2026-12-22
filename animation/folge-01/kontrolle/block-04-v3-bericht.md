@@ -13,7 +13,7 @@ Bilder: `block-04-v3/`.
 
 ## A) Kurzurteil
 
-**Block 04 v3: FREIGABE mit Auflage.** 10 von 11 Punkten sind erfüllt. Offen bleibt ein Sollte: In 35 blickt Grimm wieder **gegen** die Laufrichtung (Rückfall gegenüber v2). **Block 02 v3: Die Auflage zu Einst. 12 ist erfüllt.**
+**Block 04 v3: FREIGEGEBEN** (korrigiert, siehe G). Alle 11 Punkte sind erfüllt. **Block 02 v3: Die Auflage zu Einst. 12 ist erfüllt.**
 
 ## B) Befunde aus v1
 
@@ -25,7 +25,7 @@ Bilder: `block-04-v3/`.
 | 4 Muss | 37 Mauerstück | Land v9, keine Mauerkante | erfüllt |
 | 5 Muss | 39 Schleuderrest | Asset E (Hand mit Beere) wie in 6 | erfüllt |
 | 6 Sollte | 35 Staubboden | Wiese mit Horizont, Bodenlinie, flacher Schatten | erfüllt |
-| 7 Sollte | 35 Blickrichtung | **Grimm blickt nach rechts, während die Gruppe nach links zieht** (6,5 s; Gesicht und Lächeln zeigen nach rechts). In v2 war das behoben. Toni und Selin sind OK. | **offen (Rückfall)** |
+| 7 Sollte | 35 Blickrichtung | Grimm blickt nach links in Laufrichtung (6,5 s). Mein erster Befund war falsch, siehe G. | erfüllt |
 | 8 Sollte | Gleiten 36/37 | 36: Fenja in flachen Bögen, das Auf und Ab ist zu sehen. 37: Pip wippt, der Rucksack hüpft. In 35 wippt die Gruppe leicht. Als Notlösung akzeptiert. | erfüllt |
 | 9 Sollte | Ton | −16,2 LUFS, Spitze −2,4 dBFS | erfüllt |
 | 10 Sollte | Untertitel | Inter, Standardgröße, Off kursiv | erfüllt |
@@ -65,3 +65,9 @@ Prüfung: Bild 6,5 s, alle vier blicken nach links.
 - **Block 04 v3: FREIGABE mit Auflage** (Grimm-Blick in 35; ein Re-Render nur von 35 genügt).
 - Einst. 40 nutzt das Hängend-Asset nur in dieser Totale.
 - **Block 02: FREIGEGEBEN.**
+
+## G) Korrektur (Rückfrage des Studios)
+
+Der Befund zu Grimms Blickrichtung in Einst. 35 war **falsch**. In der Vergrößerung bei 6,5 s (`block-04-v3/e35_grimm_6.5s_korrektur.png`) und im Prüfbild des Studios (`pruef_e035_grimm_kopf_6.5s.png`) zeigen Gesicht, Nase und Lächeln nach **links**, also in Laufrichtung. Ich hatte die Kopfdrehung im verkleinerten Bild falsch gelesen.
+
+Die Anweisung in Abschnitt E entfällt. **Block 04 v3 ist ohne Auflage FREIGEGEBEN.** Es gilt nur die Asset-Regel zu Einst. 40: Das Hängend-Asset darf ausschließlich in dieser Totale verwendet werden.
