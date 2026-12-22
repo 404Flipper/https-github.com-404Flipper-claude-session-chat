@@ -368,8 +368,11 @@ def main():
     b = np.array(Image.open(pfad("assets", "figurteile", "max_bueschel.png")).convert("RGBA"))
     b = cv2.resize(b, None, fx=F * 0.95, fy=F * 0.95, interpolation=cv2.INTER_LANCZOS4)
 
-    def bueschel(lay, x, y, spiegeln=False):
-        bb = b[:, ::-1] if spiegeln else b
+    b85 = cv2.resize(b, None, fx=0.85, fy=0.85, interpolation=cv2.INTER_AREA)
+
+    def bueschel(lay, x, y, spiegeln=False, klein=False):
+        bb = b85 if klein else b
+        bb = bb[:, ::-1] if spiegeln else bb
         h, w = bb.shape[:2]
         x0, y0 = int(x * F - w / 2), int(y * F)
         sub = np.zeros_like(lay)
@@ -378,12 +381,23 @@ def main():
 
     kappe_lay = male(lambda L_: schulterkappe(L_, SCHULTER))
 
+    def schnur(lay, x, y0, y1):
+        L_ = Leinwand(W, H)
+        L_.linie(s([(x, y0), (x + 1, (y0 + y1) / 2), (x, y1)]), (92, 64, 48), 2.4)
+        L_.linie(s([(x - 3, y0), (x + 3, y0)]), TUSCHE, 2.0)  # Knoten am Gürtel
+        return auftragen(lay, L_.ergebnis())
+
     def zusammen(mit_arm_r=True, fuenf=False):
         bild = unten.copy()
         bild = auftragen(bild, guertel_lay)
-        if fuenf:  # Einst. 53: 5 Büschel über die Hüfte verteilt (+1 in der Hand = 6 vor dem Wurf)
-            for x, sp in ((126, False), (168, False), (236, False), (302, True), (344, True)):
-                bild = bueschel(bild, x, 418, sp)
+        if fuenf:  # gut zählbar: Reihe am Gürtel (3) und versetzt tiefer an Schnüren, je 15 % kleiner, keines verdeckt
+            oben = [(150, False), (235, False), (320, True)]
+            tief = [(192, False), (278, True)] if fuenf == 5 else [(192, False)]
+            for x, sp in tief:
+                bild = schnur(bild, x, 436, 486)
+                bild = bueschel(bild, x, 484, sp, True)
+            for x, sp in oben:
+                bild = bueschel(bild, x, 416, sp, True)
         else:
             bild = bueschel(bild, 126, 418)
             bild = bueschel(bild, 344, 418, True)
@@ -403,10 +417,12 @@ def main():
 
     ganz = fertig(zusammen(True))
     ohne = fertig(zusammen(False))
-    ohne5 = fertig(zusammen(False, True))
+    ohne5 = fertig(zusammen(False, 5))
     speichere(ganz, os.path.join(KORR, "max_rueck_v9.png"))
     speichere(ohne, os.path.join(KORR, "max_rueck_v9_ohne_rarm.png"))
-    speichere(fertig(zusammen(True, True)), os.path.join(KORR, "max_rueck_v9_5bueschel.png"))
+    speichere(fertig(zusammen(True, 5)), os.path.join(KORR, "max_rueck_v9_5bueschel.png"))
+    speichere(fertig(zusammen(True, 4)), os.path.join(KORR, "max_rueck_v9_4bueschel.png"))
+    speichere(fertig(zusammen(False, 4)), os.path.join(KORR, "max_rueck_v9_4bueschel_ohne_rarm.png"))
     speichere(ohne5, os.path.join(KORR, "max_rueck_v9_5bueschel_ohne_rarm.png"))
     arm_teil(b, ohne, ohne5)
 
