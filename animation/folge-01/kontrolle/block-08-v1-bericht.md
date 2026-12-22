@@ -76,3 +76,22 @@ Prüfung: Spalten x 0–19 und x 1900–1919, unteres Drittel: kein Himmelston.
 ```
 
 **Block 08 v3: Nacharbeit** (nur dieser Punkt).
+
+## Nachprüfung v4 (Commit 286176e)
+
+| Punkt | Befund | Urteil |
+|---|---|---|
+| Ränder über die Fahrt | Bei 9,2 / 10,5 / 12 / 13,8 / 14,2 / 16 / 18 / 19,8 s ist in den Randspalten links und rechts (unteres Drittel) und in der untersten Bildzeile **kein Himmelston** zu messen (Anteil 0 %). Alle Ränder sind gefüllt. | erfüllt |
+| **Maßstab 83** | Durch Asset D +25 % und Toni in Brusthöhe am Grat ist **Toni jetzt größer als Max**, obwohl Max näher an der Kamera steht. Tonis Kopf ist ca. 150 px hoch, der von Max ca. 100 px (Faktor ≈ 1,5). Im Sheet ist Max größer als Toni, und Max steht vorn. Die Perspektive kehrt sich also um, und Toni wirkt riesig. Fass und Toni sind auch gegenüber 82 v3 stark vergrößert. Bild `v4_e80_82_83_84.png`. | Muss |
+| 82 allein | Als nähere Einstellung (Toni ohne Bezugsfigur) für sich vertretbar | OK |
+| Ton | unverändert (−16,2 LUFS, Spitze −3,3 dBFS) | OK |
+
+```
+[Folge 1 · Einst. 83 (und 82 für die Anschlussgröße) · Muss]
+Ist: Toni (hinten am Grat) ist ca. 1,5× so groß wie Max (vorn).
+Soll: Toni und Fass wieder auf die Größe von v3 setzen (nur die Kulisse +25 %), oder Max so vergrößern,
+      dass sein Kopf ≥ 1,2× Tonis Kopf ist (Max steht näher). Fußlinie von Max am unteren Bildrand.
+Prüfung: Kopfhöhen messen, Max > Toni.
+```
+
+**Block 08 v4: Nacharbeit** (nur Maßstab 83, die Ränder sind gelöst).
