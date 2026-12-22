@@ -1,0 +1,139 @@
+{
+ "name": "Block 04 – Teil C (34–43)",
+ "datei": "block-04",
+ "szenen": [
+  {
+   "nr": "034",
+   "datei": "e034.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "035",
+   "datei": "e035.json",
+   "atmo": "fels",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "036",
+   "datei": "e036.json",
+   "atmo": "wiese",
+   "geraeusche": [
+    {
+     "art": "rascheln",
+     "zeit": 0.3
+    },
+    {
+     "art": "rascheln",
+     "zeit": 1.7
+    }
+   ],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "037",
+   "datei": "e037.json",
+   "atmo": "wiese",
+   "geraeusche": [
+    {
+     "art": "rascheln",
+     "zeit": 0.5
+    }
+   ],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "038",
+   "datei": "e038.json",
+   "atmo": "wiese",
+   "geraeusche": [],
+   "akkord": [
+    "C3",
+    "G3",
+    "E4"
+   ]
+  },
+  {
+   "nr": "039",
+   "datei": "e039.json",
+   "atmo": "wiese",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "040",
+   "datei": "e040.json",
+   "atmo": "wiese",
+   "geraeusche": [
+    {
+     "art": "aufprall",
+     "zeit": 2.0,
+     "staerke": 0.5
+    }
+   ],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "041",
+   "datei": "e041.json",
+   "atmo": "wiese",
+   "geraeusche": [],
+   "akkord": [
+    "C3",
+    "G3",
+    "E4"
+   ]
+  },
+  {
+   "nr": "042",
+   "datei": "e042.json",
+   "atmo": "wiese",
+   "geraeusche": [],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "043",
+   "datei": "e043.json",
+   "atmo": "wind",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  }
+ ],
+ "ton": {
+  "lautheit": -16
+ }
+}

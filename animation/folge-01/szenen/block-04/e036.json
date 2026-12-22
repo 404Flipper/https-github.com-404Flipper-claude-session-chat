@@ -1,0 +1,111 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.2,
+   2.2
+  ],
+  "zentrum": [
+   [
+    0.55,
+    0.98
+   ],
+   [
+    0.62,
+    0.98
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v8.png",
+   "tiefe": 0.55
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_02_mauer.png",
+   "tiefe": 1.0,
+   "alpha_einziehen": 2
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/fenja/fenja_ansicht2.png",
+   "pos": [
+    0.2,
+    1.1
+   ],
+   "hoehe": 0.3,
+   "tiefe": 0.6,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "spiegeln": true,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      -0.1,
+      1.1
+     ]
+    },
+    {
+     "t": 0.3,
+     "pos": [
+      0.15,
+      1.1
+     ],
+     "bogen": 0.16
+    },
+    {
+     "t": 1.0,
+     "pos": [
+      0.4,
+      1.1
+     ],
+     "bogen": 0.16
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      0.65,
+      1.1
+     ],
+     "bogen": 0.16
+    },
+    {
+     "t": 2.3999999999999995,
+     "pos": [
+      0.9,
+      1.1
+     ],
+     "bogen": 0.16
+    },
+    {
+     "t": 3.0999999999999996,
+     "pos": [
+      1.15,
+      1.1
+     ],
+     "bogen": 0.16
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}

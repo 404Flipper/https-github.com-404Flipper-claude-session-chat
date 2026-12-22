@@ -1,0 +1,181 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.2,
+   2.2
+  ],
+  "zentrum": [
+   [
+    0.45,
+    0.98
+   ],
+   [
+    0.75,
+    0.98
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v8.png",
+   "tiefe": 0.55
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_02_mauer.png",
+   "tiefe": 1.0,
+   "alpha_einziehen": 2
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/pip/pip_ansicht2.png",
+   "pos": [
+    0.3,
+    1.12
+   ],
+   "hoehe": 0.3,
+   "tiefe": 0.6,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "umfaerben": [
+    {
+     "von_farbton": [
+      115,
+      165
+     ],
+     "nach": 12,
+     "bereich": [
+      0.6,
+      0.12,
+      1.0,
+      0.32
+     ],
+     "saettigung": 1.1
+    }
+   ],
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.3,
+      1.12
+     ]
+    },
+    {
+     "t": 0.42,
+     "pos": [
+      0.36,
+      1.12
+     ],
+     "bogen": 0.025
+    },
+    {
+     "t": 0.84,
+     "pos": [
+      0.42,
+      1.12
+     ],
+     "bogen": 0.025
+    },
+    {
+     "t": 1.26,
+     "pos": [
+      0.48,
+      1.12
+     ],
+     "bogen": 0.025
+    },
+    {
+     "t": 1.68,
+     "pos": [
+      0.54,
+      1.12
+     ],
+     "bogen": 0.025
+    },
+    {
+     "t": 2.1,
+     "pos": [
+      0.6,
+      1.12
+     ],
+     "bogen": 0.025
+    },
+    {
+     "t": 2.52,
+     "pos": [
+      0.6599999999999999,
+      1.12
+     ],
+     "bogen": 0.025
+    },
+    {
+     "t": 2.94,
+     "pos": [
+      0.72,
+      1.12
+     ],
+     "bogen": 0.025
+    },
+    {
+     "t": 3.36,
+     "pos": [
+      0.78,
+      1.12
+     ],
+     "bogen": 0.025
+    },
+    {
+     "t": 3.78,
+     "pos": [
+      0.8400000000000001,
+      1.12
+     ],
+     "bogen": 0.025
+    },
+    {
+     "t": 4.2,
+     "pos": [
+      0.8999999999999999,
+      1.12
+     ],
+     "bogen": 0.025
+    },
+    {
+     "t": 4.62,
+     "pos": [
+      0.96,
+      1.12
+     ],
+     "bogen": 0.025
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Wartet auf mich!",
+   "start": 0.8,
+   "ende": 2.9,
+   "kursiv": false
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.4,
+   1.4
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.95
+   ],
+   [
+    0.5,
+    0.95
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+   "tiefe": 0.6,
+   "wind": 0.06,
+   "wind_achse": "oben",
+   "wind_ab": 0.4
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/fenja/fenja_ansicht2.png",
+   "pos": [
+    0.3,
+    1.17
+   ],
+   "hoehe": 0.28600000000000003,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "spiegeln": true,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      -0.15,
+      1.17
+     ]
+    },
+    {
+     "t": 2.2,
+     "pos": [
+      0.36,
+      1.17
+     ]
+    }
+   ]
+  },
+  {
+   "bild": "../../figuren/broekk/broekk_ansicht2.png",
+   "pos": [
+    0.2,
+    1.17
+   ],
+   "hoehe": 0.28600000000000003,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "spiegeln": true,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      -0.15,
+      1.17
+     ]
+    },
+    {
+     "t": 2.8,
+     "pos": [
+      0.26,
+      1.17
+     ]
+    }
+   ]
+  },
+  {
+   "bild": "../../figuren/pip/pip_ansicht2.png",
+   "pos": [
+    0.1,
+    1.17
+   ],
+   "hoehe": 0.231,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "umfaerben": [
+    {
+     "von_farbton": [
+      115,
+      165
+     ],
+     "nach": 12,
+     "bereich": [
+      0.6,
+      0.12,
+      1.0,
+      0.32
+     ],
+     "saettigung": 1.1
+    }
+   ],
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      -0.15,
+      1.17
+     ]
+    },
+    {
+     "t": 3.3,
+     "pos": [
+      0.16,
+      1.17
+     ]
+    }
+   ]
+  },
+  {
+   "bild": "../../figuren/cali/cali_ansicht2.png",
+   "pos": [
+    0.4,
+    1.17
+   ],
+   "hoehe": 0.29700000000000004,
+   "tiefe": 0.612,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "spiegeln": true,
+   "ausblenden": [
+    [
+     0.0,
+     0.52,
+     0.45,
+     0.8
+    ]
+   ],
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      -0.15,
+      1.17
+     ]
+    },
+    {
+     "t": 1.8,
+     "pos": [
+      0.44,
+      1.17
+     ]
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Erster.",
+   "start": 2.2,
+   "ende": 3.6,
+   "kursiv": true
+  }
+ ]
+}

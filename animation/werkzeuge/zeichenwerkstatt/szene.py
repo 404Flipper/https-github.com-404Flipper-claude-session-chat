@@ -482,7 +482,7 @@ def _effekte(bild, liste, p, nr, stufe, dauer, fps):
             effekte_kampf.anwenden(bild, e, nr, stufe, dauer, fps)
 
 
-def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
+def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
     basis = os.path.dirname(os.path.abspath(spez_pfad))
     with open(spez_pfad, encoding="utf8") as f:
         s = json.load(f)
@@ -529,7 +529,13 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
                            "-crf", "17", stumm], stdin=subprocess.PIPE)
     gesamt = int(round(dauer * fps))
     vorschau = set(vorschau_bilder or [0, gesamt // 2, gesamt - 1])
-    for nr in range(gesamt):
+    nummern = range(gesamt)
+    if nur_zeiten:  # Vorschau: nur diese Zeitpunkte als PNG, kein Video
+        nummern = [min(gesamt - 1, int(round(z * fps))) for z in nur_zeiten]
+        vorschau = set(nummern)
+        ff.stdin.close(); ff.wait()
+        ff = None
+    for nr in nummern:
         p = nr / max(1, gesamt - 1)
         t_zeichnung = (nr // stufe) * stufe / fps  # Folie wechselt nur alle `stufe` Bilder
         bild = np.zeros((H, W, 3), np.float32)
@@ -590,9 +596,14 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
         if f > 0:
             rgb = (rgb.astype(np.float32) * (1 - min(1.0, f))).astype(np.uint8)
         rgb = _untertitel(rgb, s.get("untertitel", []), nr / fps, W, H)
-        ff.stdin.write(rgb.tobytes())
+        if ff is not None:
+            ff.stdin.write(rgb.tobytes())
         if nr in vorschau:
             Image.fromarray(rgb).save(os.path.splitext(ausgabe)[0] + f"_bild{nr:04d}.png")
+    if ff is None:
+        if os.path.exists(stumm):
+            os.remove(stumm)
+        return ausgabe
     ff.stdin.close()
     ff.wait()
     ton = s.get("ton", [])

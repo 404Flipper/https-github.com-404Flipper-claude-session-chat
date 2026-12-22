@@ -1,0 +1,110 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.6,
+   1.6
+  ],
+  "zentrum": [
+   [
+    0.62,
+    0.32
+   ],
+   [
+    0.64,
+    0.32
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v8.png",
+   "tiefe": 0.55
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_02_mauer.png",
+   "tiefe": 1.0,
+   "alpha_einziehen": 2
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/grimm/grimm_ansicht2.png",
+   "pos": [
+    0.8,
+    0.36
+   ],
+   "hoehe": 0.075,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.2,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "spiegeln": true
+  },
+  {
+   "bild": "../../figuren/max/max_ansicht2.png",
+   "pos": [
+    0.825,
+    0.36
+   ],
+   "hoehe": 0.066,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.2,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2
+  },
+  {
+   "bild": "../../figuren/toni/toni_ansicht2.png",
+   "pos": [
+    0.845,
+    0.36
+   ],
+   "hoehe": 0.05,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.2,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "spiegeln": true
+  },
+  {
+   "bild": "../../figuren/selin/selin_ansicht2.png",
+   "pos": [
+    0.865,
+    0.36
+   ],
+   "hoehe": 0.062,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.2,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "spiegeln": true
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Er war schneller. Natürlich war er schneller.",
+   "start": 0.6,
+   "ende": 4.4,
+   "kursiv": true
+  }
+ ]
+}

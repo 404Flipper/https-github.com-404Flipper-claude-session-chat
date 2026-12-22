@@ -31,6 +31,7 @@ def main():
     a = sub.add_parser("szene", help="Einstellung aus JSON rendern")
     a.add_argument("spez")
     a.add_argument("ausgabe")
+    a.add_argument("--bilder", type=float, nargs="*", help="nur diese Zeitpunkte (s) als PNG neben AUSGABE, kein Video")
 
     a = sub.add_parser("block", help="Block aus mehreren Einstellungen rendern, schneiden und vertonen")
     a.add_argument("block")
@@ -62,7 +63,7 @@ def main():
             out = np.dstack([stil.cel(rgba[:, :, :3]), rgba[:, :, 3]])
         Image.fromarray(out).save(x.ausgabe)
     elif x.befehl == "szene":
-        print(szene.rendern(x.spez, x.ausgabe))
+        print(szene.rendern(x.spez, x.ausgabe, nur_zeiten=x.bilder))
     elif x.befehl == "block":
         from . import block
         print(block.rendern(x.block, x.ausgabe, x.parallel, x.neu))

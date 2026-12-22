@@ -1,0 +1,143 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/hain-der-wacht_00.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.04,
+    -0.04,
+    1.04,
+    1.04
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/broekk/broekk_ansicht2.png",
+   "pos": [
+    0.4,
+    0.86
+   ],
+   "hoehe": 0.62,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "spiegeln": true,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.4,
+      0.86
+     ]
+    },
+    {
+     "t": 1.0,
+     "pos": [
+      0.4,
+      0.86
+     ]
+    },
+    {
+     "t": 4.6,
+     "pos": [
+      1.25,
+      0.86
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../figuren/pip/pip_ansicht2.png",
+   "pos": [
+    0.22,
+    0.88
+   ],
+   "hoehe": 0.5,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "umfaerben": [
+    {
+     "von_farbton": [
+      115,
+      165
+     ],
+     "nach": 12,
+     "bereich": [
+      0.6,
+      0.12,
+      1.0,
+      0.32
+     ],
+     "saettigung": 1.1
+    }
+   ],
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.22,
+      0.88
+     ]
+    },
+    {
+     "t": 1.4,
+     "pos": [
+      0.22,
+      0.88
+     ]
+    },
+    {
+     "t": 4.9,
+     "pos": [
+      1.05,
+      0.88
+     ],
+     "linear": true
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Abmarsch.",
+   "start": 0.4,
+   "ende": 1.8,
+   "kursiv": false
+  }
+ ]
+}
