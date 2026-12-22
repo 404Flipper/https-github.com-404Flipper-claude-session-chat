@@ -259,7 +259,7 @@ def block_ton(einstellungen, ausgabe, ton=None):
 
 
 ABSENKUNG = 10 ** (-12 / 20)  # Standard: mindestens 6 dB; 12 dB, jetzt mit weicher Kosinusrampe
-ATMO_RMS = 0.0095  # Wind/Atmo deutlich unter der Musik (vorher 0,022: Wind zu laut)
+ATMO_RMS = 0.0024  # Wind/Atmo leise unter der Musik (vorher 0,022 -> 0,0095 -> jetzt 0,0024: Sir „Wind viel zu laut“)
 
 
 def normieren(quelle, ausgabe, ziel=-16.0, roh=False):
