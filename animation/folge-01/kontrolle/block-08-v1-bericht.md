@@ -95,3 +95,15 @@ Prüfung: Kopfhöhen messen, Max > Toni.
 ```
 
 **Block 08 v4: Nacharbeit** (nur Maßstab 83, die Ränder sind gelöst).
+
+## Nachprüfung v5 (Commit 6156fac)
+
+| Punkt | Befund | Urteil |
+|---|---|---|
+| Maßstab 83 | Max vorn ist jetzt deutlich größer als Toni am Grat (Kopf laut Studio 135 zu 95 px, nach Augenmaß bestätigt). Toni steht hinter der Gratkante, der Unterkörper ist verdeckt. Der Faktor ≈ 0,7 passt zu einer Tiefe von einigen Schritten bis zum Grat. | erfüllt |
+| Verhältnis zu 80/84 | Andere Einstellungsgrößen (Totale am Stamm gegen Halbnahe am Fels), also keine Anschlussgröße. Die Proportionen zwischen den Figuren (Max > Toni) entsprechen dem Sheet. | OK |
+| Abweichung von der Anordnung | Toni steht auf 70 % statt 100 % der v3-Größe. Das ist begründet und von der Koordination gebilligt; mit Max als Bezug ist es richtig. | OK |
+| Ränder | Bei 9,2 / 12 / 14,2 / 16 / 19,8 s kein Himmelston an den Rändern und an der Unterkante | erfüllt |
+| Ton | −16,2 LUFS, Spitze −3,3 dBFS | OK |
+
+**Block 08 v5: FREIGEGEBEN.**
