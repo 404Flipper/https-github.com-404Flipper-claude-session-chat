@@ -8,16 +8,16 @@
  "stufe": 2,
  "kamera": {
   "zoom": [
-   0.92,
-   0.95
+   0.74,
+   0.76
   ],
   "zentrum": [
    [
-    0.5,
+    0.56,
     0.55
    ],
    [
-    0.5,
+    0.56,
     0.57
    ]
   ]
@@ -64,7 +64,7 @@
   {
    "bild": "../../assets/figurteile/max_bueschel.png",
    "pos": [
-    0.43,
+    0.48,
     0.56
    ],
    "hoehe": 0.34,
@@ -75,7 +75,7 @@
   {
    "bild": "../../assets/figurteile/max_bueschel.png",
    "pos": [
-    0.6,
+    0.63,
     0.57
    ],
    "hoehe": 0.34,

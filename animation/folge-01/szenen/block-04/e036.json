@@ -28,13 +28,8 @@
    "tiefe": 0.05
   },
   {
-   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v8.png",
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
    "tiefe": 0.55
-  },
-  {
-   "bild": "../../kulissen-ebenen/wiese-mauer-baum_02_mauer.png",
-   "tiefe": 1.0,
-   "alpha_einziehen": 2
   }
  ],
  "figuren": [
@@ -65,7 +60,7 @@
       0.15,
       1.1
      ],
-     "bogen": 0.16
+     "bogen": 0.12
     },
     {
      "t": 1.0,
@@ -73,7 +68,7 @@
       0.4,
       1.1
      ],
-     "bogen": 0.16
+     "bogen": 0.12
     },
     {
      "t": 1.7,
@@ -81,7 +76,7 @@
       0.65,
       1.1
      ],
-     "bogen": 0.16
+     "bogen": 0.12
     },
     {
      "t": 2.3999999999999995,
@@ -89,7 +84,7 @@
       0.9,
       1.1
      ],
-     "bogen": 0.16
+     "bogen": 0.12
     },
     {
      "t": 3.0999999999999996,
@@ -97,7 +92,7 @@
       1.15,
       1.1
      ],
-     "bogen": 0.16
+     "bogen": 0.12
     }
    ]
   }

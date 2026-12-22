@@ -37,6 +37,18 @@
  ],
  "figuren": [
   {
+   "bild": "../../assets/korrigiert/kessel_v9.png",
+   "pos": [
+    0.38649999999999995,
+    1.195
+   ],
+   "hoehe": 0.0607,
+   "tiefe": 0.612,
+   "atmen": 0,
+   "schatten": 0.35,
+   "alpha_einziehen": 1
+  },
+  {
    "bild": "../../figuren/cali/cali_rueck34_v8.png",
    "pos": [
     0.38,

@@ -137,3 +137,4 @@ Es rechnet mit Lanczos hoch, glättet kantenerhaltend, verteilt die Zellflächen
 | Untertitel-Standard | Inter SemiBold 46 px (bei 1080), Kontur 3 px, unten mittig, `"kursiv": true` für Off-Sätze. |
 | Ton-Standard (ton.py) | Atmo über alle Schnitte auf gleichen Pegel, Bett, Musik und Geräusche −12 dB unter jedem Satz, lineare Normierung auf −16 LUFS, Limiter mit 4-fach Überabtastung (True Peak ≤ −1 dBTP nach AAC). |
 | `block` → `ton_pruefung.json` | Misst LUFS, True Peak und die Absenkung je Satz bzw. Satzgruppe (Abstand < 1,5 s) gegen das Bett 0,6–1,6 s davor. |
+| Figur `"wippen": {"hoehe": 0.012, "takt": 4, "von": 0, "bis": 99}` | Auf und Ab im Schritttakt (|sin|), auf Zweien; für Laufen und Hüpfen. |

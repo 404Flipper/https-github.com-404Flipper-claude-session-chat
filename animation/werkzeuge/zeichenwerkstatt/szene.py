@@ -282,6 +282,9 @@ class Figur:
             x, y = self.weg_pos(t)
         else:
             x, y = _wert(pos, p) if isinstance(pos[0], (list, tuple)) else pos
+        wp = self.s.get("wippen")
+        if wp and t is not None and wp.get("von", 0) <= t <= wp.get("bis", 1e9):  # Auf und Ab im Schritttakt (Laufen/Hüpfen)
+            y -= wp.get("hoehe", 0.015) * abs(math.sin(math.pi * wp.get("takt", 4) * (t - wp.get("von", 0))))
         bh, bw = self.bild.shape[:2]
         w_anteil = h_anteil * bw / bh * H / W
         return (x - w_anteil / 2, y - h_anteil, x + w_anteil / 2, y)

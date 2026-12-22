@@ -97,7 +97,7 @@
    ]
   },
   {
-   "bild": "../../figuren/pip/pip_ansicht2.png",
+   "bild": "../../figuren/pip/pip_ansicht2_v9.png",
    "pos": [
     0.1,
     1.17
@@ -108,22 +108,6 @@
    "schatten": 0.3,
    "alpha_einziehen": 2,
    "kante_haerten": 2,
-   "umfaerben": [
-    {
-     "von_farbton": [
-      115,
-      165
-     ],
-     "nach": 12,
-     "bereich": [
-      0.6,
-      0.12,
-      1.0,
-      0.32
-     ],
-     "saettigung": 1.1
-    }
-   ],
    "weg": [
     {
      "t": 0,
@@ -135,14 +119,14 @@
     {
      "t": 3.3,
      "pos": [
-      0.16,
+      0.2,
       1.17
      ]
     }
    ]
   },
   {
-   "bild": "../../figuren/cali/cali_ansicht2.png",
+   "bild": "../../assets/korrigiert/cali_profil_v9.png",
    "pos": [
     0.4,
     1.17
@@ -154,14 +138,6 @@
    "alpha_einziehen": 2,
    "kante_haerten": 2,
    "spiegeln": true,
-   "ausblenden": [
-    [
-     0.0,
-     0.52,
-     0.45,
-     0.8
-    ]
-   ],
    "weg": [
     {
      "t": 0,

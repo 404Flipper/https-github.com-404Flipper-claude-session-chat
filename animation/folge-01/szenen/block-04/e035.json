@@ -8,31 +8,28 @@
  "stufe": 2,
  "kamera": {
   "zoom": [
-   1.25,
-   1.25
+   1.3,
+   1.3
   ],
   "zentrum": [
    [
-    0.55,
-    0.5
+    0.66,
+    0.7
    ],
    [
-    0.45,
-    0.5
+    0.6,
+    0.7
    ]
   ]
  },
  "ebenen": [
   {
-   "bild": "../../assets/hg/hg16_staubboden.png",
-   "tiefe": 0.6,
-   "box": [
-    -0.125,
-    -0.125,
-    1.125,
-    1.125
-   ],
-   "malerei": false
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.55
   }
  ],
  "figuren": [
@@ -40,9 +37,9 @@
    "bild": "../../figuren/grimm/grimm_ansicht2.png",
    "pos": [
     0.6,
-    0.82
+    0.93
    ],
-   "hoehe": 0.496,
+   "hoehe": 0.446,
    "tiefe": 0.61,
    "atmen": 1,
    "schatten": 0.3,
@@ -53,33 +50,80 @@
      "t": 0,
      "pos": [
       0.55,
-      0.82
+      0.93
      ]
     },
     {
      "t": 0.3,
      "pos": [
       0.55,
-      0.82
+      0.93
      ]
     },
     {
      "t": 5.0,
      "pos": [
       0.05,
-      0.82
+      0.93
      ],
      "linear": true
     }
-   ]
+   ],
+   "wippen": {
+    "hoehe": 0.008,
+    "takt": 4,
+    "von": 1.0
+   }
+  },
+  {
+   "bild": "../../figuren/max/max_ansicht2.png",
+   "pos": [
+    0.62,
+    0.8
+   ],
+   "hoehe": 0.17,
+   "tiefe": 0.58,
+   "atmen": 1,
+   "schatten": 0.25,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.66,
+      0.8
+     ]
+    },
+    {
+     "t": 0.5,
+     "pos": [
+      0.66,
+      0.8
+     ]
+    },
+    {
+     "t": 5.0,
+     "pos": [
+      0.36,
+      0.8
+     ],
+     "linear": true
+    }
+   ],
+   "wippen": {
+    "hoehe": 0.004,
+    "takt": 4,
+    "von": 0.5
+   }
   },
   {
    "bild": "../../figuren/toni/toni_ansicht2.png",
    "pos": [
     0.8,
-    0.82
+    0.93
    ],
-   "hoehe": 0.336,
+   "hoehe": 0.302,
    "tiefe": 0.614,
    "atmen": 1,
    "schatten": 0.3,
@@ -90,33 +134,38 @@
      "t": 0,
      "pos": [
       0.86,
-      0.82
+      0.93
      ]
     },
     {
      "t": 0.7,
      "pos": [
       0.86,
-      0.82
+      0.93
      ]
     },
     {
      "t": 5.0,
      "pos": [
       0.42,
-      0.82
+      0.93
      ],
      "linear": true
     }
-   ]
+   ],
+   "wippen": {
+    "hoehe": 0.008,
+    "takt": 4,
+    "von": 1.0
+   }
   },
   {
-   "bild": "../../figuren/selin/selin_ansicht2.png",
+   "bild": "../../assets/korrigiert/selin_ansicht2_v9.png",
    "pos": [
     0.9,
-    0.82
+    0.93
    ],
-   "hoehe": 0.41600000000000004,
+   "hoehe": 0.374,
    "tiefe": 0.613,
    "atmen": 1,
    "schatten": 0.3,
@@ -127,25 +176,30 @@
      "t": 0,
      "pos": [
       1.0,
-      0.82
+      0.93
      ]
     },
     {
      "t": 0.9,
      "pos": [
       1.0,
-      0.82
+      0.93
      ]
     },
     {
      "t": 5.0,
      "pos": [
       0.58,
-      0.82
+      0.93
      ],
      "linear": true
     }
-   ]
+   ],
+   "wippen": {
+    "hoehe": 0.008,
+    "takt": 4,
+    "von": 1.0
+   }
   }
  ],
  "effekte": [],
