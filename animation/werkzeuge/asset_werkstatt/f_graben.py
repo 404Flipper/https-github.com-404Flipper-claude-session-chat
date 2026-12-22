@@ -23,6 +23,44 @@ from gemeinsam import FOLGE, PRUEF, TUSCHE, Leinwand, auftragen, speichere, tafe
 KE = os.path.join(FOLGE, "kulissen-ebenen")
 
 
+def gras_streuen(rgb, H, W, saat=4, quelle=(735, 1000, 0, 1000), ziel=(540, 1024, 420), ohne=None,
+                 groesse=(44, 96), anzahl=3000):
+    """Dunkles Gras aus vielen Einzelstücken: zufällige Quellstellen im unteren Bild, leicht gedreht und
+    skaliert, weich gerundet, ohne Spiegelung; Stücke mit Beeren werden verworfen."""
+    rng = np.random.default_rng(saat)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    beere = (r > 140) & (g < 100)
+    hell = rgb.mean(2) > 120
+    out = np.zeros_like(rgb)
+    qy0, qy1, qx0, qx1 = quelle
+    out[:] = np.median(rgb[qy0:qy1, qx0:qx1].reshape(-1, 3), 0)
+    ziel_y0, ziel_y1, ziel_x1 = ziel
+    dunkel = qy0 > 600
+    for _ in range(anzahl):
+        gr = int(rng.uniform(*groesse))
+        sx, sy = int(rng.uniform(qx0, qx1 - gr)), int(rng.uniform(qy0, qy1 - gr))
+        if ohne and sx + gr > ohne[0] and sx < ohne[1]:
+            continue
+        if beere[sy:sy + gr, sx:sx + gr].any() or (dunkel and hell[sy:sy + gr, sx:sx + gr].mean() > 0.08) or \
+                (not dunkel and (rgb[sy:sy + gr, sx:sx + gr].mean(2) < 105).mean() > 0.012):
+            continue
+        st = rgb[sy:sy + gr, sx:sx + gr]
+        winkel, skal = (rng.uniform(-12, 12), rng.uniform(0.85, 1.2)) if dunkel else (rng.uniform(-3, 3), rng.uniform(0.95, 1.08))
+        M = cv2.getRotationMatrix2D((gr / 2, gr / 2), winkel, skal)
+        st = cv2.warpAffine(st, M, (gr, gr), borderMode=cv2.BORDER_REFLECT)
+        yy_, xx_ = np.mgrid[0:gr, 0:gr]
+        alpha = np.clip((0.5 - np.hypot(xx_ - gr / 2, yy_ - gr / 2) / gr) / 0.16, 0, 1)[..., None]  # rund: Kern deckend, Rand weich auf 0
+        tx, ty = int(rng.uniform(-gr / 2, ziel_x1)), int(rng.uniform(ziel_y0, ziel_y1 - gr / 2))
+        x0, y0 = max(tx, 0), max(ty, 0)
+        x1, y1 = min(tx + gr, W), min(ty + gr, H)
+        if x1 <= x0 or y1 <= y0:
+            continue
+        ps = st[y0 - ty:y1 - ty, x0 - tx:x1 - tx]
+        pa = alpha[y0 - ty:y1 - ty, x0 - tx:x1 - tx]
+        out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - pa) + ps * pa
+    return out
+
+
 def land():
     a = np.array(Image.open(os.path.join(KE, "wiese-mauer-baum_01_land_v8.png")).convert("RGBA"))
     H, W = a.shape[:2]
@@ -33,7 +71,7 @@ def land():
     wisch = (e < 3.5) & fenster
     wisch = cv2.dilate(wisch.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool) & fenster
     m_alt = np.array(Image.open(os.path.join(KE, "wiese-mauer-baum_02_mauer.png")).convert("RGBA"))[..., 3] > 0
-    fuss = cv2.dilate(m_alt.astype(np.uint8), np.ones((31, 31), np.uint8)).astype(bool) & (xx < 420) & (yy < 760)
+    fuss = cv2.dilate(m_alt.astype(np.uint8), np.ones((61, 61), np.uint8)).astype(bool) & (xx < 420) & (yy < 760) & (yy > 300)
     wisch |= fuss
     scharf = (e > 4.0) & (a[..., 3] == 255) & ~wisch
     scharf[:, 450:540] = False  # Zaunpfosten nicht mitkopieren
@@ -44,24 +82,10 @@ def land():
         t = np.concatenate([t, t[:, ::-1]], 1)
         t = np.concatenate([t, t[::-1]], 0)
         return np.tile(t, (H // t.shape[0] + 2, W // t.shape[1] + 2, 1))[:H, :W]
-    # saubere Wiese (ohne Stein, Pfosten, Graben): Zeilen 300–420 periodisch, je Periode waagerecht versetzt,
-    # ohne Spiegelung (sonst entstehen symmetrische Bänder)
-    quelle = rgb[300:420, 120:420]
-    qq = np.concatenate([quelle, quelle[:, ::-1]], 1)
-    wiese = np.zeros_like(rgb)
-    P = quelle.shape[0]
-
-    def zeile_von(k, r_):
-        z = np.roll(qq[r_], 53 * k, axis=0)
-        return np.tile(z, (W // z.shape[0] + 1, 1))[:W]
-    for y in range(H):
-        k, r_ = divmod(y, P)
-        z = zeile_von(k, r_)
-        if r_ >= P - 20:  # Überblendung in die nächste Periode (keine Nahtlinie)
-            t = (r_ - (P - 20)) / 20.0
-            z = z * (1 - t) + zeile_von(k + 1, r_ - (P - 20)) * t
-        wiese[y] = z
-    fussgras = kachel(740, 790, 20, 380)     # dunkles Gras am Mauerfuß
+    # Wiese aus Einzelstücken der sauberen Wiese (Zeilen 290–440, ohne Pfosten), ungespiegelt
+    wiese = gras_streuen(rgb, H, W, saat=9, quelle=(290, 440, 120, 1000), ziel=(360, 760, 440), ohne=(440, 560),
+                         groesse=(56, 120), anzahl=12000)
+    fussgras = gras_streuen(rgb, H, W)       # dunkles Gras am Mauerfuß: Einzelstücke, ungespiegelt
     # Wiese zeilenweise auf den Ton rechts daneben abstimmen (Tiefenverlauf), nur additiv
     ref = rgb[:, 420:560]
     delta = np.zeros((H, 3), np.float32)
@@ -72,16 +96,56 @@ def land():
     delta = cv2.GaussianBlur(delta[:, None, :], (1, 0), sigmaX=0.1, sigmaY=30)[:, 0, :]  # Tiefenverlauf, ohne Einzelstreifen
     wiese += delta[:, None, :]
     # Grenze wie die Schattenkante der alten Fläche: von (0, 575) nach (380, 681), leicht gewellt
-    grenze = 575 + 0.28 * xx + 5 * np.sin(xx / 11.0) + 3 * np.sin(xx / 4.3)
+    rng_g = np.random.default_rng(21)
+    rausch = cv2.GaussianBlur(rng_g.standard_normal((1, W)).astype(np.float32), (0, 0), sigmaX=9)[0]
+    rausch = rausch / (np.abs(rausch).max() + 1e-6) * 10
+    grenze = 575 + 0.28 * xx + rausch[None, :]
     fuell = np.where((yy > grenze)[..., None], fussgras, wiese)
     print("Land gefüllt:", int(wisch.sum()))
     gew = cv2.GaussianBlur(wisch.astype(np.float32), (0, 0), 5)
     gew = np.clip(gew * 2.0, 0, 1)
     # rechts (x 320–390) liegt unter dem Fuß echtes Bild: dort weich ins Original übergehen
-    gew = np.where(wisch & (xx > 360) & ~(e < 3.5), gew * np.clip((400 - xx) / 40.0, 0, 1), gew)[..., None]
+    # Naht rechts: unregelmäßig über ~80 px überblenden (Startspalte schwankt mit der Zeile)
+    rz = cv2.GaussianBlur(rng_g.standard_normal((H, 1)).astype(np.float32), (0, 0), sigmaX=0.1, sigmaY=14)[:, 0]
+    rz = rz / (np.abs(rz).max() + 1e-6) * 25
+    start = 315 + rz[:, None]
+    gew = np.where(wisch & (xx > 290), gew * np.clip((start + 80 - xx) / 80.0, 0, 1), gew)[..., None]
     neu = a.copy()
     neu[..., :3] = np.clip(fuell * gew + rgb * (1 - gew), 0, 255).astype(np.uint8)
     neu[..., 3] = np.where(wisch, 255, a[..., 3])
+    # Halmkante: einzelne dunkle Halme ragen über die Grenze in die Wiese (nur im gefüllten Bereich)
+    L = Leinwand(W, H)
+    rng_h = np.random.default_rng(8)
+    x = 3.0
+    while x < 330:
+        x += rng_h.uniform(3, 15)
+        if rng_h.random() < 0.35:
+            continue
+        xi = int(x)
+        yb = 575 + 0.28 * x + rausch[min(xi, W - 1)] + rng_h.uniform(2, 8)
+        if not wisch[int(min(yb, H - 1)), min(xi, W - 1)]:
+            continue
+        if rng_h.random() < 0.4:
+            continue
+        hoch = rng_h.uniform(4, 15)
+        br = rng_h.uniform(1.2, 2.6)
+        nx = rng_h.uniform(-7, 7)
+        q = neu[min(int(yb) + 6, H - 1), xi, :3].astype(np.float32) * rng_h.uniform(0.9, 1.08)  # Ton des Grases direkt darunter
+        f = tuple(int(np.clip(v, 0, 255)) for v in q)
+        L.poly([(x - br, yb), (x + br, yb), (x + nx, yb - hoch)], f)
+    halme = L.ergebnis()
+    neu = auftragen(neu, halme)
+    # einzelne Beeren unregelmäßig ins Fußgras (nicht paarweise)
+    beere = np.array(Image.open(os.path.join(FOLGE, "assets", "figurteile", "beere_einzeln.png")).convert("RGBA"))
+    for (bx, by, gr) in ((48, 742, 13), (171, 718, 11), (262, 777, 12), (118, 805, 10)):
+        bb = cv2.resize(beere, (gr, gr), interpolation=cv2.INTER_AREA)
+        sub = np.zeros_like(neu)
+        sub[by:by + gr, bx:bx + gr] = bb
+        neu = auftragen(neu, sub)
+    # KANN: Himmelstreifen links oben (über dem Horizont, x < 430) transparent, nach rechts weich
+    horizont = 283 - (283 - 260) * xx / 420.0
+    himmel = (yy < horizont - 2) & (xx < 470)
+    neu[..., 3] = np.where(himmel, (neu[..., 3] * np.clip((xx - 430) / 40.0, 0, 1)).astype(np.uint8), neu[..., 3])
     speichere(neu, os.path.join(KE, "wiese-mauer-baum_01_land_v9.png"))
     return a, neu
 
@@ -129,7 +193,38 @@ def mauer():
     neu[..., 3] = al
     neu = auftragen(neu, lay)
     neu[..., 3] = cv2.GaussianBlur(np.where(neu[..., 3] > 127, 255, 0).astype(np.uint8), (3, 3), 0.6)
-    speichere(neu, os.path.join(KE, "wiese-mauer-baum_02_mauer_v9.png"))
+    # Leinwand links um 64 px erweitern und die Steine weiterführen (Box dann [-0.0625, 0, 1, 1])
+    RAND = 64
+    ext = np.zeros((H, W + RAND, 4), np.uint8)
+    ext[:, RAND:] = neu
+    D = 220  # Quelle x 156–220: ohne Roststreifen
+
+    def quellspalte(X):
+        sx = X - RAND + D
+        col = np.zeros((H, 4), np.uint8)
+        for Y in range(H):
+            sy = int(Y + 0.6 * D + 24) if Y < 555 else Y  # oben entlang der Mauerkrone schräg (+24: Krone trifft die Ecke), unten waagerecht
+            if 0 <= sy < H:
+                col[Y] = neu[sy, sx]
+                if neu[sy, sx, 3] < 128 and Y >= 555:  # über der Krone der Quelle: Steine aus dem hohen Teil links
+                    col[Y] = neu[Y, 44 + X % 48]
+        return col
+    for X in range(RAND):
+        ext[:, X] = quellspalte(X)
+    # alter linker Rand (heller Saum) wird überdeckt: über 16 px von der Fortsetzung ins Original mischen
+    for i, X in enumerate(range(RAND, RAND + 16)):
+        t = i / 16.0
+        q_ = quellspalte(X).astype(np.float32)
+        o_ = neu[:, X - RAND].astype(np.float32)
+        tt = np.full((H, 1), t, np.float32)
+        tt[o_[:, 3] < 128] = 0.0   # Original dort leer: nur Fortsetzung
+        tt[q_[:, 3] < 128] = 1.0   # Fortsetzung leer: nur Original
+        mix = q_ * (1 - tt) + o_ * tt
+        mix[:, 3] = np.maximum(q_[:, 3], o_[:, 3])
+        ext[:, X] = mix.astype(np.uint8)
+    ext[..., 3] = cv2.GaussianBlur(np.where(ext[..., 3] > 127, 255, 0).astype(np.uint8), (3, 3), 0.6)
+    speichere(ext, os.path.join(KE, "wiese-mauer-baum_02_mauer_v9.png"))
+    neu = ext[:, RAND:]
     return a, neu
 
 
@@ -152,6 +247,32 @@ def main():
         return o
     tafel("Asset F · Zusammenbau Himmel + Land + Mauer", zus(alt_l, alt_m), zus(neu_l, neu_m),
           [("links", [0, 360, 420, 780])], os.path.join(PRUEF, "F_zusammenbau_vergleich.png"), ganz_hoehe=700)
+    # Mauer bei Versatz +50 / 0 / −50 (Box der Mauer jetzt [-0.0625, 0, 1, 1]) und Land allein auf Blau (2-fach)
+    himmel = Image.open(os.path.join(KE, "wiese-mauer-baum_00_himmel.png")).convert("RGBA")
+    land9 = Image.open(os.path.join(KE, "wiese-mauer-baum_01_land_v9.png")).convert("RGBA")
+    m9 = Image.open(os.path.join(KE, "wiese-mauer-baum_02_mauer_v9.png")).convert("RGBA")
+    kacheln = []
+    for dx in (50, 0, -50):
+        o = himmel.copy()
+        o.alpha_composite(land9)
+        big = Image.new("RGBA", (1224, 1024), (0, 0, 0, 0))
+        big.alpha_composite(m9, (100 - 64 + dx, 0))
+        o.alpha_composite(big.crop((100, 0, 1124, 1024)))
+        kacheln.append(o.crop((0, 330, 460, 800)).convert("RGB"))
+    blau = Image.new("RGBA", land9.size, (0x6E, 0x96, 0xC8, 255))
+    blau.alpha_composite(land9)
+    blau = blau.crop((0, 300, 480, 860)).resize((960, 1120), Image.NEAREST).convert("RGB")
+    from PIL import ImageDraw, ImageFont
+    from gemeinsam import SCHRIFT
+    T = Image.new("RGB", (3 * 480 + 20, 60 + 470 + 40 + 1120 + 20), (246, 240, 230))
+    d = ImageDraw.Draw(T)
+    f2 = ImageFont.truetype(SCHRIFT, 18)
+    for i, (k, n) in enumerate(zip(kacheln, ("Mauer +50 px", "Mauer 0", "Mauer −50 px"))):
+        d.text((20 + i * 480, 30), n, fill=TUSCHE, font=f2)
+        T.paste(k, (20 + i * 480, 56))
+    d.text((20, 56 + 470 + 10), "Land allein auf Blau, 2-fach (x 0–480, y 300–860)", fill=TUSCHE, font=f2)
+    T.paste(blau, (20, 56 + 470 + 36))
+    T.save(os.path.join(PRUEF, "F_v2_mauer-versatz_land-blau.png"), optimize=True)
     print("ok")
 
 

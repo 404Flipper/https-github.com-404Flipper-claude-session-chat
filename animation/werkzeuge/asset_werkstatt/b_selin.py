@@ -52,6 +52,12 @@ def iris_malen(rgba, augen):
         weiss = (lum > 205) & ((rgb.max(2) - rgb.min(2)) < 30)
         lid = (lum < 45) & (yy < cy - ry * 0.55)
         m = ell & ~weiss & ~lid
+        # nur die zusammenhängende Iris behalten (kleine Inseln, z. B. Lidpixel, weg)
+        from scipy import ndimage as nd
+        lab, n = nd.label(m)
+        if n > 1:
+            gr = nd.sum(m, lab, range(1, n + 1))
+            m = lab == (np.argmax(gr) + 1)
         maske |= m
         oben = m & (yy < cy - ry * 0.25)
         pup = m & (((xx - cx) / (rx * 0.42)) ** 2 + ((yy - cy - 0.4) / (ry * 0.5)) ** 2 <= 1.0)

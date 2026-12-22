@@ -193,3 +193,44 @@ def tafel(titel, vorher, nachher, ausschnitte, aus, ganz_hoehe=520, notiz=None, 
     os.makedirs(os.path.dirname(aus), exist_ok=True)
     T.save(aus, optimize=True)
     return aus
+
+
+def flaeche_streuen(rgb, quelle_box, ziel_maske, groesse=(30, 70), anzahl=None, saat=1, dunkel_max=0.02,
+                    dunkel_lum=80, grund=None):
+    """Füllt ziel_maske mit runden, weichrandigen Einzelstücken aus quelle_box (x0, y0, x1, y1) eines Bildes:
+    ungespiegelt, leicht gedreht (±10°) und skaliert (0,9–1,1). Stücke mit zu vielen dunklen Pixeln (Linien,
+    Löcher) werden verworfen. Gibt ein RGB-Bild (float32) in Zielgröße zurück, das nur in ziel_maske gilt."""
+    rng = np.random.default_rng(saat)
+    H, W = ziel_maske.shape
+    x0, y0, x1, y1 = quelle_box
+    q = rgb[y0:y1, x0:x1].astype(np.float32)
+    out = np.zeros((H, W, 3), np.float32)
+    out[:] = grund if grund is not None else np.median(q.reshape(-1, 3), 0)
+    ys, xs = np.where(ziel_maske)
+    if not len(ys):
+        return out
+    by0, by1, bx0, bx1 = ys.min(), ys.max(), xs.min(), xs.max()
+    if anzahl is None:
+        anzahl = int(ziel_maske.sum() / (np.mean(groesse) ** 2) * 6) + 50
+    lum = q.mean(2)
+    for _ in range(anzahl):
+        gr = int(rng.uniform(*groesse))
+        if q.shape[0] <= gr or q.shape[1] <= gr:
+            gr = min(q.shape[:2]) - 1
+        sx, sy = int(rng.uniform(0, q.shape[1] - gr)), int(rng.uniform(0, q.shape[0] - gr))
+        if (lum[sy:sy + gr, sx:sx + gr] < dunkel_lum).mean() > dunkel_max:
+            continue
+        st = q[sy:sy + gr, sx:sx + gr]
+        M = cv2.getRotationMatrix2D((gr / 2, gr / 2), rng.uniform(-10, 10), rng.uniform(0.9, 1.1))
+        st = cv2.warpAffine(st, M, (gr, gr), borderMode=cv2.BORDER_REFLECT)
+        yy_, xx_ = np.mgrid[0:gr, 0:gr]
+        al = np.clip((0.5 - np.hypot(xx_ - gr / 2, yy_ - gr / 2) / gr) / 0.16, 0, 1)[..., None]
+        tx = int(rng.uniform(bx0 - gr / 2, bx1 - gr / 2))
+        ty = int(rng.uniform(by0 - gr / 2, by1 - gr / 2))
+        a0, b0 = max(tx, 0), max(ty, 0)
+        a1, b1 = min(tx + gr, W), min(ty + gr, H)
+        if a1 <= a0 or b1 <= b0:
+            continue
+        out[b0:b1, a0:a1] = out[b0:b1, a0:a1] * (1 - al[b0 - ty:b1 - ty, a0 - tx:a1 - tx]) + \
+            st[b0 - ty:b1 - ty, a0 - tx:a1 - tx] * al[b0 - ty:b1 - ty, a0 - tx:a1 - tx]
+    return out
