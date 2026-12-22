@@ -60,3 +60,29 @@ Prüfung: teil2 Bild 0 = Block 05 Bild 0; Bild 300 = Prolog Bild 300; Explosion 
 | Ton 720p | −16,5 LUFS, Spitze −1,2 dBFS | OK |
 
 **Gesamtfassung v2: FREIGEGEBEN.** Folge 1 ist damit abgenommen.
+
+## Ton-Nachabnahme v3 (Commit 996a2c5, nur Ton)
+
+Anlass war Sirs Kritik: „Wind viel zu laut, Musik schwankt extrem“. **Ich habe nicht gehört, nur gemessen**, und zwar am 720p und an den Teildateien, jeweils im Vergleich mit v2.
+
+| Punkt | Messung v3 (v2) | Urteil |
+|---|---|---|
+| Bild bitgleich zu v2 | Videostrom-MD5 für Teil 1, Teil 2 und 720p jeweils identisch | erfüllt |
+| Lautheit, True Peak je Datei | Teil 1 −16,8 LUFS / −2,2 dBFS; Teil 2 −15,8 / −2,3; 720p −16,3 / −1,8 | erfüllt |
+| LRA | 720p 12,3 LU (15,8), Teil 1 12,1, Teil 2 12,7. Darin sind die Satzlücken enthalten. | besser |
+| Absenkung, 51 Gruppen | Alle Gruppen ≥ 6 dB, gemessen vor bzw. nach dem Satz. Die knappen Gruppen: **22,65 s 11,8 dB**, **401,6 s 8,3 dB**. Drei Gruppen liegen im Vorher-Fenster unter 6 dB, haben danach aber 7,9–11,8 dB: 50,8 s (Stille nach der Titelkarte), 163,4 s (5,0 / 10,8 dB) und 317,1 s (Treffer-Effekt davor). | erfüllt |
+| Musik schwankt an den Schnitten | Pegel am Schnitt gegen 1,2–1,8 s davor bzw. danach, 22 Schnitte ohne Satz: Median **v2 −2,2 dB (Einbruch) → v3 +1,2 dB (kein Einbruch)**; schlimmster Schnitt −7,1 → −5,6 dB | deutlich besser |
+| Bett zwischen den Sätzen (0,4 s, P10–P90) | 14,2 dB (16,5) | besser |
+| Pumpen | Pegeländerung im Bett je 50 ms: Median 0,33 dB, 95 % 2,46 dB (v2 0,42 / 2,52). Keine neue Regelbewegung. | OK |
+| Blockgrenzen | ohne Abriss; 50 s ist die gewollte Stille nach der Titelkarte, 163 s die Satzabsenkung | OK |
+| **Wind** | Höhenband 3–7 kHz gegen den Mix, außerhalb der Sätze in 1-s-Fenstern: Median **v2 −21,3 dB → v3 −23,8 dB**. Je Fenster 0 bis −4,7 dB leiser (Median −2,0 dB). Der Wind ist im Höhenband weiter klar vorhanden. | hörbar, leiser |
+
+### Zum Wind
+
+Die Werkstatt senkt den Bezugspegel der Atmo um ca. 7 dB. **Im fertigen Mix kommt davon relativ zur Musik nur etwa 2–2,5 dB an.** Der Grund ist der neue Pegelausgleich und das dichtere Musikbett; das Höhenband enthält allerdings auch Musik und Effekte. Der Wind ist leiser und weiter hörbar. Ob das Sirs „viel zu laut“ trifft, kann nur sein Ohr entscheiden. Falls nicht, wären weitere 3–4 dB nur auf der Atmo der nächste Schritt; Platz dafür ist da (Höhenband −23,8 dB unter dem Mix).
+
+### Urteil
+
+**Ton v3: FREIGEGEBEN.** Alle Normen sind eingehalten, die Musik schwillt an den Schnitten nicht mehr ab, es gibt kein Pumpen, und das Bild ist bitgleich. Hinweis: Der Wind ist gemessen nur ca. 2 dB leiser im Verhältnis zur Musik. Bitte Sirs Höreindruck abwarten.
+
+Hinweis: Laut GESAMT-NOTIZ tragen die freigegebenen Einzelblock-Dateien noch den alten Ton. Die Gesamtfassung v3 ist die maßgebliche Tonfassung.
