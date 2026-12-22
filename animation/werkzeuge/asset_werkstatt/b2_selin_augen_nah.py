@@ -1,4 +1,4 @@
-"""Asset B2 v4 (Iris und Augenweiß unter der Tusche, untere Lidlinie per Black-Hat, Haar 2 Töne). v3 (Cel über asset_werkstatt/nah_cel.py: entrauschen, Haut 2 Töne + Schattenstufe, Tusche deckend #2A1E28, Iris mit Tuschekante). Vorher v2: Selins Augenpartie für die Großaufnahme (Einst. 86) – aus dem Sheet abgeleitet.
+"""Asset B2 v5 (von v3 aus: Iris-Beschnitt nur als Alpha-Multiplikation mit der Augenöffnung, Tusche darüber, eine Lidschatten-Stufe). v3 (Cel über asset_werkstatt/nah_cel.py: entrauschen, Haut 2 Töne + Schattenstufe, Tusche deckend #2A1E28, Iris mit Tuschekante). Vorher v2: Selins Augenpartie für die Großaufnahme (Einst. 86) – aus dem Sheet abgeleitet.
 
 v1 war frei als Vektor gezeichnet (Clip-Art-Look, abgelehnt). v2:
 1) Ausschnitt aus selin_ansicht1_v9.png (2-fach, lila Haut) mit dem Werkstatt-Werkzeug
@@ -63,22 +63,32 @@ def main():
     pa = pl[..., 3:4] / 255.0
     bild[..., :3] = (bild[..., :3] * (1 - pa) + pl[..., :3] * pa).astype(np.uint8)
     print("Sommersprossen:", zahl)
-    # Iris-Maske: Kreis je Auge, beschnitten mit der Augenöffnung (Nicht-Tusche-Fläche um die Iris)
+    # Augenöffnung je Auge: Nicht-Tusche-Fläche innerhalb einer Augen-Ellipse, hell/unbunt oder Iris, zusammenhängend
     x0, y0, x1, y1 = BOX
-    offen = (linie_a < 0.5).astype(np.uint8)
-    maske = np.zeros((H, W), np.float32)
+    hsv_b = cv2.cvtColor(bild[..., :3], cv2.COLOR_RGB2HSV)
+    hell_unbunt = (bild[..., :3].mean(2) > 140) & (hsv_b[..., 1] < 70)
+    iris_sheet = (hsv_b[..., 0] < 30) & (hsv_b[..., 1] > 80) & (bild[..., :3].mean(2) > 60)  # orange Iris des Sheets
+    yy_, xx_ = np.mgrid[0:H, 0:W]
+    oeffnung = np.zeros((H, W), bool)
     for (cx2, cy2), r2, s_ in AUGEN_2X:
-        cx, cy, r = (cx2 - x0) * FAK, (cy2 - y0) * FAK, r2 * FAK * 1.05
-        lab_o, _ = nd.label(offen)
-        k = lab_o[int(cy), int(cx)]
-        if k == 0:
-            continue
-        auge_m = (lab_o == k).astype(np.uint8)
-        kreis = np.zeros((H, W), np.uint8)
-        cv2.circle(kreis, (int(cx), int(cy)), int(r), 1, -1)
-        auge_m = cv2.dilate(auge_m, np.ones((5, 5), np.uint8))  # bis unter die Lidlinie
-        maske = np.maximum(maske, (kreis & auge_m).astype(np.float32))
-    maske = cv2.GaussianBlur(maske, (0, 0), 0.8)
+        cx, cy = (cx2 - x0) * FAK, (cy2 - y0) * FAK
+        ell = ((xx_ - cx) / (46 * FAK)) ** 2 + ((yy_ - cy) / (15 * FAK)) ** 2 <= 1
+        kreis = (xx_ - cx) ** 2 + (yy_ - cy) ** 2 <= (r2 * FAK * 1.05) ** 2
+        lab_o, _ = nd.label(ell & (linie_a < 0.5) & (hell_unbunt | (kreis & iris_sheet)))
+        ids = [i for i in np.unique(lab_o[kreis]) if i]
+        if ids:
+            komp = np.isin(lab_o, ids)
+            komp = cv2.morphologyEx(komp.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)).astype(bool)
+            oeffnung |= nd.binary_fill_holes(komp) & ell
+    oeffnung = cv2.GaussianBlur(oeffnung.astype(np.float32), (0, 0), 7) > 0.5  # glatte Lidkurve statt Zellstufen
+    maske = cv2.GaussianBlur(oeffnung.astype(np.float32), (0, 0), 0.7)
+    # Reste der Sheet-Iris außerhalb der Öffnung (über dem Oberlid) gehören zum Lid: mit Lidtusche übermalen
+    iris_rest = iris_sheet & ~oeffnung
+    for (cx2, cy2), r2, s_ in AUGEN_2X:
+        cx, cy = (cx2 - x0) * FAK, (cy2 - y0) * FAK
+        nahe = (xx_ - cx) ** 2 + (yy_ - cy) ** 2 <= (r2 * FAK * 1.4) ** 2
+        rest_i = iris_rest & nahe
+        bild[rest_i, :3] = TUSCHE_CEL
     # Iris zeichnen (überabgetastet) und mit der Maske beschneiden
     L = Leinwand(W, H)
     for (cx, cy), r2, s in AUGEN_2X:
@@ -96,56 +106,38 @@ def main():
         L.ellipse(cx, cy, r * 0.99, r * 0.99, None, IRIS_SCH, 4)
         L.ellipse(cx - s * r * 0.4, cy - r * 0.32, r * 0.22, r * 0.19, GLANZ)
         L.ellipse(cx + s * r * 0.36, cy + r * 0.38, r * 0.08, r * 0.07, GLANZ)
-    iris = L.ergebnis()
-    # Regel a: Augenweiß flach (Schattenstufe unter dem Oberlid), Iris beschnitten, Tusche immer darüber
-    from nah_cel import einsetzen_unter_tusche
-    offen_m = np.zeros((H, W), bool)
-    hsv_b = cv2.cvtColor(bild[..., :3], cv2.COLOR_RGB2HSV)
-    hell_unbunt = (bild[..., :3].mean(2) > 140) & (hsv_b[..., 1] < 70)
-    yy_, xx_ = np.mgrid[0:H, 0:W]
-    for (cx2, cy2), r2, s_ in AUGEN_2X:
-        cx, cy = (cx2 - x0) * FAK, (cy2 - y0) * FAK
-        ell = ((xx_ - cx) / (46 * FAK)) ** 2 + ((yy_ - cy) / (15 * FAK)) ** 2 <= 1
-        kreis = (xx_ - cx) ** 2 + (yy_ - cy) ** 2 <= (r2 * FAK * 1.05) ** 2
-        kand = ell & (linie_a < 0.5) & (hell_unbunt | kreis)
-        lab_o, _ = nd.label(kand)
-        k = lab_o[int(cy), int(cx)]
-        if k:
-            offen_m |= nd.binary_fill_holes(lab_o == k) & (linie_a < 0.5)
-    weiss = np.zeros((H, W, 4), np.uint8)
-    weiss[..., :3] = (246, 242, 240)
-    weiss[..., 3] = 255
-    ys = np.mgrid[0:H, 0:W][0]
-    lab_e, n_e = nd.label(offen_m)
+    iris = L.ergebnis().astype(np.float32)
+    # Beschnitt = reine Alpha-Multiplikation (keine Füllfarbe): alpha_iris *= Augenmaske
+    a = (iris[..., 3:4] / 255) * maske[..., None]
+    bild[..., :3] = (bild[..., :3] * (1 - a) + iris[..., :3] * a).astype(np.uint8)
+    # Lidschatten: EINE gebogene Stufe entlang der Oberlidkurve (auf Weiß und Iris), mit der Maske multipliziert
+    sch = np.zeros((H, W), np.float32)
+    lab_e, n_e = nd.label(oeffnung)
     for i in range(1, n_e + 1):
         m_ = lab_e == i
-        yy_m = ys[m_]
-        grenze = yy_m.min() + 0.3 * (yy_m.max() - yy_m.min())
-        weiss[m_ & (ys < grenze), :3] = (214, 204, 222)
-    # Iris oben unter dem Oberlid abschneiden (oberes Viertel), damit das Lid darüber liegt
-    iris_clip = offen_m.copy()
-    for (cx2, cy2), r2, s_ in AUGEN_2X:
-        cx, cy, r = (cx2 - x0) * FAK, (cy2 - y0) * FAK, r2 * FAK * 1.05
-        nahe = (xx_ - cx) ** 2 + (yy_ - cy) ** 2 <= (r * 1.2) ** 2
-        iris_clip &= ~(nahe & (yy_ < cy - 0.55 * r))
-    # untere Lidlinie: dünne Tusche entlang der Unterkante jeder Augenöffnung (Form aus dem Sheet)
-    Ll = Leinwand(W, H)
-    lab_e2, n_e2 = nd.label(offen_m)
-    for i in range(1, n_e2 + 1):
-        m_ = lab_e2 == i
-        xs_ = np.where(m_.any(0))[0]
-        pts = []
-        for x_ in xs_[::6]:
-            y_ = np.where(m_[:, x_])[0].max()
-            pts.append((float(x_), float(y_) + 2))
-        if len(pts) > 4:
-            pts = pts[2:-2]
-            Ll.linie(pts, (60, 44, 58), 4.0)
-    lid_u = Ll.ergebnis()
-    bild = einsetzen_unter_tusche(bild, weiss, np.zeros((H, W), np.float32), offen_m.astype(np.float32))
-    bild = einsetzen_unter_tusche(bild, iris, linie_a, iris_clip.astype(np.float32))
-    bild = einsetzen_unter_tusche(bild, lid_u, linie_a, np.ones((H, W), np.float32))
-    maske = ((iris[..., 3] > 127) & iris_clip).astype(np.float32)
+        spalten = np.where(m_.any(0))[0]
+        hoehe = np.ptp(yy_[m_])
+        for x_ in spalten:
+            ys_ = np.where(m_[:, x_])[0]
+            sch[ys_.min():ys_.min() + int(0.24 * hoehe), x_] = 1.0
+    sch = cv2.GaussianBlur(sch, (0, 0), 1.0) * maske
+    glanz = (bild[..., :3].min(2) > 235)
+    sch[glanz] = 0  # Glanzpunkte bleiben weiß
+    stufe = np.array([0.80, 0.74, 0.86], np.float32)
+    bild[..., :3] = (bild[..., :3] * (1 - sch[..., None] * (1 - stufe))).astype(np.uint8)
+    # Tusche (Ober- und Unterlid) liegt immer darüber; Oberlid zusätzlich als glatte Linie entlang der Maske
+    Lo = Leinwand(W, H)
+    for i in range(1, n_e + 1):
+        m_ = lab_e == i
+        spalten = np.where(m_.any(0))[0]
+        pts = [(float(x_), float(np.where(m_[:, x_])[0].min())) for x_ in spalten[::4]]
+        if len(pts) > 3:
+            Lo.linie(pts, TUSCHE_CEL, 7)
+    ol = Lo.ergebnis()[..., 3].astype(np.float32) / 255
+    linie_a = np.maximum(linie_a, ol)
+    la = linie_a[..., None]
+    bild[..., :3] = (bild[..., :3] * (1 - la) + np.array(TUSCHE_CEL, np.float32) * la).astype(np.uint8)
+    maske = (maske * (iris[..., 3] / 255)).astype(np.float32)
     speichere(bild, os.path.join(KORR, "selin_augen_nah_v9.png"), ausbluten=False)
     mk = np.zeros((H, W, 4), np.uint8)
     mk[..., :3] = 255
@@ -173,6 +165,13 @@ def main():
     d.text((20, 60 + H // 2 + 8), "Irisrand oben links, 4-fach, Nearest Neighbor", fill=TUSCHE, font=f)
     T.paste(Image.fromarray(aus), (20, 60 + H // 2 + 36))
     T.save(os.path.join(PRUEF, "B2_selin_augen_nah.png"), optimize=True)
+    pr = bild[..., :3].copy()
+    kont, _ = cv2.findContours(oeffnung.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    cv2.drawContours(pr, kont, -1, (0, 230, 255), 1)
+    (cx2, cy2), r2, _ = AUGEN_2X[0]
+    cx, cy = int((cx2 - x0) * FAK), int((cy2 - y0) * FAK)
+    aus4 = cv2.resize(pr[cy - 130:cy + 110, cx - 200:cx + 200], None, fx=4, fy=4, interpolation=cv2.INTER_NEAREST)
+    Image.fromarray(aus4).save(os.path.join(PRUEF, "B2_selin_augen_nah_maske_4fach.png"), optimize=True)
     print("ok", W, H)
 
 

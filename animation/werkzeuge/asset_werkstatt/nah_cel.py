@@ -32,8 +32,9 @@ def _kmeans(px, k):
 
 
 def einsetzen_unter_tusche(bild, teil_rgba, linie_a, clip_maske):
-    """Regel a: Eingesetzte Teile (Iris, Glanz) werden mit clip_maske (z. B. Augenöffnung) beschnitten und
-    UNTER die Tusche gelegt – die Lidlinien liegen immer darüber."""
+    """Regel a: Eingesetzte Teile (Iris, Glanz) werden mit clip_maske (Augenöffnung) beschnitten – Beschnitt ist
+    reine Alpha-Multiplikation (alpha_teil *= clip_maske), nie eine Füllung der Maske – und danach UNTER die
+    Tusche gelegt: die Lidlinien liegen immer darüber."""
     a = (teil_rgba[..., 3:4].astype(np.float32) / 255) * clip_maske[..., None]
     out = bild.copy()
     out[..., :3] = (out[..., :3] * (1 - a) + teil_rgba[..., :3] * a).astype(np.uint8)

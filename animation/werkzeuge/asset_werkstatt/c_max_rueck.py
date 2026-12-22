@@ -318,6 +318,41 @@ def arm_teil(bueschel_bild, ohne, ohne5):
     T.save(os.path.join(PRUEF, "C_max_arm_pendel_pruefung.png"), optimize=True)
 
 
+def arme_offen(koerper5, koerper4, bueschel_bild, schulter_l, winkel=52):
+    """Asset K: Max von hinten, ungeschützt, beide Arme seitlich gehoben (Einst. 69, 70), 5 bzw. 4 Büschel.
+    Arme sind die Arm-Teile aus C (rechts) und gespiegelt (links), um die Schulterkappen gedreht."""
+    arm = arm_zeichnen()
+    C = ARM_LEINWAND
+    H, W = koerper5.shape[:2]
+    pr = ((403 - SCHULTER[0]) * F, SCHULTER[1] * F)
+    pl = ((403 - schulter_l[0]) * F, schulter_l[1] * F)
+    pad = C // 2 + 20
+
+    def setzen(gross, teil, p, w):
+        rot = cv2.warpAffine(teil, cv2.getRotationMatrix2D((C / 2, C / 2), w, 1.0), (C, C), flags=cv2.INTER_LINEAR,
+                             borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+        lage = np.zeros_like(gross)
+        x0, y0 = int(pad + p[0] - C / 2), int(pad + p[1] - C / 2)
+        lage[y0:y0 + C, x0:x0 + C] = rot
+        return auftragen(gross, lage)
+
+    for n, koerper in ((5, koerper5), (4, koerper4)):
+        b_ = np.pad(koerper, ((pad, pad), (pad, pad), (0, 0)))
+        b_ = setzen(b_, arm, pr, winkel)
+        b_ = setzen(b_, arm[:, ::-1].copy(), pl, -winkel)
+        # Leinwand so groß, dass die Arme passen; danach auf Inhalt zuschneiden
+        ys, xs = np.where(b_[..., 3] > 0)
+        b_ = b_[ys.min() - 4:ys.max() + 4, xs.min() - 4:xs.max() + 4]
+        speichere(b_, os.path.join(KORR, f"max_rueck_v9_arme_offen_{n}bueschel.png"))
+        if n == 5:
+            vorschau = b_
+    bg = np.zeros_like(vorschau)
+    bg[..., :3] = (0x6E, 0x96, 0xC8)
+    bg[..., 3] = 255
+    v = auftragen(bg, vorschau)[..., :3]
+    cv2.imwrite(os.path.join(PRUEF, "K_max_arme_offen.png"), cv2.cvtColor(cv2.resize(v, None, fx=0.5, fy=0.5), cv2.COLOR_RGB2BGR))
+
+
 def main():
     q = lade(pfad("figuren", "max", "max_ansicht1.png"))
     # Papierweiß weg, bevor gerechnet wird
@@ -393,7 +428,11 @@ def main():
         L_.ellipse(xs * F, y0 * F, 4.5 * F / 2, 3.2 * F / 2, KORDEL, TUSCHE, 1.6)  # Knoten am Gürtel
         return auftragen(lay, L_.ergebnis())
 
-    def zusammen(mit_arm_r=True, fuenf=False):
+    SCHULTER_L = (350, 230)
+    kappe_l_lay = male(lambda L_: schulterkappe(L_, SCHULTER_L))
+
+    def zusammen(mit_arm_r=True, fuenf=False, mit_arm_l=True, mit_bueschel=True):
+        bueschel_an = mit_bueschel
         bild = unten.copy()
         bild = auftragen(bild, guertel_lay)
         if fuenf:  # gut zählbar: Reihe am Gürtel (3) und versetzt tiefer an Schnüren, je 15 % kleiner, keines verdeckt
@@ -404,12 +443,15 @@ def main():
                 bild = bueschel(bild, x, 484, sp, True)
             for x, sp in oben:
                 bild = bueschel(bild, x, 416, sp, True)
-        else:
+        elif bueschel_an:
             bild = bueschel(bild, 126, 418)
             bild = bueschel(bild, 344, 418, True)
-        bild = auftragen(bild, arm_l_lay)
+        if mit_arm_l:
+            bild = auftragen(bild, arm_l_lay)
         if not mit_arm_r:
             bild = auftragen(bild, kappe_lay)
+        if not mit_arm_l:
+            bild = auftragen(bild, kappe_l_lay)
         bild = auftragen(bild, weste_lay)
         if mit_arm_r:
             bild = auftragen(bild, arm_r_lay)
@@ -431,6 +473,8 @@ def main():
     speichere(fertig(zusammen(False, 4)), os.path.join(KORR, "max_rueck_v9_4bueschel_ohne_rarm.png"))
     speichere(ohne5, os.path.join(KORR, "max_rueck_v9_5bueschel_ohne_rarm.png"))
     arm_teil(b, ohne, ohne5)
+    speichere(fertig(zusammen(False, False, True, False)), os.path.join(KORR, "max_rueck_v9_ohne_rarm_ohne_bueschel.png"))
+    arme_offen(fertig(zusammen(False, 5, False)), fertig(zusammen(False, 4, False)), b, SCHULTER_L)
 
     # Silhouetten-Fassung über die Werkstatt
     from zeichenwerkstatt import figuren
