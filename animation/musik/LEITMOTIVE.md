@@ -31,7 +31,7 @@ Wacht vom Hain links im Bild, Donnersippe rechts: Wacht-Motive leicht links, Don
 
 | Folge | Cues | Stand |
 |---|---|---|
-| 1, Prolog (Einst. 1–5) | 1M1 Der Alte Baum (0–11 s) · 1M2 Niemandsland (11–17 s) · 1M3 Wacht vom Hain (17–21,75 s) · 1M4 Donnersippe (21,75–27 s) | Bild v7 (229fe51), Runde 2 nach Kontrollbericht `v7-musik-bericht.md` (freigegeben mit Auflagen, Auflagen eingearbeitet). Ohne Stimmen; Ducking über die geplanten Satzzeiten. −19,3 LUFS ohne Stimme (Referenz mit Platzhaltern −16,0), TP −2,6 dBTP. Vorschau: `folge-01/ergebnis/v7-musik-2/`. |
+| 1, Prolog (Einst. 1–5) | 1M1 Der Alte Baum (0–11 s) · 1M2 Niemandsland (11–17 s) · 1M3 Wacht vom Hain (17–21,75 s) · 1M4 Donnersippe (21,75–27 s) | Bild v7 (229fe51), Runde 2 nach Kontrollbericht `v7-musik-bericht.md` (Auflagen eingearbeitet). **Von der Qualitätskontrolle freigegeben** (`kontrolle/v7-musik-2-bericht.md`); Endmischung mit Stimmen (−16 LUFS ± 1, TP ≤ −1 dBTP, Stimme/Musik ≥ 10 dB) wird nach Phils Aufnahmen nachgemessen. Ohne Stimmen; Ducking über die geplanten Satzzeiten. −19,3 LUFS ohne Stimme (Referenz mit Platzhaltern −16,0), TP −2,6 dBTP. Vorschau: `folge-01/ergebnis/v7-musik-2/`. |
 
 Festgelegt in dieser Fassung:
 - Kino-Mittel (Braam, Orchesterschlag, Shepard) nur beim Donner. Der Trommelschlag in Einst. 1 bekommt Taiko, Becken und Streicher-Swell. Spannung in 1M2 entsteht aus Streicher-Crescendo und Paukenwirbel.
