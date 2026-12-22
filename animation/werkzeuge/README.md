@@ -103,3 +103,23 @@ Neue Szenen-Optionen:
 | Figur `"lider": {"y", "hoehe", "zu", "von", "bis"}` | Augen verengen: Lidband (Anteile des Figurbildes) wird über die Zeit gestaucht. |
 | Effekt `{"art": "schrift", "text", "x", "y", "groesse", "farbe", "kontur", "von", "einblenden"}` | Titelschrift mit Kontur. |
 
+
+## Kampf- und Stileffekte (`effekte_kampf.py`, Zid, Folge 1)
+
+Alle Effekte zeichnen mit doppelter Auflösung und rechnen dann herunter. Dadurch bleiben die Kanten sauber, es gibt keine Treppenstufen. Linien in warmer Tusche, Flächen deckend in Zelltönen, nichts verblasst halbtransparent. Gezeichnet wird auf der Stufe. Einbindung in `szene._effekte`: Jede unbekannte `art` geht an `effekte_kampf.anwenden(bild, e, nr, stufe, dauer, fps)`.
+
+| `art` | Wichtige Felder | Wofür |
+|---|---|---|
+| `explosion` | `zeit, x, y, groesse, dauer, saat` | Saft-Explosion: ein Blitzbild, dann ein Feuerball in 4 Zelltönen, dann deckende Rauchballen, die steigen und zerfallen, dazu Funken (Einst. 55, 75) |
+| `druckwelle` | `zeit, x, y, radius, abplattung, staerke` | Ring, der das Bild verdrängt, mit heller Kante (55a, 75a) |
+| `leuchtspur` | `von, bis, punkte, farbe, laenge, groesse` | Fliegende Beere mit glühender Spur entlang einer Kurve durch die Punkte (49, 61a) |
+| `blaetter` | `von, anzahl, bereich, groesse, fallen, wind` | Fiederblätter der Eberesche, zweitönig, mindestens 14 px groß; ersetzen die flachen Oval-Partikel |
+| `spritzer` | `zeit, x, y, groesse, farbe` | Saftklecks mit Tropfen, der stehen bleibt (Kontinuität: Brökks Schürze, Tonis Brille) |
+| `wasser` | `bereich, richtung, tempo, gischt` | Strömungsstriche und Gischtballen (44a, 44b) |
+| `wackeln` | `zeit, dauer, staerke` | Abklingendes Kamerarütteln auf Einsen |
+| `titel` | `zeit, text, unter, farbe` | Titelkarte mit Überschwinger (Einst. 10) |
+| `look` | `stil: realitaet / rueckblende / sturm` | Realitätsschnitt (33), Rückblende (72), Gewittersturm (27a) |
+
+Für Nahaufnahmen (Augen, Hand, Gürtel) gibt es dieses Werkzeug:
+`python3 -m zeichenwerkstatt.effekte_kampf nah QUELLE.png x0 y0 x1 y1 FAKTOR AUS.png`
+Es rechnet mit Lanczos hoch, glättet kantenerhaltend, verteilt die Zellflächen neu auf 16 Töne und zieht die Tusche nach. Die Alphakante wird hart und um 1 px eingezogen, die Farbe transparenter Pixel aufgefüllt.

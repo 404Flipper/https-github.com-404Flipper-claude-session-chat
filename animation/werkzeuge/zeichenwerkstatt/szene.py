@@ -402,6 +402,9 @@ def _effekte(bild, liste, p, nr, stufe, dauer, fps):
             _glitzer(bild, e, nr, stufe, fps)
         elif e["art"] == "blitz":
             bild += 255 * max(0.0, 1 - abs(nr / fps - e.get("zeit", 0)) * 8)
+        else:  # alle übrigen Arten aus effekte_kampf.py (Explosion, Druckwelle, Leuchtspur, Fiederblätter, Titel, Looks …)
+            from . import effekte_kampf
+            effekte_kampf.anwenden(bild, e, nr, stufe, dauer, fps)
 
 
 def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
