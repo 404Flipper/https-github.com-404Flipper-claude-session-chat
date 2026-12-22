@@ -46,7 +46,7 @@
     glints: [9.0, 9.5, 10.25], // Glitzern auf den Beeren (Einst. 2) – je ein heller Glöckchenton
     gusts: [11.6, 13.9, 15.8], // Böen ins Banner (Einst. 3)
     capeGusts: [17.2, 19.9], // Böen in Calis Umhang (Einst. 4)
-    thunder: [22.05, 25.95], // Donnergrollen (Einst. 5): fern, dann näher nach Max' Satz
+    thunder: [21.75, 25.95], // Donnergrollen (Einst. 5): fern, dann näher nach Max' Satz
   };
 
   // Akkorde der leisen Streicherfläche (d-Moll, ruhig, ohne Schlagzeug)
