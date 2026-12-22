@@ -28,7 +28,7 @@
    "tiefe": 0.05
   },
   {
-   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v8.png",
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
    "tiefe": 0.55
   }
  ],
@@ -42,7 +42,8 @@
    "radius": 0.7,
    "dauer": 1.6,
    "abplattung": 0.45,
-   "staerke": 18
+   "staerke": 18,
+   "gras": true
   }
  ],
  "nachbearbeitung": {

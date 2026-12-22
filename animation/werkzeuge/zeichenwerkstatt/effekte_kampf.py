@@ -153,6 +153,22 @@ def druckwelle(bild, e, nr, stufe, fps):
     bild[:] = cv2.remap(bild, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     kante = np.exp(-((r - R) / (breite * 0.18)) ** 2)[..., None] * (0.55 * (1 - p))
     bild[:] = bild * (1 - kante) + np.array([255, 246, 226], np.float32) * kante
+    if e.get("gras"):  # Studio: hinter dem Ring liegt das Gras nach außen umgelegt (helleres Band + radiale Striche)
+        hinter = np.clip((R - r) / (0.16 * W), 0, 1) * (r < R)
+        band_gras = (hinter * np.exp(-((R - r) / (0.22 * W)) ** 2))[..., None] * 0.5
+        halm = np.array(e.get("gras_farbe", [236, 222, 150]), np.float32)
+        bild[:] = bild * (1 - band_gras) + halm * band_gras
+        img, d = _ebene(W, H)
+        rng = _rng(e, 77)
+        for k in range(e.get("striche", 140)):
+            w = rng.uniform(0, 2 * math.pi)
+            r0, r1 = R - rng.uniform(0.04, 0.16) * W, R - rng.uniform(0.0, 0.03) * W
+            if r0 <= 0:
+                continue
+            x0, y0 = cx + math.cos(w) * r0, cy + math.sin(w) * r0 * ab
+            x1, y1 = cx + math.cos(w) * r1, cy + math.sin(w) * r1 * ab
+            d.line([x0 * SS, y0 * SS, x1 * SS, y1 * SS], fill=(250, 240, 190, 210), width=int(3 * SS))
+        _auftragen(bild, img)
 
 
 # ---------------------------------------------------------------- Leuchtspur der Beere

@@ -37,30 +37,50 @@
  ],
  "figuren": [
   {
-   "bild": "../../figuren/cali/cali_ansicht1.png",
+   "bild": "../../assets/korrigiert/cali_front_v9.png",
    "ausschnitt": [
     0.26,
     0.075,
     0.78,
     0.168
    ],
-   "hochrechnen": 4,
+   "hochrechnen": 2,
    "pos": [
     0.5,
-    1.02
+    1.08
    ],
-   "hoehe": 1.04,
+   "hoehe": 1.16,
    "tiefe": 0.62,
    "atmen": 0,
    "schatten": 0,
    "ausschnitt_rand_weich": true,
-   "lider": {
-    "y": 0.55,
-    "hoehe": 0.42,
-    "zu": 0.55,
-    "von": 1.0,
-    "bis": 1.3
-   }
+   "sichtbar": [
+    0,
+    1.0
+   ]
+  },
+  {
+   "bild": "../../assets/korrigiert/cali_front_v9_pupille_eng.png",
+   "ausschnitt": [
+    0.26,
+    0.075,
+    0.78,
+    0.168
+   ],
+   "hochrechnen": 2,
+   "pos": [
+    0.5,
+    1.08
+   ],
+   "hoehe": 1.16,
+   "tiefe": 0.62,
+   "atmen": 0,
+   "schatten": 0,
+   "ausschnitt_rand_weich": true,
+   "sichtbar": [
+    1.0,
+    99
+   ]
   }
  ],
  "nachbearbeitung": {
