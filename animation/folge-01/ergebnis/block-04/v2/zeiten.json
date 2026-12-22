@@ -1,0 +1,116 @@
+[
+ {
+  "nr": "034",
+  "start": 0.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Abmarsch.",
+    "start": 0.4,
+    "ende": 1.8
+   }
+  ]
+ },
+ {
+  "nr": "035",
+  "start": 5.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Vier gegen vier. Gerecht.",
+    "start": 5.6,
+    "ende": 8.2
+   }
+  ]
+ },
+ {
+  "nr": "036",
+  "start": 10.0,
+  "dauer": 4,
+  "saetze": []
+ },
+ {
+  "nr": "037",
+  "start": 14.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Wartet auf mich!",
+    "start": 14.8,
+    "ende": 16.9
+   }
+  ]
+ },
+ {
+  "nr": "038",
+  "start": 19.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Erster.",
+    "start": 21.2,
+    "ende": 22.6
+   }
+  ]
+ },
+ {
+  "nr": "039",
+  "start": 24.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Sieben Beeren. Sieben Treffer.",
+    "start": 24.7,
+    "ende": 27.6
+   }
+  ]
+ },
+ {
+  "nr": "040",
+  "start": 29.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Der Kessel bleibt hier. Wer was braucht, fragt.",
+    "start": 29.6,
+    "ende": 33.2
+   }
+  ]
+ },
+ {
+  "nr": "041",
+  "start": 34.0,
+  "dauer": 6,
+  "saetze": [
+   {
+    "text": "Fenja links am Stamm. Brökk am Kessel. Pip hinter die Wurzeln.",
+    "start": 34.6,
+    "ende": 39.4
+   }
+  ]
+ },
+ {
+  "nr": "042",
+  "start": 40.0,
+  "dauer": 4,
+  "saetze": [
+   {
+    "text": "Mich trifft sowieso keiner.",
+    "start": 40.6,
+    "ende": 43.2
+   }
+  ]
+ },
+ {
+  "nr": "043",
+  "start": 44.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Er war schneller. Natürlich war er schneller.",
+    "start": 44.6,
+    "ende": 48.4
+   }
+  ]
+ }
+]
