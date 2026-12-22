@@ -120,3 +120,46 @@ Die alten Ziele LRA ≤ 4 über die nackte Spur und Kurzzeit-Spanne 3–26 s ≤
 Kann: Den Ausklang von Donner 2 nach dem ausgenommenen Fenster weicher übergeben (Release der Seitenkette ≥ 1,5 s oder Ausnahme bis 27 s verlängern), damit der Pegel dort nicht in 0,8 s um 4 dB steigt.
 
 Offen bleibt Phils Entscheidung, ob die Satzlücken für noch mehr Einheitlichkeit wegfallen dürfen (Runde 5). Ohne diese Entscheidung gilt die Serienregel, und damit ist Runde 6 die Grenze.
+
+## Nachprüfung Runde 7 (Commit ce642bb, `ergebnis/v7-musik-7/`)
+
+**Ich habe nicht gehört, nur gemessen.**
+
+### Hauptspur: der Ausklang von Donner 2 ist nicht im MP4
+
+Das MP4 von Runde 7 ist **bitgleich mit Runde 6**:
+- Datei-MD5 bei beiden 7ffbf178…
+- Git meldet eine reine Umbenennung ohne Inhaltsänderung.
+- Die dekodierten Samples sind identisch (Differenz −240 dB).
+
+Geändert ist nur `song.js`; die Spur wurde **nicht neu gerendert**. Der gemessene Ausklang (100 ms, 25,9–27,0 s) ist deshalb unverändert:
+
+−16,4 · −11,4 · −13,2 · −10,1 · −13,1 · **−16,7 · −15,0 · −16,6** · −22,1 · −25,9 · −34,4 dB
+
+Der Wiederanstieg (−16,7 → −15,0) ist also noch da. Die von der Abteilung genannten Werte (−12,2 / −11,3 / −15,7 / −18,5 / −28,3) stammen vermutlich aus einem lokalen Render, der nicht eingecheckt ist.
+
+→ **Bitte die Hauptspur neu rendern und einchecken.** Das ist weiter nur ein Kann-Punkt; die Freigabe von Runde 6 bleibt davon unberührt.
+
+### Prüf-Mischung mit Platzhalterstimme
+
+| Messung | Wert |
+|---|---|
+| Integriert | −15,7 LUFS, Spitze −1,3 dBFS |
+| LRA | 6,6 LU |
+| Kurzzeit (3 s) je Sekunde | 3–7 s −18,2 … −19,4 · 8–10 s −14,4 … −14,6 · 11–21 s −15,8 … −18,0 · 22 s −18,9 · 24–26 s −14,7 … −11,9 |
+| Kurzzeit P10 / P95 | −18,7 / −12,1 LUFS |
+
+**Meine Vorhersage („mit Stimme deutlich unter 4 LU“) war falsch.** Die Lücken sind mit Stimme gefüllt. Die LRA von 6,6 LU kommt jetzt aus der Dramaturgie:
+- ruhiger Einstieg (−19),
+- Glitzern und Banner (−14,5),
+- Höhepunkt Donner 2 (−12).
+
+Für einen Prolog mit Steigerung ist das ein gesundes Maß. Für Streaming mit Dialog liegen übliche Werte bei 5–10 LU, und die Sätze sind gut verständlich (Stimme gegen Bett 10,5–18,3 dB laut Abteilung).
+
+Mein Ziel LRA ≤ 4 nehme ich vollständig zurück. Es würde den Höhepunkt einebnen, also genau das Problem von Runde 5 wieder erzeugen.
+
+### Urteil
+
+- **Runde 6 bleibt FREIGEGEBEN.** Das MP4 von Runde 7 ist dieselbe Datei.
+- **Kann:** Den Ausklang von Donner 2 neu rendern und einchecken.
+- **Prüf-Mischung:** verständlich, LRA 6,6 LU, angemessen. Kein weiterer Handlungsbedarf bei der Einheitlichkeit, solange Phil die Satzlücken nicht aufgeben will.
