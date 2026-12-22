@@ -129,7 +129,11 @@ def ton_pruefen(datei, saetze):
         davor = pegel(s["start"] - 1.6, s["start"] - 0.6)
         if s["start"] - 1.6 < 0.5 and s["start"] >= 1.0:  # Satz am Blockanfang: Bett nach der Einblendung bis kurz vor dem Satz
             davor = pegel(0.5, s["start"] - 0.25)
-        aussen = [davor] if davor is not None else [v for v in (pegel(s["ende"] + 0.6, s["ende"] + 1.6),) if v is not None]
+        danach = pegel(s["ende"] + 0.6, s["ende"] + 1.6)
+        innen_vorab = pegel(s["start"] + 0.1, s["ende"] - 0.1)
+        if davor is not None and innen_vorab is not None and davor < innen_vorab and danach is not None:
+            davor = None  # davor liegt eine stille Einstellung (z. B. Titelkarte): Referenz ist dann das Bett danach
+        aussen = [davor] if davor is not None else [v for v in (danach,) if v is not None]
         if innen is not None and aussen:
             werte.append({"satz": s["text"], "start": s["start"], "absenkung_db": round(float(max(aussen) - innen), 1)})
     return {"lufs": lufs, "true_peak": tp, "absenkung_min_db": min((w["absenkung_db"] for w in werte), default=None), "saetze": werte}

@@ -1,0 +1,262 @@
+{
+ "lufs": -16.5,
+ "true_peak": -1.5,
+ "absenkung_min_db": 2.4,
+ "saetze": [
+  {
+   "satz": "Das ist der Alte Baum.",
+   "start": 1.2,
+   "absenkung_db": 2.4
+  },
+  {
+   "satz": "Wer ihn hält, hat Munition.",
+   "start": 6.8,
+   "absenkung_db": 11.8
+  },
+  {
+   "satz": "Wer ihn verliert, hat nichts.",
+   "start": 12.3,
+   "absenkung_db": 3.6
+  },
+  {
+   "satz": "Früher gab es nur eine Armee.",
+   "start": 17.9,
+   "absenkung_db": 5.7
+  },
+  {
+   "satz": "Meine Armee. Und mein kleiner Bruder war der Beste darin. / Dann ist er gegangen. Einfach so.",
+   "start": 22.65,
+   "absenkung_db": 3.5
+  },
+  {
+   "satz": "Einer musste ja gehen.",
+   "start": 32.7,
+   "absenkung_db": 12.7
+  },
+  {
+   "satz": "Jetzt ist er der Feind.",
+   "start": 39.8,
+   "absenkung_db": 17.2
+  },
+  {
+   "satz": "Jetzt bin ich der Feind.",
+   "start": 43.7,
+   "absenkung_db": 19.1
+  },
+  {
+   "satz": "Zweiundvierzig Schuss. Alle reif.",
+   "start": 50.8,
+   "absenkung_db": 13.6
+  },
+  {
+   "satz": "Sechs Büschel. Mehr gab die Hecke nicht her.",
+   "start": 56.6,
+   "absenkung_db": 12.9
+  },
+  {
+   "satz": "Heiltränke sind auch fertig!",
+   "start": 61.6,
+   "absenkung_db": 9.9
+  },
+  {
+   "satz": "Drei Fallen, Chef! Drei Stück!",
+   "start": 66.6,
+   "absenkung_db": 13.3
+  },
+  {
+   "satz": "Mhm.",
+   "start": 72.0,
+   "absenkung_db": 11.7
+  },
+  {
+   "satz": "Cali? Kommt Max heute auch?",
+   "start": 79.7,
+   "absenkung_db": 10.9
+  },
+  {
+   "satz": "Max kommt immer.",
+   "start": 84.8,
+   "absenkung_db": 13.6
+  },
+  {
+   "satz": "Früher hat er mir die Tränke getragen. / Früher. / Grimm fragt nie was. Deshalb mag ich ihn. / Hm. / Cali kommt bestimmt zuerst. Wie immer.",
+   "start": 89.6,
+   "absenkung_db": 13.1
+  },
+  {
+   "satz": "Soll er ruhig. Der Kleine hat eh schon Angst.",
+   "start": 105.6,
+   "absenkung_db": 11.9
+  },
+  {
+   "satz": "Grimm vorn. Toni über den Hang.",
+   "start": 110.8,
+   "absenkung_db": 11.4
+  },
+  {
+   "satz": "Und Selin …",
+   "start": 116.4,
+   "absenkung_db": 23.8
+  },
+  {
+   "satz": "Donnersippe! Zum Baum!",
+   "start": 130.1,
+   "absenkung_db": 11.5
+  },
+  {
+   "satz": "Sie kommen!",
+   "start": 138.0,
+   "absenkung_db": 16.5
+  },
+  {
+   "satz": "Die Donnersippe. Zum Baum.",
+   "start": 141.7,
+   "absenkung_db": 12.2
+  },
+  {
+   "satz": "Dann sind wir zuerst da.",
+   "start": 147.8,
+   "absenkung_db": 12.6
+  },
+  {
+   "satz": "Gegen Max? Auf offenem Feld?",
+   "start": 152.6,
+   "absenkung_db": 13.2
+  },
+  {
+   "satz": "Gerade gegen Max.",
+   "start": 158.0,
+   "absenkung_db": 12.1
+  },
+  {
+   "satz": "Abmarsch.",
+   "start": 163.4,
+   "absenkung_db": 12.5
+  },
+  {
+   "satz": "Vier gegen vier. Gerecht.",
+   "start": 168.6,
+   "absenkung_db": 13.5
+  },
+  {
+   "satz": "Wartet auf mich!",
+   "start": 177.8,
+   "absenkung_db": 12.1
+  },
+  {
+   "satz": "Erster.",
+   "start": 184.2,
+   "absenkung_db": 10.6
+  },
+  {
+   "satz": "Sieben Beeren. Sieben Treffer.",
+   "start": 187.7,
+   "absenkung_db": 13.0
+  },
+  {
+   "satz": "Der Kessel bleibt hier. Wer was braucht, fragt. / Fenja links am Stamm. Brökk am Kessel. Pip hinter die Wurzeln. / Mich trifft sowieso keiner. / Er war schneller. Natürlich war er schneller.",
+   "start": 192.6,
+   "absenkung_db": 12.6
+  },
+  {
+   "satz": "Nur drei. Wo ist die Dunkelelfe? / Egal. Erst Max.",
+   "start": 224.2,
+   "absenkung_db": 11.4
+  },
+  {
+   "satz": "Ein Wurf, ein Treffer? Von wegen! / Guter Wurf, Kleiner. Aber nicht gut genug.",
+   "start": 254.3,
+   "absenkung_db": 8.4
+  },
+  {
+   "satz": "Daneben!",
+   "start": 282.4,
+   "absenkung_db": 11.1
+  },
+  {
+   "satz": "Ist es vorbei?",
+   "start": 286.2,
+   "absenkung_db": 8.6
+  },
+  {
+   "satz": "Spritzer zählen nicht. Nur Treffer.",
+   "start": 290.7,
+   "absenkung_db": 13.1
+  },
+  {
+   "satz": "Toni. Natürlich läuft er allein los.",
+   "start": 295.5,
+   "absenkung_db": 11.8
+  },
+  {
+   "satz": "Rechts! Der Goblin!",
+   "start": 302.5,
+   "absenkung_db": 12.9
+  },
+  {
+   "satz": "Waaah!",
+   "start": 317.1,
+   "absenkung_db": 8.2
+  },
+  {
+   "satz": "Ich bin getroffen …",
+   "start": 322.0,
+   "absenkung_db": 11.4
+  },
+  {
+   "satz": "Er weint ja.",
+   "start": 327.0,
+   "absenkung_db": 11.5
+  },
+  {
+   "satz": "Die Tränke sind für die Wacht. Regel.",
+   "start": 331.6,
+   "absenkung_db": 13.4
+  },
+  {
+   "satz": "Ich hab dich.",
+   "start": 342.0,
+   "absenkung_db": 10.3
+  },
+  {
+   "satz": "Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen.",
+   "start": 345.6,
+   "absenkung_db": 12.8
+  },
+  {
+   "satz": "Na los, Kleiner! Wirf! / Wirf schon. Zeig’s mir.",
+   "start": 351.4,
+   "absenkung_db": 9.0
+  },
+  {
+   "satz": "Letzten Sommer hat er mir das Werfen beigebracht.",
+   "start": 363.6,
+   "absenkung_db": 12.1
+  },
+  {
+   "satz": "Dann eben nicht.",
+   "start": 374.3,
+   "absenkung_db": 11.3
+  },
+  {
+   "satz": "Das war erst der Anfang!",
+   "start": 384.6,
+   "absenkung_db": 11.8
+  },
+  {
+   "satz": "Er ist noch nicht so weit. Aber bald. / Du hattest ihn. Warum hast du nicht geworfen?",
+   "start": 390.6,
+   "absenkung_db": 13.2
+  },
+  {
+   "satz": "… Der Wind war falsch.",
+   "start": 401.6,
+   "absenkung_db": 8.7
+  },
+  {
+   "satz": "Meine Fallen hab ich nicht mal benutzt. / Die brauchen wir noch. / Sag’s ihm einfach. Gut gemacht. / Wir halten den Baum. Heute gehört er uns.",
+   "start": 414.6,
+   "absenkung_db": 13.0
+  }
+ ]
+}
