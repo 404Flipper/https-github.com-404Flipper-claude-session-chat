@@ -140,3 +140,4 @@ Es rechnet mit Lanczos hoch, glättet kantenerhaltend, verteilt die Zellflächen
 | Figur `"wippen": {"hoehe": 0.012, "takt": 4, "von": 0, "bis": 99}` | Auf und Ab im Schritttakt (|sin|), auf Zweien; für Laufen und Hüpfen. |
 | Effekt `druckwelle` mit `"gras": true` (Studio-Erweiterung) | Hinter dem Ring liegt das Gras nach außen umgelegt: ein helleres Band und radiale Halmstriche (`striche`, `gras_farbe`). |
 | `python3 -m zeichenwerkstatt.effekte_kampf nah QUELLE x0 y0 x1 y1 FAKTOR AUS --cel` | Nahaufnahme im Cel-Look nach dem freigegebenen Verfahren `asset_werkstatt/nah_cel.py` (Box in Pixeln): entrauschen, flache Zelltöne, deckende Tusche. Für Augen-Nahaufnahmen (8, 47, 60a, 73). |
+| Figur `"flackern": true` (mit `"additiv": true`) | Die Leuchtstärke springt auf der Stufe zufällig zwischen 55 und 100 %, z. B. für eine glimmende Zündschnur. |
