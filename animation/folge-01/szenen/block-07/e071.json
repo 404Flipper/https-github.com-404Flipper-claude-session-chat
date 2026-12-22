@@ -24,13 +24,25 @@
  },
  "ebenen": [
   {
-   "bild": "../../kulissen-ebenen/hain-der-wacht_00.png",
-   "tiefe": 0.6,
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05,
+   "unschaerfe": 6,
    "box": [
-    -0.04,
-    -0.04,
-    1.04,
-    1.04
+    -0.76,
+    -2.128,
+    1.184,
+    1.328
+   ]
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.55,
+   "unschaerfe": 6,
+   "box": [
+    -0.76,
+    -2.128,
+    1.184,
+    1.328
    ]
   }
  ],

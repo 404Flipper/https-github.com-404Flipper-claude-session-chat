@@ -536,6 +536,11 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
         elif "helligkeit" in e or "toenung" in e:  # z. B. Felsen im Gegenlicht abdunkeln, dunkle Ausschnitte aufhellen
             f = np.array(e.get("toenung", [1, 1, 1]), np.float32) * e.get("helligkeit", 1.0)
             bild = np.dstack([np.clip(bild[:, :, :3].astype(np.float32) * f, 0, 255).astype(np.uint8), bild[:, :, 3]])
+        if e.get("unschaerfe"):  # Tiefenunschärfe für Hintergründe hinter Nahaufnahmen (Sigma in Pixeln des Bildes)
+            sg = float(e["unschaerfe"])
+            rgb_u = cv2.GaussianBlur(bild[:, :, :3].astype(np.float32) * (bild[:, :, 3:4] / 255.0), (0, 0), sg)
+            a_u = cv2.GaussianBlur(bild[:, :, 3].astype(np.float32) / 255.0, (0, 0), sg)
+            bild = np.dstack([np.clip(rgb_u / np.maximum(a_u[..., None], 1e-3), 0, 255), np.clip(a_u * 255, 0, 255)]).astype(np.uint8)
         rand = e.get("rand", 0.08)
         ih, iw = bild.shape[:2]
         ws = max((1 + rand) * W / iw, (1 + rand) * H / ih)  # "cover" mit Rand für Parallaxe

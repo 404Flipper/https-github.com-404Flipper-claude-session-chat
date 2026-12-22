@@ -1,0 +1,122 @@
+[
+ {
+  "nr": "069",
+  "start": 0.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Na los, Kleiner! Wirf!",
+    "start": 1.4,
+    "ende": 4.2
+   }
+  ]
+ },
+ {
+  "nr": "070",
+  "start": 5.0,
+  "dauer": 4,
+  "saetze": [
+   {
+    "text": "Wirf schon. Zeig’s mir.",
+    "start": 5.6,
+    "ende": 8.2
+   }
+  ]
+ },
+ {
+  "nr": "071",
+  "start": 9.0,
+  "dauer": 4,
+  "saetze": []
+ },
+ {
+  "nr": "072",
+  "start": 13.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Letzten Sommer hat er mir das Werfen beigebracht.",
+    "start": 13.6,
+    "ende": 17.4
+   }
+  ]
+ },
+ {
+  "nr": "073",
+  "start": 18.0,
+  "dauer": 4,
+  "saetze": []
+ },
+ {
+  "nr": "074",
+  "start": 22.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Dann eben nicht.",
+    "start": 24.3,
+    "ende": 26.3
+   }
+  ]
+ },
+ {
+  "nr": "075",
+  "start": 27.0,
+  "dauer": 4,
+  "saetze": []
+ },
+ {
+  "nr": "075a",
+  "start": 31.0,
+  "dauer": 3,
+  "saetze": []
+ },
+ {
+  "nr": "076",
+  "start": 34.0,
+  "dauer": 6,
+  "saetze": [
+   {
+    "text": "Das war erst der Anfang!",
+    "start": 34.6,
+    "ende": 37.4
+   }
+  ]
+ },
+ {
+  "nr": "077",
+  "start": 40.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Er ist noch nicht so weit. Aber bald.",
+    "start": 40.6,
+    "ende": 44.2
+   }
+  ]
+ },
+ {
+  "nr": "078",
+  "start": 45.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Du hattest ihn. Warum hast du nicht geworfen?",
+    "start": 45.6,
+    "ende": 49.4
+   }
+  ]
+ },
+ {
+  "nr": "079",
+  "start": 50.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "… Der Wind war falsch.",
+    "start": 51.6,
+    "ende": 54.2
+   }
+  ]
+ }
+]
