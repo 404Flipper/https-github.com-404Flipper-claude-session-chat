@@ -1,4 +1,14 @@
-# Beerenkrieg F01 – Prolog · v7 mit Filmmusik, Runde 3 (freiwillige Kann-Punkte aus `kontrolle/v7-musik-2-bericht.md`)
+# Beerenkrieg F01 – Prolog · v7 mit Filmmusik, Runde 4 (Auflage aus `kontrolle/v7-musik-3-bericht.md`)
+
+Runde 3 war mit einer Auflage freigegeben: Unter Satz 5 war der angehobene Wind nicht abgesenkt. Runde 4 hebt den
+E5-Wind nur außerhalb von Satz 5 an. Das Fenster kommt aus `vo` (m5), mit 0,3-s-Rampen vor und nach dem Satz.
+- Wind im Satz 22,75–25,76 s: −31,6 dB (wie Runde 2). Bett (Musik + Atmo + Fx) im Satz −29,7 dB gegen −21,3 dB in den 0,8 s davor: **Absenkung 8,5 dB** (Ziel ≥ 6).
+- Höhenband außerhalb des Satzes: E4 −38,3 / E5 −40,9 dB → **Abstand 2,6 dB** (Ziel ≤ 3,5).
+- MP4 Runde 4: −19,2 LUFS, LRA 6,7 LU, True Peak −2,4 dBTP; Videostrom MD5-gleich mit v7. Musik, Treffer und Ducking unverändert.
+
+---
+
+## Runde 3
 
 Runde 2 ist freigegeben. Runde 3 ändert nur zwei Atmo-Werte:
 - **E2 Blätter weiter nach links** (L 1,2 / R 0,3 statt 1,1 / 0,45): Höhenband L−R E2 **+2,6 dB** (vorher +2,1).
@@ -16,7 +26,7 @@ Runde 2 ist freigegeben. Runde 3 ändert nur zwei Atmo-Werte:
 (`score.js` → `musik.voFenster` aus `vo[].at/dur`): Musik −10,5 dB, Atmo/Fx −5 dB unter jedem Satz. Der Master ist an einer
 Referenz mit den Platzhalter-Stimmen auf −16 LUFS eingemessen; die Spur ohne Stimme hat dieselbe Verstärkung.
 Die echten Aufnahmen kommen später ohne Neumischung darauf.
-**Datei:** `beerenkrieg-f01-prolog-v7-musik-3.mp4` · 27,0 s · AAC 256k. Neu bauen: `STEMS=1 node song.js` und
+**Datei:** `beerenkrieg-f01-prolog-v7-musik-4.mp4` · 27,0 s · AAC 256k. Neu bauen: `STEMS=1 node song.js` und
 `node ../../../musik/werkzeuge/messung.js` im Projektordner.
 
 ## Umgesetzt (Anweisungen der Kontrolle)
