@@ -1,4 +1,4 @@
-"""Asset B2 v3 (Cel über asset_werkstatt/nah_cel.py: entrauschen, Haut 2 Töne + Schattenstufe, Tusche deckend #2A1E28, Iris mit Tuschekante). Vorher v2: Selins Augenpartie für die Großaufnahme (Einst. 86) – aus dem Sheet abgeleitet.
+"""Asset B2 v4 (Iris und Augenweiß unter der Tusche, untere Lidlinie per Black-Hat, Haar 2 Töne). v3 (Cel über asset_werkstatt/nah_cel.py: entrauschen, Haut 2 Töne + Schattenstufe, Tusche deckend #2A1E28, Iris mit Tuschekante). Vorher v2: Selins Augenpartie für die Großaufnahme (Einst. 86) – aus dem Sheet abgeleitet.
 
 v1 war frei als Vektor gezeichnet (Clip-Art-Look, abgelehnt). v2:
 1) Ausschnitt aus selin_ansicht1_v9.png (2-fach, lila Haut) mit dem Werkstatt-Werkzeug
@@ -96,19 +96,56 @@ def main():
         L.ellipse(cx, cy, r * 0.99, r * 0.99, None, IRIS_SCH, 4)
         L.ellipse(cx - s * r * 0.4, cy - r * 0.32, r * 0.22, r * 0.19, GLANZ)
         L.ellipse(cx + s * r * 0.36, cy + r * 0.38, r * 0.08, r * 0.07, GLANZ)
-    iris = L.ergebnis().astype(np.float32)
-    a = (iris[..., 3:4] / 255) * maske[..., None]
-    bild[..., :3] = (bild[..., :3] * (1 - a) + iris[..., :3] * a).astype(np.uint8)
-    # Iris mit 1 px dunkler Tuschekante (Kontur der Maske)
-    kont, _ = cv2.findContours((maske > 0.5).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-    Lk = Leinwand(W, H)
-    for c in kont:
-        pts = [tuple(map(float, p)) for p in c[:, 0, :]]
-        if len(pts) > 20:
-            Lk.linie(pts + [pts[0]], TUSCHE_CEL, 1.6)
-    kl = Lk.ergebnis()
-    ka = kl[..., 3:4] / 255.0
-    bild[..., :3] = (bild[..., :3] * (1 - ka) + kl[..., :3] * ka).astype(np.uint8)
+    iris = L.ergebnis()
+    # Regel a: Augenweiß flach (Schattenstufe unter dem Oberlid), Iris beschnitten, Tusche immer darüber
+    from nah_cel import einsetzen_unter_tusche
+    offen_m = np.zeros((H, W), bool)
+    hsv_b = cv2.cvtColor(bild[..., :3], cv2.COLOR_RGB2HSV)
+    hell_unbunt = (bild[..., :3].mean(2) > 140) & (hsv_b[..., 1] < 70)
+    yy_, xx_ = np.mgrid[0:H, 0:W]
+    for (cx2, cy2), r2, s_ in AUGEN_2X:
+        cx, cy = (cx2 - x0) * FAK, (cy2 - y0) * FAK
+        ell = ((xx_ - cx) / (46 * FAK)) ** 2 + ((yy_ - cy) / (15 * FAK)) ** 2 <= 1
+        kreis = (xx_ - cx) ** 2 + (yy_ - cy) ** 2 <= (r2 * FAK * 1.05) ** 2
+        kand = ell & (linie_a < 0.5) & (hell_unbunt | kreis)
+        lab_o, _ = nd.label(kand)
+        k = lab_o[int(cy), int(cx)]
+        if k:
+            offen_m |= nd.binary_fill_holes(lab_o == k) & (linie_a < 0.5)
+    weiss = np.zeros((H, W, 4), np.uint8)
+    weiss[..., :3] = (246, 242, 240)
+    weiss[..., 3] = 255
+    ys = np.mgrid[0:H, 0:W][0]
+    lab_e, n_e = nd.label(offen_m)
+    for i in range(1, n_e + 1):
+        m_ = lab_e == i
+        yy_m = ys[m_]
+        grenze = yy_m.min() + 0.3 * (yy_m.max() - yy_m.min())
+        weiss[m_ & (ys < grenze), :3] = (214, 204, 222)
+    # Iris oben unter dem Oberlid abschneiden (oberes Viertel), damit das Lid darüber liegt
+    iris_clip = offen_m.copy()
+    for (cx2, cy2), r2, s_ in AUGEN_2X:
+        cx, cy, r = (cx2 - x0) * FAK, (cy2 - y0) * FAK, r2 * FAK * 1.05
+        nahe = (xx_ - cx) ** 2 + (yy_ - cy) ** 2 <= (r * 1.2) ** 2
+        iris_clip &= ~(nahe & (yy_ < cy - 0.55 * r))
+    # untere Lidlinie: dünne Tusche entlang der Unterkante jeder Augenöffnung (Form aus dem Sheet)
+    Ll = Leinwand(W, H)
+    lab_e2, n_e2 = nd.label(offen_m)
+    for i in range(1, n_e2 + 1):
+        m_ = lab_e2 == i
+        xs_ = np.where(m_.any(0))[0]
+        pts = []
+        for x_ in xs_[::6]:
+            y_ = np.where(m_[:, x_])[0].max()
+            pts.append((float(x_), float(y_) + 2))
+        if len(pts) > 4:
+            pts = pts[2:-2]
+            Ll.linie(pts, (60, 44, 58), 4.0)
+    lid_u = Ll.ergebnis()
+    bild = einsetzen_unter_tusche(bild, weiss, np.zeros((H, W), np.float32), offen_m.astype(np.float32))
+    bild = einsetzen_unter_tusche(bild, iris, linie_a, iris_clip.astype(np.float32))
+    bild = einsetzen_unter_tusche(bild, lid_u, linie_a, np.ones((H, W), np.float32))
+    maske = ((iris[..., 3] > 127) & iris_clip).astype(np.float32)
     speichere(bild, os.path.join(KORR, "selin_augen_nah_v9.png"), ausbluten=False)
     mk = np.zeros((H, W, 4), np.uint8)
     mk[..., :3] = 255
