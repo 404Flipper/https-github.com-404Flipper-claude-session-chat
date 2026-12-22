@@ -24,7 +24,7 @@ KE = os.path.join(FOLGE, "kulissen-ebenen")
 
 
 def gras_streuen(rgb, H, W, saat=4, quelle=(735, 1000, 0, 1000), ziel=(540, 1024, 420), ohne=None,
-                 groesse=(44, 96), anzahl=900):
+                 groesse=(44, 96), anzahl=3000):
     """Dunkles Gras aus vielen Einzelstücken: zufällige Quellstellen im unteren Bild, leicht gedreht und
     skaliert, weich gerundet, ohne Spiegelung; Stücke mit Beeren werden verworfen."""
     rng = np.random.default_rng(saat)
@@ -49,7 +49,7 @@ def gras_streuen(rgb, H, W, saat=4, quelle=(735, 1000, 0, 1000), ziel=(540, 1024
         M = cv2.getRotationMatrix2D((gr / 2, gr / 2), winkel, skal)
         st = cv2.warpAffine(st, M, (gr, gr), borderMode=cv2.BORDER_REFLECT)
         yy_, xx_ = np.mgrid[0:gr, 0:gr]
-        alpha = np.clip(1.6 - 2.2 * np.hypot(xx_ - gr / 2, yy_ - gr / 2) / gr, 0, 1)[..., None]
+        alpha = np.clip((0.5 - np.hypot(xx_ - gr / 2, yy_ - gr / 2) / gr) / 0.16, 0, 1)[..., None]  # rund: Kern deckend, Rand weich auf 0
         tx, ty = int(rng.uniform(-gr / 2, ziel_x1)), int(rng.uniform(ziel_y0, ziel_y1 - gr / 2))
         x0, y0 = max(tx, 0), max(ty, 0)
         x1, y1 = min(tx + gr, W), min(ty + gr, H)
@@ -84,7 +84,7 @@ def land():
         return np.tile(t, (H // t.shape[0] + 2, W // t.shape[1] + 2, 1))[:H, :W]
     # Wiese aus Einzelstücken der sauberen Wiese (Zeilen 290–440, ohne Pfosten), ungespiegelt
     wiese = gras_streuen(rgb, H, W, saat=9, quelle=(290, 440, 120, 1000), ziel=(360, 760, 440), ohne=(440, 560),
-                         groesse=(56, 120), anzahl=6000)
+                         groesse=(56, 120), anzahl=12000)
     fussgras = gras_streuen(rgb, H, W)       # dunkles Gras am Mauerfuß: Einzelstücke, ungespiegelt
     # Wiese zeilenweise auf den Ton rechts daneben abstimmen (Tiefenverlauf), nur additiv
     ref = rgb[:, 420:560]
@@ -125,10 +125,12 @@ def land():
         yb = 575 + 0.28 * x + rausch[min(xi, W - 1)] + rng_h.uniform(2, 8)
         if not wisch[int(min(yb, H - 1)), min(xi, W - 1)]:
             continue
-        hoch = rng_h.uniform(5, 22)
-        br = rng_h.uniform(1.5, 3.5)
-        nx = rng_h.uniform(-8, 8)
-        q = rgb[745 + rng_h.integers(0, 40), 60 + rng_h.integers(0, 260)] * rng_h.uniform(0.85, 1.1)
+        if rng_h.random() < 0.4:
+            continue
+        hoch = rng_h.uniform(4, 15)
+        br = rng_h.uniform(1.2, 2.6)
+        nx = rng_h.uniform(-7, 7)
+        q = neu[min(int(yb) + 6, H - 1), xi, :3].astype(np.float32) * rng_h.uniform(0.9, 1.08)  # Ton des Grases direkt darunter
         f = tuple(int(np.clip(v, 0, 255)) for v in q)
         L.poly([(x - br, yb), (x + br, yb), (x + nx, yb - hoch)], f)
     halme = L.ergebnis()
