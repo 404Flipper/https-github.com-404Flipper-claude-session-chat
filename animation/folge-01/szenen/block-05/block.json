@@ -1,0 +1,256 @@
+{
+ "name": "Block 05 – Teil D 1 (44–55a)",
+ "datei": "block-05",
+ "szenen": [
+  {
+   "nr": "044",
+   "datei": "e044.json",
+   "atmo": "wiese",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "044a",
+   "datei": "e044a.json",
+   "atmo": "wind",
+   "geraeusche": [
+    {
+     "art": "wasser",
+     "zeit": 0
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "044b",
+   "datei": "e044b.json",
+   "atmo": "wind",
+   "geraeusche": [
+    {
+     "art": "wasser",
+     "zeit": 0
+    },
+    {
+     "art": "plopp",
+     "zeit": 0.9
+    },
+    {
+     "art": "plopp",
+     "zeit": 1.5
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "045",
+   "datei": "e045.json",
+   "atmo": "wiese",
+   "geraeusche": [],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "046",
+   "datei": "e046.json",
+   "atmo": "wiese",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "047",
+   "datei": "e047.json",
+   "atmo": "stille",
+   "geraeusche": [
+    {
+     "art": "herzschlag",
+     "zeit": 0.2
+    },
+    {
+     "art": "ziing",
+     "zeit": 1.0
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "048",
+   "datei": "e048.json",
+   "atmo": "stille",
+   "geraeusche": [
+    {
+     "art": "wusch",
+     "zeit": 3.5
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "049",
+   "datei": "e049.json",
+   "atmo": "wind",
+   "geraeusche": [
+    {
+     "art": "wusch",
+     "zeit": 0.5
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "050",
+   "datei": "e050.json",
+   "atmo": "wiese",
+   "geraeusche": [
+    {
+     "art": "aufprall",
+     "zeit": 1.0
+    }
+   ],
+   "akkord": [
+    "C3",
+    "G3",
+    "E4"
+   ]
+  },
+  {
+   "nr": "050a",
+   "datei": "e050a.json",
+   "atmo": "wiese",
+   "geraeusche": [
+    {
+     "art": "rascheln",
+     "zeit": 0.0
+    }
+   ],
+   "akkord": [
+    "C3",
+    "G3",
+    "E4"
+   ]
+  },
+  {
+   "nr": "051",
+   "datei": "e051.json",
+   "atmo": "wiese",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "052",
+   "datei": "e052.json",
+   "atmo": "wiese",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "053",
+   "datei": "e053.json",
+   "atmo": "stille",
+   "geraeusche": [
+    {
+     "art": "herzschlag",
+     "zeit": 0.5
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "054",
+   "datei": "e054.json",
+   "atmo": "stille",
+   "geraeusche": [
+    {
+     "art": "wusch",
+     "zeit": 0.2
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "055",
+   "datei": "e055.json",
+   "atmo": "wiese",
+   "geraeusche": [
+    {
+     "art": "explosion",
+     "zeit": 0.4
+    },
+    {
+     "art": "rascheln",
+     "zeit": 1.0
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "055a",
+   "datei": "e055a.json",
+   "atmo": "wind",
+   "geraeusche": [
+    {
+     "art": "donner",
+     "zeit": 0.1
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  }
+ ],
+ "ton": {
+  "lautheit": -16
+ }
+}

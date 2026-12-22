@@ -1,0 +1,111 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.0,
+   2.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    1.12
+   ],
+   [
+    0.5,
+    1.12
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+   "tiefe": 0.6,
+   "wind": 0.06,
+   "wind_achse": "oben",
+   "wind_ab": 0.4
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/fenja/fenja_ansicht2.png",
+   "pos": [
+    0.5,
+    1.28
+   ],
+   "hoehe": 0.42,
+   "tiefe": 0.6,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "ausschnitt": [
+    0,
+    0,
+    1,
+    0.55
+   ],
+   "hochrechnen": 1.5,
+   "spiegeln": true,
+   "rig": "../../szenen/block-03/rig_fenja_profil.json",
+   "posen": [
+    {
+     "t": 0,
+     "pose": {}
+    },
+    {
+     "t": 0.5,
+     "pose": {}
+    },
+    {
+     "t": 0.6,
+     "pose": {
+      "ohr": [
+       0,
+       -0.012
+      ]
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {}
+    },
+    {
+     "t": 0.9,
+     "pose": {
+      "ohr": [
+       0,
+       -0.012
+      ]
+     }
+    },
+    {
+     "t": 1.05,
+     "pose": {}
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Nur drei. Wo ist die Dunkelelfe?",
+   "start": 1.2,
+   "ende": 4.4,
+   "kursiv": false
+  }
+ ]
+}

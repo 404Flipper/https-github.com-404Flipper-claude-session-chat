@@ -245,7 +245,15 @@ class Figur:
             r = self.pendel_rand
             px = r + pd.get("punkt", [0.5, 0.0])[0] * (w - 2 * r)
             py = r + pd.get("punkt", [0.5, 0.0])[1] * (h - 2 * r)
-            ang = pd.get("mitte", 0.0) + pd.get("winkel", 6.0) * math.sin(2 * math.pi * t / pd.get("periode", 2.4))
+            if pd.get("schluessel"):  # Drehung nach Schlüsselbildern [[t, winkel], ...], dazwischen weich (z. B. Wurfarm)
+                ks = pd["schluessel"]
+                ang = ks[-1][1] if t >= ks[-1][0] else ks[0][1]
+                for (t0, w0), (t1, w1) in zip(ks, ks[1:]):
+                    if t0 <= t < t1:
+                        u = (t - t0) / max(1e-6, t1 - t0); u = u * u * (3 - 2 * u)
+                        ang = w0 + (w1 - w0) * u; break
+            else:
+                ang = pd.get("mitte", 0.0) + pd.get("winkel", 6.0) * math.sin(2 * math.pi * t / pd.get("periode", 2.4))
             img = cv2.warpAffine(img, cv2.getRotationMatrix2D((px, py), ang, 1.0), (w, h), flags=cv2.INTER_LINEAR,
                                  borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
         self.cache = {t: img}

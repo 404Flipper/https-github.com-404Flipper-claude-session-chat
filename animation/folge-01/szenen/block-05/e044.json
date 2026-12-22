@@ -1,0 +1,154 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 6,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.8,
+   1.8
+  ],
+  "zentrum": [
+   [
+    0.72,
+    1.0
+   ],
+   [
+    0.66,
+    1.0
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v8.png",
+   "tiefe": 0.55
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/grimm/grimm_ansicht2.png",
+   "pos": [
+    0.72,
+    1.1
+   ],
+   "hoehe": 0.16,
+   "tiefe": 0.6,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.74,
+      1.1
+     ]
+    },
+    {
+     "t": 0.0,
+     "pos": [
+      0.74,
+      1.1
+     ]
+    },
+    {
+     "t": 6.0,
+     "pos": [
+      0.42,
+      1.1
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../figuren/max/max_ansicht2.png",
+   "pos": [
+    0.82,
+    1.06
+   ],
+   "hoehe": 0.15,
+   "tiefe": 0.598,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.86,
+      1.06
+     ]
+    },
+    {
+     "t": 0.4,
+     "pos": [
+      0.86,
+      1.06
+     ]
+    },
+    {
+     "t": 6.0,
+     "pos": [
+      0.5800000000000001,
+      1.06
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../figuren/toni/toni_ansicht2.png",
+   "pos": [
+    0.92,
+    1.06
+   ],
+   "hoehe": 0.11,
+   "tiefe": 0.597,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.95,
+      1.06
+     ]
+    },
+    {
+     "t": 0.7,
+     "pos": [
+      0.95,
+      1.06
+     ]
+    },
+    {
+     "t": 6.0,
+     "pos": [
+      0.68,
+      1.06
+     ],
+     "linear": true
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}

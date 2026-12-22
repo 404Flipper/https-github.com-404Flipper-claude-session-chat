@@ -1,0 +1,68 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.0,
+   2.0
+  ],
+  "zentrum": [
+   [
+    0.48,
+    1.12
+   ],
+   [
+    0.48,
+    1.12
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+   "tiefe": 0.6,
+   "wind": 0.06,
+   "wind_achse": "oben",
+   "wind_ab": 0.4
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/cali/cali_rueck34_v8.png",
+   "pos": [
+    0.4,
+    1.3
+   ],
+   "hoehe": 0.42,
+   "tiefe": 0.6,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "wind": 0.35,
+   "wind_ab": 0.4
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Egal. Erst Max.",
+   "start": 0.8,
+   "ende": 3.2,
+   "kursiv": false
+  }
+ ]
+}

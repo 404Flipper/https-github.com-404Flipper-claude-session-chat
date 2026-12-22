@@ -1,0 +1,192 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 6,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v8.png",
+   "tiefe": 0.55
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_02_mauer.png",
+   "tiefe": 1.0,
+   "alpha_einziehen": 2
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/max/max_rueck.png",
+   "pos": [
+    0.55,
+    1.12
+   ],
+   "hoehe": 1.0,
+   "tiefe": 0.65,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "rig": "../../szenen/block-03/rig_max_rueck.json",
+   "posen": [
+    {
+     "t": 0,
+     "pose": {}
+    },
+    {
+     "t": 2.5,
+     "pose": {
+      "hand_r": [
+       0.06,
+       -0.04
+      ]
+     }
+    },
+    {
+     "t": 4.6,
+     "pose": {
+      "hand_r": [
+       0.08,
+       -0.06
+      ]
+     }
+    },
+    {
+     "t": 5.0,
+     "pose": {
+      "hand_r": [
+       -0.04,
+       -0.16
+      ]
+     }
+    },
+    {
+     "t": 6,
+     "pose": {
+      "hand_r": [
+       -0.04,
+       -0.16
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "bild": "../../assets/figurteile/max_bueschel.png",
+   "pos": [
+    0.86,
+    0.72
+   ],
+   "hoehe": 0.12,
+   "tiefe": 0.66,
+   "atmen": 0,
+   "schatten": 0,
+   "alpha_einziehen": 1,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.69,
+      0.8
+     ]
+    },
+    {
+     "t": 2.5,
+     "pos": [
+      0.71,
+      0.76
+     ]
+    },
+    {
+     "t": 4.6,
+     "pos": [
+      0.72,
+      0.74
+     ]
+    },
+    {
+     "t": 5.0,
+     "pos": [
+      0.62,
+      0.22
+     ]
+    },
+    {
+     "t": 5.4,
+     "pos": [
+      0.52,
+      -0.3
+     ]
+    }
+   ]
+  }
+ ],
+ "effekte": [
+  {
+   "art": "glitzer",
+   "zeiten": [
+    0.6,
+    1.4,
+    2.2,
+    3.0,
+    3.8,
+    4.4
+   ],
+   "punkte": [
+    [
+     0.69,
+     0.7
+    ],
+    [
+     0.7,
+     0.69
+    ],
+    [
+     0.705,
+     0.68
+    ],
+    [
+     0.71,
+     0.675
+    ],
+    [
+     0.715,
+     0.67
+    ],
+    [
+     0.72,
+     0.665
+    ]
+   ],
+   "dauer": 0.5
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}

@@ -27,3 +27,6 @@ Hintergründe und Figurteile werden nur einmal gebaut und in allen Blöcken wied
 | `figuren/max/max_rueck.png` | Max von hinten (Retusche, Notlösung → GEMINI) | Retusche |
 | HG11 Ebenen | `kulissen-ebenen/siedlung-hecke_00_hinten.png`, `…_01_hecke-vorn.png` | Hecke als Vordergrund, damit der Helm dahinter vorbeifährt |
 | HG16 mit Plan | `assets/hg/hg16_staubboden_plan.png` | Staubboden mit eingeritztem Baum und zwei Pfeilen von rechts (Einst. 23/24) |
+| `assets/figurteile/grimm_schild_front.png` | Grimms runder Holzschild frontal (Planken, Eisenrand, Buckel) – Max lugt darüber (51/52), Beere prallt ab (50) | gezeichnet |
+| `assets/figurteile/cali_wurfarm.png` | Calis Wurfarm (Ärmel, Faust mit Beere), Schulter in der Bildmitte, für `pendel.schluessel` | gezeichnet → GEMINI |
+| HG22 Strom | `kulissen-ebenen/wiese-mauer-baum_03_strom.png` | Wasserfläche mit Trittsteinen über dem Graben (gleiche Box wie `…_01_land_v8`) | gemalt |

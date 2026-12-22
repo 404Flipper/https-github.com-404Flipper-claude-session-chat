@@ -16,3 +16,6 @@ Einstellungen, die in der Werkstatt-Fassung eine saubere Notlösung haben. Sobal
 | 25/27 | 03 | Max-Rückansicht-Retusche mit Rig-Warp (vorbeugen, Arm hoch) | Max von hinten: beugt sich zu Selin; reißt den rechten Arm nach vorn (Schlüsselpose mit Ausholen) |
 | 31 | 03 | Fenja im Profil, Arme hängend | Fenja im Profil mit verschränkten Armen |
 | 32 | 03 | Cali-Profil mit leichter Rig-Bewegung | Cali dreht den Kopf über die Schulter nach rechts (Dreiviertel, Mund im Kapuzenschatten) |
+| 48 | 05 | Cali von hinten, gezeichneter Wurfarm dreht um die Schulter (Ausholen über rechts, Wurf nach rechts) | Cali im Profil, Zeitlupen-Handwurf mit lesbarem Ausholen (Plan) |
+| 53 | 05 | Max-Rückansicht mit Rig-Warp, Büschel als Einzelteil in der Hand | Max von hinten holt mit dem Büschel aus, Zündschnur glimmt |
+| 44a/44b | 05 | Strom als flache gemalte Fläche, Figuren gleiten | Grimm stapft durch die Gischt, Toni hüpft (Sprungposen) |

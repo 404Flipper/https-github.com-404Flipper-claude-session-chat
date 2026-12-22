@@ -1,0 +1,131 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 2,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.2,
+   2.2
+  ],
+  "zentrum": [
+   [
+    0.56,
+    1.1
+   ],
+   [
+    0.56,
+    1.1
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v8.png",
+   "tiefe": 0.55
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_03_strom.png",
+   "tiefe": 0.55,
+   "malerei": false
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/toni/toni_ansicht2.png",
+   "pos": [
+    0.565,
+    0.89
+   ],
+   "hoehe": 0.1,
+   "tiefe": 0.6,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.565,
+      0.89
+     ]
+    },
+    {
+     "t": 0.3,
+     "pos": [
+      0.565,
+      0.89
+     ]
+    },
+    {
+     "t": 0.9,
+     "pos": [
+      0.446,
+      1.06
+     ],
+     "bogen": 0.06
+    },
+    {
+     "t": 1.5,
+     "pos": [
+      0.349,
+      1.24
+     ],
+     "bogen": 0.06
+    }
+   ]
+  }
+ ],
+ "effekte": [
+  {
+   "art": "spritzer",
+   "zeit": 0.9,
+   "x": 0.5,
+   "y": 0.6,
+   "groesse": 0.05,
+   "farbe": [
+    230,
+    244,
+    252
+   ]
+  },
+  {
+   "art": "spritzer",
+   "zeit": 1.5,
+   "x": 0.38,
+   "y": 0.85,
+   "groesse": 0.05,
+   "farbe": [
+    230,
+    244,
+    252
+   ]
+  },
+  {
+   "art": "wasser",
+   "bereich": [
+    0,
+    0.5,
+    1,
+    1
+   ],
+   "richtung": 1,
+   "tempo": 0.8,
+   "striche": 40,
+   "saat": 5
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}
