@@ -2,7 +2,7 @@ import json, os, subprocess, sys
 sys.path.insert(0, '.')
 from zeichenwerkstatt import ton, block
 F = '../folge-01/'
-fassungen = [('Prolog', F+'ergebnis/v9/beerenkrieg-f01-prolog-v9.mp4', None),
+fassungen = [('Prolog', F+'ergebnis/v10/beerenkrieg-f01-prolog-v10.mp4', None),
              ('Block 01', F+'ergebnis/block-01/v2/block-01.mp4', F+'szenen/block-01/block.json'),
              ('Block 02', F+'ergebnis/block-02/v3/block-02.mp4', F+'szenen/block-02/block.json'),
              ('Block 03', F+'ergebnis/block-03/v2/block-03.mp4', F+'szenen/block-03/block.json'),
@@ -23,7 +23,7 @@ for name, mp4, bj in fassungen[1:]:
         zeiten += [{"text": u["text"], "start": round(t0 + u["start"], 2), "ende": round(t0 + u["ende"], 2)} for u in sp.get("untertitel", [])]
         t0 += sp["dauer"]
 ton.block_ton(einst, A+'bloecke.wav', {"lautheit": -16})
-# Prolog-Ton (freigegeben) + Blockton ohne Lücke
+# Prolog-Ton (v10, unter den Sätzen ≥ 6 dB geduckt) + Blockton ohne Lücke
 subprocess.run(['ffmpeg','-v','error','-y','-i',fassungen[0][1],'-vn','-ar','48000','-ac','2',A+'prolog.wav'],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',A+'prolog.wav','-i',A+'bloecke.wav','-filter_complex','[0:a][1:a]concat=n=2:v=0:a=1[a]','-map','[a]',A+'roh.wav'],check=True)
 ton.normieren(A+'roh.wav', A+'gesamt.wav', -16.0)

@@ -1,0 +1,66 @@
+{
+ "vorher": {
+  "lufs": -16.1,
+  "true_peak": -1.4,
+  "absenkung_min_db": 1.8,
+  "saetze": [
+   {
+    "satz": "Das ist der Alte Baum.",
+    "start": 1.2,
+    "absenkung_db": 2.5
+   },
+   {
+    "satz": "Wer ihn hält, hat Munition.",
+    "start": 6.8,
+    "absenkung_db": 11.7
+   },
+   {
+    "satz": "Wer ihn verliert, hat nichts.",
+    "start": 12.3,
+    "absenkung_db": 3.6
+   },
+   {
+    "satz": "Früher gab es nur eine Armee.",
+    "start": 17.9,
+    "absenkung_db": 5.7
+   },
+   {
+    "satz": "Meine Armee. Und mein kleiner Bruder war der Beste darin.",
+    "start": 22.65,
+    "absenkung_db": 1.8
+   }
+  ]
+ },
+ "nachher": {
+  "lufs": -16.2,
+  "true_peak": -3.3,
+  "absenkung_min_db": 9.0,
+  "saetze": [
+   {
+    "satz": "Das ist der Alte Baum.",
+    "start": 1.2,
+    "absenkung_db": 9.0
+   },
+   {
+    "satz": "Wer ihn hält, hat Munition.",
+    "start": 6.8,
+    "absenkung_db": 11.7
+   },
+   {
+    "satz": "Wer ihn verliert, hat nichts.",
+    "start": 12.3,
+    "absenkung_db": 9.0
+   },
+   {
+    "satz": "Früher gab es nur eine Armee.",
+    "start": 17.9,
+    "absenkung_db": 9.0
+   },
+   {
+    "satz": "Meine Armee. Und mein kleiner Bruder war der Beste darin.",
+    "start": 22.65,
+    "absenkung_db": 9.0
+   }
+  ]
+ }
+}
