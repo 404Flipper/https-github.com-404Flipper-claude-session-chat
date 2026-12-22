@@ -8,7 +8,7 @@ Entschieden von Phil am 21.12.2026. Diese Liste geht den Serienregeln im Skill `
 |---|---|---|---|---|
 | Cali | keine Narbe | Narbe über der linken Augenbraue | **Sheet: keine Narbe** | Keine Narbe zeichnen, auch nicht in den Augen-Großaufnahmen (CA4). |
 | Cali | Steinschleuder mit Fernrohr | wirft mit der Hand | **Regel: wirft mit der Hand** | Schleuder aus Calis Figur entfernen (wegretuschieren oder verdecken). Die Wurfposen zeigen einen Handwurf. |
-| Cali | graue Augen | grüne Augen (Annahme im Auftrag zu Asset A) | **Sheet: grau** | Calis Iris grau wie in cali.png, in allen Einstellungen gleich (8, 18, 30, 46, 47, 60a, 73 …). Asset A wird zurückgefärbt. Vorläufig: von Zid (Supervisor) am 22.12. nach dem Sheet-Grundsatz festgelegt, Hinweis kam von der Kontrolle. Bestätigung durch Phil offen. |
+| Cali | graue Augen | grüne Augen (Annahme im Auftrag zu Asset A) | **Sheet: grau** | Calis Iris grau wie in cali.png, in allen Einstellungen gleich (8, 18, 30, 46, 47, 60a, 73 …). Asset A wird zurückgefärbt. Am 22.12. von Zid (Supervisor) nach dem Sheet-Grundsatz festgelegt, Hinweis kam von der Kontrolle. **Bestätigt von Sir (Phil)** am 22.12., im Chat mit der Kontrolle. |
 | Max | orange Kriegsbemalung | rot, quer über den Augen | **Sheet: orange** | Bemalung orange, Lage wie im Sheet. |
 | Grimm | runder Holzschild mit Eisenrand | rostroter Turmschild | **Sheet: runder Holzschild** | Runder Holzschild wie im Sheet. |
 | Selin | lila Haut, orange Augen | graue Haut, Bernsteinaugen | **Sheet: lila Haut, orange Augen** | Wie im Sheet. Die Augen sind orange-bernsteinfarben, auch in Einst. 26 und 85–86. |
