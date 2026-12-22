@@ -163,3 +163,7 @@ Mein Ziel LRA ≤ 4 nehme ich vollständig zurück. Es würde den Höhepunkt ein
 - **Runde 6 bleibt FREIGEGEBEN.** Das MP4 von Runde 7 ist dieselbe Datei.
 - **Kann:** Den Ausklang von Donner 2 neu rendern und einchecken.
 - **Prüf-Mischung:** verständlich, LRA 6,6 LU, angemessen. Kein weiterer Handlungsbedarf bei der Einheitlichkeit, solange Phil die Satzlücken nicht aufgeben will.
+
+### Nachtrag: Ursache des Wiederanstiegs im Ausklang (Hinweis der Musikabteilung, 9a63513)
+
+Meine Deutung bei Runde 6 („Die Kompression setzt nach dem ausgenommenen Fenster wieder ein“) war **falsch**. Das Ausnahmefenster für Donner 2 reichte schon in Runde 6 bis zum Ende (25,95 + 1,2 s ≥ 27 s), die Kompression greift im Ausklang gar nicht. Der Wiederanstieg (−16,7 → −15,0 dB) liegt im Material selbst: Das Donnergrollen aus dem Studio-Ton ist mit ca. 1,7 Hz amplitudenmoduliert, dazu kommt der Chor. Ein natürliches Rollen ist kein Mangel. Der Kann-Punkt entfällt; **Runde 6 bleibt die gültige, freigegebene Spur.**
