@@ -251,10 +251,27 @@ class Figur:
         self.cache = {t: img}
         return img
 
-    def welt_box(self, W, H, p):
+    def weg_pos(self, t):
+        """"weg": [{"t": s, "pos": [x, y]}, ...] – Schlüsselpunkte; dazwischen weich (Bogen über "bogen": Höhe)."""
+        w = self.s["weg"]
+        if t <= w[0]["t"]:
+            return w[0]["pos"]
+        for a, b in zip(w, w[1:]):
+            if a["t"] <= t <= b["t"]:
+                q = (t - a["t"]) / max(1e-6, b["t"] - a["t"])
+                q = q if b.get("linear") else _weich(q)
+                x = a["pos"][0] + (b["pos"][0] - a["pos"][0]) * q
+                y = a["pos"][1] + (b["pos"][1] - a["pos"][1]) * q - b.get("bogen", 0) * 4 * q * (1 - q)
+                return [x, y]
+        return w[-1]["pos"]
+
+    def welt_box(self, W, H, p, t=None):
         h_anteil = self.s.get("hoehe", 0.6)
         pos = self.s.get("pos", [0.5, 0.95])
-        x, y = _wert(pos, p) if isinstance(pos[0], (list, tuple)) else pos
+        if self.s.get("weg") and t is not None:
+            x, y = self.weg_pos(t)
+        else:
+            x, y = _wert(pos, p) if isinstance(pos[0], (list, tuple)) else pos
         bh, bw = self.bild.shape[:2]
         w_anteil = h_anteil * bw / bh * H / W
         return (x - w_anteil / 2, y - h_anteil, x + w_anteil / 2, y)
@@ -386,6 +403,60 @@ def _schrift_effekt(img, e, nr, stufe, fps):
     img[:] = np.array(pil, np.float32)
 
 
+def _zeichnung(img, e, nr, stufe, fps):
+    """Linie, die gezeichnet wird: {"punkte": [[x,y],...], "von", "bis", "farbe", "breite", "stock": true}
+    Der Anteil wächst von "von" bis "bis" (auf der Stufe). Mit "stock" zeichnet eine Stockspitze die Linie."""
+    t = (nr // stufe) * stufe / fps
+    q = min(1.0, max(0.0, (t - e.get("von", 0)) / max(0.01, e.get("bis", 1) - e.get("von", 0))))
+    if q <= 0 and not e.get("immer_sichtbar"):
+        return
+    H, W = img.shape[:2]
+    pts = np.array(e["punkte"], np.float32) * [W, H]
+    seg = np.hypot(*np.diff(pts, axis=0).T)
+    ziel = seg.sum() * q
+    weg = [pts[0]]
+    for i, l in enumerate(seg):
+        if ziel >= l:
+            weg.append(pts[i + 1]); ziel -= l
+        else:
+            weg.append(pts[i] + (pts[i + 1] - pts[i]) * (ziel / max(l, 1e-6))); break
+    pil = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(pil)
+    b = int(e.get("breite", 0.006) * H)
+    if len(weg) > 1:
+        d.line([tuple(p) for p in weg], fill=tuple(e.get("farbe", [92, 66, 44])), width=b, joint="curve")
+        if e.get("pfeil") and q >= 1:
+            a, z = np.array(weg[-2]), np.array(weg[-1]); r = (z - a) / (np.hypot(*(z - a)) + 1e-6); n = np.array([-r[1], r[0]])
+            k = b * 4
+            d.polygon([tuple(z), tuple(z - r * k + n * k * 0.6), tuple(z - r * k - n * k * 0.6)], fill=tuple(e.get("farbe", [92, 66, 44])))
+    if e.get("stock") and 0 < q < 1:
+        z = weg[-1]
+        d.line([tuple(z), (z[0] + W * 0.12, z[1] - H * 0.55)], fill=(110, 78, 46), width=int(H * 0.018))
+        d.line([tuple(z), (z[0] + W * 0.12, z[1] - H * 0.55)], fill=(60, 40, 26), width=max(1, int(H * 0.004)))
+    img[:] = np.array(pil, np.float32)
+
+
+def _blitzstrahl(img, e, nr, stufe, fps):
+    """{"zeiten": [s,...], "x": 0.5, "von_y": 0.0, "bis_y": 0.6, "saat": 1} – gezackter Blitz, je 2 Bilder sichtbar."""
+    t = nr / fps
+    H, W = img.shape[:2]
+    for i, z in enumerate(e.get("zeiten", [])):
+        if not (z <= t < z + 2.5 / fps):
+            continue
+        rng = np.random.default_rng(e.get("saat", 1) + i)
+        x, y = e.get("x", 0.5) * W, e.get("von_y", 0.0) * H
+        pts = [(x, y)]
+        ende = e.get("bis_y", 0.6) * H
+        while y < ende:
+            y += rng.uniform(0.04, 0.09) * H; x += rng.uniform(-0.05, 0.05) * W; pts.append((x, min(y, ende)))
+        pil = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+        d = ImageDraw.Draw(pil)
+        d.line(pts, fill=(255, 236, 170), width=int(H * 0.012), joint="curve")
+        d.line(pts, fill=(255, 255, 245), width=int(H * 0.004), joint="curve")
+        img[:] = np.array(pil, np.float32)
+        img += 40  # kurzes Aufhellen des ganzen Bildes
+
+
 def _effekte(bild, liste, p, nr, stufe, dauer, fps):
     for e in liste:
         if not (e.get("von", 0) <= nr / fps <= e.get("bis", 1e9)):
@@ -396,6 +467,10 @@ def _effekte(bild, liste, p, nr, stufe, dauer, fps):
             _partikel(bild, e, p, nr, dauer, fps)
         elif e["art"] == "speedlines":
             _speedlines(bild, e, nr)
+        elif e["art"] == "zeichnung":
+            _zeichnung(bild, e, nr, stufe, fps)
+        elif e["art"] == "blitzstrahl":
+            _blitzstrahl(bild, e, nr, stufe, fps)
         elif e["art"] == "schrift":
             _schrift_effekt(bild, e, nr, stufe, fps)
         elif e["art"] == "glitzer":
@@ -479,7 +554,15 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None):
             else:
                 z = obj.zeichnung(round(t_zeichnung, 4))
                 p_folie = min(1.0, (t_zeichnung * fps) / max(1, gesamt - 1))  # Figurenwege auf der Stufe (12 Bilder/s)
-                m = kamera.matrix(p, tiefe, z.shape[1], z.shape[0], obj.welt_box(W, H, p_folie))
+                m = kamera.matrix(p, tiefe, z.shape[1], z.shape[0], obj.welt_box(W, H, p_folie, t_zeichnung))
+                if obj.s.get("smear") and obj.s.get("weg"):  # Smear: zwei blasse Nachbilder entlang des Weges (schnelle Bewegung)
+                    for k, alpha in ((2, 0.22), (1, 0.4)):
+                        tv = max(0.0, t_zeichnung - k * stufe / fps)
+                        alt = obj.welt_box(W, H, p_folie, tv)
+                        neu = obj.welt_box(W, H, p_folie, t_zeichnung)
+                        if abs(alt[0] - neu[0]) + abs(alt[1] - neu[1]) > 0.02:
+                            zz = z.copy(); zz[:, :, 3] = (zz[:, :, 3] * alpha).astype(np.uint8)
+                            _ueber(bild, zz, kamera.matrix(p, tiefe, z.shape[1], z.shape[0], alt))
                 if obj.s.get("schatten", 0.45):  # weicher Bodenschatten unter den Füßen
                     fx, fy = m @ np.array([z.shape[1] / 2, z.shape[0] * 0.985, 1])
                     sb = z.shape[1] * m[0, 0] * obj.s.get("schatten_breite", 0.42)

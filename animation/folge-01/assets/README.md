@@ -19,3 +19,11 @@ Hintergründe und Figurteile werden nur einmal gebaut und in allen Blöcken wied
 | `figuren/<name>/<name>_ansicht1.png`, `_ansicht2.png` | freigestellte Model-Sheet-Ansichten (Front, Profil) |
 | `figuren/cali/cali_rueck34_v8.png` | Cali, Dreiviertel-Rückansicht (Retusche) |
 | Nahaufnahmen (Hand, Augen) | über `"ausschnitt"` direkt aus den Sheet-Ansichten (Werkstatt) |
+| HG16 Staubboden (Aufsicht) | `assets/hg/hg16_staubboden.png` | gemalt (Pinselstriche, Kiesel, Gras am Rand), 2400×1350 für Schwenks |
+| HG11 Siedlungsweg | `referenzen/kulissen/siedlung-hecke.jpg` | Referenz direkt (Realitätslook über Effekt `look`) |
+| HG24 Donnerfelsen im Sturm | HG10 + Effekt `look: sturm` + `blitzstrahl` | |
+| `assets/figurteile/fahrradhelm.png` | Fahrradhelm für den Realitätsschnitt (33), nur der Helm über der Hecke | gezeichnet |
+| `assets/figurteile/max_bueschel.png` | ein Beerenbüschel aus Max' Sheet | Ausschnitt |
+| `figuren/max/max_rueck.png` | Max von hinten (Retusche, Notlösung → GEMINI) | Retusche |
+| HG11 Ebenen | `kulissen-ebenen/siedlung-hecke_00_hinten.png`, `…_01_hecke-vorn.png` | Hecke als Vordergrund, damit der Helm dahinter vorbeifährt |
+| HG16 mit Plan | `assets/hg/hg16_staubboden_plan.png` | Staubboden mit eingeritztem Baum und zwei Pfeilen von rechts (Einst. 23/24) |

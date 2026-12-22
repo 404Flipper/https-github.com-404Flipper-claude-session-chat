@@ -1,0 +1,52 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 6,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.25,
+   1.25
+  ],
+  "zentrum": [
+   [
+    0.42,
+    0.45
+   ],
+   [
+    0.62,
+    0.45
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../assets/hg/hg16_staubboden_plan.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.125,
+    -0.125,
+    1.125,
+    1.125
+   ],
+   "malerei": false
+  }
+ ],
+ "figuren": [],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Grimm vorn. Toni über den Hang.",
+   "start": 0.8,
+   "ende": 4.2,
+   "kursiv": true
+  }
+ ]
+}

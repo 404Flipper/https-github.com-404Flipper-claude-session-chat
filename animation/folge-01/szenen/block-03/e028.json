@@ -1,0 +1,101 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/hain-der-wacht_00.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.04,
+    -0.04,
+    1.04,
+    1.04
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/fenja/fenja_ansicht2.png",
+   "pos": [
+    0.33,
+    0.7
+   ],
+   "hoehe": 0.42,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.72,
+      1.35
+     ]
+    },
+    {
+     "t": 0.6,
+     "pos": [
+      0.72,
+      1.35
+     ]
+    },
+    {
+     "t": 1.2,
+     "pos": [
+      0.33,
+      0.7
+     ],
+     "bogen": 0.35
+    }
+   ],
+   "smear": true,
+   "wind": 0.3,
+   "wind_ab": 0.55
+  }
+ ],
+ "effekte": [
+  {
+   "art": "speedlines",
+   "x": 0.5,
+   "y": 0.5,
+   "anzahl": 30,
+   "von": 0.6,
+   "bis": 1.2
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Sie kommen!",
+   "start": 2.0,
+   "ende": 3.6,
+   "kursiv": false
+  }
+ ]
+}

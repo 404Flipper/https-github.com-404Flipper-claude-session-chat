@@ -1,0 +1,77 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 2,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.4,
+   1.4
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.52
+   ],
+   [
+    0.5,
+    0.52
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/siedlung-hecke_00_hinten.png",
+   "tiefe": 0.48,
+   "malerei": false
+  },
+  {
+   "bild": "../../kulissen-ebenen/siedlung-hecke_01_hecke-vorn.png",
+   "tiefe": 0.52,
+   "malerei": false
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/figurteile/fahrradhelm.png",
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      -0.1,
+      0.63
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      1.1,
+      0.63
+     ],
+     "linear": true
+    }
+   ],
+   "hoehe": 0.11,
+   "tiefe": 0.5,
+   "atmen": 0,
+   "schatten": 0,
+   "cel": false
+  }
+ ],
+ "effekte": [
+  {
+   "art": "look",
+   "stil": "realitaet",
+   "staerke": 1.0
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 0.0,
+  "korn": 0.0,
+  "wackeln": 0.0
+ },
+ "untertitel": []
+}

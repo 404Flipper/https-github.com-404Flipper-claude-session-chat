@@ -13,3 +13,6 @@ Einstellungen, die in der Werkstatt-Fassung eine saubere Notlösung haben. Sobal
 | 12 | 02 | 2 der 6 Büschel als Kopien eingesetzt | Max' Gürtel mit genau 6 Büscheln, gezeichnet |
 | 14/16 | 02 | Toni steht im Profil auf dem Stein (klein) | Toni kniet im Profil über einer gebogenen Rute (Falle), große Ohren; in 16 sinken die Ohren |
 | 15/22 | 02 | Max-Rückansicht als Retusche der Frontansicht | Max von hinten, Kopf halb über die Schulter gedreht (kein Gesicht sichtbar) |
+| 25/27 | 03 | Max-Rückansicht-Retusche mit Rig-Warp (vorbeugen, Arm hoch) | Max von hinten: beugt sich zu Selin; reißt den rechten Arm nach vorn (Schlüsselpose mit Ausholen) |
+| 31 | 03 | Fenja im Profil, Arme hängend | Fenja im Profil mit verschränkten Armen |
+| 32 | 03 | Cali-Profil mit leichter Rig-Bewegung | Cali dreht den Kopf über die Schulter nach rechts (Dreiviertel, Mund im Kapuzenschatten) |

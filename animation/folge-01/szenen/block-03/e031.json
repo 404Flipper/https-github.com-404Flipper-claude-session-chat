@@ -1,0 +1,89 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.5,
+   1.5
+  ],
+  "zentrum": [
+   [
+    0.55,
+    0.42
+   ],
+   [
+    0.55,
+    0.42
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/hain-der-wacht_00.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.04,
+    -0.04,
+    1.04,
+    1.04
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/fenja/fenja_ansicht2.png",
+   "pos": [
+    0.55,
+    1.0
+   ],
+   "hoehe": 0.95,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "rig": "../../szenen/block-03/rig_fenja_profil.json",
+   "posen": [
+    {
+     "t": 0,
+     "pose": {}
+    },
+    {
+     "t": 2.4,
+     "pose": {}
+    },
+    {
+     "t": 2.6,
+     "pose": {
+      "ohr": [
+       0.0,
+       -0.012
+      ]
+     }
+    },
+    {
+     "t": 2.8,
+     "pose": {}
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Gegen Max? Auf offenem Feld?",
+   "start": 0.6,
+   "ende": 3.6,
+   "kursiv": false
+  }
+ ]
+}

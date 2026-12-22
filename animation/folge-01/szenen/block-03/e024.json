@@ -1,0 +1,88 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../assets/hg/hg16_staubboden_plan.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.125,
+    -0.125,
+    1.125,
+    1.125
+   ],
+   "malerei": false
+  }
+ ],
+ "figuren": [],
+ "effekte": [
+  {
+   "art": "zeichnung",
+   "punkte": [
+    [
+     0.9948,
+     0.912
+    ],
+    [
+     0.7604,
+     0.875
+    ],
+    [
+     0.526,
+     0.8009
+    ],
+    [
+     0.3333,
+     0.6343
+    ],
+    [
+     0.2917,
+     0.4491
+    ]
+   ],
+   "von": 0.5,
+   "bis": 2.6,
+   "farbe": [
+    104,
+    82,
+    60
+   ],
+   "breite": 0.009,
+   "stock": true,
+   "pfeil": true
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Und Selin …",
+   "start": 0.4,
+   "ende": 2.4,
+   "kursiv": true
+  }
+ ]
+}

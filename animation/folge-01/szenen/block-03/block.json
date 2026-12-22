@@ -1,0 +1,193 @@
+{
+ "name": "Block 03 – Teil B 2 (23–33, 27a)",
+ "datei": "block-03",
+ "szenen": [
+  {
+   "nr": "023",
+   "datei": "e023.json",
+   "atmo": "wind",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "024",
+   "datei": "e024.json",
+   "atmo": "wind",
+   "geraeusche": [
+    {
+     "art": "rascheln",
+     "zeit": 0.5,
+     "staerke": 0.6
+    },
+    {
+     "art": "trommel",
+     "zeit": 2.4,
+     "staerke": 0.9
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ],
+   "musik": false
+  },
+  {
+   "nr": "025",
+   "datei": "e025.json",
+   "atmo": "fels",
+   "geraeusche": [],
+   "akkord": [
+    "Bb2",
+    "F3",
+    "D4"
+   ]
+  },
+  {
+   "nr": "026",
+   "datei": "e026.json",
+   "atmo": "fels",
+   "geraeusche": [
+    {
+     "art": "glitzer",
+     "zeit": 2.0,
+     "staerke": 0.6
+    }
+   ],
+   "akkord": [
+    "Bb2",
+    "F3",
+    "D4"
+   ]
+  },
+  {
+   "nr": "027",
+   "datei": "e027.json",
+   "atmo": "fels",
+   "geraeusche": [
+    {
+     "art": "wusch",
+     "zeit": 0.9
+    },
+    {
+     "art": "trommel",
+     "zeit": 1.1
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "027a",
+   "datei": "e027a.json",
+   "atmo": "fels",
+   "geraeusche": [
+    {
+     "art": "donner",
+     "zeit": 0.3
+    },
+    {
+     "art": "donner",
+     "zeit": 1.25,
+     "staerke": 0.8
+    }
+   ],
+   "akkord": [
+    "D3",
+    "G3",
+    "Bb3"
+   ]
+  },
+  {
+   "nr": "028",
+   "datei": "e028.json",
+   "atmo": "hain",
+   "geraeusche": [
+    {
+     "art": "rascheln",
+     "zeit": 0.5
+    },
+    {
+     "art": "wusch",
+     "zeit": 0.6
+    },
+    {
+     "art": "aufprall",
+     "zeit": 1.2,
+     "staerke": 0.6
+    }
+   ],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "029",
+   "datei": "e029.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "030",
+   "datei": "e030.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "C3",
+    "G3",
+    "E4"
+   ]
+  },
+  {
+   "nr": "031",
+   "datei": "e031.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "A2",
+    "E3",
+    "C4"
+   ]
+  },
+  {
+   "nr": "032",
+   "datei": "e032.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "033",
+   "datei": "e033.json",
+   "atmo": "realitaet",
+   "geraeusche": [
+    {
+     "art": "rad",
+     "zeit": 0.0
+    }
+   ],
+   "musik": false
+  }
+ ],
+ "ton": {
+  "lautheit": -16
+ }
+}
