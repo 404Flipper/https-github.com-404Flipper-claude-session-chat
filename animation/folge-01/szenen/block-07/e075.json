@@ -1,0 +1,139 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.0,
+   2.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    1.12
+   ],
+   [
+    0.5,
+    1.12
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+   "tiefe": 0.6,
+   "wind": 0.06,
+   "wind_achse": "oben",
+   "wind_ab": 0.4
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/korrigiert/kessel_v9.png",
+   "pos": [
+    0.3865,
+    1.195
+   ],
+   "hoehe": 0.0607,
+   "tiefe": 0.612,
+   "atmen": 0,
+   "schatten": 0.35,
+   "alpha_einziehen": 1
+  },
+  {
+   "bild": "../../assets/korrigiert/cali_profil_v9.png",
+   "pos": [
+    0.52,
+    1.2
+   ],
+   "hoehe": 0.27,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "spiegeln": true,
+   "smear": "streck",
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.52,
+      1.2
+     ]
+    },
+    {
+     "t": 0.25,
+     "pos": [
+      0.52,
+      1.2
+     ]
+    },
+    {
+     "t": 0.75,
+     "pos": [
+      0.25,
+      1.22
+     ],
+     "bogen": 0.08
+    }
+   ],
+   "sichtbar": [
+    0,
+    0.8
+   ]
+  }
+ ],
+ "effekte": [
+  {
+   "art": "explosion",
+   "zeit": 0.5,
+   "x": 0.6,
+   "y": 0.72,
+   "groesse": 0.3,
+   "dauer": 1.8,
+   "saat": 8
+  },
+  {
+   "art": "wackeln",
+   "zeit": 0.5,
+   "dauer": 1.0,
+   "staerke": 0.03
+  },
+  {
+   "art": "blaetter",
+   "von": 0.7,
+   "anzahl": 36,
+   "bereich": [
+    0,
+    0,
+    1,
+    0.5
+   ],
+   "groesse": 0.05,
+   "fallen": 0.35,
+   "saat": 4
+  },
+  {
+   "art": "speedlines",
+   "x": 0.3,
+   "y": 0.6,
+   "anzahl": 30,
+   "von": 0.25,
+   "bis": 0.75
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 1.15,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}

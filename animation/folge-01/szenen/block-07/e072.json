@@ -1,0 +1,71 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.05,
+   1.05
+  ],
+  "zentrum": [
+   [
+    0.48,
+    0.5
+   ],
+   [
+    0.54,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/hain-der-wacht_00.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.04,
+    -0.04,
+    1.04,
+    1.04
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/korrigiert/rueckblende_max_cali_v9.png",
+   "pos": [
+    0.52,
+    1.12
+   ],
+   "hoehe": 0.95,
+   "tiefe": 0.63,
+   "atmen": 1,
+   "schatten": 0.25,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2
+  }
+ ],
+ "effekte": [
+  {
+   "art": "look",
+   "stil": "rueckblende",
+   "staerke": 1.0
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 1.15,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Letzten Sommer hat er mir das Werfen beigebracht.",
+   "start": 0.6,
+   "ende": 4.4,
+   "kursiv": true
+  }
+ ]
+}

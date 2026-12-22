@@ -5,7 +5,7 @@ Video `block-06.mp4` (68 s, 44 MB, −16,3 LUFS, True Peak −2,6 dBTP, Absenkun
 | Einst. | Lösung | Synchro / Kontinuität |
 |---|---|---|
 | 56 | Fenja springt im Bogen (Streck-Smear) aus dem Stamm und landet mit Blick nach rechts. Es fallen noch Fiederblätter, Speedlines. | Fenja ohne Flecken |
-| 57 | **Platzhalter**: Pip liegt seitlich, um 90° gedreht, der Rucksack oben. Die abgenommene Liege-Fassung kommt aus der Asset-Werkstatt. | Profil ohne Mundbewegung, Trank orange |
+| 57 | Abgenommenes Asset `pip_liegend_rucksack_v9.png`: Pip liegt flach unter dem Rucksack, rechts neben dem Kessel. Ein Grasbüschel (neues Requisit `assets/figurteile/grasbueschel.png`, im Wind) deckt die Füße links vollständig ab. | Profil ohne Mundbewegung, Trank orange |
 | 58 | Brökk von vorn ab der Brust, der Kopf ist außerhalb des Bildes, die Schürze mit den Spritzern im Bild (`broekk_ansicht1_haengend_spritzer_v9.png`). | kein Mund im Bild, Spritzer ab hier |
 | 59 | **Platzhalter Duck-Pose**: Toni rennt klein am Hang, vorgebeugt (Rotation 14°) und wippend, die Kamera schwenkt mit. Max ist Off, kursiv. | |
 | 59a | Geröllhalde (HG23 = Land v9 + Geröll-Ebene). Toni surft auf einer Rinde (neues Requisit `assets/figurteile/rinde.png`) schräg abwärts, Speedlines, leichtes Wackeln. | |
@@ -21,4 +21,4 @@ Video `block-06.mp4` (68 s, 44 MB, −16,3 LUFS, True Peak −2,6 dBTP, Absenkun
 | 67 | Totale: Grimm und Toni stehen beieinander, ein Smear-Bild, dann `grimm_traegt_toni_klein_v9.png` (nur in der Totale). Satz „Ich hab dich.“ bei Figurgröße unter ⅕ des Bildes. | Grimm trägt Toni ab hier |
 | 68 | Max von hinten (`max_rueck_v9_5bueschel.png`) sieht Grimm mit Toni nach, die rechts klein abziehen. Off-Satz kursiv. | 5 Büschel |
 
-Offen bzw. GEMINI: 57 (liegend) und 59 (geduckt) als Platzhalter, bis die Assets abgenommen sind. 60 Zeigegeste, 67 das Anheben selbst (nur Smear).
+Offen bzw. GEMINI: 59 (geduckt) ist ein Platzhalter, bis das Asset abgenommen ist. 60 Zeigegeste, 67 das Anheben selbst (nur Smear).

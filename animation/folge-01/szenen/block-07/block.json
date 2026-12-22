@@ -1,0 +1,188 @@
+{
+ "name": "Block 07 – Teil E 1 (69–79)",
+ "datei": "block-07",
+ "szenen": [
+  {
+   "nr": "069",
+   "datei": "e069.json",
+   "atmo": "wind",
+   "geraeusche": [],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "070",
+   "datei": "e070.json",
+   "atmo": "wind",
+   "geraeusche": [],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "071",
+   "datei": "e071.json",
+   "atmo": "stille",
+   "geraeusche": [
+    {
+     "art": "herzschlag",
+     "zeit": 0.3
+    },
+    {
+     "art": "herzschlag",
+     "zeit": 1.3
+    },
+    {
+     "art": "herzschlag",
+     "zeit": 2.3
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "072",
+   "datei": "e072.json",
+   "atmo": "rueckblende",
+   "geraeusche": [],
+   "akkord": [
+    "F3",
+    "C4",
+    "A4"
+   ]
+  },
+  {
+   "nr": "073",
+   "datei": "e073.json",
+   "atmo": "stille",
+   "geraeusche": [
+    {
+     "art": "herzschlag",
+     "zeit": 0.4
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "074",
+   "datei": "e074.json",
+   "atmo": "wind",
+   "geraeusche": [
+    {
+     "art": "wusch",
+     "zeit": 1.45
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "075",
+   "datei": "e075.json",
+   "atmo": "hain",
+   "geraeusche": [
+    {
+     "art": "explosion",
+     "zeit": 0.5
+    },
+    {
+     "art": "rascheln",
+     "zeit": 0.9
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "075a",
+   "datei": "e075a.json",
+   "atmo": "stille",
+   "geraeusche": [
+    {
+     "art": "wusch",
+     "zeit": 0.1
+    },
+    {
+     "art": "aufprall",
+     "zeit": 1.6,
+     "staerke": 0.6
+    }
+   ],
+   "akkord": [
+    "E3",
+    "B3",
+    "G4"
+   ]
+  },
+  {
+   "nr": "076",
+   "datei": "e076.json",
+   "atmo": "wind",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "077",
+   "datei": "e077.json",
+   "atmo": "wind",
+   "geraeusche": [],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  },
+  {
+   "nr": "078",
+   "datei": "e078.json",
+   "atmo": "hain",
+   "geraeusche": [],
+   "akkord": [
+    "C3",
+    "G3",
+    "E4"
+   ]
+  },
+  {
+   "nr": "079",
+   "datei": "e079.json",
+   "atmo": "hain",
+   "geraeusche": [
+    {
+     "art": "rascheln",
+     "zeit": 0.0
+    }
+   ],
+   "akkord": [
+    "D3",
+    "A3",
+    "F4"
+   ]
+  }
+ ],
+ "ton": {
+  "lautheit": -16
+ }
+}

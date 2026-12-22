@@ -1,0 +1,93 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.0,
+   2.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    1.12
+   ],
+   [
+    0.5,
+    1.12
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+   "tiefe": 0.6,
+   "wind": 0.06,
+   "wind_achse": "oben",
+   "wind_ab": 0.4
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/korrigiert/kessel_v9.png",
+   "pos": [
+    0.3865,
+    1.195
+   ],
+   "hoehe": 0.0607,
+   "tiefe": 0.612,
+   "atmen": 0,
+   "schatten": 0.35,
+   "alpha_einziehen": 1
+  },
+  {
+   "bild": "../../figuren/cali/cali_rueck34_v8.png",
+   "pos": [
+    0.4,
+    1.4
+   ],
+   "hoehe": 0.42,
+   "tiefe": 0.612,
+   "atmen": 1,
+   "schatten": 0,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "wind": 0.3,
+   "wind_ab": 0.4
+  },
+  {
+   "bild": "../../figuren/fenja/fenja_ansicht2.png",
+   "pos": [
+    0.58,
+    1.235
+   ],
+   "hoehe": 0.29,
+   "tiefe": 0.611,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 1.15,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Du hattest ihn. Warum hast du nicht geworfen?",
+   "start": 0.6,
+   "ende": 4.4,
+   "kursiv": false
+  }
+ ]
+}

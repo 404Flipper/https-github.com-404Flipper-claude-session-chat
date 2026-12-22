@@ -1,0 +1,99 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.8,
+   1.8
+  ],
+  "zentrum": [
+   [
+    0.66,
+    1.0
+   ],
+   [
+    0.66,
+    1.0
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.55
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/max/max_ansicht1.png",
+   "pos": [
+    0.74,
+    1.0
+   ],
+   "hoehe": 0.1,
+   "tiefe": 0.6,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.76,
+      0.99
+     ]
+    },
+    {
+     "t": 2.0,
+     "pos": [
+      0.72,
+      1.01
+     ]
+    }
+   ],
+   "wippen": {
+    "hoehe": 0.003,
+    "takt": 3,
+    "bis": 2.0
+   }
+  },
+  {
+   "bild": "../../figuren/cali/cali_rueck34_v8.png",
+   "pos": [
+    0.42,
+    1.55
+   ],
+   "hoehe": 0.75,
+   "tiefe": 0.66,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "wind": 0.3,
+   "wind_ab": 0.4
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 1.15,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Na los, Kleiner! Wirf!",
+   "start": 1.4,
+   "ende": 4.2,
+   "kursiv": false
+  }
+ ]
+}

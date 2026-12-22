@@ -608,7 +608,10 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
                             zz = z.copy(); zz[:, :, 3] = (zz[:, :, 3] * alpha).astype(np.uint8)
                             _ueber(bild, zz, kamera.matrix(p, tiefe, z.shape[1], z.shape[0], alt))
                 if obj.s.get("additiv"):  # Leuchtfigur (z. B. Iris-Glanz): Licht wird aufaddiert, optional mit "puls"
-                    _leuchten(bild, z, m, _puls(obj.s["puls"], t_zeichnung) if obj.s.get("puls") else obj.s.get("staerke", 1.0))
+                    st = _puls(obj.s["puls"], t_zeichnung) if obj.s.get("puls") else obj.s.get("staerke", 1.0)
+                    if obj.s.get("flackern"):  # Glimmen: Stärke springt auf der Stufe (z. B. Zündschnur)
+                        st *= 0.55 + 0.45 * ((math.sin(int(t_zeichnung * fps / stufe) * 12.9898) * 43758.5453) % 1.0)
+                    _leuchten(bild, z, m, st)
                     continue
                 if obj.s.get("schatten", 0.45):  # weicher Bodenschatten unter den Füßen
                     fx, fy = m @ np.array([z.shape[1] / 2, z.shape[0] * 0.985, 1])

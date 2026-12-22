@@ -1,0 +1,86 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.6,
+   1.6
+  ],
+  "zentrum": [
+   [
+    0.5,
+    1.0
+   ],
+   [
+    0.5,
+    1.0
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+   "tiefe": 0.6,
+   "wind": 0.06,
+   "wind_achse": "oben",
+   "wind_ab": 0.4
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/cali/cali_rueck34_v8.png",
+   "pos": [
+    0.4,
+    1.27
+   ],
+   "hoehe": 0.3,
+   "tiefe": 0.612,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "wind": 0.3,
+   "wind_ab": 0.4,
+   "smear": "streck",
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.4,
+      1.33
+     ]
+    },
+    {
+     "t": 0.17,
+     "pos": [
+      0.4,
+      1.27
+     ],
+     "linear": true
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 1.15,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "… Der Wind war falsch.",
+   "start": 1.6,
+   "ende": 4.2,
+   "kursiv": false
+  }
+ ]
+}

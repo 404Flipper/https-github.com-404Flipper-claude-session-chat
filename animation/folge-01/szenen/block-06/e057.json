@@ -49,33 +49,30 @@
    "alpha_einziehen": 1
   },
   {
-   "bild": "../../figuren/pip/pip_ansicht2_v9.png",
+   "bild": "../../assets/korrigiert/pip_liegend_rucksack_v9.png",
    "pos": [
     0.62,
-    1.32
+    1.226
    ],
-   "hoehe": 0.34,
-   "tiefe": 0.61,
-   "atmen": 0.5,
-   "schatten": 0.2,
-   "alpha_einziehen": 2,
-   "kante_haerten": 2,
-   "pendel": {
-    "punkt": [
-     0.5,
-     0.5
-    ],
-    "schluessel": [
-     [
-      0,
-      -90
-     ],
-     [
-      99,
-      -90
-     ]
-    ]
-   }
+   "hoehe": 0.11,
+   "tiefe": 0.613,
+   "atmen": 0.4,
+   "schatten": 0,
+   "alpha_einziehen": 1
+  },
+  {
+   "bild": "../../assets/figurteile/grasbueschel.png",
+   "pos": [
+    0.556,
+    1.233
+   ],
+   "hoehe": 0.072,
+   "tiefe": 0.615,
+   "atmen": 0,
+   "schatten": 0,
+   "alpha_einziehen": 1,
+   "wind": 0.4,
+   "wind_ab": 0.2
   }
  ],
  "effekte": [
@@ -86,8 +83,8 @@
    ],
    "punkte": [
     [
-     0.7,
-     0.8
+     0.66,
+     0.9
     ]
    ],
    "groesse": 0.012

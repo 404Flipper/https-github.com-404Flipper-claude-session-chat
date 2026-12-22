@@ -1,0 +1,247 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.55
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_02_mauer_v9.png",
+   "tiefe": 1.0,
+   "box": [
+    -0.0625,
+    0,
+    1,
+    1
+   ],
+   "alpha_einziehen": 2
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/korrigiert/max_rueck_v9_4bueschel_ohne_rarm.png",
+   "pos": [
+    0.55,
+    1.12
+   ],
+   "hoehe": 1.0,
+   "tiefe": 0.65,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2
+  },
+  {
+   "bild": "../../assets/korrigiert/max_rueck_v9_rarm_bueschel.png",
+   "pos": [
+    0.6064,
+    0.8403
+   ],
+   "hoehe": 0.8884,
+   "tiefe": 0.651,
+   "atmen": 0,
+   "schatten": 0,
+   "cel": false,
+   "pendel": {
+    "punkt": [
+     0.5,
+     0.5
+    ],
+    "schluessel": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0
+     ],
+     [
+      0.5,
+      75
+     ],
+     [
+      0.75,
+      150
+     ],
+     [
+      1.5,
+      150
+     ],
+     [
+      1.542,
+      90
+     ],
+     [
+      1.584,
+      30
+     ],
+     [
+      5,
+      30
+     ]
+    ]
+   },
+   "sichtbar": [
+    0,
+    1.542
+   ]
+  },
+  {
+   "bild": "../../assets/korrigiert/max_rueck_v9_rarm.png",
+   "pos": [
+    0.6064,
+    0.8403
+   ],
+   "hoehe": 0.8884,
+   "tiefe": 0.651,
+   "atmen": 0,
+   "schatten": 0,
+   "cel": false,
+   "pendel": {
+    "punkt": [
+     0.5,
+     0.5
+    ],
+    "schluessel": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0
+     ],
+     [
+      0.5,
+      75
+     ],
+     [
+      0.75,
+      150
+     ],
+     [
+      1.5,
+      150
+     ],
+     [
+      1.542,
+      90
+     ],
+     [
+      1.584,
+      30
+     ],
+     [
+      5,
+      30
+     ]
+    ]
+   },
+   "sichtbar": [
+    1.542,
+    99
+   ]
+  },
+  {
+   "bild": "../../assets/figurteile/max_bueschel.png",
+   "pos": [
+    0.8,
+    0.22
+   ],
+   "hoehe": 0.07,
+   "tiefe": 0.652,
+   "atmen": 0,
+   "schatten": 0,
+   "alpha_einziehen": 1,
+   "sichtbar": [
+    1.542,
+    99
+   ],
+   "smear": "streck",
+   "weg": [
+    {
+     "t": 1.542,
+     "pos": [
+      0.8,
+      0.22
+     ]
+    },
+    {
+     "t": 1.85,
+     "pos": [
+      0.42,
+      -0.15
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../assets/figurteile/glimmen.png",
+   "pos": [
+    0.672,
+    0.2
+   ],
+   "hoehe": 0.09,
+   "tiefe": 0.653,
+   "atmen": 0,
+   "schatten": 0,
+   "additiv": true,
+   "staerke": 1.6,
+   "flackern": true,
+   "sichtbar": [
+    0.75,
+    1.542
+   ]
+  }
+ ],
+ "effekte": [
+  {
+   "art": "speedlines",
+   "x": 0.5,
+   "y": 0.2,
+   "anzahl": 45,
+   "von": 1.5,
+   "bis": 2.1
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 1.15,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Dann eben nicht.",
+   "start": 0.2,
+   "ende": 2.0,
+   "kursiv": true
+  }
+ ]
+}

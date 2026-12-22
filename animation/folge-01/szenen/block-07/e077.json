@@ -1,0 +1,111 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.6,
+   1.6
+  ],
+  "zentrum": [
+   [
+    0.62,
+    0.36
+   ],
+   [
+    0.66,
+    0.34
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.55
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/max/max_ansicht2.png",
+   "pos": [
+    0.8,
+    0.42
+   ],
+   "hoehe": 0.05,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.2,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "spiegeln": true,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.78,
+      0.42
+     ]
+    },
+    {
+     "t": 5,
+     "pos": [
+      0.9,
+      0.38
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../assets/korrigiert/grimm_traegt_toni_klein_v9.png",
+   "pos": [
+    0.83,
+    0.42
+   ],
+   "hoehe": 0.06,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.2,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "weg": [
+    {
+     "t": 0,
+     "pos": [
+      0.81,
+      0.43
+     ]
+    },
+    {
+     "t": 5,
+     "pos": [
+      0.93,
+      0.39
+     ],
+     "linear": true
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 1.15,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Er ist noch nicht so weit. Aber bald.",
+   "start": 0.6,
+   "ende": 4.2,
+   "kursiv": true
+  }
+ ]
+}
