@@ -1,4 +1,20 @@
-# Beerenkrieg – Folge 1, Gesamtfassung (v4: Ton überarbeitet; Bild = v2)
+# Beerenkrieg – Folge 1, Gesamtfassung (v5: Ton gleichmäßig; Bild = v2)
+
+**v5 gegenüber v4, nur Ton, auf Anordnung von Sir:**
+- Anordnungen: „Musik noch lebhafter“, „Ton schwankt immer noch extrem, Noise-Gate und Mindestlautstärke, nicht mehr als 10 dB Unterschied“, „Unter den Untertiteln muss es nicht leiser sein“.
+- **Keine Satzabsenkung mehr** (`ABSENKUNG = 1.0` in `ton.py`). Der frühere Serienstandard „≥ 6 dB unter jedem Satz“ ist damit aufgehoben. `ton_pruefung.json` zeigt deshalb Werte um 0 dB. Der Prolog-Ton der Gesamtfassung kommt wieder aus v9 statt v10, die v10-Absenkung entfällt also. Der Höhenabsenker gegen Wind bleibt.
+- **Mindestlautstärke im 10-dB-Fenster + Noise-Gate** (`ton.gleichmaessig`, auf die ganze Folge angewandt):
+  - Die Kurzzeitlautheit (0,4 s) wird in [Median −7,5, Median +2,5] dB gehalten. Leises wird angehoben, Lautes abgesenkt, mit 0,3 s Glättung.
+  - Abschnitte mehr als 30 dB unter dem Median (Stille, Titelkarte, Abblende) werden nicht angehoben, sondern vom Gate geschlossen.
+- **Musik lebhafter:** 112 BPM (vorher 96), Arpeggio ca. +2,5 dB, Pauke auf jedem Schlag mit Akzent auf der Eins, neu ein leiser Shaker in Sechzehnteln.
+- **Messung:**
+  - Ganze Folge −16,0 LUFS, Loudness Range **3,4 LU** (v4 ca. 12).
+  - Kurzzeitpegel: P5–P95 8,1 dB, P1–P99 10,7 dB. Die äußersten 2 % sind kurze Anschläge innerhalb der 0,4-s-Fenster.
+  - Teil 1 −16,0 LUFS / −2,9 dBTP, Teil 2 −16,1 / −2,9. Beide Teile sind jetzt gleich laut, vorher −17,0 / −15,5.
+  - 720p −16,1 / −2,5.
+- Das Bild ist bitgleich zu v2.
+
+## Stand v4
 
 **v4 gegenüber v3, nur Ton, auf Anordnung von Sir („Wind immer noch viel zu laut“, „Musik ein klein wenig aufregender“):**
 - **Wind/Atmo, Blöcke:** Bezugspegel RMS 0,0095 → 0,0024, also −12 dB. Im Höhenband ist der Mix jetzt von der Musik bestimmt, nicht mehr vom Wind.
