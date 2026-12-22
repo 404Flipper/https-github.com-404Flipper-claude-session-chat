@@ -1,11 +1,22 @@
-# Beerenkrieg F01 – Prolog · v7 mit Filmmusik, Runde 2 (nach `kontrolle/v7-musik-bericht.md`)
+# Beerenkrieg F01 – Prolog · v7 mit Filmmusik, Runde 3 (freiwillige Kann-Punkte aus `kontrolle/v7-musik-2-bericht.md`)
+
+Runde 2 ist freigegeben. Runde 3 ändert nur zwei Atmo-Werte:
+- **E2 Blätter weiter nach links** (L 1,2 / R 0,3 statt 1,1 / 0,45): Höhenband L−R E2 **+2,6 dB** (vorher +2,1).
+- **E5 Grundwind +3,5 dB** (Pegel 1,5 statt 1,0): Höhenband E4 −38,4 / E5 −41,1 dB, Abstand **2,7 dB** (vorher 5,9). Unter Satz m5 bleibt die Atmo abgesenkt: Atmo −28,2 dB gegen Platzhalter-Stimme −14,6 dB.
+- Banner-Böe 3 unverändert gelassen (die Kontrolle hat das ausdrücklich freigestellt).
+- Alles andere unverändert; Trefferpunkte 8/8 auf ±0 ms, Donner 2 bleibt das Maximum (3,3 dB über dem Trommelschlag).
+- MP4 Runde 3: −19,0 LUFS, LRA 6,0 LU, True Peak −2,5 dBTP; Videostrom MD5-gleich mit v7.
+
+---
+
+## Runde 2 (Grundlage)
 
 **Bild:** Studio v7 (229fe51), bitgleich übernommen (MD5 des Videostroms identisch mit `ergebnis/v7`).
 **Ton:** Filmmusik 1M1–1M4 + Atmo + Soundeffekte, **ohne Off-Stimmen**. Ducking über die geplanten Satzzeiten
 (`score.js` → `musik.voFenster` aus `vo[].at/dur`): Musik −10,5 dB, Atmo/Fx −5 dB unter jedem Satz. Der Master ist an einer
 Referenz mit den Platzhalter-Stimmen auf −16 LUFS eingemessen; die Spur ohne Stimme hat dieselbe Verstärkung.
 Die echten Aufnahmen kommen später ohne Neumischung darauf.
-**Datei:** `beerenkrieg-f01-prolog-v7-musik-2.mp4` · 27,0 s · AAC 256k. Neu bauen: `STEMS=1 node song.js` und
+**Datei:** `beerenkrieg-f01-prolog-v7-musik-3.mp4` · 27,0 s · AAC 256k. Neu bauen: `STEMS=1 node song.js` und
 `node ../../../musik/werkzeuge/messung.js` im Projektordner.
 
 ## Umgesetzt (Anweisungen der Kontrolle)

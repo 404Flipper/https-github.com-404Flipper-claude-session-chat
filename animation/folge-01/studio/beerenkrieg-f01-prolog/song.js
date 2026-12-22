@@ -30,7 +30,7 @@ for (const v of vo) {
 {
   const r = rng(11), r2 = rng(12), r3 = rng(13), r4 = rng(14), fl = new SVF(), fr = new SVF(), fg = new SVF(), hl = new SVF(), hr = new SVF();
   let pl = 0, pr = 0, pg = 0;
-  const level = (t) => 0.55 * inShot(t, S.s1, 0.3) + 0.4 * inShot(t, S.s2, 0.05) + 0.85 * inShot(t, S.s3, 0.05) + 0.7 * inShot(t, S.s4, 0.05) + 1.0 * inShot(t, S.s5, 0.05);
+  const level = (t) => 0.55 * inShot(t, S.s1, 0.3) + 0.4 * inShot(t, S.s2, 0.05) + 0.85 * inShot(t, S.s3, 0.05) + 0.7 * inShot(t, S.s4, 0.05) + 1.5 * inShot(t, S.s5, 0.05); // E5 +3,5 dB (Kann-Punkt Kontrolle v7-musik-2)
   const allGusts = ev.gusts.concat(ev.capeGusts);
   const gustEnv = (t, g) => 0.6 * Math.exp(-(((t - g - 0.4) / 0.7) ** 2));
   const gust = (t) => allGusts.reduce((a, g) => a + gustEnv(t, g), 0);
@@ -78,7 +78,7 @@ for (const v of vo) {
     const t = i / SR, sway = Math.abs(Math.cos(TAU * (t - a) / 2.4));
     const g = 0.05 * (0.3 + sway * sway) * inShot(t, S.s2, 0.08);
     const x = hp.hp(r(), 3800, 0.8) * g;
-    nature.L[i] += x * 1.1; nature.R[i] += x * 0.45; // Wind von links
+    nature.L[i] += x * 1.2; nature.R[i] += x * 0.3; // Wind von links
   }
 }
 
