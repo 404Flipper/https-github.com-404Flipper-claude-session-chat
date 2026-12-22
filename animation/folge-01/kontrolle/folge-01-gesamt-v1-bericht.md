@@ -86,3 +86,29 @@ Die Werkstatt senkt den Bezugspegel der Atmo um ca. 7 dB. **Im fertigen Mix komm
 **Ton v3: FREIGEGEBEN.** Alle Normen sind eingehalten, die Musik schwillt an den Schnitten nicht mehr ab, es gibt kein Pumpen, und das Bild ist bitgleich. Hinweis: Der Wind ist gemessen nur ca. 2 dB leiser im Verhältnis zur Musik. Bitte Sirs Höreindruck abwarten.
 
 Hinweis: Laut GESAMT-NOTIZ tragen die freigegebenen Einzelblock-Dateien noch den alten Ton. Die Gesamtfassung v3 ist die maßgebliche Tonfassung.
+
+## Ton-Nachabnahme v4 (Commit d686b88, nur Ton)
+
+Anlass war Sirs Kritik: „Wind immer noch viel zu laut“, „Musik ein klein wenig aufregender“. **Ich habe nicht gehört, nur gemessen.** Verglichen habe ich mit v3.
+
+| Punkt | Messung v4 (v3) | Urteil |
+|---|---|---|
+| Bild bitgleich zu v2 | Videostrom-MD5 für Teil 1, Teil 2 und 720p identisch | erfüllt |
+| Lautheit / Spitze | Teil 1 **−17,0** LUFS / −2,6 dBFS (an der Untergrenze); Teil 2 −15,5 / −2,2; 720p −16,3 / −2,0; LRA 720p 12,2 LU | erfüllt |
+| Absenkung, 51 Gruppen | Alle ≥ 8,0 dB, gemessen vor bzw. nach dem Satz. 22,65 s: 11,9 dB; 401,6 s: 9,9 dB. Bei 50,8 / 163,4 / 317,1 s liegt nur das Vorher-Fenster darunter (Titelstille, Treffer); danach sind es 8,5–12,1 dB. | erfüllt |
+| Explosionen und Treffer | Spitze über Bett: Explosion 55 6,5 dB (6,1), Explosion 75 5,9 (6,3), Donner 2 im Prolog 13,7 (13,4). Treffer 62 bleibt im Bett (−0,9 dB, v3 −3,6). Pauke und Arpeggio decken nichts zu. | OK |
+| Pauke/Arpeggio unter den Sätzen | Rhythmische Spitzen im Satzfenster (50 ms, Spitze über Median): Median **5,7 dB (v3 2,3)**, z. B. 363,6 s 6,6 dB, 384,6 s 6,8 dB. Die Pulse sind unter den Sätzen also deutlich spürbar, liegen aber im abgesenkten Bett. Die Spitze bei 116,4 s ist die gewollte Pause vor Selins Leuchten (gleich in v3). | Hinweis |
+| Pumpen | Bett-Änderung je 50 ms: Median 0,61 dB, 95 % 4,27 dB (v3 0,32 / 2,26). Der Anstieg kommt vom **Rhythmus** (Hüllkurvenperiode ca. 0,5 s), nicht von einer Regelbewegung. Kein Pumpen im Sinne einer Pegelregelung. | OK |
+| **Wind** | Höhenband 3–7 kHz gegen Mix außerhalb der Sätze: Median **−30,9 dB (v3 −23,8)**, also ca. 7 dB weniger. Im Prolog −21,6 dB (v3 −14,5). Das Band wird jetzt von der Musik bestimmt. | Meldung |
+
+### Meldung Wind
+
+Gemessen ist der Wind jetzt etwa 7 dB leiser als in v3 und tritt im Höhenband hinter die Musik zurück. Er dürfte nur noch in ruhigen Momenten als leises Rauschen wahrnehmbar sein, unter Musik und Pauke kaum. Ob das Sirs Absicht trifft oder schon zu wenig ist, kann nur sein Ohr entscheiden.
+
+### Hinweis für die Sprachaufnahmen
+
+Pauke und Arpeggio erzeugen unter den Sätzen rhythmische Spitzen (Median 5,7 dB über dem Bett-Median). Sobald die Stimmen da sind, bitte prüfen, ob der Puls mit dem Sprechrhythmus konkurriert. Falls ja, die Pauke unter den Sätzen um weitere 3–4 dB absenken. Kann, kein Mangel.
+
+### Urteil
+
+**Ton v4: FREIGEGEBEN.** Alle Normen sind eingehalten, die Absenkung beträgt mindestens 8 dB, Explosionen und Treffer stehen frei, und das Bild ist bitgleich.
