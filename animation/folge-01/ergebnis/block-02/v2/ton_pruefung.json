@@ -1,0 +1,52 @@
+{
+ "lufs": -16.2,
+ "true_peak": -3.1,
+ "absenkung_min_db": 6.0,
+ "saetze": [
+  {
+   "satz": "Zweiundvierzig Schuss. Alle reif.",
+   "start": 0.8,
+   "absenkung_db": 13.4
+  },
+  {
+   "satz": "Sechs Büschel. Mehr gab die Hecke nicht her.",
+   "start": 6.6,
+   "absenkung_db": 11.9
+  },
+  {
+   "satz": "Heiltränke sind auch fertig!",
+   "start": 11.6,
+   "absenkung_db": 6.0
+  },
+  {
+   "satz": "Drei Fallen, Chef! Drei Stück!",
+   "start": 16.6,
+   "absenkung_db": 13.6
+  },
+  {
+   "satz": "Mhm.",
+   "start": 22.0,
+   "absenkung_db": 12.7
+  },
+  {
+   "satz": "Cali? Kommt Max heute auch?",
+   "start": 29.7,
+   "absenkung_db": 12.2
+  },
+  {
+   "satz": "Max kommt immer.",
+   "start": 34.8,
+   "absenkung_db": 13.7
+  },
+  {
+   "satz": "Früher hat er mir die Tränke getragen. / Früher. / Grimm fragt nie was. Deshalb mag ich ihn. / Hm. / Cali kommt bestimmt zuerst. Wie immer.",
+   "start": 39.6,
+   "absenkung_db": 11.7
+  },
+  {
+   "satz": "Soll er ruhig. Der Kleine hat eh schon Angst.",
+   "start": 55.6,
+   "absenkung_db": 11.8
+  }
+ ]
+}

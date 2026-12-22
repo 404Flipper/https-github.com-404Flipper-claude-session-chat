@@ -44,37 +44,21 @@
   {
    "bild": "../../figuren/selin/selin_ansicht1.png",
    "pos": [
-    0.42,
-    0.8
+    0.88,
+    0.677
    ],
-   "hoehe": 0.52,
-   "tiefe": 0.6,
+   "hoehe": 0.42,
+   "tiefe": 0.61,
    "atmen": 1,
    "schatten": 0.3,
    "alpha_einziehen": 2,
-   "kante_haerten": 2,
-   "flaechenschatten": [
-    {
-     "ellipse": [
-      0.5,
-      0.5,
-      0.7,
-      0.6
-     ],
-     "staerke": 0.4,
-     "farbe": [
-      30,
-      26,
-      40
-     ]
-    }
-   ]
+   "kante_haerten": 2
   },
   {
-   "bild": "../../figuren/max/max_rueck.png",
+   "bild": "../../assets/korrigiert/max_rueck_v9.png",
    "pos": [
-    0.66,
-    1.12
+    0.52,
+    1.14
    ],
    "hoehe": 1.05,
    "tiefe": 0.65,

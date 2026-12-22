@@ -42,12 +42,12 @@
  ],
  "figuren": [
   {
-   "bild": "../../figuren/max/max_rueck.png",
+   "bild": "../../assets/korrigiert/max_rueck_v9.png",
    "pos": [
-    0.62,
-    0.96
+    0.8,
+    0.736
    ],
-   "hoehe": 0.82,
+   "hoehe": 0.6,
    "tiefe": 0.61,
    "atmen": 1,
    "schatten": 0.3,

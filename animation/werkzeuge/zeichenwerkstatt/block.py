@@ -114,6 +114,14 @@ def ton_pruefen(datei, saetze):
     def pegel(a, b):
         a, b = max(0, int(a * sr)), min(len(x), int(b * sr))
         return 10 * np.log10(np.mean(x[a:b] ** 2) + 1e-12) if b - a > sr * 0.2 else None
+    # Sätze mit weniger als 1,5 s Abstand bilden eine Gruppe (das Bett bleibt dazwischen unten)
+    gruppen = []
+    for s in sorted(saetze, key=lambda s: s["start"]):
+        if gruppen and s["start"] - gruppen[-1]["ende"] < 1.5:
+            gruppen[-1] = {"text": gruppen[-1]["text"] + " / " + s["text"], "start": gruppen[-1]["start"], "ende": s["ende"]}
+        else:
+            gruppen.append(dict(s))
+    saetze = gruppen
     werte = []
     for s in saetze:
         innen = pegel(s["start"] + 0.1, s["ende"] - 0.1)

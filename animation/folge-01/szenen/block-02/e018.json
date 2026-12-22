@@ -36,7 +36,7 @@
  ],
  "figuren": [
   {
-   "bild": "../../figuren/cali/cali_ansicht1.png",
+   "bild": "../../assets/korrigiert/cali_front_kapuze_v9.png",
    "pos": [
     0.42,
     0.99
@@ -48,32 +48,7 @@
    "alpha_einziehen": 2,
    "kante_haerten": 2,
    "wind": 0.35,
-   "wind_ab": 0.4,
-   "flaechenschatten": [
-    {
-     "ellipse": [
-      0.53,
-      0.17,
-      0.13,
-      0.05
-     ],
-     "staerke": 0.82,
-     "farbe": [
-      46,
-      42,
-      52
-     ]
-    }
-   ],
-   "umfaerben": [],
-   "ausblenden": [
-    [
-     0.0,
-     0.52,
-     0.25,
-     0.86
-    ]
-   ]
+   "wind_ab": 0.4
   }
  ],
  "effekte": [],

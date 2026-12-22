@@ -8,17 +8,17 @@
  "stufe": 2,
  "kamera": {
   "zoom": [
-   1.0,
-   1.0
+   2.2,
+   2.2
   ],
   "zentrum": [
    [
-    0.5,
-    0.5
+    0.53,
+    0.6
    ],
    [
-    0.5,
-    0.5
+    0.53,
+    0.6
    ]
   ]
  },
@@ -36,7 +36,7 @@
  ],
  "figuren": [
   {
-   "bild": "../../figuren/pip/pip_ansicht2.png",
+   "bild": "../../figuren/pip/pip_ansicht2_v9.png",
    "pos": [
     0.45,
     0.88
@@ -47,22 +47,6 @@
    "schatten": 0.3,
    "alpha_einziehen": 2,
    "kante_haerten": 2,
-   "umfaerben": [
-    {
-     "von_farbton": [
-      115,
-      165
-     ],
-     "nach": 12,
-     "bereich": [
-      0.6,
-      0.12,
-      1.0,
-      0.32
-     ],
-     "saettigung": 1.1
-    }
-   ],
    "rig": "../../szenen/block-02/rig_pip_profil.json",
    "posen": [
     {

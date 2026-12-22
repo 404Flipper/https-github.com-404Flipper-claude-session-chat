@@ -199,7 +199,7 @@ def block_ton(einstellungen, ausgabe, ton=None):
             pan = g.get("pan", 0.0)
             fx[b0:ende, 0] += x[:ende - b0] * g.get("staerke", 1.0) * (1 - max(0, pan))
             fx[b0:ende, 1] += x[:ende - b0] * g.get("staerke", 1.0) * (1 + min(0, pan))
-        for u in e.get("untertitel", []):  # Platz für die Sprachaufnahme: Bett und Musik −9 dB (Standard: mindestens −6 dB)
+        for u in e.get("untertitel", []):  # Platz für die Sprachaufnahme: Bett und Musik −12 dB (Standard: mindestens −6 dB)
             s0 = a0 + int((u["start"] - 0.3) * SR); s1 = a0 + int((u["ende"] + 0.3) * SR)
             absenkung[max(0, s0):min(n, s1)] = ABSENKUNG
         t0 += e["dauer"]
@@ -217,7 +217,7 @@ def block_ton(einstellungen, ausgabe, ton=None):
     return ausgabe
 
 
-ABSENKUNG = 10 ** (-9 / 20)
+ABSENKUNG = 10 ** (-12 / 20)
 
 
 def normieren(quelle, ausgabe, ziel=-16.0, roh=False):
