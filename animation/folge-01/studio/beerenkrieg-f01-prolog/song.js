@@ -229,12 +229,40 @@ if (STEMS_DIR()) { // Stems mit derselben Verstärkung wie der Master (vor dem L
 }
 if (STEMS_DIR()) MIX.writeWav(path.join(out, 'stem-treffer.wav'), treffer);
 function STEMS_DIR() { return !!process.env.STEMS; }
-let mix = ref, NAME = 'music_mit_stimme.wav';
+// Einheitliche Gesamtlautstärke (Wunsch des Nutzers): eine Lautheitsregelung reitet den Pegel der fertigen Mischung
+// so, dass die Kurzzeit-Lautheit über den ganzen Prolog gleich bleibt: keine Löcher in den Satzlücken, keine Sprünge
+// an Schnitten, Spitzen (Trommelschlag, Donner) abgefangen. Messung: Lautheit über 0,4 s, leicht K-gewichtet
+// (Hochpass 120 Hz), Korrektur −15 … +18 dB, ohne Verzögerung (zentriert geglättet über 0,35 s), zweimal angewendet.
+function einheitlich(b, { win = 0.4, hop = 0.01, smooth = 0.35, maxCut = 15, maxBoost = 18, t0 = 0.7, t1 = DURATION - 0.9 } = {}) {
+  const n = b.n, H = Math.round(hop * SR), W = Math.round(win * SR), a = Math.exp(-2 * Math.PI * 120 / SR);
+  const p = new Float64Array(n); let pl = 0, yl = 0, pr = 0, yr = 0;
+  for (let i = 0; i < n; i++) { yl = a * (yl + b.L[i] - pl); pl = b.L[i]; yr = a * (yr + b.R[i] - pr); pr = b.R[i]; p[i] = (yl * yl + yr * yr) / 2; }
+  const cs = new Float64Array(n + 1); for (let i = 0; i < n; i++) cs[i + 1] = cs[i] + p[i];
+  const F = Math.ceil(n / H), lev = new Float64Array(F);
+  for (let f = 0; f < F; f++) { const c = f * H, i0 = Math.max(0, c - W / 2), i1 = Math.min(n, c + W / 2); lev[f] = 10 * Math.log10((cs[i1] - cs[i0]) / Math.max(1, i1 - i0) + 1e-12); }
+  let acc = 0, k = 0; for (let f = Math.floor(t0 / hop); f < Math.min(F, Math.floor(t1 / hop)); f++) { acc += 10 ** (lev[f] / 10); k++; }
+  const target = 10 * Math.log10(acc / k);
+  let g = Array.from(lev, (l) => (l < -70 ? 0 : Math.max(-maxCut, Math.min(maxBoost, target - l))));
+  const S = Math.round(smooth / hop / 2);
+  for (let pass = 0; pass < 2; pass++) { const c = new Float64Array(F + 1); for (let f = 0; f < F; f++) c[f + 1] = c[f] + g[f]; g = g.map((_, f) => { const i0 = Math.max(0, f - S), i1 = Math.min(F, f + S + 1); return (c[i1] - c[i0]) / (i1 - i0); }); }
+  for (let i = 0; i < n; i++) { const x = i / H, f = Math.min(F - 2, Math.floor(x)), u = x - f, gl = 10 ** (((1 - u) * g[f] + u * g[f + 1]) / 20); b.L[i] *= gl; b.R[i] *= gl; }
+}
+// PLATZ_FUER_STIMME=1: die bisherige Fassung (Master an der Referenz mit Stimme eingemessen, Satzlücken abgesenkt),
+// als Grundlage für die Endmischung mit Phils Aufnahmen. Standard ist jetzt die einheitliche Fassung.
+const PLATZ = !!process.env.PLATZ_FUER_STIMME;
+let mix = ref, NAME = 'music_mit_stimme.wav', info = '';
 if (!MIT_STIMME) {
   mix = MIX.mixdown({ music, wind, nature, fx }, GAIN);
-  finish(mix);
-  MIX.master(mix, MR.drive);
-  NAME = 'music.wav';
+  if (PLATZ) { finish(mix); MIX.master(mix, MR.drive); NAME = 'music_platz_fuer_stimme.wav'; }
+  else {
+    MIX.highpass(mix, 30);
+    einheitlich(mix); einheitlich(mix, { win: 0.3, smooth: 0.25, maxCut: 6, maxBoost: 6 });
+    finish(mix);
+    // Ziel −16 LUFS im fertigen MP4. Das AAC-MP4 misst bei dieser Spur 0,5 LU leiser als die WAV (ffmpeg ebur128), daher −15,5.
+    const M2 = MIX.master(mix, 0.8, undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : -15.5 });
+    info = `, einheitlich gemastert: ${M2.lufs.toFixed(1)} LUFS`;
+    NAME = 'music.wav';
+  }
 }
 MIX.writeWav(path.join(out, NAME), mix);
-console.log(`wrote out/${NAME} (${DURATION.toFixed(2)}s, Master-Drive ${MR.drive.toFixed(3)} aus Referenz mit Stimme: ${MR.lufs.toFixed(1)} LUFS, ohne Stimme: ${MIX.lufs(mix).toFixed(1)} LUFS)`);
+console.log(`wrote out/${NAME} (${DURATION.toFixed(2)}s, Referenz mit Stimme: ${MR.lufs.toFixed(1)} LUFS, Spur: ${MIX.lufs(mix).toFixed(1)} LUFS${info})`);
