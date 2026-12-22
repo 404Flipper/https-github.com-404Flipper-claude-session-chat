@@ -40,3 +40,21 @@ Prüfung: mittlere Farbe des oberen Bildsechstels, Rot−Blau ≥ 20.
 ## D) Urteil
 
 **Block 08 v1: FREIGABE mit Auflage** (Grading 82/83).
+
+## Nachprüfung v2 (Commit 39f51f5)
+
+| Punkt | Befund | Urteil |
+|---|---|---|
+| Grading 82/83 | Rot−Blau im oberen Sechstel 21,9 bzw. 22,2 (80/84: 19,8 bzw. 20,0); gesamt warm. Das Abendgold ist durchgehend. | erfüllt |
+| **Rechter Bildrand 82/83** | Die HG10-Kulisse **endet bei x≈1770–1790 mit einer harten senkrechten Kante**. Rechts davon steht nur Himmelsfarbe, Fels und Boden fehlen. Bild `v2_e82_e83_rechter_rand.png`. **Das war schon in v1 so; ich habe es in der Erstprüfung übersehen.** | Muss |
+| Ton | −16,2 LUFS, Spitze −3,3 dBFS | OK |
+
+```
+[Folge 1 · Einst. 82, 83 · Muss]
+Ist: Die Kulisse HG10 endet rechts bei x≈1770–1790 mit senkrechter Kante, dahinter nur Himmel.
+Soll: Die Kulisse bis zum rechten Bildrand füllen: Asset D etwas größer skalieren oder den Ausschnitt nach links verschieben.
+      Fels und Boden laufen aus dem Bild.
+Prüfung: Spalte x 1900–1919 bei 11,5 s und 16 s enthält Fels bzw. Boden.
+```
+
+**Block 08 v2: Nacharbeit** (nur dieser eine Punkt; ein neuer Durchlauf von 82/83 genügt).

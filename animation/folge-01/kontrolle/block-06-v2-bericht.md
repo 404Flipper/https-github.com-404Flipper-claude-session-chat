@@ -22,3 +22,9 @@ Bilder: `block-06-v2/`.
 Auflage für 57: Die beiden Zehenspitzen, die beim Wiegen durchschauen, abdecken, entweder mit dem vorderen Büschel ca. 15 px höher und dichter oder mit einem Haltepunkt, an dem die Halme nicht auseinandergehen. Prüfung: 4-fach bei 5,0 / 6,5 / 8,5 s, kein Hautpixel.
 
 59 wird nach Abnahme von Asset N geprüft.
+
+## Nachprüfung v3 (Commit 41025e7), Einst. 57
+
+Bei 5,0 / 6,5 / 8,5 s ist zwischen den Halmen kein Hautpixel mehr zu sehen; drei Büschel, weniger Wind. Der Hautton oben rechts gehört zu Pips Hand bzw. Wange unter dem Rucksack, nicht zu den Füßen. Bild `v3_e57_gras.png`. Ton −16,3 LUFS, Spitze −2,6 dBFS.
+
+**Block 06 v3: FREIGEGEBEN** (59 bleibt Platzhalter bis Asset N).
