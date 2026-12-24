@@ -24,6 +24,8 @@ function loadApi() {
   });
 }
 
+const HOST = 'https://www.youtube-nocookie.com';
+
 const ERRORS = {
   2: 'Der Link ist ungültig',
   5: 'Das Video lässt sich hier nicht abspielen',
@@ -43,6 +45,10 @@ export class YouTubeChannel extends Channel {
     this._sent = -1;
     this._onMaster = () => this._applyVolume();
     engine.addEventListener('master', this._onMaster);
+    // Zustand des optionalen Safari-Skripts (safari/README.md): '' = nicht vorhanden
+    this.fader = '';
+    this._onMessage = e => this._onFader(e);
+    addEventListener('message', this._onMessage);
   }
 
   now() { return performance.now() / 1000; }
@@ -67,10 +73,10 @@ export class YouTubeChannel extends Channel {
       this.player = new YT.Player(slot, {
         width: '100%', height: '100%',
         videoId: this.sound.videoId,
-        host: 'https://www.youtube-nocookie.com',
+        host: HOST,
         playerVars: { playsinline: 1, rel: 0, start: this.sound.start || 0, origin: location.origin },
         events: {
-          onReady: () => { clearTimeout(timer); this.ready = true; this._readTitle(); resolve(); },
+          onReady: () => { clearTimeout(timer); this.ready = true; this._readTitle(); this._sendGain(0); resolve(); },
           onStateChange: e => this._onState(e.data),
           onError: e => this._fail(ERRORS[e.data] ?? 'YouTube meldet einen Fehler'),
         },
@@ -107,6 +113,19 @@ export class YouTubeChannel extends Channel {
     } else if (s === PAUSED && this.active && this.state !== 'loading') this.stop();
   }
 
+  get _frame() { return this.player?.getIframe?.()?.contentWindow; }
+
+  _sendGain(value) { this._frame?.postMessage({ soundboardGain: value }, HOST); }
+
+  _onFader({ source, origin, data }) {
+    if (origin !== HOST || !source || source !== this._frame) return;
+    if (!['waiting', 'active', 'silent', 'failed'].includes(data?.soundboardFader)) return;
+    this.fader = data.soundboardFader;
+    this._sent = -1;
+    this._applyVolume();
+    this.dispatchEvent(new Event('change'));
+  }
+
   _readTitle() {
     const title = this.player.getVideoData?.()?.title;
     if (title && !this.sound.name) {
@@ -128,14 +147,18 @@ export class YouTubeChannel extends Channel {
   _halt() {
     clearInterval(this._tick);
     if (!this.ready) return;
-    this.player.setVolume(0);
-    this._sent = 0;
+    this._sendGain(0);
+    if (this.fader !== 'active') this.player.setVolume(0);
+    this._sent = -1;
     this.player.pauseVideo();
   }
 
   _applyVolume() {
     if (!this.ready || !this.active) return;
-    const v = Math.round(100 * toGain(this.fade.at(this.now()) * this.volume * this.engine.master));
+    const gain = toGain(this.fade.at(this.now()) * this.volume * this.engine.master);
+    this._sendGain(gain);
+    // Regelt das Skript, bleibt der Player selbst voll aufgedreht.
+    const v = this.fader === 'active' ? 100 : Math.round(100 * gain);
     if (v !== this._sent) this.player.setVolume(this._sent = v);
   }
 
@@ -143,6 +166,7 @@ export class YouTubeChannel extends Channel {
     this.disposed = true;
     this.stop();
     this.engine.removeEventListener('master', this._onMaster);
+    removeEventListener('message', this._onMessage);
     this.player?.destroy?.();
   }
 }

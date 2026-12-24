@@ -39,12 +39,19 @@ export function createPad(channel, { hotkey, onVolume, onLoop, onRemove }) {
     remove.setAttribute('aria-label', `${n} entfernen`);
   }
 
+  const FADER = {
+    active: 'Läuft, Safari-Skript regelt',
+    waiting: 'Läuft. Für den Fade einmal ins Video tippen',
+    silent: 'Skript bekommt keinen Ton. Schalte es aus und lade neu',
+    failed: 'Skript kann das Video nicht regeln',
+  };
+
   function text() {
     if (channel.error) return channel.error;
     switch (channel.state) {
       case 'loading': return 'Lädt';
       case 'fadein': return 'Blendet ein';
-      case 'playing': return 'Läuft';
+      case 'playing': return FADER[channel.fader] ?? 'Läuft';
       case 'fadeout': return `Blendet aus, noch ${sec(channel.remaining)} s`;
       default: return channel.loop ? 'Schleife' : 'Einmal';
     }
