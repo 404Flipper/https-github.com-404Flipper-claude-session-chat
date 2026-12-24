@@ -140,6 +140,10 @@ function showActive() {
 }
 engine.addEventListener('change', showActive);
 
+// ---------- Ton blockiert ----------
+engine.addEventListener('blocked', () => { $('blocked').hidden = !engine.unlock.blocked; });
+$('unblock').onclick = () => engine.unlock.force();
+
 // ---------- Tastatur ----------
 addEventListener('keydown', e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || dialog.open) return;

@@ -1,4 +1,5 @@
 import { toGain } from './fade.js';
+import { Unlocker } from './unlock.js';
 import { BufferChannel } from './buffer-channel.js';
 import { YouTubeChannel } from './youtube-channel.js';
 
@@ -6,12 +7,14 @@ const IDLE_SUSPEND_MS = 30000;
 const TYPES = { file: BufferChannel, youtube: YouTubeChannel };
 
 // Hält den AudioContext, den Master-Weg und alle Kanäle.
-// Ereignisse: 'change' (ein Kanal wechselt den Zustand), 'master'.
+// Ereignisse: 'change' (ein Kanal wechselt den Zustand), 'master',
+// 'blocked' (der Browser hält den Ton zurück, siehe unlock.blocked).
 export class Engine extends EventTarget {
   constructor() {
     super();
-    if (navigator.audioSession) navigator.audioSession.type = 'playback'; // iOS: trotz Stummschalter
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* eingebettet evtl. verboten */ }
     this.ctx = new AudioContext({ latencyHint: 'interactive' });
+    this.unlock = new Unlocker(this.ctx, () => this.dispatchEvent(new Event('blocked')));
     this.channels = new Map();
     this.master = 0.8;
     this.fadeInTime = 0.4;
@@ -48,10 +51,10 @@ export class Engine extends EventTarget {
     this.dispatchEvent(new Event('master'));
   }
 
-  // Browser geben Ton erst nach einer Nutzergeste frei.
   wake() {
     clearTimeout(this._idle);
-    if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+    this.unlock.attempt();
+    this.unlock.verify();
   }
 
   get activeCount() { return [...this.channels.values()].filter(c => c.active).length; }
@@ -61,6 +64,6 @@ export class Engine extends EventTarget {
   // Ohne laufenden Sound braucht die Audio-Hardware keinen Strom.
   _idleCheck() {
     clearTimeout(this._idle);
-    if (!this.activeCount) this._idle = setTimeout(() => { if (!this.activeCount) this.ctx.suspend(); }, IDLE_SUSPEND_MS);
+    if (!this.activeCount) this._idle = setTimeout(() => { if (!this.activeCount) this.unlock.rest(); }, IDLE_SUSPEND_MS);
   }
 }

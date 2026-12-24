@@ -40,6 +40,7 @@ Sie nutzen den offiziellen eingebetteten Player. Daraus folgt:
 | `js/audio/channel.js` | Zustände und Tastenlogik, gemeinsam für alle Sounds |
 | `js/audio/buffer-channel.js` | Lokale Sounds über Web Audio |
 | `js/audio/youtube-channel.js` | YouTube-Player mit derselben Bedienung |
+| `js/audio/unlock.js` | Tonfreigabe des Browsers, iPhone-Stummschalter |
 | `js/audio/fade.js` | Fade-Rechnung |
 | `js/ui/pad.js`, `js/app.js` | Oberfläche |
 | `js/settings.js` | Speicherung im Browser |

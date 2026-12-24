@@ -3,7 +3,7 @@
 const CACHE = 'soundboard';
 const SHELL = ['./', 'style.css', 'manifest.webmanifest', 'fonts/familjen-grotesk.woff2', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'js/app.js', 'js/settings.js', 'js/youtube-link.js', 'js/ui/pad.js', 'js/audio/engine.js', 'js/audio/channel.js',
-  'js/audio/buffer-channel.js', 'js/audio/youtube-channel.js', 'js/audio/fade.js', 'sounds/sounds.json'];
+  'js/audio/buffer-channel.js', 'js/audio/youtube-channel.js', 'js/audio/fade.js', 'js/audio/unlock.js', 'sounds/sounds.json'];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const cache = await caches.open(CACHE);
