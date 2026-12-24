@@ -1,6 +1,7 @@
 import { Engine } from './audio/engine.js';
 import { settings, save } from './settings.js';
-import { createPad } from './ui/pad.js';
+import { createPad, appLink } from './ui/pad.js';
+import { embedded } from './audio/youtube-channel.js';
 import { parseYouTubeLink } from './youtube-link.js';
 
 const $ = id => document.getElementById(id);
@@ -158,6 +159,7 @@ try {
   const res = await fetch('sounds/sounds.json');
   if (!res.ok) throw new Error(res.status);
   const channels = (await res.json()).map(s => addPad(s));
+  if (embedded) $('yt-empty').replaceChildren('YouTube funktioniert in dieser Vorschau nicht. ', appLink());
   group(YT).section.append($('yt-empty'));
   group(YT).section.querySelector('h2').after($('yt-add'));
   settings.youtube.forEach(s => addPad(s));
