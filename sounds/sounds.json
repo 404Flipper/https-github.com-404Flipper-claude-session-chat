@@ -1,0 +1,21 @@
+[
+  {"id": "regen", "name": "Regen", "category": "Atmosphäre", "file": "regen.wav", "hue": 250, "loop": true},
+  {"id": "brandung", "name": "Brandung", "category": "Atmosphäre", "file": "brandung.wav", "hue": 215, "loop": true},
+  {"id": "wind", "name": "Wind", "category": "Atmosphäre", "file": "wind.wav", "hue": 190, "loop": true},
+  {"id": "lagerfeuer", "name": "Lagerfeuer", "category": "Atmosphäre", "file": "lagerfeuer.wav", "hue": 45, "loop": true},
+  {"id": "grillen", "name": "Grillen", "category": "Atmosphäre", "file": "grillen.wav", "hue": 130, "loop": true},
+  {"id": "beat", "name": "Beat", "category": "Rhythmus", "file": "beat.wav", "hue": 25, "loop": true},
+  {"id": "herzschlag", "name": "Herzschlag", "category": "Rhythmus", "file": "herzschlag.wav", "hue": 5, "loop": true},
+  {"id": "basslauf", "name": "Basslauf", "category": "Rhythmus", "file": "basslauf.wav", "hue": 310, "loop": true},
+  {"id": "flaechenklang", "name": "Flächenklang", "category": "Rhythmus", "file": "flaechenklang.wav", "hue": 285, "loop": true},
+  {"id": "donner", "name": "Donner", "category": "Effekte", "file": "donner.wav", "hue": 270, "loop": false},
+  {"id": "applaus", "name": "Applaus", "category": "Effekte", "file": "applaus.wav", "hue": 85, "loop": false},
+  {"id": "trommelwirbel", "name": "Trommelwirbel", "category": "Effekte", "file": "trommelwirbel.wav", "hue": 60, "loop": false},
+  {"id": "laser", "name": "Laser", "category": "Effekte", "file": "laser.wav", "hue": 340, "loop": false},
+  {"id": "wusch", "name": "Wusch", "category": "Effekte", "file": "wusch.wav", "hue": 170, "loop": false},
+  {"id": "drucklufthorn", "name": "Drucklufthorn", "category": "Signale", "file": "drucklufthorn.wav", "hue": 35, "loop": false},
+  {"id": "gong", "name": "Gong", "category": "Signale", "file": "gong.wav", "hue": 75, "loop": false},
+  {"id": "buzzer", "name": "Buzzer", "category": "Signale", "file": "buzzer.wav", "hue": 18, "loop": false},
+  {"id": "sirene", "name": "Sirene", "category": "Signale", "file": "sirene.wav", "hue": 235, "loop": false},
+  {"id": "tuergong", "name": "Türgong", "category": "Signale", "file": "tuergong.wav", "hue": 150, "loop": false}
+]
