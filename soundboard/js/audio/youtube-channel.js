@@ -61,7 +61,7 @@ export class YouTubeChannel extends Channel {
         host: 'https://www.youtube-nocookie.com',
         playerVars: { playsinline: 1, rel: 0, start: this.sound.start || 0, origin: location.origin },
         events: {
-          onReady: () => { clearTimeout(timer); this.ready = true; resolve(); },
+          onReady: () => { clearTimeout(timer); this.ready = true; this._readTitle(); resolve(); },
           onStateChange: e => this._onState(e.data),
           onError: e => this._fail(ERRORS[e.data] ?? 'YouTube meldet einen Fehler'),
         },
@@ -83,8 +83,11 @@ export class YouTubeChannel extends Channel {
   }
 
   _onState(s) {
-    const { PLAYING, PAUSED, ENDED } = window.YT.PlayerState;
-    if (s === PLAYING && (this.state === 'idle' || this.state === 'loading')) {
+    const { PLAYING, PAUSED, ENDED, BUFFERING } = window.YT.PlayerState;
+    if (s === BUFFERING && this.state === 'loading') { // Start ist erlaubt, nur das Netz braucht noch
+      clearTimeout(this._timer);
+      this._timer = setTimeout(() => this._fail('Das Video lädt nicht, prüfe die Verbindung'), 20000);
+    } else if (s === PLAYING && (this.state === 'idle' || this.state === 'loading')) {
       if (this.state === 'idle') this.fade.set(0, this.now()); // im Video selbst gestartet
       this.error = '';
       this._readTitle();

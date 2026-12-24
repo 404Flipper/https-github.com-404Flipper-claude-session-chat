@@ -6,10 +6,10 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const PORT = 8123, URL_ = `http://localhost:${PORT}/`, SHOTS = process.env.SHOTS;
 
-const FAKE = `window.YTLOG=[];window.YT={PlayerState:{ENDED:0,PLAYING:1,PAUSED:2},Player:class{
+const FAKE = `window.YTLOG=[];window.YT={PlayerState:{ENDED:0,PLAYING:1,PAUSED:2,BUFFERING:3},Player:class{
  constructor(el,o){this.o=o;const f=document.createElement('iframe');el.replaceWith(f);window.fake=this;setTimeout(()=>o.events.onReady(),30)}
  _s(d){setTimeout(()=>this.o.events.onStateChange({data:d}),20)}
- playVideo(){this._s(1)} pauseVideo(){this._s(2)} seekTo(){} unMute(){} destroy(){} setVolume(v){YTLOG.push(v)}
+ playVideo(){this._s(3);this._s(1)} pauseVideo(){this._s(2)} seekTo(){} unMute(){} destroy(){} setVolume(v){YTLOG.push(v)}
  getVideoData(){return{title:'Testvideo'}}}};onYouTubeIframeAPIReady();`;
 
 (async () => {
