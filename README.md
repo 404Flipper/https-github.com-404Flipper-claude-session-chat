@@ -29,7 +29,7 @@ Sie nutzen den offiziellen eingebetteten Player. Daraus folgt:
 
 - Internet ist nötig, und das Video bleibt sichtbar (Vorgabe von YouTube).
 - Start und Fades sind weniger präzise als bei lokalen Sounds: YouTube bietet nur 100 Lautstärkestufen.
-- iPhone und iPad erlauben Webseiten keine Lautstärkeänderung an Videos. Dort endet ein YouTube-Pad nach der Fade-Zeit abrupt.
+- iPhone und iPad erlauben Webseiten keine Lautstärkeänderung an Videos. Dort endet ein YouTube-Pad nach der Fade-Zeit abrupt. Experimentelle Abhilfe: [Safari-Skript](safari/README.md).
 - Manche Videos sind vom Rechteinhaber fürs Einbetten gesperrt; das Pad zeigt das an.
 
 ## Aufbau
