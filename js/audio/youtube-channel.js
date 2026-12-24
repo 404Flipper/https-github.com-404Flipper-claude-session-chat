@@ -1,11 +1,20 @@
 import { Channel } from './channel.js';
 import { toGain } from './fade.js';
 
+// In fremden Seiten eingebettet (z. B. als claude.ai-Artefakt) ist YouTube meist gesperrt.
+export const embedded = window.self !== window.top;
+
+function unreachable() {
+  if (embedded) return 'Diese Vorschau erlaubt kein YouTube';
+  if (!navigator.onLine) return 'Keine Internetverbindung';
+  return 'YouTube wird blockiert. Prüfe Werbeblocker, VPN und Netzwerkfilter, dann nochmal drücken';
+}
+
 let api; // die offizielle IFrame-API, erst bei Bedarf geladen
 function loadApi() {
   return api ??= new Promise((resolve, reject) => {
     if (window.YT?.Player) return resolve(window.YT);
-    const fail = () => { clearTimeout(timer); script.remove(); api = null; reject(new Error('YouTube ist nicht erreichbar')); };
+    const fail = () => { clearTimeout(timer); script.remove(); api = null; reject(new Error(unreachable())); };
     const timer = setTimeout(() => fail(), 12000);
     window.onYouTubeIframeAPIReady = () => { clearTimeout(timer); resolve(window.YT); };
     const script = document.createElement('script');

@@ -1,3 +1,17 @@
+import { embedded } from '../audio/youtube-channel.js';
+
+const APP_URL = 'https://404flipper.github.io/https-github.com-404Flipper-claude-session-chat/';
+
+// Verweis auf die vollständige App, für Umgebungen ohne YouTube.
+export function appLink() {
+  const a = document.createElement('a');
+  a.href = APP_URL;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.textContent = 'Vollständige App öffnen';
+  return a;
+}
+
 const sec = n => n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 // Baut ein Pad und hält es mit seinem Kanal in Einklang.
@@ -84,7 +98,7 @@ export function createPad(channel, { hotkey, onVolume, onLoop, onRemove }) {
     const seen = new IntersectionObserver(entries => {
       if (!entries.some(e => e.isIntersecting)) return;
       seen.disconnect();
-      channel.mount(video).catch(e => { video.textContent = e.message; });
+      channel.mount(video).catch(e => { video.replaceChildren(e.message, ...(embedded ? [appLink()] : [])); });
     });
     channel.host = video;
     seen.observe(el);
