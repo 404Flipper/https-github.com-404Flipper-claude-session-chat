@@ -1,0 +1,65 @@
+# Prüfbericht Prolog v7, Musik Runde 8 (ohne Satzlücken)
+
+Geprüft: `animation/folge-01/ergebnis/v7-musik-8/beerenkrieg-f01-prolog-v7-musik-8.mp4` (Commit c78d8a0, Branch `claude/beerenkrieg-musik`), 26.12.2026.
+Maßstab: Sirs Regel „keine Satzlücken in der ganzen Folge“ (Prüfliste v2). Die Lücken-Prüfung (≥ 6 dB) entfällt.
+
+## Ergebnis: FREIGEGEBEN
+
+| Punkt | Soll | Gemessen | Urteil |
+|---|---|---|---|
+| Bild | unverändert gegen v7 | Video-MD5 ee11aee6… identisch | ok |
+| Lautheit | −16 ± 1 LUFS | −16,0 LUFS | ok |
+| True Peak | ≤ −1 dBTP | −1,4 dBTP | ok |
+| LRA / Kurzzeit-Spanne | (nur Beobachtung) | 4,4 LU / 5,5 LU | ok |
+| Treffer | alle auf dem Bild | Trommel, Glitzern, Banner, Umhang, Donner 1/2 an den Sollzeiten | 8/8 ok |
+| Donner 2 über Trommel | lauteste Stelle | +5,0 dB | ok |
+| Satzlücken | keine | Momentan-Lautheit ohne Einbrüche unter den Sätzen | ok |
+
+## Schnitte (Momentan-Lautheit 0,5 s davor / 0,4–0,9 s danach, LUFS)
+
+| Schnitt | R6 | R8 |
+|---|---|---|
+| 6 s | −16,7 / −22,1 | −17,2 / −21,8 |
+| 11 s | −22,4 / −20,5 | −22,8 / −21,1 |
+| 17 s | −20,0 / −19,9 | −21,1 / −21,1 |
+| 22 s | −23,9 / −21,5 | −28,6 / −23,6 |
+
+- Kein neuer Sprung gegenüber R6.
+- Bei 22 s ist die Stille vor Donner 1 rund 4,7 dB tiefer als in R6. Das ist der statische Ausgleich (−2,6 dB) plus der Wegfall der Satz-Absenkung, also ein Spannungsloch vor dem Donner. Es ist gewollt hörbar und kein Fehler.
+
+## Pumpen
+
+- Hüllkurve R8 gegen R6 in 50-ms-Fenstern, auf 1 s geglättet: Die Pegelunterschiede sind blockweise konstant (+6,4 / +3,5 / +4,2 / −4,7 dB). Sie liegen dort, wo früher die Satzlücken saßen, und decken sich mit dem angegebenen statischen Ausgleich.
+- Nachhall der Trommel (4,0–5,5 s): −1,0 bis +0,1 dB.
+- Ausklang Donner 2: höchstens −4,3 dB. Das liegt im Rahmen der angegebenen Kompression auf dem Donner (≤ 2,9 dB) plus Ausgleich.
+- Kein Atmen und kein Ein- und Ausregeln zwischen den Treffern.
+
+## Tragen die Effekte ohne Lücken?
+
+Spitze der ersten 300 ms gegen den Median der Sekunde davor (R6 / R8), zusätzlich R8 gegen die 0,3 s unmittelbar davor:
+
+| Effekt | R6 | R8 | R8 gegen 0,3 s davor |
+|---|---|---|---|
+| Trommel | 11,9 | 8,2 | 7,9 |
+| Glitzern 1 | 10,8 | 6,9 | 5,1 |
+| Glitzern 2 | 8,9 | 4,6 | 2,3 |
+| Glitzern 3 | 2,0 | 2,0 | 3,2 |
+| Banner 1 | 2,5 | 1,7 | 0,8 |
+| Banner 2 | 7,1 | 2,6 | 1,4 |
+| Banner 3 | 2,5 | 2,5 | 1,2 |
+| Umhang 1 | 1,8 | 1,7 | 1,4 |
+| Umhang 2 | 6,3 | 3,3 | 1,7 |
+| Donner 1 | 6,8 | 6,5 | 7,5 |
+| Donner 2 | 15,6 | 15,9 | 17,1 |
+
+Bewertung:
+
+- Die Verluste bei Glitzern 2, Banner 2 und Umhang 2 kommen allein daher, dass die Lücke davor fehlt. Das ist die Folge von Sirs Regel und kein Mischfehler.
+- Gegen die gleichzeitige Musik liegen alle Effekte auf R6-Niveau (Angabe der Musikabteilung ≤ 1 dB). Banner 1/3 und Umhang 1 waren schon in R6 mit diesen Werten abgenommen.
+- Trommel und beide Donner tragen deutlich. Glitzern 1 trägt.
+- Hinweis, keine Auflage: Glitzern 2 (+2,3 dB) ist der schwächste Akzent mit Bildbezug. Soll er so deutlich bleiben wie in R6, reichen etwa +2 dB auf den Effekt allein. Der True Peak hat dort Luft.
+
+## Grenzen der Messung
+
+- Ohne Spuren-Stems lässt sich der Effekt nicht sauber von der gleichzeitigen Musik trennen. Die Tabelle misst Ankunft gegen Umgebung.
+- Die Sprachverständlichkeit wird gesondert geprüft, sobald Sprachaufnahmen vorliegen.
