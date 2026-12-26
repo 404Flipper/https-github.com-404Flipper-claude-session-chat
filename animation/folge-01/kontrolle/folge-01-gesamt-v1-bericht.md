@@ -159,3 +159,43 @@ Pauke und Arpeggio erzeugen unter den Sätzen rhythmische Spitzen (Median 5,7 dB
 **FREIGABE mit Auflage.** Technik, Ton und 15 der 16 gezeichneten Einstellungen sind in Ordnung. Auflage: 32 mit Kapuze über der Mütze neu zeichnen (nächste Gemini-Runde). Bis dahin ist 32 als Zwischenstand vertretbar, weil Cali im Profil mit der Mütze erkennbar bleibt. Einen Bruch zu 30/31, wo die Kapuze auf ist, gibt es aber.
 
 Stand nach Standard v2: 16 von 95 Einstellungen gezeichnet, davon 14 ohne Vorbehalt freigegeben; 32 und 75a sind Zwischenstand.
+
+---
+
+## Gesamtfassung v9 (Commit 05afc6e, Branch claude/beerenkrieg-studio), 26.12.2026
+
+Anfrage der Koordination. Maßstab ist Sirs Regel „keine Satzlücken“.
+
+### Ergebnis: NACHARBEIT, nur am Prologton
+
+| Punkt | Gemessen | Urteil |
+|---|---|---|
+| Bild | Video-MD5 von Teil 1, Teil 2 und 720p bitgleich zu v8 (558fa57) | ok |
+| Teil 1 | −16,1 LUFS / −2,4 dBTP, LRA 3,9 | ok |
+| Teil 2 | −16,2 LUFS / −2,9 dBTP, LRA 2,8 | ok |
+| 720p | −16,2 LUFS / −2,5 dBTP, LRA 3,3 | ok |
+| Balance Teil 1/2 | 0,1 LU Unterschied (v8: 1,6) | ok |
+| Pumpen | 50-ms-Pegeländerung im Median 0,85 dB, keine Regelfahnen | ok |
+| Satzlücken in den Blöcken | keine. Einzige Ausnahme 116,4 s „Und Selin …“: Laut Einstellungsliste (24) bricht der Ton dort ab, ohne Musik. Das ist gewollt. | ok |
+| **Prolog = Musik-Runde 8?** | **nein** | **Nacharbeit** |
+
+### Prolog
+
+- `gesamt_zusammensetzen.py` setzt `PROLOG_TON = ergebnis/v9/beerenkrieg-f01-prolog-v9.mp4`. Das ist der alte Prolog v9, nicht die freigegebene Runde 8 aus `claude/beerenkrieg-musik` (c78d8a0).
+- Abgleich der ersten 27 s von Teil 1 (die Hüllkurven-Korrelation vergleicht nur den Lautstärkeverlauf, die Wellenform-Korrelation das Signal selbst):
+
+| Vergleich mit | Hüllkurven-Korrelation | Wellenform-Korrelation |
+|---|---|---|
+| Prolog v9 | 0,92 | 0,30 (wegen Höhenabsenker und Ausgleich) |
+| Runde 8 | 0,52 | 0,11 |
+
+- Im v9-Prolog sitzen noch Pegelstufen an Satzanfängen, die Runde 8 nicht hat:
+  - 12,3 s: v9 fällt um etwa 7 dB (−15 → −22 LUFS-ähnlich), R8 bleibt flach (−21 → −23).
+  - 17,9 s: v9 fällt um etwa 5–7 dB (−16 → −23), R8 bleibt flach (−20 → −23).
+  - Das sind Satzlücken-Reste und verstoßen gegen Sirs Regel.
+
+**Auflage:**
+- `PROLOG_TON` auf `animation/folge-01/ergebnis/v7-musik-8/beerenkrieg-f01-prolog-v7-musik-8.mp4` aus c78d8a0 setzen.
+- Den zusätzlichen Höhenabsenker gegen Wind weglassen, weil Runde 8 den Wind bereits ausgleicht.
+- Danach Teil 1 und 720p neu ausgeben; Teil 2 bleibt unverändert.
+- Bei der Nachprüfung wird die Wellenform-Korrelation der ersten 27 s gegen Runde 8 erwartet, mit höchstens 1 dB Pegelunterschied.
