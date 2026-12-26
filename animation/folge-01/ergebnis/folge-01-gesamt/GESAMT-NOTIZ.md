@@ -1,4 +1,15 @@
-# Beerenkrieg – Folge 1, Gesamtfassung (v6: Standard v2, erste gezeichnete Einstellungen, Satzlücken)
+# Beerenkrieg – Folge 1, Gesamtfassung (v7: weitere gezeichnete Einstellungen)
+
+**v7 (26.12., Zwischenstand)**
+- **Fassungen:** Prolog v11 · B01 v4 · B02 v5 · B03 v3 · B04 v3 · B05 v6 · B06 v6 · B07 v3 · B08 v5.
+- **Gezeichnet (Gemini, freigegeben):** 7, 11, 13, 16, 48, 53, 54, 55, 55a, 61, 62.
+- Ton wie v6 (Satzlücken nach Sirs Entscheidung). 50 von 51 Gruppen liegen ≥ 6,7 dB; die Ausnahme 50,8 s (Titelkarte) ist akzeptiert.
+- Master −16,1 LUFS / −3,1 dBTP; 720p −16,3 / −2,6; Teil 1 −17,1 / −2,8; Teil 2 −15,5 / −2,0.
+- Bildgenau: 5088 / 5472 / 10 560 Bilder. Bitraten wie v6.
+- Größen: 48,3 / 48,2 / 48,4 MB.
+- In Arbeit für v8: 6, 25, 32, 68, 75a (Zwischenstand).
+
+## v6
 
 **v6 (26.12.)**
 - **Fassungen:** Prolog v11 · B01 v3 · B02 v4 · B03 v3 · B04 v3 · B05 v5 · B06 v5 · B07 v3 · B08 v5.
