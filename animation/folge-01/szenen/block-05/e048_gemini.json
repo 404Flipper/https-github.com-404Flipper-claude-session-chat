@@ -1,0 +1,184 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 6,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.0,
+   2.0
+  ],
+  "zentrum": [
+   [
+    0.48,
+    1.12
+   ],
+   [
+    0.48,
+    1.12
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+   "tiefe": 0.6,
+   "wind": 0.06,
+   "wind_achse": "oben",
+   "wind_ab": 0.4
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../gemini/e048/e048_cali_000.png",
+   "folge": {
+    "bilder": "../../gemini/e048/e048_cali_*.png",
+    "takte": [
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      11,
+      6
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      14,
+      10
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      3
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      18,
+      10
+     ],
+     [
+      19,
+      10
+     ],
+     [
+      20,
+      10
+     ],
+     [
+      21,
+      10
+     ],
+     [
+      22,
+      10
+     ]
+    ]
+   },
+   "pos": [
+    0.3371,
+    1.3113
+   ],
+   "hoehe": 0.5941,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
+  }
+ ],
+ "effekte": [
+  {
+   "art": "speedlines",
+   "x": 0.8,
+   "y": 0.4,
+   "anzahl": 30,
+   "von": 3.4,
+   "bis": 4.2
+  },
+  {
+   "art": "leuchtspur",
+   "von": 3.55,
+   "bis": 4.3,
+   "punkte": [
+    [
+     0.47,
+     0.43
+    ],
+    [
+     0.75,
+     0.38
+    ],
+    [
+     1.05,
+     0.36
+    ]
+   ]
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}

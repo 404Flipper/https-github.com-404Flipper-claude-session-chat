@@ -1,0 +1,132 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/donnerfelsen_05_fels_v9.png",
+   "tiefe": 0.6,
+   "box": [
+    0.275,
+    0.5667,
+    1.0,
+    1.3167
+   ],
+   "alpha_einziehen": 4,
+   "helligkeit": 1.5
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../gemini/e015/e015_max_000.png",
+   "folge": {
+    "bilder": "../../gemini/e015/e015_max_*.png",
+    "takte": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      8
+     ]
+    ]
+   },
+   "pos": [
+    0.7959,
+    0.7522
+   ],
+   "hoehe": 0.8547,
+   "tiefe": 0.61,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Mhm.",
+   "start": 1.0,
+   "ende": 2.4,
+   "kursiv": false
+  }
+ ]
+}

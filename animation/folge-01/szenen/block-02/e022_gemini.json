@@ -1,0 +1,226 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/donnerfelsen_05_fels_v9.png",
+   "tiefe": 0.6,
+   "box": [
+    0.275,
+    0.5667,
+    1.0,
+    1.3167
+   ],
+   "alpha_einziehen": 4,
+   "helligkeit": 1.5
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../gemini/e022/e022_max_000.png",
+   "folge": {
+    "bilder": "../../gemini/e022/e022_max_*.png",
+    "takte": [
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      6
+     ]
+    ]
+   },
+   "pos": [
+    0.5124,
+    1.1684
+   ],
+   "hoehe": 1.4957,
+   "tiefe": 0.65,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
+  },
+  {
+   "bild": "../../gemini/e022/e022_selin_000.png",
+   "folge": {
+    "bilder": "../../gemini/e022/e022_selin_*.png",
+    "takte": [
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      10
+     ],
+     [
+      16,
+      10
+     ],
+     [
+      17,
+      10
+     ],
+     [
+      18,
+      9
+     ]
+    ]
+   },
+   "pos": [
+    0.8789,
+    0.6883
+   ],
+   "hoehe": 0.5941,
+   "tiefe": 0.61,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Soll er ruhig. Der Kleine hat eh schon Angst.",
+   "start": 0.6,
+   "ende": 4.0,
+   "kursiv": false
+  }
+ ]
+}

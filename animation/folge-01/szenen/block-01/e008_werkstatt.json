@@ -1,0 +1,77 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.08
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../assets/hg/hg12_fokus.png",
+   "tiefe": 0.2,
+   "box": [
+    -0.05,
+    -0.05,
+    1.05,
+    1.05
+   ],
+   "helligkeit": 0.75
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/korrigiert/cali_front_v9.png",
+   "ausschnitt": [
+    0.26,
+    0.075,
+    0.78,
+    0.168
+   ],
+   "hochrechnen": 2,
+   "pos": [
+    0.5,
+    1.08
+   ],
+   "hoehe": 1.16,
+   "tiefe": 0.62,
+   "atmen": 0,
+   "schatten": 0,
+   "ausschnitt_rand_weich": true,
+   "lider": {
+    "y": 0.55,
+    "hoehe": 0.42,
+    "zu": 0.42,
+    "von": 1.4,
+    "bis": 2.6
+   }
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 1.4,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Jetzt ist er der Feind.",
+   "start": 2.8,
+   "ende": 4.7
+  }
+ ]
+}

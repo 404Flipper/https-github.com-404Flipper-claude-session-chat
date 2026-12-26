@@ -1,0 +1,72 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.15
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.52,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/hain-der-wacht_00.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.04,
+    -0.04,
+    1.04,
+    1.04
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/korrigiert/cali_hand_beere.png",
+   "pos": [
+    0.375,
+    1.38
+   ],
+   "hoehe": 1.68,
+   "tiefe": 0.62,
+   "atmen": 0,
+   "wind": 0.08,
+   "wind_ab": 0.6,
+   "schatten": 0,
+   "alpha_einziehen": 3
+  }
+ ],
+ "effekte": [
+  {
+   "art": "gegenlicht",
+   "x": 0.8,
+   "y": 0.15,
+   "staerke": 0.6
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 1.4,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Dann ist er gegangen. Einfach so.",
+   "start": 0.6,
+   "ende": 3.6
+  }
+ ]
+}

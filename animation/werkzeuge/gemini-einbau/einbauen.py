@@ -112,6 +112,8 @@ def main():
         hg = os.path.join(rel, xs['hintergrund'].split()[0])
         neu['ebenen'] = [{"bild": hg, "tiefe": 0.6, "box": [-0.03, -0.03, 1.03, 1.03], "flattern": {"staerke": 2.5, "mass": 16, "takt": 1.2}}]
         print('Kulisse:', hg)
+    if '--vorbereiten' in sys.argv:  # vor der Freigabe: als eNNN_gemini.json ablegen, eNNN.json bleibt unverändert
+        sp = sp.replace('.json', '_gemini.json')
     json.dump(neu, open(sp, 'w'), ensure_ascii=False, indent=1)
     print('geschrieben:', os.path.relpath(sp, A))
 

@@ -1,0 +1,201 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 5,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.8,
+   2.8
+  ],
+  "zentrum": [
+   [
+    0.72,
+    0.24
+   ],
+   [
+    0.72,
+    0.24
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.55
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../gemini/e062/e062_toni_000.png",
+   "folge": {
+    "bilder": "../../gemini/e062/e062_toni_*.png",
+    "takte": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      10
+     ],
+     [
+      17,
+      10
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      19,
+      3
+     ],
+     [
+      20,
+      2
+     ],
+     [
+      21,
+      10
+     ],
+     [
+      22,
+      10
+     ],
+     [
+      23,
+      10
+     ],
+     [
+      24,
+      2
+     ]
+    ]
+   },
+   "pos": [
+    0.6882,
+    0.2713
+   ],
+   "hoehe": 0.0985,
+   "tiefe": 0.61,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
+  }
+ ],
+ "effekte": [
+  {
+   "art": "leuchtspur",
+   "von": 0.4,
+   "bis": 1.0,
+   "punkte": [
+    [
+     -0.05,
+     0.22
+    ],
+    [
+     0.3,
+     0.25
+    ],
+    [
+     0.572,
+     0.275
+    ]
+   ]
+  },
+  {
+   "art": "spritzer",
+   "zeit": 1.0,
+   "x": 0.578,
+   "y": 0.275,
+   "groesse": 0.03
+  },
+  {
+   "art": "wackeln",
+   "zeit": 1.0,
+   "dauer": 0.5,
+   "staerke": 0.012
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Waaah!",
+   "start": 1.1,
+   "ende": 2.6,
+   "kursiv": false
+  }
+ ]
+}

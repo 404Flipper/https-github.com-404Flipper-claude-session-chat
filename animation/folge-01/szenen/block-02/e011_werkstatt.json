@@ -1,0 +1,90 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 6,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/hain-der-wacht_00.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.04,
+    -0.04,
+    1.04,
+    1.04
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/broekk/broekk_ansicht2.png",
+   "pos": [
+    0.4,
+    0.86
+   ],
+   "hoehe": 0.62,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2
+  },
+  {
+   "bild": "../../assets/figurteile/beere_einzeln.png",
+   "pos": [
+    [
+     0.62,
+     0.84
+    ],
+    [
+     0.8,
+     0.84
+    ]
+   ],
+   "hoehe": 0.035,
+   "tiefe": 0.62,
+   "atmen": 0,
+   "schatten": 0.2,
+   "pendel": {
+    "winkel": 180,
+    "periode": 1.6,
+    "punkt": [
+     0.5,
+     0.5
+    ]
+   }
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Zweiundvierzig Schuss. Alle reif.",
+   "start": 0.8,
+   "ende": 3.8,
+   "kursiv": false
+  }
+ ]
+}

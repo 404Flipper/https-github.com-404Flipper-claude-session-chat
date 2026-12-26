@@ -1,0 +1,187 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 6,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/hain-der-wacht_00.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.04,
+    -0.04,
+    1.04,
+    1.04
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/figurteile/beere_einzeln.png",
+   "pos": [
+    [
+     0.62,
+     0.84
+    ],
+    [
+     0.8,
+     0.84
+    ]
+   ],
+   "hoehe": 0.035,
+   "tiefe": 0.62,
+   "atmen": 0,
+   "schatten": 0.2,
+   "pendel": {
+    "winkel": 180,
+    "periode": 1.6,
+    "punkt": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "bild": "../../gemini/e011/e011_broekk_000.png",
+   "folge": {
+    "bilder": "../../gemini/e011/e011_broekk_*.png",
+    "takte": [
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      10,
+      3
+     ],
+     [
+      11,
+      3
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      14,
+      10
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      3
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      18,
+      10
+     ],
+     [
+      19,
+      10
+     ],
+     [
+      20,
+      10
+     ],
+     [
+      21,
+      10
+     ],
+     [
+      22,
+      7
+     ]
+    ]
+   },
+   "pos": [
+    0.4158,
+    0.8768
+   ],
+   "hoehe": 0.8857,
+   "tiefe": 0.61,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Zweiundvierzig Schuss. Alle reif.",
+   "start": 0.8,
+   "ende": 3.8,
+   "kursiv": false
+  }
+ ]
+}
