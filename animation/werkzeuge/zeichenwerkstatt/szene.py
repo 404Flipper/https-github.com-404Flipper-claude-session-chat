@@ -184,6 +184,46 @@ def _folge_plan(fo, fps):
     return plan
 
 
+_FLATTERN_CACHE = {}
+
+
+def _flattern(b, t, fl, schluessel):
+    """Laub und Gras flattern (Standard v2: Nebenbewegung als echte Ebenenbewegung, nicht unter der Messschwelle).
+    Animiertes, örtlich verschiedenes Verschiebungsfeld (glattes Zufallsfeld + in Windrichtung laufende Böe),
+    nur dort, wo die Maske greift: "gruen" = Gras-/Laubtöne (Farbton 35–110°, gesättigt; Holz, Fels und Himmel bleiben ruhig), "alle", oder [y0, y1] (Bildanteil).
+    fl = {"staerke": px bezogen auf 1080 Bildhöhe, "mass": Größe der Laubbüschel in px, "takt": Schwingungen/s,
+          "boe": Böen-Wellenlänge in Bildbreiten, "richtung": 1 (nach rechts) / -1, "maske": "gruen"}."""
+    h, w = b.shape[:2]
+    if schluessel not in _FLATTERN_CACHE:
+        rng = np.random.default_rng(fl.get("saat", 3))
+        mass = max(2.0, fl.get("mass", 18) * h / 1080)
+        phase = cv2.GaussianBlur(rng.random((h, w)).astype(np.float32), (0, 0), mass)
+        phase = (phase - phase.min()) / max(1e-6, phase.max() - phase.min()) * 2 * np.pi * 3
+        phase2 = cv2.GaussianBlur(rng.random((h, w)).astype(np.float32), (0, 0), mass * 1.7)
+        phase2 = (phase2 - phase2.min()) / max(1e-6, phase2.max() - phase2.min()) * 2 * np.pi * 3
+        maske = fl.get("maske", "gruen")
+        if maske == "gruen":
+            hsv = cv2.cvtColor(b[:, :, :3], cv2.COLOR_RGB2HSV).astype(np.float32)
+            hue = hsv[..., 0] * 2; sat = hsv[..., 1] / 255; val = hsv[..., 2] / 255
+            m = ((hue > 35) & (hue < 110) & (sat > 0.18) & (val > 0.12)).astype(np.float32)
+        elif isinstance(maske, (list, tuple)):
+            m = np.zeros((h, w), np.float32); m[int(maske[0] * h):int(maske[1] * h)] = 1
+        else:
+            m = np.ones((h, w), np.float32)
+        if b.shape[2] == 4:
+            m *= (b[:, :, 3] > 20).astype(np.float32)
+        m = cv2.GaussianBlur(m, (0, 0), max(1.5, mass * 0.4))
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        _FLATTERN_CACHE[schluessel] = (phase, phase2, m, xx, yy)
+    phase, phase2, m, xx, yy = _FLATTERN_CACHE[schluessel]
+    A = fl.get("staerke", 3.0) * h / 1080
+    f = fl.get("takt", 1.3); r = fl.get("richtung", 1)
+    boe = 0.6 + 0.4 * np.sin(2 * np.pi * (xx / (w * fl.get("boe", 0.7)) - r * 0.25 * t))   # durchlaufende Böe
+    dx = A * boe * m * (np.sin(2 * np.pi * f * t + phase) * 0.8 + 0.6 * r)
+    dy = A * 0.45 * boe * m * np.sin(2 * np.pi * f * 1.3 * t + phase2)
+    return cv2.remap(b, xx - dx, yy - dy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
 def _lichtrichtung(bild):
     """Lichtrichtung der Kulisse schätzen: Helligkeitsgefälle links/rechts und oben/unten (Einheitsvektor, zeigt ZUM Licht)."""
     g = bild.mean(2)
@@ -424,6 +464,15 @@ def _partikel(img, e, p, nr, dauer, fps):
     pal = farben.get(e.get("farbe", "blaetter"), farben["blaetter"])
     pil = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
     d = ImageDraw.Draw(pil)
+    if e.get("farbe") == "staub":  # feiner Staub in der Luft (Aufsicht, Staubboden): weiche Pünktchen ohne Kontur, langsam treibend
+        ebene = np.zeros((H, W), np.float32)
+        for i in range(n):
+            x = (start[i, 0] + t * tempo[i] * 0.35 * e.get("wind", 1.0) + 0.01 * math.sin(t * 1.7 + i)) % 1.0
+            y = (start[i, 1] + 0.012 * math.sin(t * 1.1 + i * 2.3)) % 1.0
+            cv2.circle(ebene, (int(x * W), int(y * H)), max(1, int((1.5 + (i % 3)) * W / 1280)), 0.35 + 0.25 * ((i * 7) % 3) / 2, -1)
+        ebene = cv2.GaussianBlur(ebene, (0, 0), 1.2 * W / 1280)[..., None]
+        img[:] = img * (1 - ebene) + np.array([236, 214, 170], np.float32) * ebene
+        return
     for i in range(n):
         x = (start[i, 0] + t * tempo[i] * e.get("wind", 1.0) + 0.02 * math.sin(t * 2 + i)) % 1.1 - 0.05
         y = (start[i, 1] + t * tempo[i] * 0.8) % 1.1 - 0.05
@@ -697,6 +746,8 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
                 hinter_fertig = True
             if art == "ebene":
                 e, b, box = obj
+                if e.get("flattern"):  # Laub/Gras flattern örtlich (auf der Stufe)
+                    b = _flattern(b, t_zeichnung, e["flattern"], (id(b), e["bild"]))
                 if e.get("wind"):  # schaukelnde Zweige, Gras: auf Zweien wie die Figuren
                     b = figuren.wind(b, t_zeichnung, e["wind"], e.get("wind_richtung", 1), e.get("wind_ab", 0.0), e.get("wind_achse", "unten"))
                 m = kamera.matrix(p, tiefe, b.shape[1], b.shape[0], box)

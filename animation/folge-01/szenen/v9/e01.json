@@ -61,6 +61,16 @@
     "farbe": "#2F3A24",
     "breite": 1.5,
     "deckkraft": 0.85
+   },
+   "flattern": {
+    "staerke": 2.6,
+    "mass": 14,
+    "takt": 1.1,
+    "maske": [
+     0.0,
+     0.58
+    ],
+    "saat": 11
    }
   },
   {
@@ -82,6 +92,16 @@
     "zeit": 3.75,
     "spitze": 0.32,
     "abklingen": 0.55
+   },
+   "flattern": {
+    "staerke": 2.6,
+    "mass": 14,
+    "takt": 1.1,
+    "maske": [
+     0.0,
+     0.58
+    ],
+    "saat": 11
    }
   }
  ],

@@ -36,7 +36,12 @@
    "wind_achse": "oben",
    "wind_ab": 0.0,
    "helligkeit": 1.85,
-   "lichter_max": 235
+   "lichter_max": 235,
+   "flattern": {
+    "staerke": 3.0,
+    "mass": 18,
+    "takt": 1.3
+   }
   }
  ],
  "figuren": [

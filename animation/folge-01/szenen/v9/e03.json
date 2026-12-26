@@ -31,7 +31,12 @@
   {
    "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v8.png",
    "tiefe": 0.55,
-   "alpha_einziehen": 2
+   "alpha_einziehen": 2,
+   "flattern": {
+    "staerke": 3.0,
+    "mass": 18,
+    "takt": 1.3
+   }
   },
   {
    "bild": "../../kulissen-ebenen/wiese-mauer-baum_02_mauer.png",

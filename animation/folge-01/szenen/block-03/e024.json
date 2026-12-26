@@ -71,6 +71,13 @@
    "breite": 0.009,
    "stock": true,
    "pfeil": true
+  },
+  {
+   "art": "partikel",
+   "farbe": "staub",
+   "anzahl": 70,
+   "stufe": 2,
+   "saat": 23
   }
  ],
  "nachbearbeitung": {

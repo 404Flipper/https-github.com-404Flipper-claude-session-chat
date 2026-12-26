@@ -36,7 +36,15 @@
   }
  ],
  "figuren": [],
- "effekte": [],
+ "effekte": [
+  {
+   "art": "partikel",
+   "farbe": "staub",
+   "anzahl": 70,
+   "stufe": 2,
+   "saat": 23
+  }
+ ],
  "nachbearbeitung": {
   "waerme": 0.9,
   "korn": 0.0175
