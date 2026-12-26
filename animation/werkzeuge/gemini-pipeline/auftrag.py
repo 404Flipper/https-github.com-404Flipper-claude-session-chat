@@ -25,7 +25,7 @@ def freistellen_folge(ordner, namen, ziel, figurname, nr):
         innen = ndimage.binary_erosion(m, iterations=2)
         rgb = palette.beeren_orange(a.astype(np.float32), innen)
         if pal is None: pal = (rgb.copy(), innen.copy())
-        else: rgb = palette.beeren_orange(palette.farbstich_weg(rgb, innen, pal[0], pal[1]), innen)
+        else: rgb = palette.beeren_orange(palette.haar_angleich(palette.flaechen_angleich(palette.farbstich_weg(rgb, innen, pal[0], pal[1]), innen, pal[0], pal[1]), innen, pal[0], pal[1]), innen)
         m2 = ndimage.binary_erosion(m, iterations=1)            # Kante 1 px einziehen
         saum = m2 & ~innen
         rgb[saum] = rgb[saum] * 0.2 + TUSCHE * 0.8             # Saum als Tuschelinie, kein Magenta

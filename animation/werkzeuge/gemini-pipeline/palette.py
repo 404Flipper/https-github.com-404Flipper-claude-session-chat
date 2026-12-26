@@ -53,3 +53,43 @@ def farbstich_weg(rgb, maske, ref_rgb, ref_maske):
         L[..., c][maske] += d
     dl = np.median(R[..., 0][ref_maske]) - np.median(L[..., 0][maske]); L[..., 0][maske] += 0.6 * dl
     return cv2.cvtColor(np.clip(L, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
+def flaechen_angleich(rgb, maske, ref_rgb, ref_maske, k=8):
+    """Je Farbfläche (Haar, Beeren, Haut, Kleidung ...) den Median an Zeichnung 0 schieben. Textur bleibt, keine Sprenkel."""
+    L = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
+    R = cv2.cvtColor(np.clip(ref_rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
+    rp = R[ref_maske]
+    sub = rp[np.random.default_rng(0).choice(len(rp), min(40000, len(rp)), replace=False)]
+    w = np.array([0.5, 1, 1], np.float32)
+    _, _, C = cv2.kmeans(sub * w, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+    def zuordnen(P): return (((P * w)[:, None, :] - C[None]) ** 2).sum(2).argmin(1)
+    jr = zuordnen(rp); ys, xs = np.where(maske); P = L[ys, xs]; jp = zuordnen(P)
+    for c in range(k):
+        a = jr == c; b = jp == c
+        if a.sum() < 200 or b.sum() < 200: continue
+        d = np.median(rp[a], 0) - np.median(P[b], 0)
+        d[0] *= 0.8
+        P[b] += d
+    # weicher Übergang zwischen Flächen: Verschiebung glätten
+    D = np.zeros_like(L); D[ys, xs] = P - L[ys, xs]
+    for c in range(3): D[..., c] = cv2.GaussianBlur(D[..., c], (0, 0), 1.5)
+    L[maske] += D[maske]
+    return cv2.cvtColor(np.clip(L, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
+def kopf_maske(rgb, maske, anteil=0.2):
+    ys = np.where(maske)[0]; top = ys.min() + anteil * (ys.max() - ys.min())
+    hsv = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(int)
+    h = hsv[..., 0] * 2; s = hsv[..., 1]
+    haut = (h > 55) & (h < 110) & (s > 60)            # grüne Haut, Ohren, Hände
+    beere = ((h <= 30) | (h >= 330)) & (s > 140)
+    zeilen = np.arange(maske.shape[0])[:, None] < top
+    return maske & zeilen & ~haut & ~beere
+def haar_angleich(rgb, maske, ref_rgb, ref_maske):
+    """Haarfarbe (Kopfbereich ohne Haut/Beeren) auf den Median von Zeichnung 0 schieben."""
+    km = kopf_maske(rgb, maske); kr = kopf_maske(ref_rgb, ref_maske)
+    if km.sum() < 300 or kr.sum() < 300: return rgb
+    L = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
+    R = cv2.cvtColor(np.clip(ref_rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
+    d = np.median(R[kr], 0) - np.median(L[km], 0)
+    D = np.zeros_like(L); D[km] = d
+    for c in range(3): D[..., c] = cv2.GaussianBlur(D[..., c], (0, 0), 2.0)
+    L[maske] += D[maske]
+    return cv2.cvtColor(np.clip(L, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
