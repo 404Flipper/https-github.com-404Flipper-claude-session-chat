@@ -25,5 +25,5 @@ Grundlage: `animation/QUALITAETSSTANDARD-v2.md` (Branch `claude/charming-darwin-
 ## Je Lieferung
 
 - 1080p; Kantenprüfung 4-fach, PSNR ≥ 40 dB gegen Master, keine Blockbildung.
-- Ton nach dem **von Sir bestätigten** Tonstandard. Offen: Widerspruch zur Satzabsenkung (Musikabteilung „Lücken bleiben“, 460d1aa, gegen Studio „entfällt“). Bis zur Klärung messe ich beide Standards und gebe nur unter Vorbehalt frei.
+- Ton: **Von Sir direkt bestätigt (26.12., im Chat mit der Kontrolle): Die Satzlücken bleiben in der ganzen Folge.** Unter jedem Satz liegt das Bett ≥ 6 dB tiefer; Einheitlichkeit gilt nur außerhalb der Satzfenster (wie LEITMOTIVE.md, 460d1aa). Der Studio-Standard „keine Satzabsenkung“ (Gesamtfassung v5) ist damit ungültig.
 - Bericht mit Tafel je Einstellung (Bild | Sheet), Messwerten und Muss/Sollte/Kann.
