@@ -1,0 +1,142 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   1.8,
+   1.8
+  ],
+  "zentrum": [
+   [
+    0.66,
+    1.0
+   ],
+   [
+    0.66,
+    1.0
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.05
+  },
+  {
+   "bild": "../../kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.55
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../figuren/cali/cali_ansicht2.png",
+   "pos": [
+    0.4,
+    1.0
+   ],
+   "hoehe": 0.08,
+   "tiefe": 0.58,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "spiegeln": true
+  },
+  {
+   "bild": "../../gemini/e070/e070_max_000.png",
+   "folge": {
+    "bilder": "../../gemini/e070/e070_max_*.png",
+    "takte": [
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      10,
+      2
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      14,
+      2
+     ]
+    ]
+   },
+   "pos": [
+    0.4938,
+    1.3151
+   ],
+   "hoehe": 0.8516,
+   "tiefe": 0.65,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 1.15,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Wirf schon. Zeig’s mir.",
+   "start": 0.6,
+   "ende": 3.2,
+   "kursiv": true
+  }
+ ]
+}

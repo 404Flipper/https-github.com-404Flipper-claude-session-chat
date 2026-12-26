@@ -1,0 +1,138 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.3,
+   2.3
+  ],
+  "zentrum": [
+   [
+    0.45,
+    0.3
+   ],
+   [
+    0.45,
+    0.3
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/hain-der-wacht_00.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.04,
+    -0.04,
+    1.04,
+    1.04
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../gemini/e032/e032_cali_000.png",
+   "folge": {
+    "bilder": "../../gemini/e032/e032_cali_*.png",
+    "takte": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      10,
+      2
+     ],
+     [
+      11,
+      3
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      14,
+      10
+     ],
+     [
+      15,
+      10
+     ],
+     [
+      16,
+      9
+     ]
+    ]
+   },
+   "pos": [
+    0.3938,
+    1.0258
+   ],
+   "hoehe": 1.3591,
+   "tiefe": 0.61,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Gerade gegen Max.",
+   "start": 1.0,
+   "ende": 3.3,
+   "kursiv": false
+  }
+ ]
+}

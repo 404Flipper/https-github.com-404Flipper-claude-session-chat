@@ -1,0 +1,87 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 4,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.3,
+   2.3
+  ],
+  "zentrum": [
+   [
+    0.45,
+    0.3
+   ],
+   [
+    0.45,
+    0.3
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/hain-der-wacht_00.png",
+   "tiefe": 0.6,
+   "box": [
+    -0.04,
+    -0.04,
+    1.04,
+    1.04
+   ]
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/korrigiert/cali_profil_v9.png",
+   "pos": [
+    0.45,
+    1.0
+   ],
+   "hoehe": 0.95,
+   "tiefe": 0.61,
+   "atmen": 1,
+   "schatten": 0.3,
+   "alpha_einziehen": 2,
+   "kante_haerten": 2,
+   "spiegeln": true,
+   "rig": "../../szenen/block-03/rig_cali_profil.json",
+   "posen": [
+    {
+     "t": 0,
+     "pose": {
+      "kopf": [
+       -0.01,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.8,
+     "pose": {
+      "kopf": [
+       0.01,
+       0
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "effekte": [],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [
+  {
+   "text": "Gerade gegen Max.",
+   "start": 1.0,
+   "ende": 3.3,
+   "kursiv": false
+  }
+ ]
+}
