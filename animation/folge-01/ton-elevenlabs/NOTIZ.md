@@ -71,3 +71,18 @@ Der Schlüssel steht nirgends im Code. In der Cloud hängt ihn der Proxy an (Net
 - Sir hört ab und entscheidet, ob diese Spur den bisherigen Ton ganz ersetzt oder nur teilweise.
 - Prüfung durch die Qualitätskontrolle: Stimmigkeit, Lautstärke, Kontinuität der Geräusche.
 - Endmischung, sobald die Sprachaufnahmen da sind.
+
+## Fassung 3: Musik ohne gesungenen Prompt
+- **Fehler, von Sir beim Hören gefunden:** In den Musikstücken wurde mein Prompt gesungen bzw. gesprochen.
+  - Ursache: Im Kompositionsplan ist das Feld `text` Liedtext. Ich hatte dort die Beschreibung jedes Abschnitts eingetragen.
+  - Die Spracherkennung (ElevenLabs Scribe) bestätigt das in den alten Stücken Wort für Wort, z. B. B01: „Sparse solo cello, sad and quiet. Two brothers who became enemies …“.
+- **Lösung:**
+  - In `text` steht nur noch der Abschnittsname, z. B. `[Intro]`.
+  - Die Beschreibung geht als kurze Stilangaben in `positive_styles`.
+  - Gesang, Liedtext, gesprochene Worte und Stimme sind ausdrücklich ausgeschlossen.
+- **Prüfung im Ablauf:** `erzeugen.py` lässt jedes neue Musikstück durch die Spracherkennung laufen und erzeugt es neu, wenn mehr als 2 Wörter erkannt werden (höchstens 4 Versuche). Alle 11 Stücke waren beim ersten Versuch ohne Worte.
+- **Gegenprobe über die ganze fertige Tonspur (440 s):** 0 erkannte Wörter, nur `[wind blowing]`, `[instrumental music]` und `[thunder]`.
+- **Neu gemessen:**
+  - Master −16,2 LUFS, True Peak −4,9 dBTP.
+  - MP4 −16,3 LUFS, True Peak −3,6 dBTP.
+  - Satzlücken: Mix im Satz höchstens −31,8 dBFS, 0 von 66 über −28, kleinste Absenkung 9,7 dB.
