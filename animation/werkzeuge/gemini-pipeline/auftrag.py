@@ -77,7 +77,7 @@ def ausfuehren(pfad, ausgabe="lieferung"):
                          if prev else " Place the figure so the feet are near the bottom of the image and the figure fills about 85% of the image height.")
                 ok = zeichne(base + "Pose: " + s["pose"] + extra, out, refs, seite=(s.get("seite") if name in ("max","cali") and not nah else None), h_ref=(None if nah else h_ref), tol=0.08, versuche=6, nah=nah, spiegeln_ok=False,
                              modell=(os.environ.get('KLEIN_MODELL') if any(w in s['pose'].lower() for w in ('blink','breath','breathing','wind','identical','eyes closed','half closed')) else None),
-                             sheet=sheet, vorher=prev, auftrag=f"{name}, {f.get('ansicht','')}. {f.get('fest','')} Pose: {s['pose']}")
+                             anker=(anker if prev and os.path.exists(anker) else None), sheet=sheet, vorher=prev, auftrag=f"{name}, {f.get('ansicht','')}. {f.get('fest','')} Pose: {s['pose']}")
                 if not ok:
                     print("FEHLT", nr, name, s["id"], flush=True); return False
                 if bibpfad and not os.path.exists(bibpfad): Image.open(out).save(bibpfad)
