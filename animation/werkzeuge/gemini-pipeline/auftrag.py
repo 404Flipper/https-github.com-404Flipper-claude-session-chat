@@ -41,20 +41,41 @@ def ausfuehren(pfad, ausgabe="lieferung"):
     xsheet = {"nr": nr, "dauer_s": A.get("dauer_s"), "figuren": {}}
     for f in A.get("figuren", []):
         name = f["name"]; sheet = f"{REF}/{f['sheet']}"
-        base = BASE.format(name=name.capitalize(), ansicht=f.get("ansicht", ""), fest=f.get("fest", ""))
+        nah = any(k in (f.get("ansicht","")+" "+f["folge"][0].get("pose","")).lower() for k in ["close-up","close up","extreme"])
+        base = (("{n} from the model sheet (reference 1), {a}. FULL-FRAME 16:9 close-up filling the whole image, painted soft background matching the scene, "
+                 "1990s TV anime cel look, clean dark ink lines, flat cel colours with one hard shadow tone. Berry tufts never have a fuse or spark. {fe} ").format(n=name.capitalize(), a=f.get("ansicht",""), fe=f.get("fest",""))
+                if nah else None) or BASE.format(name=name.capitalize(), ansicht=f.get("ansicht", ""), fest=f.get("fest", ""))
         prev = None; h_ref = None; namen = []; takte = []
+        BIB = "bibliothek"; os.makedirs(BIB, exist_ok=True)
         for i, s in enumerate(f["folge"]):
             out = f"{roh}/{name}_{s['id']}.png"
-            refs = [sheet] + ([prev] if prev else [])
-            extra = (" Reference 2 is the PREVIOUS drawing of this animation: keep design, size on the canvas, foot position, proportions, colours and line style IDENTICAL and make only the change described."
-                     if prev else " Place the figure so the feet are near the bottom of the image and the figure fills about 85% of the image height.")
-            ok = zeichne(base + "Pose: " + s["pose"] + extra, out, refs, seite=s.get("seite"), h_ref=h_ref, tol=0.08, versuche=6)
-            if not ok:
-                print("FEHLT", nr, name, s["id"], flush=True); return False
-            if h_ref is None and not s.get("hoehe_frei"):
-                info, _ = figur.pruefe(out); h_ref = info["h"]
+            if "wie" in s:                      # Wiederholung einer Zeichnung derselben Folge
+                namen.append(f"{name}_{s['wie']}"); takte.append([i, s.get("halten", 3)]); continue
+            if "von" in s and "transform" in s and not os.path.exists(out):
+                src = Image.open(f"{roh}/{name}_{s['von']}.png"); t = s["transform"]
+                if t == "spiegeln": src = src.transpose(Image.FLIP_LEFT_RIGHT)
+                elif t.startswith("drehen:"): src = src.rotate(-float(t.split(":")[1]), resample=Image.BICUBIC, fillcolor=(255, 0, 255))
+                src.convert("RGB").save(out)
+            bibpfad = f"{BIB}/{s['bib']}.png" if s.get("bib") else None
+            if bibpfad and os.path.exists(bibpfad) and not os.path.exists(out):
+                Image.open(bibpfad).save(out); print("BIB", s["bib"], flush=True)
+            if not os.path.exists(out):
+                refs = [sheet] + ([prev] if prev else [])
+                extra = (" Reference 2 is the PREVIOUS drawing of this animation: keep design, size on the canvas, foot position, proportions, colours and line style IDENTICAL and make only the change described."
+                         if prev else " Place the figure so the feet are near the bottom of the image and the figure fills about 85% of the image height.")
+                ok = zeichne(base + "Pose: " + s["pose"] + extra, out, refs, seite=(s.get("seite") if name in ("max","cali") and not nah else None), h_ref=(None if nah else h_ref), tol=0.08, versuche=6, nah=nah, spiegeln_ok=False,
+                             sheet=sheet, vorher=prev, auftrag=f"{name}, {f.get('ansicht','')}. {f.get('fest','')} Pose: {s['pose']}")
+                if not ok:
+                    print("FEHLT", nr, name, s["id"], flush=True); return False
+                if bibpfad and not os.path.exists(bibpfad): Image.open(out).save(bibpfad)
+            if h_ref is None and not s.get("hoehe_frei") and not nah:
+                info, _ = figur.pruefe(out); h_ref = info["h"] if info else None
             prev = out; namen.append(f"{name}_{s['id']}"); takte.append([i, s.get("halten", 3)])
-        freistellen_folge(roh, namen, f"{ausgabe}/e{nr}", name, nr)
+        if nah:
+            os.makedirs(f"{ausgabe}/e{nr}", exist_ok=True)
+            for j, n in enumerate(namen): Image.open(f"{roh}/{n}.png").convert("RGB").resize((1920, 1080), Image.LANCZOS).save(f"{ausgabe}/e{nr}/e{nr}_{name}_{j:03d}.png")
+        else:
+            freistellen_folge(roh, namen, f"{ausgabe}/e{nr}", name, nr)
         xsheet["figuren"][name] = {"dateien": f"e{nr}_{name}_###.png", "takte": takte}
     json.dump(xsheet, open(f"{ausgabe}/e{nr}/xsheet.json", "w"), ensure_ascii=False, indent=1)
     print("FERTIG", nr, flush=True); return True

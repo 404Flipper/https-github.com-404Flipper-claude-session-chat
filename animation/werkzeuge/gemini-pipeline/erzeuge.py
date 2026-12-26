@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import figur, pruefer
 from PIL import Image, ImageOps
 LOG = open("pruefprotokoll.jsonl", "a")
-def zeichne(prompt, out, refs, seite=None, h_ref=None, tol=0.06, versuche=6, spiegeln_ok=True, sheet=None, vorher=None, auftrag=None):
+def zeichne(prompt, out, refs, seite=None, h_ref=None, tol=0.06, versuche=6, spiegeln_ok=True, sheet=None, vorher=None, auftrag=None, nah=False):
     """Zeichnet mit Gemini; besteht erst die Maschinenprüfung, dann die Gemini-Prüfung (zweite QC).
     Bei Fehlern wird die Korrektur des Prüfers in den nächsten Versuch übernommen."""
     if os.path.exists(out): return True
@@ -13,10 +13,10 @@ def zeichne(prompt, out, refs, seite=None, h_ref=None, tol=0.06, versuche=6, spi
         r = subprocess.run(["python3", "run.py", p, tmp] + refs, capture_output=True, text=True)
         if r.returncode:
             print("  API-Fehler", r.stderr.strip().splitlines()[-1][:160], flush=True); continue
-        info, msg = figur.pruefe(tmp)
+        info, msg = ({"h": None}, "ok") if nah else figur.pruefe(tmp)
         if not info:
             print(f"  {os.path.basename(out)} V{v+1}: {msg}", flush=True); continue
-        if h_ref and abs(info["h"] - h_ref) / h_ref > tol:
+        if h_ref and info['h'] and abs(info["h"] - h_ref) / h_ref > tol:
             print(f"  {os.path.basename(out)} V{v+1}: Größe {info['h']} statt {h_ref}", flush=True)
             korrektur = "Keep exactly the same figure size and foot position as the previous drawing."; continue
         if sheet:
