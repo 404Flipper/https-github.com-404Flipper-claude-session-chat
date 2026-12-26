@@ -52,3 +52,29 @@ Dazu kommt in Z. 0–13 das Büschel in der Hand. **Keine Zeichnung weicht ab.**
 - **53, 14, 45 nicht freigegeben**, weil die Farbe von Zeichnung zu Zeichnung driftet (53 zusätzlich bei den Beeren, 14 offener Mund).
 
 Empfehlung: Der Farbangleich gleicht derzeit offenbar nur einen globalen Farbstich an. Gegen die fortlaufende Abdunkelung hilft ein Angleich **je Fläche** (Haar, Beeren, Haut), z. B. per Palettenabbildung auf die Farben von Z. 0. Das wäre ohne Gemini-Guthaben möglich.
+
+## Nachprüfung v4 (Commit bb17f19, Farbangleich je Fläche)
+
+Ich habe mit derselben Methode wie in v3 gemessen: ΔE des Haars (oberer Kopfbereich), in 53 zusätzlich die Median-Beerenfarbe am Gürtel, jeweils gegen Z. 0. Bild: `pilot-v1/v4_flecken_e045_e053_e014.png`.
+
+| Einst. | Haar ΔE gegen Z. 0 | Weiteres | Urteil |
+|---|---|---|---|
+| 53 Max | **0–7**: Z. 14–17 0–1 (das olivgraue Haar ist behoben), Z. 10–13 noch 5–7 | **Beeren driften weiter:** ΔE 3 → 17 (Z. 1 → Z. 17), sichtbar dunkler bzw. rotbrauner. **Neu: grünlich-türkise Flecken im Haar** (Z. 16) | **Muss** |
+| 14 Toni | **≤ 5**, die Drift ist behoben | **Neu: fleckige, dunkelgrüne Hauttextur im Gesicht** (Z. 17), wie Schimmel. Offen bleibt der Mund beim Satz. | **Muss** |
+| 45 Fenja | 5–9 ab Z. 5 (deine 10,8 bestätige ich nicht ganz, aber über 6) | **Neu: Gesicht mit roten bzw. orangen Flecken** (Haarfarbe auf die Haut übertragen) und **türkiser Schimmer im Ohr** (Z. 13) | **Muss** |
+
+**Befund:** Der flächenweise Angleich hat die globale Drift beim Haar weitgehend behoben. Er erzeugt aber **neue Flecken**, wo Flächenmasken überlappen oder Pixel falsch zugeordnet werden:
+- Haarfarbe auf Fenjas Wangen,
+- Grün in Max' Haar,
+- dunkle Flecken auf Tonis Haut,
+- Türkis im Fuchsohr.
+
+Das ist sichtbar und schlechter als ein gleichmäßiger Farbstich.
+
+Vorschlag:
+- Die Masken nach Flächen aus Z. 0 per Farbnähe UND Lage bilden, den Angleich weichzeichnen (Gauß ≥ 3 px) und auf ±10 % je Kanal begrenzen. Pixel ohne eindeutige Fläche nicht verändern.
+- Die Beeren in 53 als eigene Fläche behandeln (Ziel = Z. 0).
+
+Andernfalls die betroffenen Zeichnungen mit Z. 0 als Farbanker neu zeichnen, wie geplant.
+
+**Urteil v4:** 53, 14 und 45 **nicht freigegeben**. Freigegeben bleiben 13 und 54.
