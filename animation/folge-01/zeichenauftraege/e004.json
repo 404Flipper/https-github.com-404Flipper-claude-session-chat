@@ -3,126 +3,126 @@
  "dauer_s": 5,
  "hintergrund": {
   "referenz": "kulissen-ebenen/alter-baum-totale_01_baum_v8.png",
-  "beschreibung": "flashback: the Old Rowan, one army beneath it, washed-out warm colours"
+  "beschreibung": "flashback: the Old Rowan, one army beneath it, washed-out warm colours, wind"
  },
  "figuren": [
   {
    "name": "cali",
    "sheet": "cali.png",
    "ansicht": "front",
-   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; exactly 7 berries in his berry pouch (a berry in his hand is extra); flashback, washed-out colours",
+   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; core colours (keep exact, no drift): hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, trousers #51453B, boots #72503D, berries orange #E8682A; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback, washed-out colours",
    "folge": [
     {
      "id": "00",
-     "pose": "younger cali standing in a row under the tree, one united army, calm",
+     "pose": "younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind",
      "seite": null,
      "halten": 10
     },
     {
      "id": "01",
-     "pose": "younger cali standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyelids half closed",
      "seite": null,
-     "halten": 10
+     "halten": 2
     },
     {
      "id": "02",
-     "wie": "00",
+     "pose": "younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyes closed",
      "seite": null,
-     "halten": 10
+     "halten": 3
     },
     {
      "id": "03",
-     "pose": "younger cali standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
      "id": "04",
-     "pose": "younger cali standing in a row under the tree, one united army, calm — blink: eyes closed",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "05",
-     "wie": "03",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "06",
-     "wie": "03",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "07",
-     "wie": "04",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "08",
-     "wie": "03",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "09",
-     "wie": "01",
+     "pose": "younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "10",
+     "id": "05",
      "wie": "00",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "wie": "04",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "wie": "00",
+     "seite": null,
+     "halten": 1
+    },
+    {
+     "id": "08",
+     "pose": "younger cali turns the head 8° to the right toward the neighbour, hair lifts in the wind",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "09",
+     "pose": "younger cali head turned 15° to the right, small smile with closed mouth",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "10",
+     "pose": "younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind",
      "seite": null,
      "halten": 10
     },
     {
      "id": "11",
-     "wie": "01",
+     "pose": "younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "wie": "03",
+     "pose": "younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "wie": "04",
+     "pose": "younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
      "id": "14",
-     "wie": "03",
+     "wie": "12",
      "seite": null,
      "halten": 2
     },
     {
      "id": "15",
-     "wie": "00",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
      "id": "16",
-     "wie": "01",
+     "wie": "11",
      "seite": null,
      "halten": 10
     },
     {
      "id": "17",
-     "wie": "00",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
      "id": "18",
-     "wie": "01",
+     "wie": "11",
      "seite": null,
      "halten": 9
     }
@@ -132,119 +132,119 @@
    "name": "max",
    "sheet": "max.png",
    "ansicht": "front",
-   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra); flashback, washed-out colours",
+   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); core colours (keep exact, no drift): skin olive green #A6A072, hair dark brown #523D31, war paint orange #A46A3E, vest brown #705543, shirt #8A7A62, trousers #7A6A53, boots #644B3B, berry bunches orange #E8682A; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback, washed-out colours",
    "folge": [
     {
      "id": "00",
-     "pose": "younger max standing in a row under the tree, one united army, calm",
+     "pose": "younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind",
      "seite": null,
      "halten": 10
     },
     {
      "id": "01",
-     "pose": "younger max standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyelids half closed",
      "seite": null,
-     "halten": 10
+     "halten": 2
     },
     {
      "id": "02",
-     "wie": "00",
+     "pose": "younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyes closed",
      "seite": null,
-     "halten": 10
+     "halten": 3
     },
     {
      "id": "03",
-     "pose": "younger max standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
      "id": "04",
-     "pose": "younger max standing in a row under the tree, one united army, calm — blink: eyes closed",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "05",
-     "wie": "03",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "06",
-     "wie": "03",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "07",
-     "wie": "04",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "08",
-     "wie": "03",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "09",
-     "wie": "01",
+     "pose": "younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "10",
+     "id": "05",
      "wie": "00",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "wie": "04",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "wie": "00",
+     "seite": null,
+     "halten": 1
+    },
+    {
+     "id": "08",
+     "pose": "younger max turns the head 8° to the left toward the neighbour, hair lifts in the wind",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "09",
+     "pose": "younger max head turned 15° to the left, small smile with closed mouth",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "10",
+     "pose": "younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind",
      "seite": null,
      "halten": 10
     },
     {
      "id": "11",
-     "wie": "01",
+     "pose": "younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "wie": "03",
+     "pose": "younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "wie": "04",
+     "pose": "younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
      "id": "14",
-     "wie": "03",
+     "wie": "12",
      "seite": null,
      "halten": 2
     },
     {
      "id": "15",
-     "wie": "00",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
      "id": "16",
-     "wie": "01",
+     "wie": "11",
      "seite": null,
      "halten": 10
     },
     {
      "id": "17",
-     "wie": "00",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
      "id": "18",
-     "wie": "01",
+     "wie": "11",
      "seite": null,
      "halten": 9
     }
@@ -254,119 +254,119 @@
    "name": "fenja",
    "sheet": "fenja.jpg",
    "ansicht": "front",
-   "fest": "fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch; flashback, washed-out colours",
+   "fest": "fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch; core colours (keep exact, no drift): hair, ears and tail red #9E4C37 (tail tip white), skin #F1D0BD, shirt light green #C7C29D, vest brown #65463C, trousers #825846, berries orange #E8682A; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback, washed-out colours",
    "folge": [
     {
      "id": "00",
-     "pose": "younger fenja standing in a row under the tree, one united army, calm",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind",
      "seite": null,
      "halten": 10
     },
     {
      "id": "01",
-     "pose": "younger fenja standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyelids half closed",
      "seite": null,
-     "halten": 10
+     "halten": 2
     },
     {
      "id": "02",
-     "wie": "00",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyes closed",
      "seite": null,
-     "halten": 10
+     "halten": 3
     },
     {
      "id": "03",
-     "pose": "younger fenja standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
      "id": "04",
-     "pose": "younger fenja standing in a row under the tree, one united army, calm — blink: eyes closed",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "05",
-     "wie": "03",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "06",
-     "wie": "03",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "07",
-     "wie": "04",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "08",
-     "wie": "03",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "09",
-     "wie": "01",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "10",
+     "id": "05",
      "wie": "00",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "wie": "04",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "wie": "00",
+     "seite": null,
+     "halten": 1
+    },
+    {
+     "id": "08",
+     "pose": "younger fenja turns the head 8° to the right toward the neighbour, hair lifts in the wind",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "09",
+     "pose": "younger fenja head turned 15° to the right, small smile with closed mouth",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "10",
+     "pose": "younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind",
      "seite": null,
      "halten": 10
     },
     {
      "id": "11",
-     "wie": "01",
+     "pose": "younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "wie": "03",
+     "pose": "younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "wie": "04",
+     "pose": "younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
      "id": "14",
-     "wie": "03",
+     "wie": "12",
      "seite": null,
      "halten": 2
     },
     {
      "id": "15",
-     "wie": "00",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
      "id": "16",
-     "wie": "01",
+     "wie": "11",
      "seite": null,
      "halten": 10
     },
     {
      "id": "17",
-     "wie": "00",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
      "id": "18",
-     "wie": "01",
+     "wie": "11",
      "seite": null,
      "halten": 9
     }
@@ -376,124 +376,250 @@
    "name": "grimm",
    "sheet": "grimm.png",
    "ansicht": "front",
-   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; flashback, washed-out colours",
+   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; core colours (keep exact, no drift): fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C with iron rim #6A5C56; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback, washed-out colours",
    "folge": [
     {
      "id": "00",
-     "pose": "younger grimm standing in a row under the tree, one united army, calm",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind",
      "seite": null,
      "halten": 10
     },
     {
      "id": "01",
-     "pose": "younger grimm standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyelids half closed",
      "seite": null,
-     "halten": 10
+     "halten": 2
     },
     {
      "id": "02",
-     "wie": "00",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyes closed",
      "seite": null,
-     "halten": 10
+     "halten": 3
     },
     {
      "id": "03",
-     "pose": "younger grimm standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
      "id": "04",
-     "pose": "younger grimm standing in a row under the tree, one united army, calm — blink: eyes closed",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "05",
-     "wie": "03",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "06",
-     "wie": "03",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "07",
-     "wie": "04",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "08",
-     "wie": "03",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "09",
-     "wie": "01",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "10",
+     "id": "05",
      "wie": "00",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "wie": "04",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "wie": "00",
+     "seite": null,
+     "halten": 1
+    },
+    {
+     "id": "08",
+     "pose": "younger grimm turns the head 8° to the left toward the neighbour, hair lifts in the wind",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "09",
+     "pose": "younger grimm head turned 15° to the left, small smile with closed mouth",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "10",
+     "pose": "younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind",
      "seite": null,
      "halten": 10
     },
     {
      "id": "11",
-     "wie": "01",
+     "pose": "younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "wie": "03",
+     "pose": "younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "wie": "04",
+     "pose": "younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
      "id": "14",
-     "wie": "03",
+     "wie": "12",
      "seite": null,
      "halten": 2
     },
     {
      "id": "15",
-     "wie": "00",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
      "id": "16",
-     "wie": "01",
+     "wie": "11",
      "seite": null,
      "halten": 10
     },
     {
      "id": "17",
-     "wie": "00",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
      "id": "18",
-     "wie": "01",
+     "wie": "11",
      "seite": null,
      "halten": 9
     }
    ]
   }
  ],
- "effekte": []
+ "effekte": [
+  {
+   "name": "Wind",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "leaves and grass lean left",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "02",
+     "wie": "00",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "03",
+     "wie": "01",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "04",
+     "wie": "00",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "05",
+     "wie": "01",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "06",
+     "wie": "00",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "07",
+     "wie": "01",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "08",
+     "wie": "00",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "09",
+     "wie": "01",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "10",
+     "wie": "00",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "11",
+     "wie": "01",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "12",
+     "wie": "00",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "13",
+     "wie": "01",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "14",
+     "wie": "00",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "15",
+     "wie": "01",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "16",
+     "wie": "00",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "17",
+     "wie": "01",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "18",
+     "wie": "00",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "19",
+     "wie": "01",
+     "seite": null,
+     "halten": 6
+    }
+   ]
+  }
+ ]
 }

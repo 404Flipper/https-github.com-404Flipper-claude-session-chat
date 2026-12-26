@@ -10,7 +10,7 @@
    "name": "broekk",
    "sheet": "broekk.jpg",
    "ansicht": "profile facing right, walking",
-   "fest": "stocky dwarf boy, 9, red hair and beard, mustard-yellow shirt, leather apron, black cauldron full of rowan berries (42); apron clean; mouth closed and identical in every drawing (dub rule: no visible lip movement)",
+   "fest": "stocky dwarf boy, 9, red hair and beard, mustard-yellow shirt, leather apron, black cauldron full of rowan berries (42); core colours (keep exact, no drift): hair and beard red #AA3E21, skin #F1C4A5, shirt mustard #C78D45, apron leather #775136, trousers #3D322B, cauldron black #3B3A35, berries orange #E8682A; apron clean; mouth closed and identical in every drawing (dub rule: no visible lip movement)",
    "folge": [
     {
      "id": "00",
@@ -266,7 +266,7 @@
    "name": "pip",
    "sheet": "pip.jpg",
    "ansicht": "profile facing right, walking",
-   "fest": "smallest, 7, brown curls, pointed ears, barefoot with hairy feet, green shirt, brown shorts, big leather backpack with coloured bottles; his healing potions are ORANGE",
+   "fest": "smallest, 7, brown curls, pointed ears, barefoot with hairy feet, green shirt, brown shorts, big leather backpack with coloured bottles; his healing potions are ORANGE; core colours (keep exact, no drift): hair brown #956E56, skin #F0CCB5, shirt green #7F906A, shorts #5D4439, backpack leather #7F5B48, healing potion orange #E8682A",
    "folge": [
     {
      "id": "00",

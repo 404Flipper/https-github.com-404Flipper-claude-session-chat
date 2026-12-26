@@ -10,7 +10,7 @@
    "name": "max",
    "sheet": "max.png",
    "ansicht": "from behind, small",
-   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); exactly 4 berry bunches on his belt (a bunch in his hand is extra)",
+   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); core colours (keep exact, no drift): skin olive green #A6A072, hair dark brown #523D31, war paint orange #A46A3E, vest brown #705543, shirt #8A7A62, trousers #7A6A53, boots #644B3B, berry bunches orange #E8682A; exactly 4 berry bunches on his belt (a bunch in his hand is extra)",
    "folge": [
     {
      "id": "00",
@@ -266,7 +266,7 @@
    "name": "grimm",
    "sheet": "grimm.png",
    "ansicht": "from behind, small",
-   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim",
+   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; core colours (keep exact, no drift): fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C with iron rim #6A5C56",
    "folge": [
     {
      "id": "00",

@@ -41,6 +41,27 @@ BASIS = {
 }
 STUMM = "mouth closed and identical in every drawing (dub rule: no visible lip movement)"
 
+# Kernfarben aus den Model Sheets (gemessen: k-Means/Median über die Sheet-Flächen; Beeren nach Vorgabe #E8682A).
+BEERE = "#E8682A"
+FARBEN = {
+    "cali": f"hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, "
+            f"trousers #51453B, boots #72503D, berries orange {BEERE}",
+    "max": f"skin olive green #A6A072, hair dark brown #523D31, war paint orange #A46A3E, vest brown #705543, "
+           f"shirt #8A7A62, trousers #7A6A53, boots #644B3B, berry bunches orange {BEERE}",
+    "toni": "skin pale green #BDC0A2, hair black #212221, goggles brass #906F46 with lens #425457, tunic brown #93755B, "
+            "shorts #826852, patches grey #66665E, boots #826852",
+    "pip": f"hair brown #956E56, skin #F0CCB5, shirt green #7F906A, shorts #5D4439, backpack leather #7F5B48, "
+           f"healing potion orange {BEERE}",
+    "broekk": f"hair and beard red #AA3E21, skin #F1C4A5, shirt mustard #C78D45, apron leather #775136, "
+              f"trousers #3D322B, cauldron black #3B3A35, berries orange {BEERE}",
+    "fenja": f"hair, ears and tail red #9E4C37 (tail tip white), skin #F1D0BD, shirt light green #C7C29D, vest brown "
+             f"#65463C, trousers #825846, berries orange {BEERE}",
+    "grimm": "fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C "
+             "with iron rim #6A5C56",
+    "selin": f"skin lilac #A898A4, hair white #DED7D3, eyes orange-amber #C89556, hoodie and scarf black #2E3234, "
+             f"trousers #424649, berries orange {BEERE}",
+}
+
 
 def beeren(nr):
     n = 7 if nr < 48 else (6 if nr < 61 else 5)
@@ -61,14 +82,17 @@ def schuerze(nr):
 
 
 def fest(name, nr, extra="", spricht=False):
-    teile = [BASIS[name]]
-    if name == "cali":
+    teile = [BASIS[name], "core colours (keep exact, no drift): " + FARBEN[name]]
+    rueckblende = "flashback" in extra
+    if rueckblende:
+        teile.append("flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply")
+    if name == "cali" and not rueckblende:
         teile.append(beeren(nr))
-    if name == "max":
+    if name == "max" and not rueckblende:
         teile.append(bueschel(nr))
-    if name == "toni":
+    if name == "toni" and not rueckblende:
         teile.append(brille(nr))
-    if name == "broekk":
+    if name == "broekk" and not rueckblende:
         teile.append(schuerze(nr))
     if spricht:
         teile.append(STUMM)
@@ -619,19 +643,20 @@ def _025(nr=25):
 @einst("027", 5)
 def _027(nr=27):
     m = Folge()
-    ruhe(m, "Max from behind on the rock edge, arms at his sides, facing the meadow", F(1), augen=False,
-         wind="Max from behind, quiff stirs")
-    for p, h in [("Max antic: pulls his right arm back and down, shoulders twist right", 3),
-                 ("Max antic: arm fully back, knees bent", 3),
-                 ("Max throws the arm forward: arm at 45° up-forward, body leaning in", 2),
-                 ("Max arm straight forward pointing at the tree on the horizon, body leaning forward", 2),
-                 ("Max overshoot: arm 5° past, cloak/vest flaring", 2),
-                 ("Max settle: arm pointing forward, steady", 3)]:
-        m.z(p, h, "rechts")
-    ruhe(m, "Max from behind pointing forward with his right arm toward the tree (mouth not visible)", F(5) - F(1) - 15,
-         augen=False, wind="Max pointing, vest edge flutters", seite="rechts")
-    return {"hintergrund": hg(HG["HG10"], f"top of the Donnerfelsen looking out over the meadow to the tree, {licht(nr)}"),
-            "figuren": [fig("max", nr, "from behind", m, spricht=True)], "effekte": []}
+    ruhe(m, "Max on the rock edge in three-quarter view from the front, facing left toward the meadow, arms at his "
+            "sides, mouth closed", F(1))
+    for p, h in [("Max antic: pulls his right arm back and down, shoulders twist away, mouth closed", 3),
+                 ("Max antic: arm fully back, knees bent, mouth closed", 3),
+                 ("Max throws the arm forward: arm at 45° up-forward, body leaning in; his raised arm and shoulder hide "
+                  "his mouth", 2),
+                 ("Max arm straight forward pointing left at the tree on the horizon, shoulder hides his mouth", 2),
+                 ("Max overshoot: arm 5° past, vest flaring, shoulder hides his mouth", 2),
+                 ("Max settle: arm pointing forward, steady, shoulder hides his mouth", 3)]:
+        m.z(p, h, "links")
+    ruhe(m, "Max in three-quarter view pointing left with his right arm toward the tree, raised shoulder hides his "
+            "mouth", F(5) - F(1) - 15, seite="links")
+    return {"hintergrund": hg(HG["HG10"], f"top of the Donnerfelsen, the meadow and the tree to the left, {licht(nr)}"),
+            "figuren": [fig("max", nr, "three-quarter from the front, facing left", m, spricht=True)], "effekte": []}
 
 
 @einst("032", 4)
@@ -674,23 +699,39 @@ def _068(nr=68):
 @einst("070", 4)
 def _070(nr=70):
     m = Folge()
-    ruhe(m, "Max from behind, unprotected, arms spread wide open, chest out, facing Cali far away", F(4), augen=False,
-         wind="Max from behind, arms open, vest edge flutters")
-    return {"hintergrund": hg(HG["HG8"], f"meadow, {licht(nr)}; medium shot from behind"),
-            "figuren": [fig("max", nr, "from behind", m)], "effekte": []}
+    ruhe(m, "Max in three-quarter view from the front, facing left, unprotected, arms spread wide open, chest out, "
+            "chin lowered so his mouth is closed and unchanged, provoking grin in the eyes", F(4))
+    return {"hintergrund": hg(HG["HG8"], f"meadow, {licht(nr)}; medium close-up"),
+            "figuren": [fig("max", nr, "three-quarter from the front, facing left", m, spricht=True)], "effekte": []}
 
 
 @einst("072", 5)
 def _072(nr=72):
     m = Folge()
     ruhe(m, "younger Max (head 12% bigger, torso shorter) from behind, his near arm across Cali's back, hand on Cali's "
-            "far shoulder", F(5), augen=False, wind="Max and Cali from behind, hair and robe stir")
+            "far shoulder", F(1) + 12, augen=False)
+    for p, h in [("younger Max lifts his hand from Cali's shoulder to Cali's head", 3),
+                 ("younger Max ruffles Cali's hair: hand on Cali's hood/cap, rubbing to the left", 3),
+                 ("younger Max ruffling, hand rubbing to the right", 3),
+                 ("younger Max ruffling, hand rubbing to the left", 3),
+                 ("younger Max lets go, hand rising, shoulders shake with a laugh", 3),
+                 ("younger Max hand back on Cali's far shoulder", 3)]:
+        m.z(p, h)
+    ruhe(m, "younger Max from behind, arm across Cali's back, hand on his far shoulder, relaxed", F(5) - F(1) - 12 - 18,
+         augen=False)
     c = Folge()
-    ruhe(c, "younger Cali from behind next to Max, under Max's arm, head tilted 5° toward Max", F(5), augen=False,
-         wind="Cali from behind, hood edge stirs")
+    ruhe(c, "younger Cali from behind next to Max, under Max's arm, head tilted 5° toward Max", F(1) + 12, augen=False)
+    for p, h in [("younger Cali notices the hand, shoulders rise", 3),
+                 ("younger Cali ducks his head away to the right, laughing (shoulders shaking), hood pushed askew", 3),
+                 ("younger Cali ducked further, hood askew, shoulders shaking", 3),
+                 ("younger Cali ducked, shoulders down", 3),
+                 ("younger Cali straightens, still laughing, hood askew", 3),
+                 ("younger Cali upright, leans 5° into Max", 3)]:
+        c.z(p, h)
+    ruhe(c, "younger Cali from behind leaning 5° into Max, hood slightly askew", F(5) - F(1) - 12 - 18, augen=False)
     return {"hintergrund": hg(HG["HG2"], "flashback in washed-out warm colours (saturation 50%): Hain in summer light; "
                                         "slow pan"),
-            "figuren": [fig("max", nr, "from behind", m, "flashback: no war paint visible from behind, younger"),
+            "figuren": [fig("max", nr, "from behind", m, "flashback: younger"),
                         fig("cali", nr, "from behind", c, "flashback: younger")], "effekte": []}
 
 
@@ -763,23 +804,38 @@ def _003(nr=3):
 @einst("004", 5)
 def _004(nr=4):
     figs = []
-    for n, a in [("cali", "front"), ("max", "front"), ("fenja", "front"), ("grimm", "front")]:
+    reihe = [("cali", "front"), ("max", "front"), ("fenja", "front"), ("grimm", "front")]
+    for i, (n, a) in enumerate(reihe):
+        zu = "right" if i % 2 == 0 else "left"
         f = Folge()
-        ruhe(f, f"younger {n} standing in a row under the tree, one united army, calm", F(5))
+        ruhe(f, f"younger {n} standing in a row under the tree, one united army, calm, hair and clothes in the wind",
+             F(2))
+        f.z(f"younger {n} turns the head 8° to the {zu} toward the neighbour, hair lifts in the wind", 3)
+        f.z(f"younger {n} head turned 15° to the {zu}, small smile with closed mouth", 3)
+        ruhe(f, f"younger {n} head turned 15° to the {zu}, smiling with closed mouth, hair moving in the wind",
+             F(5) - F(2) - 6)
         figs.append(fig(n, nr, a, f, "flashback, washed-out colours"))
-    return {"hintergrund": hg(HG["HG3"], "flashback: the Old Rowan, one army beneath it, washed-out warm colours"),
-            "figuren": figs, "effekte": []}
+    return {"hintergrund": hg(HG["HG3"], "flashback: the Old Rowan, one army beneath it, washed-out warm colours, wind"),
+            "figuren": figs,
+            "effekte": [eff("Wind", [("leaves and grass lean left", 6), ("leaves and grass upright", 6)] * 10)]}
 
 
 @einst("005", 5)
 def _005(nr=5):
     m = Folge()
-    ruhe(m, "younger Max from behind, standing beside younger Cali, shoulders touching", F(5), augen=False)
+    ruhe(m, "younger Max from behind, standing beside younger Cali, shoulders touching, hair in the wind", F(2),
+         augen=False)
+    m.z("younger Max turns his head 10° to the right toward Cali", 3)
+    m.z("younger Max head turned 20° toward Cali, tusk tip visible", 3)
+    ruhe(m, "younger Max from behind, head turned 20° toward Cali", F(5) - F(2) - 6, augen=False)
     c = Folge()
-    ruhe(c, "younger Cali from behind beside Max, head tilted toward him", F(5), augen=False)
-    return {"hintergrund": hg(HG["HG2"], "flashback in the Hain, washed-out warm colours"),
+    ruhe(c, "younger Cali from behind beside Max, hood edge in the wind", F(2) + 6, augen=False)
+    c.z("younger Cali turns his head 10° to the left toward Max", 3)
+    c.z("younger Cali head turned 20° toward Max, cheek visible", 3)
+    ruhe(c, "younger Cali from behind, head turned 20° toward Max", F(5) - F(2) - 12, augen=False)
+    return {"hintergrund": hg(HG["HG2"], "flashback in the Hain, washed-out warm colours, wind"),
             "figuren": [fig("max", nr, "from behind", m, "flashback"), fig("cali", nr, "from behind", c, "flashback")],
-            "effekte": []}
+            "effekte": [eff("Wind", [("grass leans left", 6), ("grass upright", 6)] * 10)]}
 
 
 @einst("009", 4)
@@ -1318,14 +1374,25 @@ def _073(nr=73):
 @einst("074", 5)
 def _074(nr=74):
     m = Folge()
-    for p, h in [("Max from behind with a berry bunch in his right hand", 9), ("Max wind-up: arm back", 3),
-                 ("Max wind-up: arm fully back, body twisted", 3), ("Max antic hold", 3), ("Max throw: arm forward", 2),
-                 ("Max release: bunch leaves the hand (NO fuse)", 2), ("Max smear", 2), ("Max follow-through", 3),
-                 ("Max follow-through low", 3), ("Max recover upright", 3)]:
-        m.z(p, h, "rechts" if "bunch" in p or "back" in p else None)
-    ruhe(m, "Max from behind, upright after the throw", F(5) - 33, augen=False)
-    return {"hintergrund": hg(HG["HG8"], f"meadow, {licht(nr)}"),
-            "figuren": [fig("max", nr, "from behind", m, "4 bunches stay on the belt throughout, the 5th is the one in his hand, thrown here", spricht=True)],
+    for p, h, sd in [("Max in three-quarter view from the front, facing left, berry bunch in his right hand at hip, "
+                      "closed-mouth grin", 9, "links"),
+                     ("Max wind-up 1: weight shifts to the back foot, right arm swings back to 45°, grin", 3, "rechts"),
+                     ("Max wind-up 2: arm back at shoulder height, torso twisted away 25°", 3, "rechts"),
+                     ("Max wind-up 3: arm fully back, elbow 100°, bunch behind his head, front knee raised", 3, "rechts"),
+                     ("Max antic hold: as wind-up 3, eyes narrowed, grin", 3, "rechts"),
+                     ("Max throw: front foot plants, hips rotate left, elbow leads at head height; the raised arm "
+                      "covers his mouth", 2, None),
+                     ("Max release: arm extended forward-left, bunch (NO fuse) leaving the fingers", 2, "links"),
+                     ("Max smear: throwing arm as a blurred arc, speed lines", 2, "links"),
+                     ("Max follow-through 1: arm swings down across his body, back foot rises", 3, None),
+                     ("Max follow-through 2: arm low across the body, torso bent forward 20°", 3, None),
+                     ("Max recovers upright, arms at his sides, closed-mouth grin", 3, None)]:
+        m.z(p, h, sd)
+    ruhe(m, "Max in three-quarter view facing left, upright after the throw, closed-mouth grin", F(5) - 36)
+    return {"hintergrund": hg(HG["HG8"], f"meadow by the ditch, {licht(nr)}; full body, space to the left for the throw"),
+            "figuren": [fig("max", nr, "three-quarter from the front, facing left", m,
+                            "4 bunches stay on the belt throughout, the 5th is the one in his hand, thrown here",
+                            spricht=True)],
             "effekte": []}
 
 

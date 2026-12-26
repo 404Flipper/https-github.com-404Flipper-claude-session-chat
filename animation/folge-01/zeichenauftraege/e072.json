@@ -10,91 +10,115 @@
    "name": "max",
    "sheet": "max.png",
    "ansicht": "from behind",
-   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); exactly 5 berry bunches on his belt (a bunch in his hand is extra); flashback: no war paint visible from behind, younger",
+   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); core colours (keep exact, no drift): skin olive green #A6A072, hair dark brown #523D31, war paint orange #A46A3E, vest brown #705543, shirt #8A7A62, trousers #7A6A53, boots #644B3B, berry bunches orange #E8682A; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback: younger",
    "folge": [
     {
      "id": "00",
+     "pose": "younger Max (head 12% bigger, torso shorter) from behind, his near arm across Cali's back, hand on Cali's far shoulder — hair and cloth edges stir slightly in the wind",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "wie": "00",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "02",
      "pose": "younger Max (head 12% bigger, torso shorter) from behind, his near arm across Cali's back, hand on Cali's far shoulder",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "01",
+     "id": "03",
      "pose": "younger Max (head 12% bigger, torso shorter) from behind, his near arm across Cali's back, hand on Cali's far shoulder — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "02",
-     "wie": "00",
-     "seite": null,
-     "halten": 10
-    },
-    {
-     "id": "03",
-     "pose": "Max and Cali from behind, hair and robe stir",
-     "seite": null,
-     "halten": 6
-    },
-    {
      "id": "04",
-     "wie": "03",
+     "wie": "02",
      "seite": null,
-     "halten": 6
+     "halten": 4
     },
     {
      "id": "05",
-     "wie": "01",
+     "pose": "younger Max lifts his hand from Cali's shoulder to Cali's head",
      "seite": null,
-     "halten": 10
+     "halten": 3
     },
     {
      "id": "06",
-     "wie": "00",
+     "pose": "younger Max ruffles Cali's hair: hand on Cali's hood/cap, rubbing to the left",
      "seite": null,
-     "halten": 10
+     "halten": 3
     },
     {
      "id": "07",
-     "wie": "01",
+     "pose": "younger Max ruffling, hand rubbing to the right",
      "seite": null,
-     "halten": 10
+     "halten": 3
     },
     {
      "id": "08",
-     "wie": "03",
+     "pose": "younger Max ruffling, hand rubbing to the left",
      "seite": null,
-     "halten": 6
+     "halten": 3
     },
     {
      "id": "09",
-     "wie": "03",
+     "pose": "younger Max lets go, hand rising, shoulders shake with a laugh",
      "seite": null,
-     "halten": 6
+     "halten": 3
     },
     {
      "id": "10",
-     "wie": "00",
+     "pose": "younger Max hand back on Cali's far shoulder",
      "seite": null,
-     "halten": 10
+     "halten": 3
     },
     {
      "id": "11",
-     "wie": "01",
+     "pose": "younger Max from behind, arm across Cali's back, hand on his far shoulder, relaxed",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "wie": "00",
+     "pose": "younger Max from behind, arm across Cali's back, hand on his far shoulder, relaxed — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "13",
-     "wie": "01",
+     "pose": "younger Max from behind, arm across Cali's back, hand on his far shoulder, relaxed — hair and cloth edges stir slightly in the wind",
      "seite": null,
      "halten": 6
+    },
+    {
+     "id": "14",
+     "wie": "11",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "15",
+     "wie": "12",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "16",
+     "wie": "11",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "17",
+     "wie": "12",
+     "seite": null,
+     "halten": 10
     }
    ]
   },
@@ -102,91 +126,115 @@
    "name": "cali",
    "sheet": "cali.png",
    "ansicht": "from behind",
-   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; exactly 5 berries in his berry pouch (a berry in his hand is extra); flashback: younger",
+   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; core colours (keep exact, no drift): hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, trousers #51453B, boots #72503D, berries orange #E8682A; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback: younger",
    "folge": [
     {
      "id": "00",
+     "pose": "younger Cali from behind next to Max, under Max's arm, head tilted 5° toward Max — hair and cloth edges stir slightly in the wind",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "wie": "00",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "02",
      "pose": "younger Cali from behind next to Max, under Max's arm, head tilted 5° toward Max",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "01",
+     "id": "03",
      "pose": "younger Cali from behind next to Max, under Max's arm, head tilted 5° toward Max — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "02",
-     "wie": "00",
-     "seite": null,
-     "halten": 10
-    },
-    {
-     "id": "03",
-     "pose": "Cali from behind, hood edge stirs",
-     "seite": null,
-     "halten": 6
-    },
-    {
      "id": "04",
-     "wie": "03",
+     "wie": "02",
      "seite": null,
-     "halten": 6
+     "halten": 4
     },
     {
      "id": "05",
-     "wie": "01",
+     "pose": "younger Cali notices the hand, shoulders rise",
      "seite": null,
-     "halten": 10
+     "halten": 3
     },
     {
      "id": "06",
-     "wie": "00",
+     "pose": "younger Cali ducks his head away to the right, laughing (shoulders shaking), hood pushed askew",
      "seite": null,
-     "halten": 10
+     "halten": 3
     },
     {
      "id": "07",
-     "wie": "01",
+     "pose": "younger Cali ducked further, hood askew, shoulders shaking",
      "seite": null,
-     "halten": 10
+     "halten": 3
     },
     {
      "id": "08",
-     "wie": "03",
+     "pose": "younger Cali ducked, shoulders down",
      "seite": null,
-     "halten": 6
+     "halten": 3
     },
     {
      "id": "09",
-     "wie": "03",
+     "pose": "younger Cali straightens, still laughing, hood askew",
      "seite": null,
-     "halten": 6
+     "halten": 3
     },
     {
      "id": "10",
-     "wie": "00",
+     "pose": "younger Cali upright, leans 5° into Max",
      "seite": null,
-     "halten": 10
+     "halten": 3
     },
     {
      "id": "11",
-     "wie": "01",
+     "pose": "younger Cali from behind leaning 5° into Max, hood slightly askew",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "wie": "00",
+     "pose": "younger Cali from behind leaning 5° into Max, hood slightly askew — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "13",
-     "wie": "01",
+     "pose": "younger Cali from behind leaning 5° into Max, hood slightly askew — hair and cloth edges stir slightly in the wind",
      "seite": null,
      "halten": 6
+    },
+    {
+     "id": "14",
+     "wie": "11",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "15",
+     "wie": "12",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "16",
+     "wie": "11",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "17",
+     "wie": "12",
+     "seite": null,
+     "halten": 10
     }
    ]
   }

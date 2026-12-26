@@ -10,7 +10,7 @@
    "name": "cali",
    "sheet": "cali.png",
    "ansicht": "from behind-right, kneeling",
-   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; exactly 5 berries in his berry pouch (a berry in his hand is extra)",
+   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; core colours (keep exact, no drift): hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, trousers #51453B, boots #72503D, berries orange #E8682A; exactly 5 berries in his berry pouch (a berry in his hand is extra)",
    "folge": [
     {
      "id": "00",
@@ -105,7 +105,7 @@
    "name": "fenja",
    "sheet": "fenja.jpg",
    "ansicht": "profile facing left",
-   "fest": "fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch; mouth closed and identical in every drawing (dub rule: no visible lip movement)",
+   "fest": "fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch; core colours (keep exact, no drift): hair, ears and tail red #9E4C37 (tail tip white), skin #F1D0BD, shirt light green #C7C29D, vest brown #65463C, trousers #825846, berries orange #E8682A; mouth closed and identical in every drawing (dub rule: no visible lip movement)",
    "folge": [
     {
      "id": "00",

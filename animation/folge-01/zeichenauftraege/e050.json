@@ -10,7 +10,7 @@
    "name": "grimm",
    "sheet": "grimm.png",
    "ansicht": "three-quarter facing left behind the shield",
-   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim",
+   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; core colours (keep exact, no drift): fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C with iron rim #6A5C56",
    "folge": [
     {
      "id": "00",

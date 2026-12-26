@@ -3,122 +3,158 @@
  "dauer_s": 5,
  "hintergrund": {
   "referenz": "kulissen-ebenen/donnerfelsen_05_fels_v9.png",
-  "beschreibung": "top of the Donnerfelsen looking out over the meadow to the tree, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right"
+  "beschreibung": "top of the Donnerfelsen, the meadow and the tree to the left, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right"
  },
  "figuren": [
   {
    "name": "max",
    "sheet": "max.png",
-   "ansicht": "from behind",
-   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra); mouth closed and identical in every drawing (dub rule: no visible lip movement)",
+   "ansicht": "three-quarter from the front, facing left",
+   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); core colours (keep exact, no drift): skin olive green #A6A072, hair dark brown #523D31, war paint orange #A46A3E, vest brown #705543, shirt #8A7A62, trousers #7A6A53, boots #644B3B, berry bunches orange #E8682A; exactly 6 berry bunches on his belt (a bunch in his hand is extra); mouth closed and identical in every drawing (dub rule: no visible lip movement)",
    "folge": [
     {
      "id": "00",
-     "pose": "Max from behind, quiff stirs",
+     "pose": "Max on the rock edge in three-quarter view from the front, facing left toward the meadow, arms at his sides, mouth closed — blink: eyelids half closed",
      "seite": null,
-     "halten": 6
+     "halten": 2
     },
     {
      "id": "01",
-     "pose": "Max from behind on the rock edge, arms at his sides, facing the meadow",
+     "pose": "Max on the rock edge in three-quarter view from the front, facing left toward the meadow, arms at his sides, mouth closed — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "wie": "00",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Max on the rock edge in three-quarter view from the front, facing left toward the meadow, arms at his sides, mouth closed",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "02",
-     "pose": "Max from behind on the rock edge, arms at his sides, facing the meadow — breathing in: shoulders and chest rise about 2 px, otherwise identical",
-     "seite": null,
-     "halten": 8
-    },
-    {
-     "id": "03",
-     "pose": "Max antic: pulls his right arm back and down, shoulders twist right",
-     "seite": "rechts",
-     "halten": 3
-    },
-    {
      "id": "04",
-     "pose": "Max antic: arm fully back, knees bent",
-     "seite": "rechts",
-     "halten": 3
+     "pose": "Max on the rock edge in three-quarter view from the front, facing left toward the meadow, arms at his sides, mouth closed — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 7
     },
     {
      "id": "05",
-     "pose": "Max throws the arm forward: arm at 45° up-forward, body leaning in",
-     "seite": "rechts",
-     "halten": 2
+     "pose": "Max antic: pulls his right arm back and down, shoulders twist away, mouth closed",
+     "seite": "links",
+     "halten": 3
     },
     {
      "id": "06",
-     "pose": "Max arm straight forward pointing at the tree on the horizon, body leaning forward",
-     "seite": "rechts",
-     "halten": 2
+     "pose": "Max antic: arm fully back, knees bent, mouth closed",
+     "seite": "links",
+     "halten": 3
     },
     {
      "id": "07",
-     "pose": "Max overshoot: arm 5° past, cloak/vest flaring",
-     "seite": "rechts",
+     "pose": "Max throws the arm forward: arm at 45° up-forward, body leaning in; his raised arm and shoulder hide his mouth",
+     "seite": "links",
      "halten": 2
     },
     {
      "id": "08",
-     "pose": "Max settle: arm pointing forward, steady",
-     "seite": "rechts",
-     "halten": 3
+     "pose": "Max arm straight forward pointing left at the tree on the horizon, shoulder hides his mouth",
+     "seite": "links",
+     "halten": 2
     },
     {
      "id": "09",
-     "pose": "Max from behind pointing forward with his right arm toward the tree (mouth not visible)",
-     "seite": "rechts",
-     "halten": 10
+     "pose": "Max overshoot: arm 5° past, vest flaring, shoulder hides his mouth",
+     "seite": "links",
+     "halten": 2
     },
     {
      "id": "10",
-     "pose": "Max from behind pointing forward with his right arm toward the tree (mouth not visible) — breathing in: shoulders and chest rise about 2 px, otherwise identical",
-     "seite": "rechts",
-     "halten": 10
+     "pose": "Max settle: arm pointing forward, steady, shoulder hides his mouth",
+     "seite": "links",
+     "halten": 3
     },
     {
      "id": "11",
-     "pose": "Max pointing, vest edge flutters",
-     "seite": "rechts",
-     "halten": 6
+     "pose": "Max in three-quarter view pointing left with his right arm toward the tree, raised shoulder hides his mouth",
+     "seite": "links",
+     "halten": 10
     },
     {
      "id": "12",
-     "wie": "11",
-     "seite": "rechts",
-     "halten": 6
+     "pose": "Max in three-quarter view pointing left with his right arm toward the tree, raised shoulder hides his mouth — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": "links",
+     "halten": 10
     },
     {
      "id": "13",
-     "wie": "09",
-     "seite": "rechts",
-     "halten": 10
+     "pose": "Max in three-quarter view pointing left with his right arm toward the tree, raised shoulder hides his mouth — blink: eyelids half closed",
+     "seite": "links",
+     "halten": 2
     },
     {
      "id": "14",
-     "wie": "10",
-     "seite": "rechts",
-     "halten": 10
+     "pose": "Max in three-quarter view pointing left with his right arm toward the tree, raised shoulder hides his mouth — blink: eyes closed",
+     "seite": "links",
+     "halten": 3
     },
     {
      "id": "15",
-     "wie": "09",
-     "seite": "rechts",
-     "halten": 10
+     "wie": "13",
+     "seite": "links",
+     "halten": 2
     },
     {
      "id": "16",
-     "wie": "10",
-     "seite": "rechts",
-     "halten": 10
+     "wie": "13",
+     "seite": "links",
+     "halten": 2
     },
     {
      "id": "17",
-     "wie": "09",
-     "seite": "rechts",
-     "halten": 9
+     "wie": "14",
+     "seite": "links",
+     "halten": 3
+    },
+    {
+     "id": "18",
+     "wie": "13",
+     "seite": "links",
+     "halten": 2
+    },
+    {
+     "id": "19",
+     "wie": "11",
+     "seite": "links",
+     "halten": 10
+    },
+    {
+     "id": "20",
+     "wie": "12",
+     "seite": "links",
+     "halten": 10
+    },
+    {
+     "id": "21",
+     "wie": "11",
+     "seite": "links",
+     "halten": 10
+    },
+    {
+     "id": "22",
+     "wie": "12",
+     "seite": "links",
+     "halten": 10
+    },
+    {
+     "id": "23",
+     "wie": "11",
+     "seite": "links",
+     "halten": 7
     }
    ]
   }

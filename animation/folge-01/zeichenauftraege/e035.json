@@ -10,7 +10,7 @@
    "name": "grimm",
    "sheet": "grimm.png",
    "ansicht": "profile facing left, walking",
-   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim",
+   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; core colours (keep exact, no drift): fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C with iron rim #6A5C56",
    "folge": [
     {
      "id": "00",
@@ -266,7 +266,7 @@
    "name": "max",
    "sheet": "max.png",
    "ansicht": "from behind-left, walking",
-   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra)",
+   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); core colours (keep exact, no drift): skin olive green #A6A072, hair dark brown #523D31, war paint orange #A46A3E, vest brown #705543, shirt #8A7A62, trousers #7A6A53, boots #644B3B, berry bunches orange #E8682A; exactly 6 berry bunches on his belt (a bunch in his hand is extra)",
    "folge": [
     {
      "id": "00",
@@ -522,7 +522,7 @@
    "name": "toni",
    "sheet": "toni.jpg",
    "ansicht": "profile facing left, walking",
-   "fest": "green-skinned goblin boy, 8, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, patched brown tunic and shorts, tool pouches, brown boots; goggles clean, blue-green glass",
+   "fest": "green-skinned goblin boy, 8, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, patched brown tunic and shorts, tool pouches, brown boots; core colours (keep exact, no drift): skin pale green #BDC0A2, hair black #212221, goggles brass #906F46 with lens #425457, tunic brown #93755B, shorts #826852, patches grey #66665E, boots #826852; goggles clean, blue-green glass",
    "folge": [
     {
      "id": "00",
@@ -778,7 +778,7 @@
    "name": "selin",
    "sheet": "selin.jpg",
    "ansicht": "profile facing left, walking",
-   "fest": "dark elf girl, 11, lilac skin, white hair, orange-amber eyes, pointed ears, black hoodie with a scarf up to the nose (mouth always hidden)",
+   "fest": "dark elf girl, 11, lilac skin, white hair, orange-amber eyes, pointed ears, black hoodie with a scarf up to the nose (mouth always hidden); core colours (keep exact, no drift): skin lilac #A898A4, hair white #DED7D3, eyes orange-amber #C89556, hoodie and scarf black #2E3234, trousers #424649, berries orange #E8682A",
    "folge": [
     {
      "id": "00",
