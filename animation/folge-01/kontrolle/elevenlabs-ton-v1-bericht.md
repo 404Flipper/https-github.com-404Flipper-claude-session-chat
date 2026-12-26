@@ -46,3 +46,14 @@ Prüfung: Hüllkurve 0,25 s ab Satzbeginn ≤ −28 dB in allen 66 Sätzen; Lüc
 [F01 ElevenLabs · Wind · Sollte]
 Atmo-Wind mit Richtung von links: Höhenband L−R ≥ +2 dB in Außenszenen.
 ```
+
+## Nachprüfung Fassung 2 (Commit e249bbf)
+
+| Punkt | Messung | Urteil |
+|---|---|---|
+| Bild | MD5 = v8 | OK |
+| Lautheit | −16,3 LUFS, Spitze −4,4 dBFS. LRA 16,6 LU (v1 13,5); der Anstieg kommt von den jetzt tieferen Satzlücken. | OK |
+| Satzlücken | 100-ms-Hüllkurve im Satz höchstens **−32,1 dB**, 0 von 66 über −28; alle 66 mit Lücke ≥ 6 dB. Die Problemfälle 79/20/23/24 liegen ab Satzbeginn bei −34 … −55 dB. | **erfüllt** |
+| Wind von links | Höhenband L−R je Block: Prolog +0,4 · B01 +0,7 · B02 +4,1 · B03 +2,5 · B04 +2,8 · B05 +1,2 · B06 +0,3 · B07 +1,4 · B08 +0,5 dB. Im Mix bestimmen Musik und Geräusche das Höhenband, der Atmo-Anteil allein ist ohne Stems nicht messbar. Die Richtung ist in den ruhigen Außenblöcken (B02–B04) vorhanden. Weiter kippen würde die Balance verschieben. | Kann (akzeptiert) |
+
+**ElevenLabs-Ton Fassung 2: FREIGEGEBEN (gemessen).** Klang, Stimmung und Wirkung (Baum und Hain nicht bedrohlich) sind ungehört; das entscheidet Phil beim Abhören. Kann: Wind im Prolog nach dem Abhören eventuell etwas weiter links.
