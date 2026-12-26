@@ -1,0 +1,70 @@
+{
+ "nr": "024",
+ "dauer_s": 4,
+ "hintergrund": {
+  "referenz": "gemalt (Werkstatt): Staubboden in Aufsicht",
+  "beschreibung": "top-down dusty ground with the tree drawing and two arrows"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Stock und Linie",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "stick tip touches the ground at the right",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "a stick tip draws the third arrow in the dust, line grown to 10% (from the right to behind the tree)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "a stick tip draws the third arrow in the dust, line grown to 25% (from the right to behind the tree)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "a stick tip draws the third arrow in the dust, line grown to 40% (from the right to behind the tree)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "a stick tip draws the third arrow in the dust, line grown to 55% (from the right to behind the tree)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "a stick tip draws the third arrow in the dust, line grown to 70% (from the right to behind the tree)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "a stick tip draws the third arrow in the dust, line grown to 85% (from the right to behind the tree)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "a stick tip draws the third arrow in the dust, line grown to 100% (from the right to behind the tree)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "08",
+     "pose": "stick lifts off, line complete",
+     "seite": null,
+     "halten": 69
+    }
+   ]
+  }
+ ]
+}

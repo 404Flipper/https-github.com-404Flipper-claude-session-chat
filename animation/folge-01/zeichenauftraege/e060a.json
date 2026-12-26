@@ -1,0 +1,49 @@
+{
+ "nr": "060a",
+ "dauer_s": 2,
+ "hintergrund": {
+  "referenz": "prozedural: Speedlines / Fokus-Verlauf (Werkstatt)",
+  "beschreibung": "focus gradient"
+ },
+ "figuren": [
+  {
+   "name": "cali",
+   "sheet": "cali.png",
+   "ansicht": "extreme close-up of the eyes",
+   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; exactly 6 berries in his berry pouch (a berry in his hand is extra); NO scar",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "extreme close-up, Cali's eyes look left",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "extreme close-up, eyes moving to centre",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "extreme close-up, eyes moving right",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "extreme close-up, eyes far right, following",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "extreme close-up, eyes far right",
+     "seite": null,
+     "halten": 36
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

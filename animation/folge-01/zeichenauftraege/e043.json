@@ -1,0 +1,691 @@
+{
+ "nr": "043",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+  "beschreibung": "high wide shot of the meadow, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; the four (still FOUR) stop at the meadow edge"
+ },
+ "figuren": [
+  {
+   "name": "grimm",
+   "sheet": "grimm.png",
+   "ansicht": "small in the distance",
+   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Grimm, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm, small, stops: feet together",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Grimm, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "pose": "Grimm, small in the distance, standing at the meadow edge — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "08",
+     "pose": "Grimm, small in the distance, standing at the meadow edge — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm, small in the distance, standing at the meadow edge — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "Grimm, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Grimm, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "05",
+     "pose": "Grimm, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Grimm, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "05",
+     "pose": "Grimm, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 2
+    }
+   ]
+  },
+  {
+   "name": "max",
+   "sheet": "max.png",
+   "ansicht": "small in the distance",
+   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Max, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max, small, stops: feet together",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Max, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "pose": "Max, small in the distance, standing at the meadow edge — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "08",
+     "pose": "Max, small in the distance, standing at the meadow edge — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max, small in the distance, standing at the meadow edge — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "Max, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Max, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "05",
+     "pose": "Max, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Max, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "05",
+     "pose": "Max, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 2
+    }
+   ]
+  },
+  {
+   "name": "toni",
+   "sheet": "toni.jpg",
+   "ansicht": "small in the distance",
+   "fest": "green-skinned goblin boy, 8, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, patched brown tunic and shorts, tool pouches, brown boots; goggles clean, blue-green glass",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Toni, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Toni, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Toni, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Toni, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Toni, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Toni, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Toni, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Toni, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Toni, small, stops: feet together",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Toni, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Toni, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "pose": "Toni, small in the distance, standing at the meadow edge — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "08",
+     "pose": "Toni, small in the distance, standing at the meadow edge — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Toni, small in the distance, standing at the meadow edge — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "Toni, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Toni, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "05",
+     "pose": "Toni, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Toni, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "05",
+     "pose": "Toni, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 2
+    }
+   ]
+  },
+  {
+   "name": "selin",
+   "sheet": "selin.jpg",
+   "ansicht": "small in the distance",
+   "fest": "dark elf girl, 11, lilac skin, white hair, orange-amber eyes, pointed ears, black hoodie with a scarf up to the nose (mouth always hidden)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Selin, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Selin, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Selin, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Selin, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Selin, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Selin, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Selin, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Selin, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Selin, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Selin, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Selin, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Selin, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Selin, small in the distance walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Selin, small in the distance walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Selin, small in the distance walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Selin, small in the distance walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Selin, small, stops: feet together",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Selin, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Selin, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "pose": "Selin, small in the distance, standing at the meadow edge — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "08",
+     "pose": "Selin, small in the distance, standing at the meadow edge — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Selin, small in the distance, standing at the meadow edge — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "Selin, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Selin, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "05",
+     "pose": "Selin, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Selin, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "05",
+     "pose": "Selin, small in the distance, standing at the meadow edge",
+     "seite": null,
+     "halten": 2
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

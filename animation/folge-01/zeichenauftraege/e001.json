@@ -1,0 +1,160 @@
+{
+ "nr": "001",
+ "dauer_s": 6,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/alter-baum-totale_00_himmel-huegel.png + _01_baum_v8.png",
+  "beschreibung": "wide shot of the Old Rowan tree on its hill in golden prologue light; slow parallax camera move"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Wind in Laub und Gras",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "leaves and grass lean left",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "02",
+     "pose": "leaves and grass lean right",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "leaves and grass lean left",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "02",
+     "pose": "leaves and grass lean right",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "leaves and grass lean left",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "02",
+     "pose": "leaves and grass lean right",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "leaves and grass lean left",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "02",
+     "pose": "leaves and grass lean right",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "leaves and grass lean left",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "02",
+     "pose": "leaves and grass lean right",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "leaves and grass lean left",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "02",
+     "pose": "leaves and grass lean right",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "leaves and grass upright",
+     "seite": null,
+     "halten": 6
+    }
+   ]
+  }
+ ]
+}

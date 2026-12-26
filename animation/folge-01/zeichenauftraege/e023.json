@@ -1,0 +1,88 @@
+{
+ "nr": "023",
+ "dauer_s": 6,
+ "hintergrund": {
+  "referenz": "gemalt (Werkstatt): Staubboden in Aufsicht",
+  "beschreibung": "top-down view of dusty ground: a tree drawn in the dust, two arrows from the right; slow pan"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Staub",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "fine dust drifts",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "01",
+     "pose": "dust drifts further",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "00",
+     "pose": "fine dust drifts",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "01",
+     "pose": "dust drifts further",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "00",
+     "pose": "fine dust drifts",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "01",
+     "pose": "dust drifts further",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "00",
+     "pose": "fine dust drifts",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "01",
+     "pose": "dust drifts further",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "00",
+     "pose": "fine dust drifts",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "01",
+     "pose": "dust drifts further",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "00",
+     "pose": "fine dust drifts",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "01",
+     "pose": "dust drifts further",
+     "seite": null,
+     "halten": 12
+    }
+   ]
+  }
+ ]
+}

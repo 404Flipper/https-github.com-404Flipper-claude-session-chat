@@ -1,0 +1,112 @@
+{
+ "nr": "033",
+ "dauer_s": 2,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/siedlung-hecke_00_hinten.png",
+  "beschreibung": "present-day housing estate behind a long hedge, desaturated reality look"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Radfahrer-Helm",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "a bicycle helmet glides along above the hedge, position 0% from left, slight bob down",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "a bicycle helmet glides along above the hedge, position 12% from left, slight bob up",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "a bicycle helmet glides along above the hedge, position 24% from left, slight bob down",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "a bicycle helmet glides along above the hedge, position 36% from left, slight bob up",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "a bicycle helmet glides along above the hedge, position 48% from left, slight bob down",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "a bicycle helmet glides along above the hedge, position 60% from left, slight bob up",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "a bicycle helmet glides along above the hedge, position 72% from left, slight bob down",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "a bicycle helmet glides along above the hedge, position 84% from left, slight bob up",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "08",
+     "pose": "a bicycle helmet glides along above the hedge, position 96% from left, slight bob down",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "09",
+     "pose": "a bicycle helmet glides along above the hedge, position 108% from left, slight bob up",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "10",
+     "pose": "a bicycle helmet glides along above the hedge, position 120% from left, slight bob down",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "11",
+     "pose": "a bicycle helmet glides along above the hedge, position 132% from left, slight bob up",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "12",
+     "pose": "a bicycle helmet glides along above the hedge, position 144% from left, slight bob down",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "13",
+     "pose": "a bicycle helmet glides along above the hedge, position 156% from left, slight bob up",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "14",
+     "pose": "a bicycle helmet glides along above the hedge, position 168% from left, slight bob down",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "15",
+     "pose": "a bicycle helmet glides along above the hedge, position 180% from left, slight bob up",
+     "seite": null,
+     "halten": 3
+    }
+   ]
+  }
+ ]
+}

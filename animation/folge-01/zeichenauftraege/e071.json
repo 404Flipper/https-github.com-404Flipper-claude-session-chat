@@ -1,0 +1,115 @@
+{
+ "nr": "071",
+ "dauer_s": 4,
+ "hintergrund": {
+  "referenz": "prozedural: dunkler Verlauf",
+  "beschreibung": "dark warm gradient, heartbeat pulse"
+ },
+ "figuren": [
+  {
+   "name": "cali",
+   "sheet": "cali.png",
+   "ansicht": "close-up of his hand",
+   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; exactly 5 berries in his berry pouch (a berry in his hand is extra)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "close-up of Cali's hand clutching a berry, trembling right 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "close-up of Cali's hand clutching a berry, trembling left 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "close-up of Cali's hand clutching a berry, trembling right 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "close-up of Cali's hand clutching a berry, trembling left 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "close-up of Cali's hand clutching a berry, trembling right 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "close-up of Cali's hand clutching a berry, trembling left 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "close-up of Cali's hand clutching a berry, trembling right 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "close-up of Cali's hand clutching a berry, trembling left 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "close-up of Cali's hand clutching a berry, trembling right 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "close-up of Cali's hand clutching a berry, trembling left 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "close-up of Cali's hand clutching a berry, trembling right 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "close-up of Cali's hand clutching a berry, trembling left 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "close-up of Cali's hand clutching a berry, trembling right 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "close-up of Cali's hand clutching a berry, trembling left 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "close-up of Cali's hand clutching a berry, trembling right 1 px",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "close-up of Cali's hand clutching a berry, trembling left 1 px",
+     "seite": null,
+     "halten": 6
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

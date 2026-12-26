@@ -1,0 +1,160 @@
+{
+ "nr": "010",
+ "dauer_s": 4,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/alter-baum-totale_01_baum_v8.png",
+  "beschreibung": "the Old Rowan as a dark silhouette against speed lines (HG12), title card"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Speedlines",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "radial speed lines set A",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "00",
+     "pose": "radial speed lines set A",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "00",
+     "pose": "radial speed lines set A",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "00",
+     "pose": "radial speed lines set A",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "00",
+     "pose": "radial speed lines set A",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "00",
+     "pose": "radial speed lines set A",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "00",
+     "pose": "radial speed lines set A",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "00",
+     "pose": "radial speed lines set A",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "nr": "046",
+ "dauer_s": 4,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+  "beschreibung": "roots of the Old Rowan, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right"
+ },
+ "figuren": [
+  {
+   "name": "cali",
+   "sheet": "cali.png",
+   "ansicht": "front, hood shadow",
+   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; exactly 7 berries in his berry pouch (a berry in his hand is extra); mouth closed and identical in every drawing (dub rule: no visible lip movement)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Cali from the front, mouth in hood shadow, hard eyes",
+     "seite": null,
+     "halten": 2
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

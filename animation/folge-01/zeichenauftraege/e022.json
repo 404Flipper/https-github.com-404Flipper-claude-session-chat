@@ -1,0 +1,225 @@
+{
+ "nr": "022",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/donnerfelsen_05_fels_v9.png",
+  "beschreibung": "shadowed side of the Donnerfelsen, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; Max from behind left, Selin in shadow right"
+ },
+ "figuren": [
+  {
+   "name": "max",
+   "sheet": "max.png",
+   "ansicht": "from behind",
+   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra); mouth closed and identical in every drawing (dub rule: no visible lip movement)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Max from behind in the left foreground, facing right toward Selin, shoulders relaxed",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Max from behind in the left foreground, facing right toward Selin, shoulders relaxed — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Max from behind in the left foreground, facing right toward Selin, shoulders relaxed",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Max from behind, quiff and vest edge stir in the wind",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "02",
+     "pose": "Max from behind, quiff and vest edge stir in the wind",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "Max from behind in the left foreground, facing right toward Selin, shoulders relaxed — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Max from behind in the left foreground, facing right toward Selin, shoulders relaxed",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Max from behind in the left foreground, facing right toward Selin, shoulders relaxed — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Max from behind, quiff and vest edge stir in the wind",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "02",
+     "pose": "Max from behind, quiff and vest edge stir in the wind",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "Max from behind in the left foreground, facing right toward Selin, shoulders relaxed",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Max from behind in the left foreground, facing right toward Selin, shoulders relaxed — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Max from behind in the left foreground, facing right toward Selin, shoulders relaxed",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Max from behind in the left foreground, facing right toward Selin, shoulders relaxed — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 6
+    }
+   ]
+  },
+  {
+   "name": "selin",
+   "sheet": "selin.jpg",
+   "ansicht": "three-quarter facing left",
+   "fest": "dark elf girl, 11, lilac skin, white hair, orange-amber eyes, pointed ears, black hoodie with a scarf up to the nose (mouth always hidden)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up to the nose, orange eyes — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

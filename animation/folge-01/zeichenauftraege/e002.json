@@ -1,0 +1,94 @@
+{
+ "nr": "002",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/vogelbeerbaum-nah_bueschel_v8.png",
+  "beschreibung": "close-up of the crown with rowan berry bunches, golden light"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Beerenglanz",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "glint on berry A",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "glint fades",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "no glint",
+     "seite": null,
+     "halten": 18
+    },
+    {
+     "id": "03",
+     "pose": "glint on berry B",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "glint fades",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "no glint",
+     "seite": null,
+     "halten": 18
+    },
+    {
+     "id": "00",
+     "pose": "glint on berry A",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "glint fades",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "no glint",
+     "seite": null,
+     "halten": 18
+    },
+    {
+     "id": "03",
+     "pose": "glint on berry B",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "glint fades",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "no glint",
+     "seite": null,
+     "halten": 18
+    },
+    {
+     "id": "02",
+     "pose": "no glint",
+     "seite": null,
+     "halten": 24
+    }
+   ]
+  }
+ ]
+}

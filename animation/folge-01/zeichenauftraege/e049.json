@@ -1,0 +1,148 @@
+{
+ "nr": "049",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "prozedural: Speedlines / Fokus-Verlauf (Werkstatt)",
+  "beschreibung": "speed-line background, the meadow blurred below"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Leuchtspur",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "glowing orange berry streak at 0% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "glowing orange berry streak at 5% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "glowing orange berry streak at 10% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "glowing orange berry streak at 15% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "glowing orange berry streak at 20% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "glowing orange berry streak at 25% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "glowing orange berry streak at 30% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "glowing orange berry streak at 35% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "08",
+     "pose": "glowing orange berry streak at 40% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "09",
+     "pose": "glowing orange berry streak at 45% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "10",
+     "pose": "glowing orange berry streak at 50% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "11",
+     "pose": "glowing orange berry streak at 55% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "12",
+     "pose": "glowing orange berry streak at 60% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "13",
+     "pose": "glowing orange berry streak at 65% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "14",
+     "pose": "glowing orange berry streak at 70% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "15",
+     "pose": "glowing orange berry streak at 75% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "16",
+     "pose": "glowing orange berry streak at 80% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "17",
+     "pose": "glowing orange berry streak at 85% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "18",
+     "pose": "glowing orange berry streak at 90% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "19",
+     "pose": "glowing orange berry streak at 95% across the frame",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "20",
+     "pose": "streak tail fading",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "21",
+     "pose": "no effect",
+     "seite": null,
+     "halten": 76
+    }
+   ]
+  }
+ ]
+}

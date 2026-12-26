@@ -1,0 +1,603 @@
+{
+ "nr": "076",
+ "dauer_s": 6,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+  "beschreibung": "meadow by the ditch, late afternoon turning golden toward evening, warm light from the upper left, long shadows to the right; medium-wide, camera static, the group walks out to the right; feet must stay planted on the ground line"
+ },
+ "figuren": [
+  {
+   "name": "max",
+   "sheet": "max.png",
+   "ansicht": "from behind-right, walking",
+   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); exactly 4 berry bunches on his belt (a bunch in his hand is extra); mouth closed and identical in every drawing (dub rule: no visible lip movement)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Max from behind-right walking to the right away from camera, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max from behind-right walking to the right away from camera, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max from behind-right walking to the right away from camera, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Max from behind-right walking to the right away from camera, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max from behind-right walking to the right away from camera, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max from behind-right walking to the right away from camera, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max from behind-right walking to the right away from camera, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Max from behind-right walking to the right away from camera, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max from behind-right walking to the right away from camera, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max from behind-right walking to the right away from camera, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max from behind-right walking to the right away from camera, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Max from behind-right walking to the right away from camera, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max from behind-right walking to the right away from camera, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max from behind-right walking to the right away from camera, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max from behind-right walking to the right away from camera, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Max from behind-right walking to the right away from camera, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max from behind-right walking to the right away from camera, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max from behind-right walking to the right away from camera, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max from behind-right walking to the right away from camera, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Max from behind-right walking to the right away from camera, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max from behind-right walking to the right away from camera, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max from behind-right walking to the right away from camera, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max from behind-right walking to the right away from camera, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Max from behind-right walking to the right away from camera, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    }
+   ]
+  },
+  {
+   "name": "grimm",
+   "sheet": "grimm.png",
+   "ansicht": "profile facing right, walking",
+   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; round shield on his back",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on right leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: left leg swings past the standing right leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on left leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: right leg swings past the standing left leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on right leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: left leg swings past the standing right leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on left leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: right leg swings past the standing left leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on right leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: left leg swings past the standing right leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on left leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: right leg swings past the standing left leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on right leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: left leg swings past the standing right leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on left leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: right leg swings past the standing left leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on right leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: left leg swings past the standing right leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on left leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: right leg swings past the standing left leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on right leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: left leg swings past the standing right leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on left leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: right leg swings past the standing left leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "seite": null,
+     "halten": 3
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

@@ -1,0 +1,507 @@
+{
+ "nr": "034",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/hain-der-wacht_00.png",
+  "beschreibung": "Hain clearing, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; both walk out of frame to the right, feet planted"
+ },
+ "figuren": [
+  {
+   "name": "broekk",
+   "sheet": "broekk.jpg",
+   "ansicht": "profile facing right, walking",
+   "fest": "stocky dwarf boy, 9, red hair and beard, mustard-yellow shirt, leather apron, black cauldron full of rowan berries (42); apron clean; mouth closed and identical in every drawing (dub rule: no visible lip movement)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Brökk with the black cauldron on his right shoulder, holding it with both hands walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    }
+   ]
+  },
+  {
+   "name": "pip",
+   "sheet": "pip.jpg",
+   "ansicht": "profile facing right, walking",
+   "fest": "smallest, 7, brown curls, pointed ears, barefoot with hairy feet, green shirt, brown shorts, big leather backpack with coloured bottles; his healing potions are ORANGE",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Pip with his big backpack walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Pip with his big backpack walking to the right, down: weight on right leg, knee bent ~20°, body lowest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip with his big backpack walking to the right, passing: left leg swings past the standing right leg, body rising (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Pip with his big backpack walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Pip with his big backpack walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Pip with his big backpack walking to the right, down: weight on left leg, knee bent ~20°, body lowest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Pip with his big backpack walking to the right, passing: right leg swings past the standing left leg, body rising (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Pip with his big backpack walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Pip with his big backpack walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Pip with his big backpack walking to the right, down: weight on right leg, knee bent ~20°, body lowest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip with his big backpack walking to the right, passing: left leg swings past the standing right leg, body rising (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Pip with his big backpack walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Pip with his big backpack walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Pip with his big backpack walking to the right, down: weight on left leg, knee bent ~20°, body lowest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Pip with his big backpack walking to the right, passing: right leg swings past the standing left leg, body rising (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Pip with his big backpack walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Pip with his big backpack walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Pip with his big backpack walking to the right, down: weight on right leg, knee bent ~20°, body lowest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip with his big backpack walking to the right, passing: left leg swings past the standing right leg, body rising (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Pip with his big backpack walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Pip with his big backpack walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Pip with his big backpack walking to the right, down: weight on left leg, knee bent ~20°, body lowest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Pip with his big backpack walking to the right, passing: right leg swings past the standing left leg, body rising (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Pip with his big backpack walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Pip with his big backpack walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Pip with his big backpack walking to the right, down: weight on right leg, knee bent ~20°, body lowest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip with his big backpack walking to the right, passing: left leg swings past the standing right leg, body rising (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Pip with his big backpack walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Pip with his big backpack walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Pip with his big backpack walking to the right, down: weight on left leg, knee bent ~20°, body lowest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Pip with his big backpack walking to the right, passing: right leg swings past the standing left leg, body rising (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Pip with his big backpack walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Pip with his big backpack walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Pip with his big backpack walking to the right, down: weight on right leg, knee bent ~20°, body lowest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip with his big backpack walking to the right, passing: left leg swings past the standing right leg, body rising (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Pip with his big backpack walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Pip with his big backpack walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Pip with his big backpack walking to the right, down: weight on left leg, knee bent ~20°, body lowest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Pip with his big backpack walking to the right, passing: right leg swings past the standing left leg, body rising (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Pip with his big backpack walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (backpack bounces with each step)",
+     "seite": null,
+     "halten": 3
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

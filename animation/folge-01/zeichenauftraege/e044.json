@@ -1,0 +1,899 @@
+{
+ "nr": "044",
+ "dauer_s": 6,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+  "beschreibung": "the ditch in the no-man's-land, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; only THREE cross (no Selin)"
+ },
+ "figuren": [
+  {
+   "name": "grimm",
+   "sheet": "grimm.png",
+   "ansicht": "profile facing left, walking",
+   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Grimm walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Grimm walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Grimm walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Grimm walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Grimm walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    }
+   ]
+  },
+  {
+   "name": "max",
+   "sheet": "max.png",
+   "ansicht": "from behind-left, walking",
+   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Max walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Max walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Max walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Max walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Max walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Max walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Max walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Max walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Max walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Max walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Max walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Max walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Max walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Max walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    }
+   ]
+  },
+  {
+   "name": "toni",
+   "sheet": "toni.jpg",
+   "ansicht": "profile facing left, walking",
+   "fest": "green-skinned goblin boy, 8, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, patched brown tunic and shorts, tool pouches, brown boots; goggles clean, blue-green glass",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Toni walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Toni walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Toni walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Toni walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Toni walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Toni walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Toni walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Toni walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Toni walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Toni walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Toni walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Toni walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Toni walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Toni walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Toni walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Toni walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Toni walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Toni walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Toni walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Toni walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Toni walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Toni walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Toni walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Toni walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Toni walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Toni walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Toni walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Toni walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Toni walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Toni walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Toni walking to the left across the ditch, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Toni walking to the left across the ditch, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni walking to the left across the ditch, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni walking to the left across the ditch, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Toni walking to the left across the ditch, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Toni walking to the left across the ditch, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Toni walking to the left across the ditch, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Toni walking to the left across the ditch, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

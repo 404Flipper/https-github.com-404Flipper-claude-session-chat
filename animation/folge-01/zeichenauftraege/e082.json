@@ -1,0 +1,133 @@
+{
+ "nr": "082",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/donnerfelsen_05_fels_v9.png",
+  "beschreibung": "Donnerfelsen camp, late afternoon turning golden toward evening, warm light from the upper left, long shadows to the right"
+ },
+ "figuren": [
+  {
+   "name": "toni",
+   "sheet": "toni.jpg",
+   "ansicht": "three-quarter facing left, sitting",
+   "fest": "green-skinned goblin boy, 8, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, patched brown tunic and shorts, tool pouches, brown boots; goggles smeared with orange berry juice (since shot 62); mouth closed and identical in every drawing (dub rule: no visible lip movement)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden)",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden)",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden)",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden)",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden)",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

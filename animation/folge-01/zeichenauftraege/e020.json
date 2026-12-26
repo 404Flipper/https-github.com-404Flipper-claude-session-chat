@@ -1,0 +1,133 @@
+{
+ "nr": "020",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/donnerfelsen_05_fels_v9.png",
+  "beschreibung": "Donnerfelsen, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; medium shot"
+ },
+ "figuren": [
+  {
+   "name": "grimm",
+   "sheet": "grimm.png",
+   "ansicht": "front, behind the shield",
+   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; mouth closed and identical in every drawing (dub rule: no visible lip movement); mouth hidden by the shield",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "03",
+     "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim",
+     "seite": null,
+     "halten": 1
+    },
+    {
+     "id": "04",
+     "pose": "Grimm's left bear ear twitches",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm's ear back upright",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Grimm behind the shield, eyes calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "pose": "Grimm behind the shield, eyes calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "08",
+     "pose": "Grimm behind the shield, eyes calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "09",
+     "pose": "Grimm behind the shield, eyes calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "08",
+     "pose": "Grimm behind the shield, eyes calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "Grimm behind the shield, eyes calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "pose": "Grimm behind the shield, eyes calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "06",
+     "pose": "Grimm behind the shield, eyes calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "pose": "Grimm behind the shield, eyes calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

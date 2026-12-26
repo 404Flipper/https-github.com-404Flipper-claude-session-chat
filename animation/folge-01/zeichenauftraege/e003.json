@@ -1,0 +1,88 @@
+{
+ "nr": "003",
+ "dauer_s": 6,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/donnerfelsen_00_himmel.png + _05_fels_v9.png",
+  "beschreibung": "the Donnerfelsen with moving clouds and wind; parallax"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Wolken und Wind",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "clouds drift, grass leans left",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "01",
+     "pose": "grass upright",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "00",
+     "pose": "clouds drift, grass leans left",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "01",
+     "pose": "grass upright",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "00",
+     "pose": "clouds drift, grass leans left",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "01",
+     "pose": "grass upright",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "00",
+     "pose": "clouds drift, grass leans left",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "01",
+     "pose": "grass upright",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "00",
+     "pose": "clouds drift, grass leans left",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "01",
+     "pose": "grass upright",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "00",
+     "pose": "clouds drift, grass leans left",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "01",
+     "pose": "grass upright",
+     "seite": null,
+     "halten": 12
+    }
+   ]
+  }
+ ]
+}

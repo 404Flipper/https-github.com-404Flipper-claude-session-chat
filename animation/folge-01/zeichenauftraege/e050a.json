@@ -1,0 +1,79 @@
+{
+ "nr": "050a",
+ "dauer_s": 2,
+ "hintergrund": {
+  "referenz": "prozedural: Speedlines / Fokus-Verlauf (Werkstatt)",
+  "beschreibung": "speed lines"
+ },
+ "figuren": [
+  {
+   "name": "grimm",
+   "sheet": "grimm.png",
+   "ansicht": "profile facing left",
+   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Grimm braced behind the shield",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "Grimm slides back, feet dragging",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Grimm slides further, two furrows in the ground",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Grimm stops, knees bent",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Grimm settles",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Grimm braced, furrows in front of his feet",
+     "seite": null,
+     "halten": 32
+    }
+   ]
+  }
+ ],
+ "effekte": [
+  {
+   "name": "Erdbrocken",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "clods fly from the furrows",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "clods fall",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "no effect",
+     "seite": null,
+     "halten": 44
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "nr": "055a",
+ "dauer_s": 3,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+  "beschreibung": "top-down view of tall grass; zoom out"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Druckwelle",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "ring shockwave radius 10%, grass flattened inside",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "ring shockwave radius 20%, grass flattened inside",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "ring shockwave radius 30%, grass flattened inside",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "ring shockwave radius 40%, grass flattened inside",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "ring shockwave radius 50%, grass flattened inside",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "ring shockwave radius 60%, grass flattened inside",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "ring shockwave radius 70%, grass flattened inside",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "ring shockwave radius 80%, grass flattened inside",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "08",
+     "pose": "grass flattened, ring gone",
+     "seite": null,
+     "halten": 56
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1003 @@
+{
+ "nr": "038",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/alter-baum-totale_01_baum_v8.png",
+  "beschreibung": "the Old Rowan trunk, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; the Wacht arrives from the left"
+ },
+ "figuren": [
+  {
+   "name": "cali",
+   "sheet": "cali.png",
+   "ansicht": "profile facing right, walking",
+   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; exactly 7 berries in his berry pouch (a berry in his hand is extra)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Cali walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Cali walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Cali walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Cali walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Cali walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Cali walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Cali walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Cali walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Cali walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Cali walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Cali walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Cali walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Cali walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Cali walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Cali walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Cali walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Cali walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Cali walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Cali walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Cali walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Cali walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Cali walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Cali walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Cali walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Cali walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Cali walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Cali walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Cali walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Cali walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Cali walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Cali walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Cali walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Cali walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Cali walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Cali walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Cali walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Cali walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Cali walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Cali walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Cali walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    }
+   ]
+  },
+  {
+   "name": "fenja",
+   "sheet": "fenja.jpg",
+   "ansicht": "profile facing right, walking",
+   "fest": "fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Fenja walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Fenja walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Fenja walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Fenja walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Fenja walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Fenja walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Fenja walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Fenja walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Fenja walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Fenja walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Fenja walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Fenja walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Fenja walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Fenja walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Fenja walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Fenja walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Fenja walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Fenja walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Fenja walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Fenja walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Fenja walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Fenja walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Fenja walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Fenja walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Fenja walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Fenja walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Fenja walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Fenja walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Fenja walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Fenja walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Fenja walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Fenja walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Fenja walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Fenja walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Fenja walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Fenja walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Fenja walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Fenja walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Fenja walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Fenja walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    }
+   ]
+  },
+  {
+   "name": "broekk",
+   "sheet": "broekk.jpg",
+   "ansicht": "profile facing right, walking",
+   "fest": "stocky dwarf boy, 9, red hair and beard, mustard-yellow shirt, leather apron, black cauldron full of rowan berries (42); apron clean",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Broekk walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Broekk walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Broekk walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Broekk walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Broekk walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Broekk walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Broekk walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Broekk walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Broekk walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Broekk walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Broekk walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Broekk walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Broekk walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Broekk walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Broekk walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Broekk walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Broekk walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Broekk walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Broekk walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Broekk walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Broekk walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Broekk walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Broekk walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Broekk walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Broekk walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Broekk walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Broekk walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Broekk walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Broekk walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Broekk walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Broekk walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Broekk walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Broekk walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Broekk walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Broekk walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Broekk walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Broekk walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Broekk walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Broekk walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Broekk walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    }
+   ]
+  },
+  {
+   "name": "pip",
+   "sheet": "pip.jpg",
+   "ansicht": "profile facing right, walking",
+   "fest": "smallest, 7, brown curls, pointed ears, barefoot with hairy feet, green shirt, brown shorts, big leather backpack with coloured bottles; his healing potions are ORANGE",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Pip walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Pip walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Pip walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Pip walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Pip walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Pip walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Pip walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Pip walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Pip walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Pip walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Pip walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Pip walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Pip walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Pip walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Pip walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Pip walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Pip walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Pip walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Pip walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Pip walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Pip walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Pip walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Pip walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Pip walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Pip walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Pip walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Pip walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Pip walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "Pip walking to the right toward the trunk, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Pip walking to the right toward the trunk, down: weight on right leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip walking to the right toward the trunk, passing: left leg swings past the standing right leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Pip walking to the right toward the trunk, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Pip walking to the right toward the trunk, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Pip walking to the right toward the trunk, down: weight on left leg, knee bent ~20°, body lowest ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Pip walking to the right toward the trunk, passing: right leg swings past the standing left leg, body rising ",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "Pip walking to the right toward the trunk, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "seite": null,
+     "halten": 3
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

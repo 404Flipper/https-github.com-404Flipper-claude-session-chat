@@ -1,0 +1,358 @@
+{
+ "nr": "054",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "prozedural: Speedlines / Fokus-Verlauf (Werkstatt)",
+  "beschreibung": "speed-line tunnel toward camera"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Büschel rotiert",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "08",
+     "pose": "bunch fills the frame",
+     "seite": null,
+     "halten": 8
+    }
+   ]
+  }
+ ]
+}

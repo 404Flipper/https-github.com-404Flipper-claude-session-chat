@@ -1,0 +1,82 @@
+{
+ "nr": "061a",
+ "dauer_s": 2,
+ "hintergrund": {
+  "referenz": "referenzen/kulissen/wiese-mauer-baum.jpg",
+  "beschreibung": "scree slope with sliding stones"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Leuchtspur",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "glowing streak at 0% through the sliding stones",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "glowing streak at 10% through the sliding stones",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "glowing streak at 20% through the sliding stones",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "glowing streak at 30% through the sliding stones",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "glowing streak at 40% through the sliding stones",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "glowing streak at 50% through the sliding stones",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "glowing streak at 60% through the sliding stones",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "glowing streak at 70% through the sliding stones",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "08",
+     "pose": "glowing streak at 80% through the sliding stones",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "09",
+     "pose": "glowing streak at 90% through the sliding stones",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "10",
+     "pose": "streak tail fading",
+     "seite": null,
+     "halten": 28
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,457 @@
+{
+ "nr": "059a",
+ "dauer_s": 3,
+ "hintergrund": {
+  "referenz": "referenzen/kulissen/wiese-mauer-baum.jpg",
+  "beschreibung": "the slope as a scree field, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right"
+ },
+ "figuren": [
+  {
+   "name": "toni",
+   "sheet": "toni.jpg",
+   "ansicht": "profile facing left, surfing",
+   "fest": "green-skinned goblin boy, 8, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, patched brown tunic and shorts, tool pouches, brown boots; goggles clean, blue-green glass",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni surfing, left arm higher, body tilting right",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni surfing, arms level, crouching deeper",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni surfing, right arm higher, body tilting left",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni surfing, left arm higher, body tilting right",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni surfing, arms level, crouching deeper",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni surfing, right arm higher, body tilting left",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni surfing, left arm higher, body tilting right",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni surfing, arms level, crouching deeper",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni surfing, right arm higher, body tilting left",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni surfing, left arm higher, body tilting right",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni surfing, arms level, crouching deeper",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni surfing, right arm higher, body tilting left",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni surfing, left arm higher, body tilting right",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni surfing, arms level, crouching deeper",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni surfing, right arm higher, body tilting left",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni surfing, left arm higher, body tilting right",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni surfing, arms level, crouching deeper",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni surfing, right arm higher, body tilting left",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni surfing, left arm higher, body tilting right",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni surfing, arms level, crouching deeper",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni surfing, right arm higher, body tilting left",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni surfing, left arm higher, body tilting right",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni surfing, arms level, crouching deeper",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni surfing, right arm higher, body tilting left",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni surfing, left arm higher, body tilting right",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni surfing, arms level, crouching deeper",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni surfing, right arm higher, body tilting left",
+     "seite": null,
+     "halten": 2
+    }
+   ]
+  }
+ ],
+ "effekte": [
+  {
+   "name": "Geröll",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "pebbles sliding, set A",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "pebbles sliding, set A",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "pebbles sliding, set A",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "pebbles sliding, set A",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "pebbles sliding, set A",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "pebbles sliding, set A",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "pebbles sliding, set A",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "pebbles sliding, set A",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "pebbles sliding, set A",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "pebbles sliding, set A",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "pebbles sliding, set A",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "pebbles sliding, set A",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 2
+    }
+   ]
+  }
+ ]
+}

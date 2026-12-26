@@ -1,0 +1,70 @@
+{
+ "nr": "027a",
+ "dauer_s": 2,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/donnerfelsen_00_himmel.png",
+  "beschreibung": "the Donnerfelsen ridge in a storm sky, a banner on a pole"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Blitze und Banner",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "lightning bolt A flashes over the ridge, banner snaps right",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "bolt A fades, banner swings left",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "dark, banner right",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "03",
+     "pose": "lightning bolt B",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "bolt B fades, banner left",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "dark, banner right",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "05",
+     "pose": "lightning bolt C",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "bolt C fades",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "dark",
+     "seite": null,
+     "halten": 28
+    }
+   ]
+  }
+ ]
+}

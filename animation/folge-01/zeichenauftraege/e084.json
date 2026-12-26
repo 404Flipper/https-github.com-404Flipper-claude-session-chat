@@ -1,0 +1,499 @@
+{
+ "nr": "084",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/alter-baum-totale_01_baum_v8.png",
+  "beschreibung": "the Old Rowan trunk, late afternoon turning golden toward evening, warm light from the upper left, long shadows to the right"
+ },
+ "figuren": [
+  {
+   "name": "cali",
+   "sheet": "cali.png",
+   "ansicht": "three-quarter",
+   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; exactly 5 berries in his berry pouch (a berry in his hand is extra)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Cali standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Cali standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Cali standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Cali standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Cali standing calmly at the trunk — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Cali standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Cali standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Cali standing calmly at the trunk — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Cali standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Cali standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Cali standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Cali standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Cali standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Cali standing calmly at the trunk — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Cali standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Cali standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Cali standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Cali standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Cali standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  },
+  {
+   "name": "fenja",
+   "sheet": "fenja.jpg",
+   "ansicht": "three-quarter",
+   "fest": "fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Fenja standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Fenja standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Fenja standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Fenja standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Fenja standing calmly at the trunk — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Fenja standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Fenja standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Fenja standing calmly at the trunk — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Fenja standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Fenja standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Fenja standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Fenja standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Fenja standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Fenja standing calmly at the trunk — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Fenja standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Fenja standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Fenja standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Fenja standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Fenja standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  },
+  {
+   "name": "broekk",
+   "sheet": "broekk.jpg",
+   "ansicht": "three-quarter",
+   "fest": "stocky dwarf boy, 9, red hair and beard, mustard-yellow shirt, leather apron, black cauldron full of rowan berries (42); apron with orange berry splashes (since shot 55)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Broekk standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Broekk standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Broekk standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Broekk standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Broekk standing calmly at the trunk — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Broekk standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Broekk standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Broekk standing calmly at the trunk — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Broekk standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Broekk standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Broekk standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Broekk standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Broekk standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Broekk standing calmly at the trunk — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Broekk standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Broekk standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Broekk standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Broekk standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Broekk standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  },
+  {
+   "name": "pip",
+   "sheet": "pip.jpg",
+   "ansicht": "three-quarter",
+   "fest": "smallest, 7, brown curls, pointed ears, barefoot with hairy feet, green shirt, brown shorts, big leather backpack with coloured bottles; his healing potions are ORANGE",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Pip standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Pip standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Pip standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Pip standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Pip standing calmly at the trunk — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Pip standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Pip standing calmly at the trunk — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Pip standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Pip standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Pip standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Pip standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Pip standing calmly at the trunk — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip standing calmly at the trunk — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Pip standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Pip standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Pip standing calmly at the trunk",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Pip standing calmly at the trunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

@@ -1,0 +1,499 @@
+{
+ "nr": "004",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/alter-baum-totale_01_baum_v8.png",
+  "beschreibung": "flashback: the Old Rowan, one army beneath it, washed-out warm colours"
+ },
+ "figuren": [
+  {
+   "name": "cali",
+   "sheet": "cali.png",
+   "ansicht": "front",
+   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; exactly 7 berries in his berry pouch (a berry in his hand is extra); flashback, washed-out colours",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "younger cali standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "younger cali standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "younger cali standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "younger cali standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "younger cali standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger cali standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  },
+  {
+   "name": "max",
+   "sheet": "max.png",
+   "ansicht": "front",
+   "fest": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra); flashback, washed-out colours",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "younger max standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger max standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "younger max standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "younger max standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "younger max standing in a row under the tree, one united army, calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "younger max standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "younger max standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "younger max standing in a row under the tree, one united army, calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "younger max standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "younger max standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "younger max standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger max standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "younger max standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "younger max standing in a row under the tree, one united army, calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "younger max standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "younger max standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger max standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "younger max standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger max standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  },
+  {
+   "name": "fenja",
+   "sheet": "fenja.jpg",
+   "ansicht": "front",
+   "fest": "fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch; flashback, washed-out colours",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger fenja standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  },
+  {
+   "name": "grimm",
+   "sheet": "grimm.png",
+   "ansicht": "front",
+   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; flashback, washed-out colours",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "younger grimm standing in a row under the tree, one united army, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

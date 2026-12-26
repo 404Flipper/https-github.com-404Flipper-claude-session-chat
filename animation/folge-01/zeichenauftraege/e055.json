@@ -1,0 +1,297 @@
+{
+ "nr": "055",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/alter-baum-totale_01_baum_v8.png",
+  "beschreibung": "the Old Rowan trunk, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; camera shake"
+ },
+ "figuren": [],
+ "effekte": [
+  {
+   "name": "Explosion",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "white flash",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "fireball small",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "fireball big",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "fireball biggest, berry juice spray",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "smoke ring",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "smoke expanding",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "smoke thinning",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "pose": "smoke wisps",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "08",
+     "pose": "no effect",
+     "seite": null,
+     "halten": 100
+    }
+   ]
+  },
+  {
+   "name": "Blätterregen",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "pinnate rowan leaves falling, set A",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "set D",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "set E",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "set F",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "pinnate rowan leaves falling, set A",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "set D",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "set E",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "set F",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "pinnate rowan leaves falling, set A",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "set D",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "set E",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "set F",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "pinnate rowan leaves falling, set A",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "set D",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "set E",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "set F",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "pinnate rowan leaves falling, set A",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "set D",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "set E",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "set F",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "00",
+     "pose": "pinnate rowan leaves falling, set A",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "set B",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "set C",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "set D",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "set E",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "set F",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "set A",
+     "seite": null,
+     "halten": 12
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "nr": "061",
+ "dauer_s": 6,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+  "beschreibung": "by the roots of the Old Rowan, slope visible to the right, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; full body; during the freeze the background is replaced by speed lines (HG12)"
+ },
+ "figuren": [
+  {
+   "name": "cali",
+   "sheet": "cali.png",
+   "ansicht": "three-quarter back turning to profile facing right",
+   "fest": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; exactly 5 berries in his berry pouch (a berry in his hand is extra); pouch holds 5 throughout, the 6th berry is the one in his hand, thrown here",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Cali standing three-quarter from behind, facing left, looking over his shoulder to the right toward the slope",
+     "seite": null,
+     "halten": 9
+    },
+    {
+     "id": "01",
+     "pose": "Cali turns: hips rotate toward the right, head already facing right",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Cali turned to profile facing right, berry in his near (left) hand",
+     "seite": "links",
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Cali wind-up: arm back at shoulder height, torso twisted away",
+     "seite": "links",
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "Cali wind-up: arm fully back, elbow at 100°, front knee up",
+     "seite": "links",
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "Cali throw: front foot plants, hips rotate, elbow leads",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "Cali release: arm extended forward, berry leaving the fingers",
+     "seite": "rechts",
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "Cali smear: arm as blurred arc, speed lines",
+     "seite": "rechts",
+     "halten": 2
+    },
+    {
+     "id": "08",
+     "pose": "Cali freeze frame: follow-through pose, arm across the body, robe and hood flared, speed lines radiate behind him (held as freeze)",
+     "seite": null,
+     "halten": 24
+    },
+    {
+     "id": "09",
+     "pose": "Cali freeze, speed lines shift (second speed-line drawing)",
+     "seite": null,
+     "halten": 24
+    },
+    {
+     "id": "10",
+     "pose": "Cali freeze, speed lines shift (third speed-line drawing)",
+     "seite": null,
+     "halten": 24
+    },
+    {
+     "id": "11",
+     "pose": "Cali recovers from the follow-through, upright, eyes to the right",
+     "seite": null,
+     "halten": 12
+    },
+    {
+     "id": "12",
+     "pose": "Cali upright, breathing in, eyes to the right",
+     "seite": null,
+     "halten": 35
+    }
+   ]
+  }
+ ],
+ "effekte": [
+  {
+   "name": "Speedlines-Freeze",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "no effect",
+     "seite": null,
+     "halten": 33
+    },
+    {
+     "id": "01",
+     "pose": "radial speed lines, set A",
+     "seite": null,
+     "halten": 24
+    },
+    {
+     "id": "02",
+     "pose": "radial speed lines, set B",
+     "seite": null,
+     "halten": 24
+    },
+    {
+     "id": "03",
+     "pose": "radial speed lines, set C",
+     "seite": null,
+     "halten": 24
+    },
+    {
+     "id": "00",
+     "pose": "no effect",
+     "seite": null,
+     "halten": 39
+    }
+   ]
+  }
+ ]
+}

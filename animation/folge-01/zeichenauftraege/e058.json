@@ -1,0 +1,133 @@
+{
+ "nr": "058",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+  "beschreibung": "roots, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right"
+ },
+ "figuren": [
+  {
+   "name": "broekk",
+   "sheet": "broekk.jpg",
+   "ansicht": "three-quarter facing left",
+   "fest": "stocky dwarf boy, 9, red hair and beard, mustard-yellow shirt, leather apron, black cauldron full of rowan berries (42); apron with orange berry splashes (since shot 55); mouth closed and identical in every drawing (dub rule: no visible lip movement); mouth hidden by his beard",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

@@ -1,0 +1,187 @@
+{
+ "nr": "044b",
+ "dauer_s": 2,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/wiese-mauer-baum_03_strom.png",
+  "beschreibung": "rushing stream with stepping stones, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right"
+ },
+ "figuren": [
+  {
+   "name": "toni",
+   "sheet": "toni.jpg",
+   "ansicht": "profile facing left, hopping",
+   "fest": "green-skinned goblin boy, 8, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, patched brown tunic and shorts, tool pouches, brown boots; goggles clean, blue-green glass",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Toni crouches on a stone, antic",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Toni leaps left",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni mid-air over the water",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni lands on the next stone, knees bent",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "Toni settles",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni crouches on a stone, antic",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "01",
+     "pose": "Toni leaps left",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni mid-air over the water",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni lands on the next stone, knees bent",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "Toni settles",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "Toni crouched on a stone",
+     "seite": null,
+     "halten": 24
+    }
+   ]
+  }
+ ],
+ "effekte": [
+  {
+   "name": "Spritzer",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "splash at the landing stone",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "splash spreads",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "splash falls",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "no splash",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "splash at the landing stone",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "splash spreads",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "splash falls",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "no splash",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "splash at the landing stone",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "splash spreads",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "splash falls",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "no splash",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "00",
+     "pose": "splash at the landing stone",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "splash spreads",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "splash falls",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "no splash",
+     "seite": null,
+     "halten": 6
+    }
+   ]
+  }
+ ]
+}

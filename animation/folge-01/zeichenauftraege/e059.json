@@ -1,0 +1,307 @@
+{
+ "nr": "059",
+ "dauer_s": 4,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+  "beschreibung": "grassy slope, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; pan following Toni"
+ },
+ "figuren": [
+  {
+   "name": "toni",
+   "sheet": "toni.jpg",
+   "ansicht": "profile facing left, running crouched",
+   "fest": "green-skinned goblin boy, 8, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, patched brown tunic and shorts, tool pouches, brown boots; goggles clean, blue-green glass",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Toni crouched low running to the left on the slope, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni crouched low running to the left on the slope, down: right knee bent ~35°, body lowest ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni crouched low running to the left on the slope, push-off: right leg extends behind, left knee drives forward and up ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni crouched low running to the left on the slope, flight: both feet off the ground, left leg reaching forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "Toni crouched low running to the left on the slope, contact: left foot strikes ground ahead, right arm forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "Toni crouched low running to the left on the slope, down: left knee bent ~35°, body lowest ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "Toni crouched low running to the left on the slope, push-off: left leg extends behind, right knee drives forward and up ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "Toni crouched low running to the left on the slope, flight: both feet off the ground, right leg reaching forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni crouched low running to the left on the slope, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni crouched low running to the left on the slope, down: right knee bent ~35°, body lowest ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni crouched low running to the left on the slope, push-off: right leg extends behind, left knee drives forward and up ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni crouched low running to the left on the slope, flight: both feet off the ground, left leg reaching forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "Toni crouched low running to the left on the slope, contact: left foot strikes ground ahead, right arm forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "Toni crouched low running to the left on the slope, down: left knee bent ~35°, body lowest ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "Toni crouched low running to the left on the slope, push-off: left leg extends behind, right knee drives forward and up ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "Toni crouched low running to the left on the slope, flight: both feet off the ground, right leg reaching forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni crouched low running to the left on the slope, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni crouched low running to the left on the slope, down: right knee bent ~35°, body lowest ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni crouched low running to the left on the slope, push-off: right leg extends behind, left knee drives forward and up ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni crouched low running to the left on the slope, flight: both feet off the ground, left leg reaching forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "Toni crouched low running to the left on the slope, contact: left foot strikes ground ahead, right arm forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "Toni crouched low running to the left on the slope, down: left knee bent ~35°, body lowest ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "Toni crouched low running to the left on the slope, push-off: left leg extends behind, right knee drives forward and up ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "Toni crouched low running to the left on the slope, flight: both feet off the ground, right leg reaching forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni crouched low running to the left on the slope, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni crouched low running to the left on the slope, down: right knee bent ~35°, body lowest ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni crouched low running to the left on the slope, push-off: right leg extends behind, left knee drives forward and up ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni crouched low running to the left on the slope, flight: both feet off the ground, left leg reaching forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "Toni crouched low running to the left on the slope, contact: left foot strikes ground ahead, right arm forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "Toni crouched low running to the left on the slope, down: left knee bent ~35°, body lowest ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "Toni crouched low running to the left on the slope, push-off: left leg extends behind, right knee drives forward and up ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "Toni crouched low running to the left on the slope, flight: both feet off the ground, right leg reaching forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni crouched low running to the left on the slope, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni crouched low running to the left on the slope, down: right knee bent ~35°, body lowest ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni crouched low running to the left on the slope, push-off: right leg extends behind, left knee drives forward and up ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni crouched low running to the left on the slope, flight: both feet off the ground, left leg reaching forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "Toni crouched low running to the left on the slope, contact: left foot strikes ground ahead, right arm forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "Toni crouched low running to the left on the slope, down: left knee bent ~35°, body lowest ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "Toni crouched low running to the left on the slope, push-off: left leg extends behind, right knee drives forward and up ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "Toni crouched low running to the left on the slope, flight: both feet off the ground, right leg reaching forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Toni crouched low running to the left on the slope, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Toni crouched low running to the left on the slope, down: right knee bent ~35°, body lowest ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Toni crouched low running to the left on the slope, push-off: right leg extends behind, left knee drives forward and up ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Toni crouched low running to the left on the slope, flight: both feet off the ground, left leg reaching forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "Toni crouched low running to the left on the slope, contact: left foot strikes ground ahead, right arm forward ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "05",
+     "pose": "Toni crouched low running to the left on the slope, down: left knee bent ~35°, body lowest ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "pose": "Toni crouched low running to the left on the slope, push-off: left leg extends behind, right knee drives forward and up ",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "pose": "Toni crouched low running to the left on the slope, flight: both feet off the ground, right leg reaching forward ",
+     "seite": null,
+     "halten": 2
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}

@@ -1,0 +1,133 @@
+{
+ "nr": "057",
+ "dauer_s": 5,
+ "hintergrund": {
+  "referenz": "kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+  "beschreibung": "roots of the Old Rowan, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right"
+ },
+ "figuren": [
+  {
+   "name": "pip",
+   "sheet": "pip.jpg",
+   "ansicht": "side view, lying flat on his belly under the backpack",
+   "fest": "smallest, 7, brown curls, pointed ears, barefoot with hairy feet, green shirt, brown shorts, big leather backpack with coloured bottles; his healing potions are ORANGE; mouth closed and identical in every drawing (dub rule: no visible lip movement)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "02",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "01",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "03",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "00",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "00",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 9
+    }
+   ]
+  }
+ ],
+ "effekte": []
+}
