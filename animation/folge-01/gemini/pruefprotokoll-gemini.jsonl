@@ -401,3 +401,67 @@
 {"datei": "roh/e075a/cali_07.png", "versuch": 4, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
 {"datei": "roh/e032/cali_08.png", "versuch": 6, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections needed; the drawing matches the model sheet and instructions."}
 {"datei": "roh/e037/pip_00.png", "versuch": 4, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e006/cali_00.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": ""}
+{"datei": "roh/e083/max_09.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": ""}
+{"datei": "roh/e029/cali_00.png", "versuch": 2, "ok": false, "schwer": true, "fehler": ["Falsche Einstellungsgröße (Ganzkörper statt Over-the-Shoulder-Ausschnitt)"], "korrektur": "Reframe the shot to an over-the-shoulder view showing only the hooded head and left shoulder in the foreground."}
+{"datei": "roh/e008/cali_01.png", "versuch": 1, "ok": false, "schwer": false, "fehler": ["Unnötige Linien und Schatten unter den Augen"], "korrektur": "Remove the extra lines and shading under the eyes to match the previous frame."}
+{"datei": "roh/e006/cali_01.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "None."}
+{"datei": "roh/e083/max_10.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections needed as the drawing adheres to all model and continuity specifications."}
+{"datei": "roh/e008/cali_01.png", "versuch": 2, "ok": false, "schwer": true, "fehler": ["Hintergrundfarbe weicht ab", "Elfenohren sind unter der Kapuze verdeckt"], "korrektur": "Keep the green forest background from the previous frame and ensure the elf ear tips extend visibly outside the hood."}
+{"datei": "roh/e006/cali_02.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections needed; the drawing maintains proper continuity and matches character specifications."}
+{"datei": "roh/e083/max_12.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "The drawing perfectly follows the continuity and correctly depicts the quiff moving in the wind."}
+{"datei": "roh/e006/cali_06.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections needed, the drawing maintains perfect continuity and follows the requested pose progression."}
+{"datei": "roh/e008/cali_01.png", "versuch": 3, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections needed as the frame correctly shows the subtle upward shift for breathing."}
+{"datei": "roh/e015/max_03.png", "versuch": 1, "ok": false, "schwer": false, "fehler": ["Kopfdrehung zu weit nach rechts ausgeführt"], "korrektur": "Adjust the head angle to a subtle 15-degree turn to the right instead of a full profile view."}
+{"datei": "roh/e006/cali_07.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "The drawing meets all quality control standards and continues the sequence correctly."}
+{"datei": "roh/e025/max_15.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections needed as the drawing matches the model sheet and continuity order."}
+{"datei": "roh/e008/cali_04.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections needed as the drawing correctly matches the model sheet and sequence continuity."}
+{"datei": "roh/e006/cali_08.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "Maintain this level of line work and colour continuity for the remaining frames in the sequence."}
+{"datei": "roh/e015/max_03.png", "versuch": 2, "ok": false, "schwer": false, "fehler": ["Kopfdrehung zu weit nach rechts ausgeführt (ca. 90° statt 15°)"], "korrektur": "Reduce the head rotation to a slight 15-degree turn to the right while keeping all other details identical to drawing 0."}
+{"datei": "roh/e027/max_00.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "The drawing meets all model sheet specifications and pose requirements perfectly."}
+{"datei": "roh/e025/selin_00.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "The illustration matches the model sheet and pose specifications correctly."}
+{"datei": "roh/e027/max_01.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections needed; the drawing perfectly follows the model sheet and correctly executes the blink frame."}
+{"datei": "roh/e006/cali_09.png", "versuch": 1, "ok": false, "schwer": true, "fehler": ["Framing-Sprung", "Körper im Hintergrund"], "korrektur": "Maintain the exact close-up hand framing from drawing 0 without revealing the character's body in the background."}
+{"datei": "roh/e015/max_03.png", "versuch": 3, "ok": false, "schwer": false, "fehler": ["Kopf-Rotationswinkel deutlich zu groß"], "korrektur": "Reduce the head turn to a slight 15-degree rotation instead of a full profile view."}
+{"datei": "roh/e032/cali_13.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections needed as the drawing matches the model sheet, continuity anchor, and requested pose specifications."}
+{"datei": "roh/e025/selin_01.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "None."}
+{"datei": "roh/e027/max_03.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "No correction needed as the drawing maintains complete model accuracy and animation continuity."}
+{"datei": "roh/e006/cali_09.png", "versuch": 2, "ok": true, "schwer": false, "fehler": [], "korrektur": "The drawing meets all quality control standards and maintains correct animation continuity."}
+{"datei": "roh/e015/max_04.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": ""}
+{"datei": "roh/e025/selin_03.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections needed as the drawing correctly displays the half-closed blinking pose while maintaining character continuity."}
+{"datei": "roh/e041/cali_00.png", "versuch": 1, "ok": false, "schwer": true, "fehler": ["Falsche Beerenanzahl im Beutel", "Beutel auf falscher Hüftseite"], "korrektur": "Place the pouch on the elf boy's left hip with exactly seven berries inside."}
+{"datei": "roh/e027/max_04.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": ""}
+{"datei": "roh/e006/cali_10.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "Maintain the current quality and continuity for the subsequent frames."}
+{"datei": "roh/e025/selin_04.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections needed as the drawing accurately matches the character sheet and requested blink frame."}
+{"datei": "roh/e015/max_05.png", "versuch": 1, "ok": false, "schwer": false, "fehler": ["Kopf ist in die falsche Richtung gedreht (nach links statt den Halbdreh beizubehalten)"], "korrektur": "Maintain the head orientation looking over his right shoulder as in the previous drawing instead of turning to his left."}
+{"datei": "roh/e041/cali_00.png", "versuch": 2, "ok": false, "schwer": true, "fehler": ["Falsche Anzahl an Beeren im Beutel (6 statt 7)", "Kapuze ist unten und Kappe fehlt"], "korrektur": "Draw the character with the hood up over the cap according to the model sheet, and ensure the pouch contains exactly seven berries."}
+{"datei": "roh/e027/max_05.png", "versuch": 1, "ok": false, "schwer": true, "fehler": ["Requisite in der falschen Hand (Seil in der rechten statt der linken Hand)"], "korrektur": "Place the rope prop in the character's left hand as shown on the model sheet rather than in his right hand."}
+{"datei": "roh/e015/max_05.png", "versuch": 2, "ok": true, "schwer": false, "fehler": [], "korrektur": ""}
+{"datei": "roh/e070/max_00.png", "versuch": 1, "ok": false, "schwer": true, "fehler": ["Falsche Anzahl von Beerenbündeln am Gürtel (4 statt 5)"], "korrektur": "Draw exactly five berry bunches on the belt to match the required prop count."}
+{"datei": "roh/e041/cali_00.png", "versuch": 3, "ok": false, "schwer": true, "fehler": ["Falsche Beerenanzahl im Beutel (4 statt 7)"], "korrektur": "Adjust the pouch to display exactly seven berries."}
+{"datei": "roh/e068/max_03.png", "versuch": 1, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections are required as the drawing maintains proper continuity and matches the ordered wind movement."}
+{"datei": "roh/e015/max_06.png", "versuch": 1, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e070/max_00.png", "versuch": 2, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e027/max_05.png", "versuch": 2, "ok": false, "schwer": true, "fehler": ["nur 4 Beerenbündel am Gürtel statt 6", "zusätzliche Gürteltasche gezeichnet", "Seil taucht unerwartet in der Hand auf"], "korrektur": "Maintain exact continuity with drawing 0 by keeping 6 berry bunches on the belt, removing the added waist pouch, and holding no unexpected rope unless ordered."}
+{"datei": "roh/e041/cali_00.png", "versuch": 6, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e070/max_01.png", "versuch": 1, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e027/max_05.png", "versuch": 5, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e041/cali_01.png", "versuch": 3, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e070/max_03.png", "versuch": 1, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e027/max_06.png", "versuch": 1, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e075a/cali_08.png", "versuch": 3, "ok": true, "schwer": false, "fehler": [], "korrektur": "The drawing meets all model sheet specifications and continuity requirements."}
+{"datei": "roh/e072/max_08.png", "versuch": 3, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e070/max_04.png", "versuch": 1, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e041/cali_02.png", "versuch": 4, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e027/max_07.png", "versuch": 2, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e075a/cali_10.png", "versuch": 3, "ok": true, "schwer": false, "fehler": [], "korrektur": "The drawing is approved as it maintains proper character model continuity and correctly depicts the breathing pose."}
+{"datei": "roh/e027/max_08.png", "versuch": 4, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e067/grimm_00.png", "versuch": 5, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e004/cali_00.png", "versuch": 2, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e044b/toni_00.png", "versuch": 4, "ok": true, "schwer": false, "fehler": [], "korrektur": "No corrections needed; drawing matches model sheet and prompt specifications."}
+{"datei": "roh/e009/max_00.png", "versuch": 4, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e012/max_00.png", "versuch": 4, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e019/pip_00.png", "versuch": 6, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e020/grimm_00.png", "versuch": 1, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
+{"datei": "roh/e017/pip_01.png", "versuch": 4, "ok": true, "schwer": false, "fehler": [], "korrektur": ""}
+{"datei": "roh/e009/max_01.png", "versuch": 3, "ok": true, "fehler": ["Prüfer nicht erreichbar: HTTP Error 402: Payment Required"], "korrektur": ""}
