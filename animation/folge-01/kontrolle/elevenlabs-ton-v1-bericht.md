@@ -57,3 +57,18 @@ Atmo-Wind mit Richtung von links: Höhenband L−R ≥ +2 dB in Außenszenen.
 | Wind von links | Höhenband L−R je Block: Prolog +0,4 · B01 +0,7 · B02 +4,1 · B03 +2,5 · B04 +2,8 · B05 +1,2 · B06 +0,3 · B07 +1,4 · B08 +0,5 dB. Im Mix bestimmen Musik und Geräusche das Höhenband, der Atmo-Anteil allein ist ohne Stems nicht messbar. Die Richtung ist in den ruhigen Außenblöcken (B02–B04) vorhanden. Weiter kippen würde die Balance verschieben. | Kann (akzeptiert) |
 
 **ElevenLabs-Ton Fassung 2: FREIGEGEBEN (gemessen).** Klang, Stimmung und Wirkung (Baum und Hain nicht bedrohlich) sind ungehört; das entscheidet Phil beim Abhören. Kann: Wind im Prolog nach dem Abhören eventuell etwas weiter links.
+
+## Nachprüfung Fassung 3 (Commit e366649, Musik neu ohne Gesang)
+
+| Punkt | Messung | Urteil |
+|---|---|---|
+| Bild | MD5 = v8 | OK |
+| Lautheit | −16,3 LUFS, Spitze −3,6 dBFS, LRA 15,9 LU | OK |
+| Satzlücken | Hüllkurve im Satz höchstens −29,3 dB, 0 von 66 über −28, kleinste Lücke 6,8 dB | OK |
+| Balance je Block | Gesamt-RMS gegenüber Fassung 2 nur ±0,8 dB verändert (Prolog −18,7 · B02 −24,5 · B05 −17,8 …). Die Dramaturgie ist erhalten: Lager am leisesten, Schlacht am lautesten. | OK |
+| Harte Musikschlüsse | Vor dem Schlag Musik in den letzten 0,1 s: Titel 46,0 s −41,9 dB, Trommel 118,4 s −54,2 dB (beide klar abgerissen). Explosion 273,3 / 377,5 und Gong 436,2: Bett −25 … −27 dB, danach −7 … −8 dB, also 17–20 dB Sprung, der Schlag wirkt. | OK |
+| Schnittsprünge > 8 dB | 42, 46, 100, 262, 299, 436 s, dieselben Stellen wie in Fassung 2, Einsätze bzw. Schläge | Hinweis (beim Hören) |
+| Stimme/Sprache | Ein Spracherkenner steht mir nicht zur Verfügung. Ein Silbenrhythmus-Index (3–7-Hz-Modulation im Sprachband) unterscheidet Fassung 2 (mit gesungenem Prompt) nicht von Fassung 3, weil Pauke und Arpeggio im selben Rhythmus liegen. **Nicht aussagekräftig.** Das Scribe-Ergebnis der Abteilung (0 Wörter) ist der bessere Beleg. | nicht prüfbar |
+| Stimmung je Block | ungehört | Phil |
+
+**Fassung 3: FREIGEGEBEN (gemessen).** Ob die neue Musik die Stimmung trifft und wirklich frei von Gesang ist, entscheidet Phil beim Abhören.
