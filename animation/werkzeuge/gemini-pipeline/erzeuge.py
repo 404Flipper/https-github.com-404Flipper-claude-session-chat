@@ -40,6 +40,13 @@ def zeichne(prompt, out, refs, seite=None, h_ref=None, tol=0.06, versuche=6, spi
             if dE > 30:
                 print(f"  {os.path.basename(out)} V{v+1}: Farbdrift ΔE {dE:.1f} gegen Z. 0", flush=True)
                 korrektur = "Colours drifted: use EXACTLY the hair, skin, clothing and berry colours of drawing 0 (last reference image)."; continue
+        if sheet and auftrag:
+            try: gf, gk = pruefer.gezielt(tmp, auftrag)
+            except Exception as ex: gf, gk = [], ""
+            if gf:
+                LOG.write(json.dumps({"datei": out, "versuch": v+1, "gezielt": gf}, ensure_ascii=False) + "\n"); LOG.flush()
+                print(f"  {os.path.basename(out)} V{v+1}: Zielprüfung: {'; '.join(gf)}", flush=True)
+                korrektur = gk; continue
         if sheet:
             try: urteil = pruefer.pruefe(tmp, sheet, auftrag or prompt[-600:], vorher, anker)
             except Exception as e: urteil = {"ok": True, "fehler": [f"Prüfer nicht erreichbar: {e}"[:120]], "korrektur": ""}
