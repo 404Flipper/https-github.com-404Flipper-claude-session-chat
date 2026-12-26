@@ -86,3 +86,9 @@ Der Schlüssel steht nirgends im Code. In der Cloud hängt ihn der Proxy an (Net
   - Master −16,2 LUFS, True Peak −4,9 dBTP.
   - MP4 −16,3 LUFS, True Peak −3,6 dBTP.
   - Satzlücken: Mix im Satz höchstens −31,8 dBFS, 0 von 66 über −28, kleinste Absenkung 9,7 dB.
+
+## Fassung 4: ohne Satzlücken (Entscheidung von Sir, 26.12.)
+- Sir: „Die Verringerung der Lautstärke bei den einzusprechenden Texten raus nehmen.“ Musik, Atmo und Geräusche laufen jetzt unter den geplanten Sätzen in voller Lautstärke durch.
+- Abschalten statt Löschen: `SATZLUECKEN=1 python3 mischen.py` schaltet die Absenkung wieder ein, z. B. für die Endmischung mit Stimmen.
+- Gemessen in der MP4: −16,3 LUFS, True Peak −3,9 dBTP. LRA 5,4 LU, vorher 15,9, weil die tiefen Lücken wegfallen.
+- Achtung für die Endmischung: Im Satzfenster liegt der Mix jetzt bis −10,5 dBFS (100 ms). Mit Stimmen wird das zu laut. Dann muss entweder `SATZLUECKEN=1` wieder an, oder die Stimmen kommen deutlich über das Bett.

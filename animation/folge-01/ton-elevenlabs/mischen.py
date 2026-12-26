@@ -101,7 +101,11 @@ for s in plan['sfx']:
         setze(sfx, x, e['t'], 10 ** (e['db'] / 20), e['pan'])
 
 # ---------- Satzlücken: Musik und Atmo unter den geplanten Sätzen absenken ----------
-TIEFE = 10 ** (-9 / 20)
+# Entscheidung von Sir (26.12.): KEINE Absenkung mehr unter den geplanten Sätzen. Musik, Atmo und Geräusche laufen
+# in voller Lautstärke durch. Mit SATZLUECKEN=1 lässt sich die alte Absenkung wieder einschalten (z. B. für die
+# Endmischung mit Stimmen).
+SATZLUECKEN = os.environ.get('SATZLUECKEN') == '1'
+TIEFE = 10 ** (-9 / 20) if SATZLUECKEN else 1.0
 huelle = np.ones(N, np.float32)
 saetze = [s for e in zl['einstellungen'] for s in e['saetze']]
 for s in saetze:
@@ -125,7 +129,7 @@ def huellmax(x):
     if len(m) < H:
         return db(np.sqrt(m.mean() + 1e-12))
     return db(np.sqrt(np.convolve(m, np.ones(H) / H, 'valid').max()))
-for _ in range(3):
+for _ in range(3 if SATZLUECKEN else 0):
     for s in saetze:
         a, b = int((s['start'] - 0.05) * SR), int((s['ende'] + 0.2) * SR)
         lv = huellmax((musik + atmo + sfx)[a:b])

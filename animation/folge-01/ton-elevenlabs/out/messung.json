@@ -1,407 +1,407 @@
 {
  "lufs": -16.2,
  "true_peak_dbtp": -4.9,
- "gain_db": -1.8,
+ "gain_db": -1.5,
  "saetze": 66,
- "absenkung_min_db": 9.7,
- "bett_max_db": -32.9,
- "satz_huelle_max_db": -31.8,
+ "absenkung_min_db": -5.3,
+ "bett_max_db": -14.2,
+ "satz_huelle_max_db": -10.5,
  "luecken": [
   {
    "satz": "Das ist der Alte Baum.",
    "start": 1.3,
-   "absenkung_db": 10.6,
-   "bett_im_satz_db": -34.8
+   "absenkung_db": -1.8,
+   "bett_im_satz_db": -22.2
   },
   {
    "satz": "Wer ihn hält, hat Munition.",
    "start": 6.9,
-   "absenkung_db": 17.3,
-   "bett_im_satz_db": -35.0
+   "absenkung_db": 0.3,
+   "bett_im_satz_db": -17.6
   },
   {
    "satz": "Wer ihn verliert, hat nichts.",
    "start": 12.4,
-   "absenkung_db": 24.9,
-   "bett_im_satz_db": -39.9
+   "absenkung_db": 2.9,
+   "bett_im_satz_db": -17.5
   },
   {
    "satz": "Früher gab es nur eine Armee.",
    "start": 18.0,
-   "absenkung_db": 18.5,
-   "bett_im_satz_db": -36.4
+   "absenkung_db": 4.9,
+   "bett_im_satz_db": -22.5
   },
   {
    "satz": "Meine Armee. Und mein kleiner Bruder war der Beste darin.",
    "start": 22.75,
-   "absenkung_db": 29.5,
-   "bett_im_satz_db": -47.3
+   "absenkung_db": 6.8,
+   "bett_im_satz_db": -24.3
   },
   {
    "satz": "Dann ist er gegangen. Einfach so.",
    "start": 27.6,
-   "absenkung_db": 16.4,
-   "bett_im_satz_db": -45.5
+   "absenkung_db": -5.3,
+   "bett_im_satz_db": -23.5
   },
   {
    "satz": "Einer musste ja gehen.",
    "start": 32.7,
-   "absenkung_db": 12.8,
-   "bett_im_satz_db": -36.9
+   "absenkung_db": -3.6,
+   "bett_im_satz_db": -20.1
   },
   {
    "satz": "Jetzt ist er der Feind.",
    "start": 39.8,
-   "absenkung_db": 21.5,
-   "bett_im_satz_db": -36.5
+   "absenkung_db": 10.2,
+   "bett_im_satz_db": -24.9
   },
   {
    "satz": "Jetzt bin ich der Feind.",
    "start": 43.7,
-   "absenkung_db": 25.9,
-   "bett_im_satz_db": -39.3
+   "absenkung_db": 10.3,
+   "bett_im_satz_db": -23.4
   },
   {
    "satz": "Zweiundvierzig Schuss. Alle reif.",
    "start": 50.8,
-   "absenkung_db": 19.0,
-   "bett_im_satz_db": -44.8
+   "absenkung_db": -4.4,
+   "bett_im_satz_db": -21.2
   },
   {
    "satz": "Sechs Büschel. Mehr gab die Hecke nicht her.",
    "start": 56.6,
-   "absenkung_db": 13.8,
-   "bett_im_satz_db": -35.5
+   "absenkung_db": 0.2,
+   "bett_im_satz_db": -21.6
   },
   {
    "satz": "Heiltränke sind auch fertig!",
    "start": 61.6,
-   "absenkung_db": 23.0,
-   "bett_im_satz_db": -45.2
+   "absenkung_db": 0.1,
+   "bett_im_satz_db": -22.0
   },
   {
    "satz": "Drei Fallen, Chef! Drei Stück!",
    "start": 66.6,
-   "absenkung_db": 26.5,
-   "bett_im_satz_db": -46.6
+   "absenkung_db": 0.4,
+   "bett_im_satz_db": -20.2
   },
   {
    "satz": "Mhm.",
    "start": 72.0,
-   "absenkung_db": 13.8,
-   "bett_im_satz_db": -35.5
+   "absenkung_db": -0.3,
+   "bett_im_satz_db": -21.1
   },
   {
    "satz": "Cali? Kommt Max heute auch?",
    "start": 79.7,
-   "absenkung_db": 14.8,
-   "bett_im_satz_db": -35.6
+   "absenkung_db": -1.4,
+   "bett_im_satz_db": -19.1
   },
   {
    "satz": "Max kommt immer.",
    "start": 84.8,
-   "absenkung_db": 18.0,
-   "bett_im_satz_db": -36.0
+   "absenkung_db": 2.5,
+   "bett_im_satz_db": -20.2
   },
   {
    "satz": "Früher hat er mir die Tränke getragen.",
    "start": 89.6,
-   "absenkung_db": 15.7,
-   "bett_im_satz_db": -35.8
+   "absenkung_db": -0.8,
+   "bett_im_satz_db": -18.9
   },
   {
    "satz": "Früher.",
    "start": 93.0,
-   "absenkung_db": 15.6,
-   "bett_im_satz_db": -35.3
+   "absenkung_db": 1.6,
+   "bett_im_satz_db": -21.0
   },
   {
    "satz": "Grimm fragt nie was. Deshalb mag ich ihn.",
    "start": 95.4,
    "absenkung_db": null,
-   "bett_im_satz_db": -41.6
+   "bett_im_satz_db": -17.8
   },
   {
    "satz": "Hm.",
    "start": 98.6,
    "absenkung_db": null,
-   "bett_im_satz_db": -34.5
+   "bett_im_satz_db": -18.8
   },
   {
    "satz": "Cali kommt bestimmt zuerst. Wie immer.",
    "start": 100.6,
    "absenkung_db": null,
-   "bett_im_satz_db": -36.2
+   "bett_im_satz_db": -19.2
   },
   {
    "satz": "Soll er ruhig. Der Kleine hat eh schon Angst.",
    "start": 105.6,
-   "absenkung_db": 20.5,
-   "bett_im_satz_db": -37.4
+   "absenkung_db": 4.5,
+   "bett_im_satz_db": -21.1
   },
   {
    "satz": "Grimm vorn. Toni über den Hang.",
    "start": 110.8,
-   "absenkung_db": 18.5,
-   "bett_im_satz_db": -41.8
+   "absenkung_db": -4.4,
+   "bett_im_satz_db": -18.5
   },
   {
    "satz": "Und Selin …",
    "start": 116.4,
-   "absenkung_db": 34.6,
-   "bett_im_satz_db": -58.2
+   "absenkung_db": 1.5,
+   "bett_im_satz_db": -24.9
   },
   {
    "satz": "Donnersippe! Zum Baum!",
    "start": 130.1,
-   "absenkung_db": 17.2,
-   "bett_im_satz_db": -37.2
+   "absenkung_db": -0.8,
+   "bett_im_satz_db": -18.9
   },
   {
    "satz": "Sie kommen!",
    "start": 138.0,
-   "absenkung_db": 15.5,
-   "bett_im_satz_db": -35.7
+   "absenkung_db": -1.9,
+   "bett_im_satz_db": -18.0
   },
   {
    "satz": "Die Donnersippe. Zum Baum.",
    "start": 141.7,
-   "absenkung_db": 17.1,
-   "bett_im_satz_db": -36.0
+   "absenkung_db": -1.4,
+   "bett_im_satz_db": -17.3
   },
   {
    "satz": "Dann sind wir zuerst da.",
    "start": 147.8,
-   "absenkung_db": 18.2,
-   "bett_im_satz_db": -36.5
+   "absenkung_db": 0.5,
+   "bett_im_satz_db": -18.4
   },
   {
    "satz": "Gegen Max? Auf offenem Feld?",
    "start": 152.6,
-   "absenkung_db": 17.7,
-   "bett_im_satz_db": -36.6
+   "absenkung_db": -1.3,
+   "bett_im_satz_db": -17.3
   },
   {
    "satz": "Gerade gegen Max.",
    "start": 158.0,
-   "absenkung_db": 9.7,
-   "bett_im_satz_db": -34.3
+   "absenkung_db": -0.0,
+   "bett_im_satz_db": -24.3
   },
   {
    "satz": "Abmarsch.",
    "start": 163.4,
-   "absenkung_db": 10.7,
-   "bett_im_satz_db": -35.4
+   "absenkung_db": -3.1,
+   "bett_im_satz_db": -21.2
   },
   {
    "satz": "Vier gegen vier. Gerecht.",
    "start": 168.6,
-   "absenkung_db": 24.8,
-   "bett_im_satz_db": -45.4
+   "absenkung_db": 0.7,
+   "bett_im_satz_db": -21.0
   },
   {
    "satz": "Wartet auf mich!",
    "start": 177.8,
-   "absenkung_db": 27.1,
-   "bett_im_satz_db": -47.6
+   "absenkung_db": 0.2,
+   "bett_im_satz_db": -20.4
   },
   {
    "satz": "Erster.",
    "start": 184.2,
-   "absenkung_db": 12.7,
-   "bett_im_satz_db": -33.3
+   "absenkung_db": 0.1,
+   "bett_im_satz_db": -20.3
   },
   {
    "satz": "Sieben Beeren. Sieben Treffer.",
    "start": 187.7,
-   "absenkung_db": 13.1,
-   "bett_im_satz_db": -33.7
+   "absenkung_db": -0.7,
+   "bett_im_satz_db": -19.5
   },
   {
    "satz": "Der Kessel bleibt hier. Wer was braucht, fragt.",
    "start": 192.6,
-   "absenkung_db": 28.8,
-   "bett_im_satz_db": -48.5
+   "absenkung_db": 0.5,
+   "bett_im_satz_db": -20.0
   },
   {
    "satz": "Fenja links am Stamm. Brökk am Kessel. Pip hinter die Wurzeln.",
    "start": 197.6,
    "absenkung_db": null,
-   "bett_im_satz_db": -33.2
+   "bett_im_satz_db": -19.1
   },
   {
    "satz": "Mich trifft sowieso keiner.",
    "start": 203.6,
    "absenkung_db": null,
-   "bett_im_satz_db": -33.4
+   "bett_im_satz_db": -18.3
   },
   {
    "satz": "Er war schneller. Natürlich war er schneller.",
    "start": 207.6,
    "absenkung_db": null,
-   "bett_im_satz_db": -34.2
+   "bett_im_satz_db": -19.3
   },
   {
    "satz": "Nur drei. Wo ist die Dunkelelfe?",
    "start": 224.2,
-   "absenkung_db": 16.4,
-   "bett_im_satz_db": -35.6
+   "absenkung_db": 2.7,
+   "bett_im_satz_db": -21.6
   },
   {
    "satz": "Egal. Erst Max.",
    "start": 228.8,
    "absenkung_db": null,
-   "bett_im_satz_db": -35.6
+   "bett_im_satz_db": -22.3
   },
   {
    "satz": "Ein Wurf, ein Treffer? Von wegen!",
    "start": 254.3,
-   "absenkung_db": 18.8,
-   "bett_im_satz_db": -35.5
+   "absenkung_db": 2.6,
+   "bett_im_satz_db": -19.0
   },
   {
    "satz": "Guter Wurf, Kleiner. Aber nicht gut genug.",
    "start": 258.4,
    "absenkung_db": null,
-   "bett_im_satz_db": -36.6
+   "bett_im_satz_db": -19.2
   },
   {
    "satz": "Daneben!",
    "start": 282.4,
-   "absenkung_db": 11.6,
-   "bett_im_satz_db": -35.1
+   "absenkung_db": -1.5,
+   "bett_im_satz_db": -21.7
   },
   {
    "satz": "Ist es vorbei?",
    "start": 286.2,
-   "absenkung_db": 16.2,
-   "bett_im_satz_db": -35.5
+   "absenkung_db": 2.2,
+   "bett_im_satz_db": -21.2
   },
   {
    "satz": "Spritzer zählen nicht. Nur Treffer.",
    "start": 290.7,
-   "absenkung_db": 14.0,
-   "bett_im_satz_db": -36.4
+   "absenkung_db": -2.2,
+   "bett_im_satz_db": -19.9
   },
   {
    "satz": "Toni. Natürlich läuft er allein los.",
    "start": 295.5,
-   "absenkung_db": 25.9,
-   "bett_im_satz_db": -45.0
+   "absenkung_db": -0.0,
+   "bett_im_satz_db": -18.8
   },
   {
    "satz": "Rechts! Der Goblin!",
    "start": 302.5,
-   "absenkung_db": 18.8,
-   "bett_im_satz_db": -36.7
+   "absenkung_db": 0.2,
+   "bett_im_satz_db": -17.8
   },
   {
    "satz": "Waaah!",
    "start": 317.1,
-   "absenkung_db": 22.6,
-   "bett_im_satz_db": -38.2
+   "absenkung_db": -1.1,
+   "bett_im_satz_db": -14.2
   },
   {
    "satz": "Ich bin getroffen …",
    "start": 322.0,
-   "absenkung_db": 15.8,
-   "bett_im_satz_db": -34.5
+   "absenkung_db": 2.2,
+   "bett_im_satz_db": -20.6
   },
   {
    "satz": "Er weint ja.",
    "start": 327.0,
-   "absenkung_db": 13.4,
-   "bett_im_satz_db": -34.2
+   "absenkung_db": 0.6,
+   "bett_im_satz_db": -21.1
   },
   {
    "satz": "Die Tränke sind für die Wacht. Regel.",
    "start": 331.6,
-   "absenkung_db": 12.0,
-   "bett_im_satz_db": -34.5
+   "absenkung_db": -0.7,
+   "bett_im_satz_db": -21.5
   },
   {
    "satz": "Ich hab dich.",
    "start": 342.0,
-   "absenkung_db": 14.1,
-   "bett_im_satz_db": -36.0
+   "absenkung_db": -0.1,
+   "bett_im_satz_db": -21.5
   },
   {
    "satz": "Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen.",
    "start": 345.6,
-   "absenkung_db": 13.4,
-   "bett_im_satz_db": -34.8
+   "absenkung_db": 2.8,
+   "bett_im_satz_db": -23.9
   },
   {
    "satz": "Na los, Kleiner! Wirf!",
    "start": 351.4,
-   "absenkung_db": 15.1,
-   "bett_im_satz_db": -36.7
+   "absenkung_db": 1.0,
+   "bett_im_satz_db": -22.4
   },
   {
    "satz": "Wirf schon. Zeig’s mir.",
    "start": 355.6,
    "absenkung_db": null,
-   "bett_im_satz_db": -37.8
+   "bett_im_satz_db": -21.8
   },
   {
    "satz": "Letzten Sommer hat er mir das Werfen beigebracht.",
    "start": 363.6,
-   "absenkung_db": 15.0,
-   "bett_im_satz_db": -37.7
+   "absenkung_db": -3.9,
+   "bett_im_satz_db": -18.4
   },
   {
    "satz": "Dann eben nicht.",
    "start": 374.3,
-   "absenkung_db": 16.1,
-   "bett_im_satz_db": -33.9
+   "absenkung_db": 7.1,
+   "bett_im_satz_db": -24.6
   },
   {
    "satz": "Das war erst der Anfang!",
    "start": 384.6,
-   "absenkung_db": 25.1,
-   "bett_im_satz_db": -46.1
+   "absenkung_db": 1.2,
+   "bett_im_satz_db": -21.9
   },
   {
    "satz": "Er ist noch nicht so weit. Aber bald.",
    "start": 390.6,
-   "absenkung_db": 13.5,
-   "bett_im_satz_db": -34.7
+   "absenkung_db": -2.5,
+   "bett_im_satz_db": -18.4
   },
   {
    "satz": "Du hattest ihn. Warum hast du nicht geworfen?",
    "start": 395.6,
    "absenkung_db": null,
-   "bett_im_satz_db": -33.9
+   "bett_im_satz_db": -20.7
   },
   {
    "satz": "… Der Wind war falsch.",
    "start": 401.6,
-   "absenkung_db": 27.9,
-   "bett_im_satz_db": -49.6
+   "absenkung_db": 2.8,
+   "bett_im_satz_db": -24.2
   },
   {
    "satz": "Meine Fallen hab ich nicht mal benutzt.",
    "start": 414.6,
-   "absenkung_db": 30.6,
-   "bett_im_satz_db": -47.1
+   "absenkung_db": 3.6,
+   "bett_im_satz_db": -19.8
   },
   {
    "satz": "Die brauchen wir noch.",
    "start": 419.6,
    "absenkung_db": null,
-   "bett_im_satz_db": -33.1
+   "bett_im_satz_db": -21.9
   },
   {
    "satz": "Sag’s ihm einfach. Gut gemacht.",
    "start": 422.0,
    "absenkung_db": null,
-   "bett_im_satz_db": -32.9
+   "bett_im_satz_db": -20.6
   },
   {
    "satz": "Wir halten den Baum. Heute gehört er uns.",
    "start": 425.6,
    "absenkung_db": null,
-   "bett_im_satz_db": -35.0
+   "bett_im_satz_db": -15.2
   }
  ]
 }
