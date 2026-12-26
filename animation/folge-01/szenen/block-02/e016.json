@@ -34,37 +34,78 @@
  ],
  "figuren": [
   {
-   "bild": "../../figuren/toni/toni_ansicht2.png",
+   "bild": "../../gemini/e016/e016_toni_000.png",
+   "folge": {
+    "bilder": "../../gemini/e016/e016_toni_*.png",
+    "takte": [
+     [
+      0,
+      12
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      7
+     ]
+    ]
+   },
    "pos": [
     0.86,
-    0.4
+    0.4046
    ],
-   "hoehe": 0.17,
+   "hoehe": 0.2398,
    "tiefe": 0.61,
-   "atmen": 1,
-   "schatten": 0.3,
-   "alpha_einziehen": 2,
-   "kante_haerten": 2,
-   "rig": "../../szenen/block-02/rig_toni_profil.json",
-   "posen": [
-    {
-     "t": 0,
-     "pose": {}
-    },
-    {
-     "t": 1.0,
-     "pose": {}
-    },
-    {
-     "t": 3.0,
-     "pose": {
-      "ohr": [
-       0.0,
-       0.035
-      ]
-     }
-    }
-   ]
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
   }
  ],
  "effekte": [],

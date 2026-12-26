@@ -34,79 +34,122 @@
  ],
  "figuren": [
   {
-   "bild": "../../figuren/toni/toni_ansicht2.png",
-   "pos": [
-    0.7,
-    0.27
-   ],
-   "hoehe": 0.07,
-   "tiefe": 0.61,
-   "atmen": 1,
-   "schatten": 0.2,
-   "alpha_einziehen": 2,
-   "kante_haerten": 2,
-   "sichtbar": [
-    0,
-    1.0
-   ]
-  },
-  {
-   "bild": "../../assets/korrigiert/toni_ansicht2_brille_v9.png",
-   "pos": [
-    0.7,
-    0.27
-   ],
-   "hoehe": 0.07,
-   "tiefe": 0.61,
-   "atmen": 1,
-   "schatten": 0.2,
-   "alpha_einziehen": 2,
-   "kante_haerten": 2,
-   "sichtbar": [
-    1.0,
-    99
-   ],
-   "pendel": {
-    "punkt": [
-     0.5,
-     0.9
-    ],
-    "schluessel": [
+   "bild": "../../gemini/e062/e062_toni_000.png",
+   "folge": {
+    "bilder": "../../gemini/e062/e062_toni_*.png",
+    "takte": [
      [
-      1.0,
-      0
+      0,
+      2
      ],
      [
-      1.17,
-      -35
+      1,
+      2
      ],
      [
-      1.34,
-      -60
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      3
      ],
      [
       5,
-      -60
+      2
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      10
+     ],
+     [
+      17,
+      10
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      19,
+      3
+     ],
+     [
+      20,
+      2
+     ],
+     [
+      21,
+      10
+     ],
+     [
+      22,
+      10
+     ],
+     [
+      23,
+      10
+     ],
+     [
+      24,
+      2
      ]
     ]
    },
-   "weg": [
-    {
-     "t": 1.0,
-     "pos": [
-      0.7,
-      0.27
-     ]
-    },
-    {
-     "t": 1.34,
-     "pos": [
-      0.71,
-      0.29000000000000004
-     ],
-     "linear": true
-    }
-   ]
+   "pos": [
+    0.6882,
+    0.2713
+   ],
+   "hoehe": 0.0985,
+   "tiefe": 0.61,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
   }
  ],
  "effekte": [

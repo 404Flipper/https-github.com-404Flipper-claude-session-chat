@@ -52,27 +52,99 @@
  ],
  "figuren": [
   {
-   "bild": "../../figuren/max/max_ansicht2.png",
-   "ausschnitt": [
-    0.0,
-    0.22,
-    1.0,
-    0.72
-   ],
-   "hochrechnen": 2.4,
+   "bild": "../../gemini/e007/e007_max_000.png",
+   "folge": {
+    "bilder": "../../gemini/e007/e007_max_*.png",
+    "takte": [
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      10
+     ],
+     [
+      16,
+      10
+     ],
+     [
+      17,
+      10
+     ],
+     [
+      18,
+      9
+     ]
+    ]
+   },
    "pos": [
-    0.6,
-    1.1
+    0.6048,
+    1.8135
    ],
-   "hoehe": 1.16,
-   "tiefe": 0.62,
-   "atmen": 1,
-   "wind": 0.25,
-   "wind_achse": "unten",
-   "wind_ab": 0.55,
-   "schatten": 0,
-   "alpha_einziehen": 2,
-   "kante_haerten": 2
+   "hoehe": 3.3341,
+   "tiefe": 0.65,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3,
+   "max_zoom": 1.0
   }
  ],
  "effekte": [

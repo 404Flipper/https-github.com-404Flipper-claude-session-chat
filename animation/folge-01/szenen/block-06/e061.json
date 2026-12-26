@@ -49,63 +49,74 @@
    "alpha_einziehen": 1
   },
   {
-   "bild": "../../figuren/cali/cali_rueck34_v8.png",
-   "pos": [
-    0.47,
-    1.3
-   ],
-   "hoehe": 0.42,
-   "tiefe": 0.615,
-   "atmen": 1,
-   "schatten": 0.3,
-   "alpha_einziehen": 2,
-   "kante_haerten": 2,
-   "wind": 0.35,
-   "wind_ab": 0.4
-  },
-  {
-   "bild": "../../assets/figurteile/cali_wurfarm_v2.png",
-   "pos": [
-    0.495,
-    1.13
-   ],
-   "hoehe": 0.34,
-   "tiefe": 0.616,
-   "atmen": 0,
-   "schatten": 0,
-   "alpha_einziehen": 1,
-   "pendel": {
-    "punkt": [
-     0.5,
-     0.5
-    ],
-    "schluessel": [
+   "bild": "../../gemini/e061/e061_cali_000.png",
+   "folge": {
+    "bilder": "../../gemini/e061/e061_cali_*.png",
+    "takte": [
      [
       0,
-      5
+      9
      ],
      [
-      0.8,
-      30
+      1,
+      3
      ],
      [
-      2.2,
-      175
+      2,
+      3
      ],
      [
-      2.7,
-      185
+      3,
+      2
      ],
      [
-      2.95,
-      75
+      4,
+      2
+     ],
+     [
+      5,
+      2
      ],
      [
       6,
-      75
+      2
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      24
+     ],
+     [
+      9,
+      24
+     ],
+     [
+      10,
+      24
+     ],
+     [
+      11,
+      12
+     ],
+     [
+      12,
+      35
      ]
     ]
-   }
+   },
+   "pos": [
+    0.4481,
+    1.3118
+   ],
+   "hoehe": 0.6231,
+   "tiefe": 0.615,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
   }
  ],
  "effekte": [
