@@ -27,3 +27,14 @@ Grundlage: `animation/QUALITAETSSTANDARD-v2.md` (Branch `claude/charming-darwin-
 - 1080p; Kantenprüfung 4-fach, PSNR ≥ 40 dB gegen Master, keine Blockbildung.
 - Ton: **Von Sir direkt bestätigt (26.12., im Chat mit der Kontrolle): Die Satzlücken bleiben in der ganzen Folge.** Unter jedem Satz liegt das Bett ≥ 6 dB tiefer; Einheitlichkeit gilt nur außerhalb der Satzfenster (wie LEITMOTIVE.md, 460d1aa). Der Studio-Standard „keine Satzabsenkung“ (Gesamtfassung v5) ist damit ungültig.
 - Bericht mit Tafel je Einstellung (Bild | Sheet), Messwerten und Muss/Sollte/Kann.
+
+## Zusatz für Gemini-Zeichnungen (Anordnung über die Koordination, 26.12.)
+
+| # | Prüfung | Verfahren | Muss, wenn … |
+|---|---|---|---|
+| G1 | Seitenrichtigkeit | Hand und Requisit gegen Sheet bzw. Vorzeichnung, über alle Zeichnungen einer Folge (Wurfhand, Schild, Büschelseite) | Hand oder Requisit auf der falschen Seite bzw. Seitenwechsel innerhalb der Folge |
+| G2 | Büschelzahl | Je Zeichnung zählen | Abweichung von der Kontinuität (vor bzw. nach dem Wurf) |
+| G3 | Größenkonstanz | Kopf- und Figurhöhe sowie Fußpunkt je Zeichnung messen; erlaubt sind nur gewollte Squash/Stretch-Bilder | Größensprung > 3 % zwischen Nachbarzeichnungen ohne Absicht |
+| G4 | Farbsäume | Kantenpixel (2 px um die Alphakante) auf Magentaanteil (R und B hoch, G niedrig) prüfen, 4-fach auf Blau und Gold | sichtbarer Magenta- oder Pinksaum |
+
+Termin: Fortlaufende Prüfung jeder Lieferung, Urteil direkt ans Studio (Kopie an die Koordination). Endabnahme der Gesamtfassung ab 11:30 Berliner Zeit.
