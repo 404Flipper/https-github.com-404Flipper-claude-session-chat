@@ -172,9 +172,49 @@ def _flaechenschatten(rgba, liste):
     return rgba
 
 
+def _folge_plan(fo, fps):
+    """X-Sheet einer Zeichnungsfolge: Liste (Bildindex je Filmbild).
+    "takte": [[index, filmbilder], ...] gibt den Plan direkt vor; sonst steht jede Zeichnung "auf" Filmbilder
+    (2 = Zweier, 3 = Dreier), einzelne mit "halten": {"index": filmbilder} länger."""
+    if fo.get("takte"):
+        plan = [int(i) for i, k in fo["takte"] for _ in range(int(k))]
+    else:
+        auf = int(fo.get("auf", 2)); halten = {int(k): int(v) for k, v in fo.get("halten", {}).items()}
+        plan = [i for i in range(fo["_anzahl"]) for _ in range(halten.get(i, auf))]
+    return plan
+
+
 class Figur:
     def __init__(self, spez, H):
         self.s = spez
+        if spez.get("folge"):  # gezeichnete Bildfolge (Schlüsselposen + Zwischenbilder) statt eines Einzelbildes
+            fo = spez["folge"]
+            liste = fo["bilder"]
+            if isinstance(liste, str):
+                import glob as _glob
+                liste = sorted(_glob.glob(liste))
+            assert liste, f"Folge ohne Bilder: {fo['bilder']}"
+            fo["_anzahl"] = len(liste)
+            self.plan = _folge_plan(fo, spez.get("_fps", 24))
+            self.folge_start = int(round(fo.get("start", 0.0) * spez.get("_fps", 24)))
+            unter = dict(spez); unter.pop("folge"); unter.setdefault("atmen", 0)
+            self.folge = []
+            for pfad_i in liste:
+                unter["bild"] = pfad_i
+                f = Figur(unter, H)
+                self.folge.append(f.bild)
+            hmax = max(b.shape[0] for b in self.folge); wmax = max(b.shape[1] for b in self.folge)
+            # gemeinsame Leinwand: unten mittig ausrichten (Bodenlinie = Unterkante der Zeichnung)
+            gl = []
+            for b in self.folge:
+                dy, dx = hmax - b.shape[0], wmax - b.shape[1]
+                gl.append(cv2.copyMakeBorder(b, dy, 0, dx // 2, dx - dx // 2, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0)))
+            self.folge = gl
+            self.bild = gl[0]
+            self.s = dict(spez, atmen=spez.get("atmen", 0))
+            self.rig = None; self.cache = {}; self.nr = 0
+            self.fuss = [self._fusspunkt(b) for b in gl]
+            return
         roh = _lade(spez["bild"], spez)
         if spez.get("ausschnitt"):  # Teil der Figur (Hand, Augen) für Nahaufnahmen; Hochrechnen mit Lanczos und Nachschärfen
             x0, y0, x1, y1 = spez["ausschnitt"]
@@ -221,7 +261,38 @@ class Figur:
         self.rig = figuren.lade_rig(spez.get("rig"))
         self.cache = {}
 
+    @staticmethod
+    def _fusspunkt(b):
+        """(x-Mitte, Breite, Abstand zur Unterkante) der untersten deckenden Pixel, je als Anteil der Zeichnung."""
+        a = b[:, :, 3] > 128
+        zeilen = np.flatnonzero(a.any(1))
+        if not len(zeilen):
+            return (0.5, 0.4, 0.0)
+        unten = zeilen[-1]; band = a[max(0, unten - int(0.06 * b.shape[0])):unten + 1].any(0)
+        sp = np.flatnonzero(band)
+        return ((sp[0] + sp[-1]) / 2 / b.shape[1], (sp[-1] - sp[0] + 1) / b.shape[1], (b.shape[0] - 1 - unten) / b.shape[0])
+
+    def folge_index(self, nr):
+        k = nr - self.folge_start
+        if k < 0:
+            return self.plan[0] if self.plan else 0
+        if self.s["folge"].get("schleife"):
+            return self.plan[k % len(self.plan)]
+        return self.plan[min(k, len(self.plan) - 1)]
+
     def zeichnung(self, t):
+        if getattr(self, "folge", None) is not None:
+            i = self.folge_index(self.nr)
+            if ("f", i, t) in self.cache:
+                return self.cache[("f", i, t)]
+            img = self.folge[i]
+            s = self.s
+            if s.get("atmen", 0):
+                img = figuren.atmen(img, t, s["atmen"])
+            if s.get("wind", 0):
+                img = figuren.wind(img, t, s["wind"], s.get("wind_richtung", 1), s.get("wind_ab", 0.45), s.get("wind_achse", "unten"), s.get("wind_bereiche"))
+            self.cache = {("f", i, t): img}
+            return img
         if t in self.cache:
             return self.cache[t]
         s, img = self.s, self.bild
@@ -550,6 +621,10 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
         ebenen.append((e, bild, box))
     figs = []
     for fsp in s.get("figuren", []):
+        if fsp.get("folge"):
+            fo = dict(fsp["folge"])
+            fo["bilder"] = pfad(fo["bilder"]) if isinstance(fo["bilder"], str) else [pfad(b) for b in fo["bilder"]]
+            fsp = dict(fsp, folge=fo, bild=fo["bilder"] if isinstance(fo["bilder"], str) else fo["bilder"][0], _fps=fps)
         fsp = dict(fsp, bild=pfad(fsp["bild"]), rig=pfad(fsp["rig"]) if fsp.get("rig") else None)
         figs.append(Figur(fsp, H))
     nach = s.get("nachbearbeitung", {})
@@ -591,6 +666,7 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
             else:
                 if obj.s.get("sichtbar") and not (obj.s["sichtbar"][0] <= t_zeichnung < obj.s["sichtbar"][1]):
                     continue  # Figur nur in diesem Zeitfenster (z. B. Wechsel der Blickrichtung beim Landen)
+                obj.nr = nr  # Zeichnungsfolgen wechseln bildgenau nach ihrem X-Sheet
                 z = obj.zeichnung(round(t_zeichnung, 4))
                 p_folie = min(1.0, (t_zeichnung * fps) / max(1, gesamt - 1))  # Figurenwege auf der Stufe (12 Bilder/s)
                 m = kamera.matrix(p, tiefe, z.shape[1], z.shape[0], obj.welt_box(W, H, p_folie, t_zeichnung))
@@ -621,9 +697,15 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
                 if obj.s.get("schatten", 0.45):  # weicher Bodenschatten unter den Füßen
                     fx, fy = m @ np.array([z.shape[1] / 2, z.shape[0] * 0.985, 1])
                     sb = z.shape[1] * m[0, 0] * obj.s.get("schatten_breite", 0.42)
+                    st_sch = 1.0
+                    if getattr(obj, "folge", None) is not None:  # Schatten unter den Füßen der aktuellen Zeichnung
+                        mx, br, luft = obj.fuss[obj.folge_index(nr)]
+                        fx, fy = m @ np.array([z.shape[1] * mx, z.shape[0] * 0.995, 1])
+                        sb = z.shape[1] * m[0, 0] * max(0.12, br * 0.6) * (1 - min(0.6, luft * 2.5))
+                        st_sch = 1 - min(0.7, luft * 3)  # abgehoben: kleiner und blasser
                     schatten = np.zeros((H, W), np.float32)
                     cv2.ellipse(schatten, (int(fx), int(fy)), (int(sb), int(sb * 0.16)), 0, 0, 360, 1.0, -1)
-                    schatten = cv2.GaussianBlur(schatten, (0, 0), max(2, sb * 0.12)) * obj.s.get("schatten", 0.45)
+                    schatten = cv2.GaussianBlur(schatten, (0, 0), max(2, sb * 0.12)) * obj.s.get("schatten", 0.45) * st_sch
                     bild *= 1 - schatten[..., None]
                 _ueber(bild, z, m)
                 if obj.s.get("ohne_korn"):

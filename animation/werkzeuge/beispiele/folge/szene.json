@@ -1,0 +1,59 @@
+{
+ "groesse": [
+  960,
+  540
+ ],
+ "fps": 24,
+ "dauer": 2.0,
+ "stufe": 2,
+ "ebenen": [
+  {
+   "bild": "../../../folge-01/kulissen-ebenen/wiese-mauer-baum_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../../folge-01/kulissen-ebenen/wiese-mauer-baum_01_land_v9.png",
+   "tiefe": 0.6
+  }
+ ],
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.15
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.6
+   ],
+   [
+    0.55,
+    0.6
+   ]
+  ]
+ },
+ "figuren": [
+  {
+   "bild": "zug_00.png",
+   "folge": {
+    "bilder": "zug_*.png",
+    "auf": 2,
+    "halten": {
+     "3": 6
+    },
+    "start": 0.25
+   },
+   "pos": [
+    0.5,
+    0.92
+   ],
+   "hoehe": 0.5,
+   "tiefe": 0.7,
+   "cel": false
+  }
+ ],
+ "nachbearbeitung": {
+  "korn": 0.0,
+  "wackeln": 0.0
+ }
+}
