@@ -3,13 +3,13 @@ sys.path.insert(0, '.')
 from zeichenwerkstatt import ton, block
 F = '../folge-01/'
 fassungen = [('Prolog', F+'ergebnis/v11/beerenkrieg-f01-prolog-v11.mp4', None),
-             ('Block 01', F+'ergebnis/block-01/v4/block-01.mp4', F+'szenen/block-01/block.json'),
+             ('Block 01', F+'ergebnis/block-01/v5/block-01.mp4', F+'szenen/block-01/block.json'),
              ('Block 02', F+'ergebnis/block-02/v5/block-02.mp4', F+'szenen/block-02/block.json'),
-             ('Block 03', F+'ergebnis/block-03/v3/block-03.mp4', F+'szenen/block-03/block.json'),
+             ('Block 03', F+'ergebnis/block-03/v4/block-03.mp4', F+'szenen/block-03/block.json'),
              ('Block 04', F+'ergebnis/block-04/v3/block-04.mp4', F+'szenen/block-04/block.json'),
              ('Block 05', F+'ergebnis/block-05/v6/block-05.mp4', F+'szenen/block-05/block.json'),
-             ('Block 06', F+'ergebnis/block-06/v6/block-06.mp4', F+'szenen/block-06/block.json'),
-             ('Block 07', F+'ergebnis/block-07/v3/block-07.mp4', F+'szenen/block-07/block.json'),
+             ('Block 06', F+'ergebnis/block-06/v7/block-06.mp4', F+'szenen/block-06/block.json'),
+             ('Block 07', F+'ergebnis/block-07/v4/block-07.mp4', F+'szenen/block-07/block.json'),
              ('Block 08', F+'ergebnis/block-08/v5/block-08.mp4', F+'szenen/block-08/block.json')]
 A = '/tmp/claude-0/s/985919070159/gesamt/'; os.makedirs(A, exist_ok=True)
 einst, zeiten = [], []
