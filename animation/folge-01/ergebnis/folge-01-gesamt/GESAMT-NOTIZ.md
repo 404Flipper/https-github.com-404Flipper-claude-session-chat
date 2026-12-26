@@ -1,4 +1,22 @@
-# Beerenkrieg – Folge 1, Gesamtfassung (v5: Ton gleichmäßig; Bild = v2)
+# Beerenkrieg – Folge 1, Gesamtfassung (v6: Standard v2, erste gezeichnete Einstellungen, Satzlücken)
+
+**v6 (26.12.)**
+- **Fassungen:** Prolog v11 · B01 v3 · B02 v4 · B03 v3 · B04 v3 · B05 v5 · B06 v5 · B07 v3 · B08 v5.
+- **Gezeichnet nach Qualitätsstandard v2** (Gemini, von der Kontrolle freigegeben): 13 (Pip), 53 (Max' Wurf), 54 (Büschel), 55 (Explosion mit Fiederblättern), 55a (Druckwelle). Eingebaut mit der Werkstatt-Option `folge`: X-Sheet, Lichtangleich, Bodenschatten, Parallax.
+- **Nebenbewegung nach Standard v2:** Krone und Gras flattern in 1, 2, 3, 49, 55, 61a; Wind an der Silhouette in 10; Staub in 23/24.
+- **Kontinuität:** Die Büschel haben keine Zündschnur, sie ist nur als SFX vorhanden (53, 74).
+- **Ton nach Sirs Entscheidung vom 26.12. (SERIENREGELN):**
+  - Satzlücken 12 dB mit Kosinusrampe, gemessen ≥ 6,7 dB in 50 von 51 Gruppen.
+  - Bekannte Ausnahme 50,8 s: Das Vorher-Fenster liegt in der Titelkarte (Orchesterschlag und Stille). Gegen das Bett danach sind es ≈ 12 dB, wie von der Kontrolle bereits akzeptiert.
+  - Außerhalb der Sätze lebhafte Musik (112 BPM, Arpeggio, Pauke, Shaker) im 10-dB-Fenster mit Noise-Gate. Fenster und Gate messen ohne die Satzabsenkung.
+  - Wind deutlich leiser.
+  - Prologton v10.
+- **Lautheit:** Master −16,1 LUFS / −3,1 dBTP. 720p −16,3 LUFS / −2,6 dBTP. Teil 1 −17,1 / −2,8, Teil 2 −15,5 / −2,0.
+- **Bild:** bildgenau, Teil 1 hat 5088 Bilder, Teil 2 5472, 720p 10 560. Kanten 4-fach (47/86): PSNR 40,0/40,2 dB (1080p), 38,9/39,5 dB (720p).
+- **Größen:** Teil 1 48,3 MB, Teil 2 48,2 MB, 720p 48,4 MB.
+
+## Frühere Stände
+### Beerenkrieg – Folge 1, Gesamtfassung (v5: Ton gleichmäßig; Bild = v2)
 
 **v5 gegenüber v4, nur Ton, auf Anordnung von Sir:**
 - Anordnungen: „Musik noch lebhafter“, „Ton schwankt immer noch extrem, Noise-Gate und Mindestlautstärke, nicht mehr als 10 dB Unterschied“, „Unter den Untertiteln muss es nicht leiser sein“.
