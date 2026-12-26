@@ -184,6 +184,47 @@ def _folge_plan(fo, fps):
     return plan
 
 
+def _lichtrichtung(bild):
+    """Lichtrichtung der Kulisse schätzen: Helligkeitsgefälle links/rechts und oben/unten (Einheitsvektor, zeigt ZUM Licht)."""
+    g = bild.mean(2)
+    h, w = g.shape
+    dx = g[:, w // 2:].mean() - g[:, :w // 2].mean()
+    dy = g[h // 2:, :].mean() - g[:h // 2, :].mean()
+    v = np.array([dx, dy * 0.5], np.float32)
+    n = float(np.hypot(*v))
+    return (v / n) if n > 1.0 else np.array([0.0, -1.0], np.float32)
+
+
+def _licht_angleichen(z, m, bild, ls):
+    """Lichtangleichung einer Figur an die Kulisse (Standard v2: eine Bildsprache):
+    Farbstich und Helligkeit der Umgebung teilweise übernehmen, dazu ein Licht-Schatten-Verlauf quer über die Figur
+    aus der (geschätzten oder vorgegebenen) Lichtrichtung. ls = {"farbe": 0.18, "hell": 0.12, "verlauf": 0.12, "richtung": [x, y]}."""
+    H, W = bild.shape[:2]
+    hh, ww = z.shape[:2]
+    ecken = np.array([[0, 0, 1], [ww, 0, 1], [0, hh, 1], [ww, hh, 1]], np.float32) @ np.asarray(m, np.float32).T
+    x0, y0 = np.floor(ecken.min(0)).astype(int); x1, y1 = np.ceil(ecken.max(0)).astype(int)
+    rx, ry = int((x1 - x0) * 0.6), int((y1 - y0) * 0.3)
+    x0, y0, x1, y1 = max(0, x0 - rx), max(0, y0 - ry), min(W, x1 + rx), min(H, y1 + ry)
+    if x1 - x0 < 4 or y1 - y0 < 4:
+        return z
+    umg = bild[y0:y1, x0:x1].reshape(-1, 3).mean(0) + 1e-3
+    a = z[:, :, 3:4].astype(np.float32) / 255
+    rgb = z[:, :, :3].astype(np.float32)
+    fig = (rgb * a).reshape(-1, 3).sum(0) / max(1.0, float(a.sum())) + 1e-3
+    k_f, k_h, k_v = ls.get("farbe", 0.18), ls.get("hell", 0.12), ls.get("verlauf", 0.12)
+    stich_u = umg / umg.mean()
+    faktor = stich_u ** k_f                                               # Farbstich der Umgebung (relativ zu Grau) übernehmen, Eigenfarbe bleibt
+    faktor *= np.clip((umg.mean() / fig.mean()) ** k_h, 0.75, 1.25)      # Helligkeit annähern (begrenzt)
+    rgb = rgb * faktor[None, None, :]
+    rich = np.asarray(ls.get("richtung") or _lichtrichtung(bild), np.float32)
+    rich = rich / max(1e-6, float(np.hypot(*rich)))
+    yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
+    proj = ((xx / ww - 0.5) * rich[0] + (yy / hh - 0.5) * rich[1])     # -0,5 (vom Licht weg) … +0,5 (zum Licht)
+    rgb = rgb * (1 + k_v * 2 * proj)[..., None]
+    aus = z.copy(); aus[:, :, :3] = np.clip(rgb, 0, 255).astype(np.uint8)
+    return aus
+
+
 class Figur:
     def __init__(self, spez, H):
         self.s = spez
@@ -694,6 +735,13 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
                         st *= 0.55 + 0.45 * ((math.sin(int(t_zeichnung * fps / stufe) * 12.9898) * 43758.5453) % 1.0)
                     _leuchten(bild, z, m, st)
                     continue
+                licht = obj.s.get("licht", "auto" if getattr(obj, "folge", None) is not None else None)
+                if licht:  # Lichtangleichung an die Kulisse (Standard für Zeichnungsfolgen)
+                    ls = licht if isinstance(licht, dict) else {}
+                    z = _licht_angleichen(z, m, bild, ls)
+                    licht_rich = np.asarray(ls.get("richtung") or _lichtrichtung(bild), np.float32)
+                else:
+                    licht_rich = None
                 if obj.s.get("schatten", 0.45):  # weicher Bodenschatten unter den Füßen
                     fx, fy = m @ np.array([z.shape[1] / 2, z.shape[0] * 0.985, 1])
                     sb = z.shape[1] * m[0, 0] * obj.s.get("schatten_breite", 0.42)
@@ -704,6 +752,8 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
                         sb = z.shape[1] * m[0, 0] * max(0.12, br * 0.6) * (1 - min(0.6, luft * 2.5))
                         st_sch = 1 - min(0.7, luft * 3)  # abgehoben: kleiner und blasser
                     schatten = np.zeros((H, W), np.float32)
+                    if licht_rich is not None:  # Schatten fällt vom Licht weg
+                        fx -= float(licht_rich[0]) * sb * 0.35
                     cv2.ellipse(schatten, (int(fx), int(fy)), (int(sb), int(sb * 0.16)), 0, 0, 360, 1.0, -1)
                     schatten = cv2.GaussianBlur(schatten, (0, 0), max(2, sb * 0.12)) * obj.s.get("schatten", 0.45) * st_sch
                     bild *= 1 - schatten[..., None]
