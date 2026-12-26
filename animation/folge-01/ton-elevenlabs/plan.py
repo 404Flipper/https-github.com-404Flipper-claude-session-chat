@@ -26,8 +26,8 @@ SFX = [
     # Prolog
     ('trommel', 'Single huge war drum hit in a wide open field, deep boom with long natural tail, cinematic', 3, [(3.75, -8, 0)]),
     ('glitzer', 'Tiny magical sparkle, a bright glassy twinkle like sunlight glinting on a berry, delicate', 1.5, [(9.0, -20, -0.3), (9.5, -21, 0.1), (10.25, -20, 0.35)]),
-    ('banner', 'A heavy cloth war banner snapping and flapping in a sudden gust of wind', 2.5, [(11.6, -16, 0.3), (13.9, -17, 0.4), (15.8, -16, 0.3)]),
-    ('umhang', 'A wool cloak fluttering in a gust of wind, close, soft cloth movement', 2, [(17.2, -18, -0.2), (19.9, -18, 0.2)]),
+    ('banner', 'A heavy cloth war banner snapping and flapping in a sudden gust of wind', 2.5, [(11.6, -16, -0.3), (13.9, -17, -0.2), (15.8, -16, -0.3)]),
+    ('umhang', 'A wool cloak fluttering in a gust of wind, close, soft cloth movement', 2, [(17.2, -18, -0.3), (19.9, -18, -0.1)]),
     ('donner_fern', 'Distant thunder rumbling over hills, low and long, no rain', 4, [(21.75, -14, 0.2)]),
     ('donner_nah', 'Close thunder crack followed by a heavy rolling rumble, no rain, cinematic', 5, [(25.95, -9, 0.2)]),
     # Block 1
@@ -42,7 +42,7 @@ SFX = [
     # Block 3
     ('kratzen', 'A wooden stick scratching lines into dry dusty ground, close', 3, [(110.6, -18, 0), (116.3, -17, 0)]),
     ('trommel_kurz', 'One war drum hit that is cut off abruptly, muted immediately by a hand, no tail', 1, [(118.4, -10, 0)]),
-    ('windstoss', 'A long gust of wind rising and falling through tall grass and leaves, close', 5, [(120.2, -14, 0), (400.4, -15, -0.3)]),
+    ('windstoss', 'A long gust of wind rising and falling through tall grass and leaves, close', 5, [(120.2, -14, -0.4), (400.0, -15, -0.5)]),
     ('glimmen', 'An eerie soft magical shimmer, a quiet glowing tone that swells and fades, mysterious', 2, [(125.8, -19, 0.3), (433.3, -18, 0)]),
     ('armschwung', 'A fast arm swing whoosh through the air, sharp and short', 1, [(129.6, -15, 0.2)]),
     ('blitz', 'Sharp lightning crack with an immediate thunder clap and rumble, close, no rain', 3, [(134.29, -8, 0.3)]),

@@ -31,13 +31,17 @@ Auftrag von Sir: neue Geräusche und Hintergrundmusik für die ganze Folge 1, mi
 
 ## Lautstärke (gemessen)
 - **Master `out/ton.wav`:** −16,1 LUFS, True Peak −4,9 dBTP.
-- **MP4 (AAC 320k):** −16,2 LUFS, True Peak −4,1 dBTP.
+- **MP4 (AAC 320k), Fassung 2:** −16,3 LUFS, True Peak −4,4 dBTP.
   - Grenze des Limiters −5 dBFS, weil AAC an harten Schlägen bis 3 dB überschwingt. Bei 192k lag die MP4 zuerst bei +2,1 dBFS.
-- **Satzlücken** (Sirs Entscheidung, Satzzeiten aus `zeitleiste.json`, 66 Sätze):
-  - Musik und Atmo werden um 9 dB abgesenkt.
-  - Zusätzlich gilt eine Obergrenze: Das Bett im Satzfenster bleibt ≤ −30,1 dBFS.
-  - Gegen 0,8 s davor gemessen, bei 53 Sätzen mit freiem Vergleichsfenster: Median 11,7 dB, 49 davon ≥ 6 dB.
-  - Die kleinsten Werte (3–6 dB) liegen an Schnitten, an denen davor ein anderer Abschnitt ausklingt. Das Bett ist dort leise.
+- **Satzlücken, Fassung 2** (nach Kontrollbericht `elevenlabs-ton-v1-bericht.md`, Muss). Sirs Entscheidung, Satzzeiten aus `zeitleiste.json`, 66 Sätze.
+  - Fehler in Fassung 1: Nur Musik und Atmo wurden abgesenkt. Geräusche, die in einen Satz ragten, liefen voll weiter: Windstoß in 79, Klopfen in 20, Kratzen in 23 und 24. Meine Angabe „Bett ≤ −30,1 dBFS“ galt daher nicht für den fertigen Mix.
+  - Jetzt wird der ganze Mix im Satzfenster begrenzt. Die Rampe beginnt 0,3 s vor dem Satz, am Satzbeginn ist voll abgesenkt.
+  - Gemessen in der fertigen MP4 (100-ms-Hüllkurve, ab Satzbeginn bis Satzende): höchstens −31,3 dBFS. **0 von 66 Sätzen über −28 dBFS.**
+  - Kleinste Absenkung gegen ein freies Fenster davor: 7,5 dB.
+- **Wind von links** (Sollte aus dem Kontrollbericht):
+  - Die Außen-Atmo ist um ±3 dB nach links gekippt, Böen, Banner und Umhang sind nach links gepannt.
+  - Höhenband 3–9 kHz L−R je Block: Prolog +0,1 · B01 +1,5 · B02 +4,5 · B03 +2,2 · B04 +3,2 · B05 +1,2 · B06 −0,7 · B07 +1,4 · B08 +1,2 dB.
+  - In B05 bis B08 und im Prolog prägen Musik und Geräusche das Höhenband, nicht der Wind. Die Atmo noch weiter zu kippen, würde sie aus der Balance bringen. Offen, zur Entscheidung beim Hören.
 - **Pegel je Block** (RMS dBFS, Musik / Atmo / Geräusche):
 
   | Block | Musik | Atmo | Geräusche |

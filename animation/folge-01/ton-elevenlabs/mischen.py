@@ -86,6 +86,8 @@ for a in plan['atmo_spur']:
         env[:xf] = rampe(xf, 0, 1)
     if i1 <= N:
         env[-xf:] = np.minimum(env[-xf:], rampe(xf, 1, 0))
+    if a['flaeche'] != 'rueckblende':  # Serienregel: Wind immer von links
+        seg = seg * np.array([10 ** (3.0 / 20), 10 ** (-3.0 / 20)], np.float32)
     atmo[i0c:i1c] += seg * env[:, None]
 
 # ---------- Geräusche ----------
@@ -112,21 +114,30 @@ for s in saetze:
     huelle[lo:b + r] = np.minimum(huelle[lo:b + r], seg[lo - (a - r):][:len(huelle[lo:b + r])])
 musik *= huelle[:, None]
 atmo *= huelle[:, None]
-# Obergrenze: das Bett (Musik + Atmo) darf im Satzfenster höchstens BETT_MAX dBFS (RMS) erreichen,
-# sonst würde eine Stelle, an der die Musik gerade anschwillt, die Stimme später zudecken.
-BETT_MAX = -30.5  # vor dem Master; nach der Anhebung (~+1 dB) etwa −29,5 dBFS
-for s in saetze:
-    a, b = int((s['start'] - 0.15) * SR), int((s['ende'] + 0.25) * SR)
-    seg = (musik + atmo)[a:b]
-    lv = db(np.sqrt((seg ** 2).mean()))
-    if lv > BETT_MAX:
-        k = 10 ** ((BETT_MAX - lv) / 20)
-        r = int(0.2 * SR)
-        env = np.ones(b - a + 2 * r, np.float32) * k
-        env[:r] = rampe(r, 1, k); env[-r:] = rampe(r, k, 1)
-        lo = max(0, a - r)
-        musik[lo:b + r] *= env[lo - (a - r):][:, None]
-        atmo[lo:b + r] *= env[lo - (a - r):][:, None]
+# Obergrenze im ganzen Mix (Musik + Atmo + Geräusche): Im Satzfenster darf die 100-ms-Hüllkurve höchstens SATZ_MAX dBFS
+# erreichen. Ein Geräusch, das in einen Satz hineinragt (Windstoß, Klopfen, Kratzen), wird dort mit abgesenkt; sonst
+# würde es die Stimme später zudecken (Kontrollbericht elevenlabs-ton-v1, Muss). Rampe 0,3 s vor Satzbeginn,
+# am Satzbeginn voll abgesenkt.
+SATZ_MAX = -30.0  # vor dem Master; die Anhebung im Master liegt bei etwa 0 dB, die Kontrolle fordert ≤ −28 dBFS
+H = int(0.1 * SR)
+def huellmax(x):
+    m = (x ** 2).mean(1)
+    if len(m) < H:
+        return db(np.sqrt(m.mean() + 1e-12))
+    return db(np.sqrt(np.convolve(m, np.ones(H) / H, 'valid').max()))
+for _ in range(3):
+    for s in saetze:
+        a, b = int((s['start'] - 0.05) * SR), int((s['ende'] + 0.2) * SR)
+        lv = huellmax((musik + atmo + sfx)[a:b])
+        if lv > SATZ_MAX:
+            k = 10 ** ((SATZ_MAX - lv) / 20)
+            r = int(0.3 * SR)
+            env = np.ones(b - a + 2 * r, np.float32) * k
+            env[:r] = rampe(r, 1, k); env[-r:] = rampe(r, k, 1)
+            lo = max(0, a - r)
+            e = env[lo - (a - r):][:, None]
+            for bus in (musik, atmo, sfx):
+                bus[lo:b + r] *= e[:len(bus[lo:b + r])]
 
 # ---------- Master ----------
 mix = musik + atmo + sfx
@@ -187,7 +198,8 @@ for s in saetze:
     luecken.append({'satz': s['text'], 'start': s['start'], 'absenkung_db': round(float(vor - im), 1), 'bett_im_satz_db': round(float(im), 1)})
 mess = {'lufs': I, 'true_peak_dbtp': TP, 'gain_db': round(gain, 2), 'saetze': len(saetze),
         'absenkung_min_db': min(l['absenkung_db'] for l in luecken if l['absenkung_db'] is not None),
-        'bett_max_db': max(l['bett_im_satz_db'] for l in luecken), 'luecken': luecken}
+        'bett_max_db': max(l['bett_im_satz_db'] for l in luecken),
+        'satz_huelle_max_db': round(max(huellmax(((musik + atmo + sfx) * g)[int(x['start'] * SR):int(x['ende'] * SR)]) for x in saetze), 1), 'luecken': luecken}
 json.dump(mess, open('out/messung.json', 'w'), ensure_ascii=False, indent=1)
 print(f'out/ton.wav: {I:.1f} LUFS, True Peak {TP:.1f} dBTP, Anhebung {gain:+.1f} dB, {len(saetze)} Sätze, '
-      f'kleinste Absenkung {mess["absenkung_min_db"]} dB, Bett im Satz höchstens {mess["bett_max_db"]} dBFS')
+      f'kleinste Absenkung {mess["absenkung_min_db"]} dB, Mix im Satz (100 ms) höchstens {mess["satz_huelle_max_db"]} dBFS')
