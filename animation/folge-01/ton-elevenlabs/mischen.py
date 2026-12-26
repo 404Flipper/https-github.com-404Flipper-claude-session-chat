@@ -1,0 +1,193 @@
+# Mischt die ElevenLabs-Klänge aus cache/ nach plan.json zur Tonspur der Gesamtfassung (440 s, ohne Stimmen).
+#   python3 mischen.py            -> out/ton.wav (Master), out/stem-*.wav, out/messung.json
+# Regeln (Musik-Bibel LEITMOTIVE.md, Rezeptbuch, Entscheidungen des Nutzers):
+#   * Unter jedem geplanten Satz treten Musik und Atmo zurück (Satzlücke), damit die Stimmen später ohne Neumischung passen.
+#   * Geräusche sitzen mit ihrem Einsatz auf der Trefferzeit, nicht mit dem Dateianfang.
+#   * Master: −16 LUFS integriert, True Peak ≤ −1 dBTP.
+import json, os, subprocess
+import numpy as np
+
+SR = 48000
+plan = json.load(open('plan.json'))
+zl = json.load(open('zeitleiste.json'))
+N = int(round(zl['dauer'] * SR))
+os.makedirs('out', exist_ok=True)
+
+
+def lade(f):
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+
+
+def db(x):
+    return 20 * np.log10(max(x, 1e-9))
+
+
+def rms_spitze(x, win=0.4):
+    """RMS des lautesten 400-ms-Fensters (Pegel eines Geräuschs)."""
+    m = (x ** 2).mean(1)
+    w = int(win * SR)
+    if len(m) <= w:
+        return np.sqrt(m.mean())
+    c = np.convolve(m, np.ones(w) / w, 'valid')
+    return np.sqrt(c.max())
+
+
+def einsatz(x, unter=30):
+    """Erstes Sample, das weniger als `unter` dB unter der Spitze liegt (Anfangsstille überspringen)."""
+    a = np.abs(x).max(1)
+    s = np.nonzero(a > a.max() * 10 ** (-unter / 20))[0]
+    return int(s[0]) if len(s) else 0
+
+
+def setze(bus, x, t, gain=1.0, pan=0.0):
+    a = (pan + 1) * np.pi / 4
+    g = np.array([np.cos(a), np.sin(a)]) * np.sqrt(2) * gain
+    i = int(round(t * SR))
+    j0, j1 = max(0, i), min(N, i + len(x))
+    if j1 > j0:
+        bus[j0:j1] += x[j0 - i:j1 - i] * g
+
+
+def rampe(n, a, b):
+    return np.linspace(a, b, n, dtype=np.float32) if n > 0 else np.zeros(0, np.float32)
+
+
+musik, atmo, sfx = (np.zeros((N, 2), np.float32) for _ in range(3))
+
+# ---------- Musik ----------
+for m in plan['musik']:
+    x = lade(f'cache/{m["name"]}.mp3')
+    soll = sum(a['dauer'] for a in m['abschnitte'])
+    ende = m['schluss'] if m['schluss'] else m['start'] + soll
+    n = int(round((ende - m['start']) * SR))
+    x = x[:n]
+    # Pegel: Mittelwert über das Stück auf den Planwert
+    x *= 10 ** (m['db'] / 20) / max(np.sqrt((x ** 2).mean()), 1e-9)
+    fi = int(0.4 * SR)
+    x[:fi] *= rampe(min(fi, len(x)), 0, 1)[:, None]
+    fo = int((0.12 if m['schluss'] else 1.5) * SR)  # harter Schluss vor einem Schlag, sonst ausklingen
+    x[-fo:] *= rampe(fo, 1, 0)[:, None]
+    setze(musik, x, m['start'])
+
+# ---------- Atmo: geloopte Flächen je Abschnitt, 1 s Überblendung ----------
+flaechen = {k: lade(f'cache/atmo_{k}.mp3') for k in plan['atmo']}
+xf = int(1.0 * SR)
+for a in plan['atmo_spur']:
+    src = flaechen[a['flaeche']]
+    src = src * (10 ** (a['db'] / 20) / max(np.sqrt((src ** 2).mean()), 1e-9))
+    i0, i1 = int(a['von'] * SR) - xf // 2, int(a['bis'] * SR) + xf // 2
+    i0c, i1c = max(0, i0), min(N, i1)
+    off = int(a['von'] * SR) % len(src)  # Lage im Loop hängt an der Zeit: gleiche Fläche läuft über Schnitte durch
+    idx = (np.arange(i0c, i1c) + off - int(a['von'] * SR)) % len(src)
+    seg = src[idx].copy()
+    env = np.ones(len(seg), np.float32)
+    if i0 >= 0:
+        env[:xf] = rampe(xf, 0, 1)
+    if i1 <= N:
+        env[-xf:] = np.minimum(env[-xf:], rampe(xf, 1, 0))
+    atmo[i0c:i1c] += seg * env[:, None]
+
+# ---------- Geräusche ----------
+for s in plan['sfx']:
+    x = lade(f'cache/sfx_{s["name"]}.mp3')
+    x = x[einsatz(x):]
+    fo = min(int(0.05 * SR), len(x))
+    x[-fo:] *= rampe(fo, 1, 0)[:, None]
+    x /= max(rms_spitze(x), 1e-9)
+    for e in s['einsaetze']:
+        setze(sfx, x, e['t'], 10 ** (e['db'] / 20), e['pan'])
+
+# ---------- Satzlücken: Musik und Atmo unter den geplanten Sätzen absenken ----------
+TIEFE = 10 ** (-9 / 20)
+huelle = np.ones(N, np.float32)
+saetze = [s for e in zl['einstellungen'] for s in e['saetze']]
+for s in saetze:
+    a, b = int((s['start'] - 0.15) * SR), int((s['ende'] + 0.25) * SR)
+    r = int(0.2 * SR)
+    seg = np.ones(b - a + 2 * r, np.float32) * TIEFE
+    seg[:r] = rampe(r, 1, TIEFE)
+    seg[-r:] = rampe(r, TIEFE, 1)
+    lo = max(0, a - r)
+    huelle[lo:b + r] = np.minimum(huelle[lo:b + r], seg[lo - (a - r):][:len(huelle[lo:b + r])])
+musik *= huelle[:, None]
+atmo *= huelle[:, None]
+# Obergrenze: das Bett (Musik + Atmo) darf im Satzfenster höchstens BETT_MAX dBFS (RMS) erreichen,
+# sonst würde eine Stelle, an der die Musik gerade anschwillt, die Stimme später zudecken.
+BETT_MAX = -30.5  # vor dem Master; nach der Anhebung (~+1 dB) etwa −29,5 dBFS
+for s in saetze:
+    a, b = int((s['start'] - 0.15) * SR), int((s['ende'] + 0.25) * SR)
+    seg = (musik + atmo)[a:b]
+    lv = db(np.sqrt((seg ** 2).mean()))
+    if lv > BETT_MAX:
+        k = 10 ** ((BETT_MAX - lv) / 20)
+        r = int(0.2 * SR)
+        env = np.ones(b - a + 2 * r, np.float32) * k
+        env[:r] = rampe(r, 1, k); env[-r:] = rampe(r, k, 1)
+        lo = max(0, a - r)
+        musik[lo:b + r] *= env[lo - (a - r):][:, None]
+        atmo[lo:b + r] *= env[lo - (a - r):][:, None]
+
+# ---------- Master ----------
+mix = musik + atmo + sfx
+mix[:int(0.6 * SR)] *= rampe(int(0.6 * SR), 0, 1)[:, None]
+fo = int(2.5 * SR)
+mix[-fo:] *= rampe(fo, 1, 0)[:, None]
+
+
+def schreibe(f, x):
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s24le', f],
+                   input=x.astype(np.float32).tobytes(), check=True)
+
+
+def lautheit(f):
+    o = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    tail = o[o.rfind('Summary'):]
+    i = float(tail.split('I:')[1].split('LUFS')[0])
+    tp = float(tail.split('Peak:')[1].split('dBFS')[0])
+    return i, tp
+
+
+schreibe('out/roh.wav', mix)
+i0, _ = lautheit('out/roh.wav')
+gain = -16.0 - i0
+# Pegel setzen, dann Spitzen begrenzen (4-fach überabgetastet). Grenze −5 dBFS: die AAC-Kodierung schwingt an harten
+# Schlägen bis zu 3 dB über, so bleibt die fertige MP4 unter −1 dBTP.
+for _ in range(4):  # der Limiter kostet Lautheit: nachregeln, bis −16 ± 0,2 LUFS erreicht sind
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', 'out/roh.wav', '-af',
+                    f'volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.56:attack=1:release=80:level=false,aresample=48000',
+                    '-c:a', 'pcm_s24le', 'out/ton.wav'], check=True)
+    I, TP = lautheit('out/ton.wav')
+    if abs(I + 16.0) <= 0.2:
+        break
+    gain += -16.0 - I
+os.remove('out/roh.wav')
+g = 10 ** (gain / 20)
+for name, bus in (('musik', musik), ('atmo', atmo), ('sfx', sfx)):
+    schreibe(f'out/stem-{name}.wav', bus * g)
+
+# ---------- Messung: Satzlücken (Bett im Satz gegen 0,8 s davor) ----------
+bett = (musik + atmo) * g
+def pegel(a, b):
+    seg = bett[max(0, int(a * SR)):int(b * SR)]
+    return db(np.sqrt((seg ** 2).mean())) if len(seg) else -120
+luecken = []
+fenster = [(x['start'] - 0.35, x['ende'] + 0.45) for x in saetze]
+def frei(t):  # Ende eines 0,8-s-Vergleichsfensters vor t, das in keinem Satzfenster liegt
+    for e in np.arange(t, t - 4, -0.05):
+        if all(not (fa < e and e - 0.8 < fb) for fa, fb in fenster) and e - 0.8 >= 0:
+            return e
+    return None
+for s in saetze:
+    e = frei(s['start'] - 0.35)
+    vor = pegel(e - 0.8, e) if e is not None else None
+    im = pegel(s['start'] + 0.1, s['ende'])
+    if vor is None:
+        luecken.append({'satz': s['text'], 'start': s['start'], 'absenkung_db': None, 'bett_im_satz_db': round(float(im), 1)}); continue
+    luecken.append({'satz': s['text'], 'start': s['start'], 'absenkung_db': round(float(vor - im), 1), 'bett_im_satz_db': round(float(im), 1)})
+mess = {'lufs': I, 'true_peak_dbtp': TP, 'gain_db': round(gain, 2), 'saetze': len(saetze),
+        'absenkung_min_db': min(l['absenkung_db'] for l in luecken if l['absenkung_db'] is not None),
+        'bett_max_db': max(l['bett_im_satz_db'] for l in luecken), 'luecken': luecken}
+json.dump(mess, open('out/messung.json', 'w'), ensure_ascii=False, indent=1)
+print(f'out/ton.wav: {I:.1f} LUFS, True Peak {TP:.1f} dBTP, Anhebung {gain:+.1f} dB, {len(saetze)} Sätze, '
+      f'kleinste Absenkung {mess["absenkung_min_db"]} dB, Bett im Satz höchstens {mess["bett_max_db"]} dBFS')

@@ -1,0 +1,1202 @@
+{
+ "atmo": {
+  "wiese": {
+   "prompt": "Late summer meadow in the afternoon: soft wind through tall grass, gentle crickets, a few distant birds, calm and warm, no music",
+   "dauer": 30
+  },
+  "fels": {
+   "prompt": "Strong wind over a rocky ridge, gusts whistling past stones, a cloth banner flapping now and then, no music",
+   "dauer": 20
+  },
+  "graben": {
+   "prompt": "Rushing shallow stream over rocks, lively water, splashes, outdoors in summer, no music",
+   "dauer": 20
+  },
+  "rueckblende": {
+   "prompt": "Very soft warm summer breeze, faint bees, dreamy and distant, quiet, no music",
+   "dauer": 15
+  },
+  "abend": {
+   "prompt": "Quiet meadow after a game, light wind in leaves, sparse crickets, peaceful, slightly melancholic, no music",
+   "dauer": 30
+  }
+ },
+ "atmo_spur": [
+  {
+   "von": 0,
+   "bis": 11,
+   "flaeche": "wiese",
+   "db": -24
+  },
+  {
+   "von": 11,
+   "bis": 17,
+   "flaeche": "fels",
+   "db": -22
+  },
+  {
+   "von": 17,
+   "bis": 27,
+   "flaeche": "rueckblende",
+   "db": -26
+  },
+  {
+   "von": 27,
+   "bis": 120,
+   "flaeche": "wiese",
+   "db": -25
+  },
+  {
+   "von": 120,
+   "bis": 125,
+   "flaeche": "wiese",
+   "db": -20
+  },
+  {
+   "von": 125,
+   "bis": 134,
+   "flaeche": "wiese",
+   "db": -25
+  },
+  {
+   "von": 134,
+   "bis": 136,
+   "flaeche": "fels",
+   "db": -18
+  },
+  {
+   "von": 136,
+   "bis": 212,
+   "flaeche": "wiese",
+   "db": -24
+  },
+  {
+   "von": 212,
+   "bis": 223,
+   "flaeche": "graben",
+   "db": -19
+  },
+  {
+   "von": 223,
+   "bis": 281,
+   "flaeche": "wiese",
+   "db": -24
+  },
+  {
+   "von": 281,
+   "bis": 363,
+   "flaeche": "wiese",
+   "db": -24
+  },
+  {
+   "von": 363,
+   "bis": 368,
+   "flaeche": "rueckblende",
+   "db": -26
+  },
+  {
+   "von": 368,
+   "bis": 405,
+   "flaeche": "wiese",
+   "db": -24
+  },
+  {
+   "von": 405,
+   "bis": 440,
+   "flaeche": "abend",
+   "db": -24
+  }
+ ],
+ "sfx": [
+  {
+   "name": "trommel",
+   "prompt": "Single huge war drum hit in a wide open field, deep boom with long natural tail, cinematic",
+   "dauer": 3,
+   "einsaetze": [
+    {
+     "t": 3.75,
+     "db": -8,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "glitzer",
+   "prompt": "Tiny magical sparkle, a bright glassy twinkle like sunlight glinting on a berry, delicate",
+   "dauer": 1.5,
+   "einsaetze": [
+    {
+     "t": 9.0,
+     "db": -20,
+     "pan": -0.3
+    },
+    {
+     "t": 9.5,
+     "db": -21,
+     "pan": 0.1
+    },
+    {
+     "t": 10.25,
+     "db": -20,
+     "pan": 0.35
+    }
+   ]
+  },
+  {
+   "name": "banner",
+   "prompt": "A heavy cloth war banner snapping and flapping in a sudden gust of wind",
+   "dauer": 2.5,
+   "einsaetze": [
+    {
+     "t": 11.6,
+     "db": -16,
+     "pan": 0.3
+    },
+    {
+     "t": 13.9,
+     "db": -17,
+     "pan": 0.4
+    },
+    {
+     "t": 15.8,
+     "db": -16,
+     "pan": 0.3
+    }
+   ]
+  },
+  {
+   "name": "umhang",
+   "prompt": "A wool cloak fluttering in a gust of wind, close, soft cloth movement",
+   "dauer": 2,
+   "einsaetze": [
+    {
+     "t": 17.2,
+     "db": -18,
+     "pan": -0.2
+    },
+    {
+     "t": 19.9,
+     "db": -18,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "donner_fern",
+   "prompt": "Distant thunder rumbling over hills, low and long, no rain",
+   "dauer": 4,
+   "einsaetze": [
+    {
+     "t": 21.75,
+     "db": -14,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "donner_nah",
+   "prompt": "Close thunder crack followed by a heavy rolling rumble, no rain, cinematic",
+   "dauer": 5,
+   "einsaetze": [
+    {
+     "t": 25.95,
+     "db": -9,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "herz",
+   "prompt": "A single deep heavy heartbeat thump, cinematic, low and tense, close",
+   "dauer": 1.5,
+   "einsaetze": [
+    {
+     "t": 38.4,
+     "db": -10,
+     "pan": 0
+    },
+    {
+     "t": 42.8,
+     "db": -9,
+     "pan": 0
+    },
+    {
+     "t": 360.3,
+     "db": -10,
+     "pan": 0
+    },
+    {
+     "t": 361.3,
+     "db": -9,
+     "pan": 0
+    },
+    {
+     "t": 368.4,
+     "db": -13,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "titel",
+   "prompt": "Massive cinematic orchestral hit for an anime title card: full brass stab, timpani and big drum together, then a short ringing tail",
+   "dauer": 3,
+   "einsaetze": [
+    {
+     "t": 47.0,
+     "db": -7,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "beeren",
+   "prompt": "Round berries being set down one by one in a row on a wooden board, soft small clicks",
+   "dauer": 3,
+   "einsaetze": [
+    {
+     "t": 51.0,
+     "db": -20,
+     "pan": -0.1
+    }
+   ]
+  },
+  {
+   "name": "flaeschchen",
+   "prompt": "Small glass potion bottles clinking gently together in a leather bag",
+   "dauer": 1.5,
+   "einsaetze": [
+    {
+     "t": 62.0,
+     "db": -19,
+     "pan": 0.2
+    },
+    {
+     "t": 336.4,
+     "db": -18,
+     "pan": 0.1
+    }
+   ]
+  },
+  {
+   "name": "rute",
+   "prompt": "A thin green wooden branch being bent slowly, creaking, then a soft spring snap of a twig trap",
+   "dauer": 2,
+   "einsaetze": [
+    {
+     "t": 66.5,
+     "db": -19,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "ohren",
+   "prompt": "A soft, sad, comedic descending whistle, short and gentle, cartoon droop",
+   "dauer": 1.5,
+   "einsaetze": [
+    {
+     "t": 75.6,
+     "db": -22,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "schild",
+   "prompt": "Knuckles knocking twice on a round wooden shield, solid and dull",
+   "dauer": 1,
+   "einsaetze": [
+    {
+     "t": 95.6,
+     "db": -18,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "kratzen",
+   "prompt": "A wooden stick scratching lines into dry dusty ground, close",
+   "dauer": 3,
+   "einsaetze": [
+    {
+     "t": 110.6,
+     "db": -18,
+     "pan": 0
+    },
+    {
+     "t": 116.3,
+     "db": -17,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "trommel_kurz",
+   "prompt": "One war drum hit that is cut off abruptly, muted immediately by a hand, no tail",
+   "dauer": 1,
+   "einsaetze": [
+    {
+     "t": 118.4,
+     "db": -10,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "windstoss",
+   "prompt": "A long gust of wind rising and falling through tall grass and leaves, close",
+   "dauer": 5,
+   "einsaetze": [
+    {
+     "t": 120.2,
+     "db": -14,
+     "pan": 0
+    },
+    {
+     "t": 400.4,
+     "db": -15,
+     "pan": -0.3
+    }
+   ]
+  },
+  {
+   "name": "glimmen",
+   "prompt": "An eerie soft magical shimmer, a quiet glowing tone that swells and fades, mysterious",
+   "dauer": 2,
+   "einsaetze": [
+    {
+     "t": 125.8,
+     "db": -19,
+     "pan": 0.3
+    },
+    {
+     "t": 433.3,
+     "db": -18,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "armschwung",
+   "prompt": "A fast arm swing whoosh through the air, sharp and short",
+   "dauer": 1,
+   "einsaetze": [
+    {
+     "t": 129.6,
+     "db": -15,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "blitz",
+   "prompt": "Sharp lightning crack with an immediate thunder clap and rumble, close, no rain",
+   "dauer": 3,
+   "einsaetze": [
+    {
+     "t": 134.29,
+     "db": -8,
+     "pan": 0.3
+    }
+   ]
+  },
+  {
+   "name": "farn",
+   "prompt": "Someone leaping out of ferns, leaves rustling, then landing lightly on a stone",
+   "dauer": 2,
+   "einsaetze": [
+    {
+     "t": 136.8,
+     "db": -17,
+     "pan": -0.2
+    },
+    {
+     "t": 281.4,
+     "db": -16,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "fahrrad",
+   "prompt": "A bicycle rolling past behind a hedge, freewheel ticking, a single soft chain rattle, quiet suburban",
+   "dauer": 2,
+   "einsaetze": [
+    {
+     "t": 161.0,
+     "db": -18,
+     "pan": 0.4
+    }
+   ]
+  },
+  {
+   "name": "kessel_tragen",
+   "prompt": "Footsteps on grass while a heavy iron kettle clanks softly on someone’s shoulder",
+   "dauer": 5,
+   "einsaetze": [
+    {
+     "t": 163.0,
+     "db": -18,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "marsch",
+   "prompt": "A small group of children walking together through a meadow, steady footsteps on grass, light gear rattling",
+   "dauer": 5,
+   "einsaetze": [
+    {
+     "t": 168.0,
+     "db": -19,
+     "pan": 0.3
+    }
+   ]
+  },
+  {
+   "name": "gras_sprung",
+   "prompt": "Someone bounding quickly through tall dry grass, rustling swishes",
+   "dauer": 4,
+   "einsaetze": [
+    {
+     "t": 173.0,
+     "db": -18,
+     "pan": -0.2
+    }
+   ]
+  },
+  {
+   "name": "rucksack",
+   "prompt": "A child running on grass with a big backpack bouncing, small glass bottles jingling inside",
+   "dauer": 5,
+   "einsaetze": [
+    {
+     "t": 177.0,
+     "db": -18,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "kessel_ab",
+   "prompt": "A heavy iron kettle set down between tree roots, deep metallic thunk and settle",
+   "dauer": 1.5,
+   "einsaetze": [
+    {
+     "t": 193.4,
+     "db": -16,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "waten",
+   "prompt": "Heavy footsteps wading through rushing water, a wooden shield pushing through the current, splashes",
+   "dauer": 3,
+   "einsaetze": [
+    {
+     "t": 218.0,
+     "db": -14,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "steine",
+   "prompt": "Light quick hops from stone to stone across a stream, small splashes",
+   "dauer": 2,
+   "einsaetze": [
+    {
+     "t": 221.0,
+     "db": -16,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "ohrzucken",
+   "prompt": "A tiny quick flick, like a fox ear twitching, soft",
+   "dauer": 0.6,
+   "einsaetze": [
+    {
+     "t": 223.6,
+     "db": -22,
+     "pan": -0.2
+    }
+   ]
+  },
+  {
+   "name": "ziiing",
+   "prompt": "Anime focus sting: a bright metallic ziiing that rings out, sharp eyes locking on target",
+   "dauer": 1.5,
+   "einsaetze": [
+    {
+     "t": 232.2,
+     "db": -10,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "wurf_zeitlupe",
+   "prompt": "Slow motion throw: a deep, stretched whoosh of an arm swinging, cinematic and heavy",
+   "dauer": 3,
+   "einsaetze": [
+    {
+     "t": 238.0,
+     "db": -12,
+     "pan": -0.2
+    }
+   ]
+  },
+  {
+   "name": "leuchtspur",
+   "prompt": "A glowing magical projectile streaking across a meadow, bright whooshing trail that passes by",
+   "dauer": 4,
+   "einsaetze": [
+    {
+     "t": 242.0,
+     "db": -12,
+     "pan": -0.4
+    }
+   ]
+  },
+  {
+   "name": "aufprall_schild",
+   "prompt": "A berry smashing hard against a wooden shield: solid thud with a juicy splat",
+   "dauer": 1.5,
+   "einsaetze": [
+    {
+     "t": 248.0,
+     "db": -8,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "furchen",
+   "prompt": "Feet sliding backwards through soft dirt, scraping two furrows, a grunt-free effort sound",
+   "dauer": 2,
+   "einsaetze": [
+    {
+     "t": 251.0,
+     "db": -14,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "zuendschnur",
+   "prompt": "A fuse hissing and crackling as it burns, close and tense",
+   "dauer": 5,
+   "einsaetze": [
+    {
+     "t": 262.5,
+     "db": -12,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "rotation",
+   "prompt": "An object spinning fast as it flies toward the listener, rotating whirr growing louder",
+   "dauer": 5,
+   "einsaetze": [
+    {
+     "t": 268.0,
+     "db": -12,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "explosion",
+   "prompt": "Big cartoon-safe explosion of a berry bomb: deep boom, wet burst, debris and leaves falling afterwards, cinematic",
+   "dauer": 5,
+   "einsaetze": [
+    {
+     "t": 273.3,
+     "db": -5,
+     "pan": 0
+    },
+    {
+     "t": 377.5,
+     "db": -6,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "druckwelle",
+   "prompt": "A shockwave rushing outward, a huge whoosh flattening tall grass in a ring",
+   "dauer": 3,
+   "einsaetze": [
+    {
+     "t": 278.0,
+     "db": -11,
+     "pan": 0
+    },
+    {
+     "t": 381.0,
+     "db": -12,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "rennen",
+   "prompt": "Quick crouched running footsteps on grass and a slope, light breathing-free",
+   "dauer": 4,
+   "einsaetze": [
+    {
+     "t": 295.0,
+     "db": -17,
+     "pan": 0.3
+    }
+   ]
+  },
+  {
+   "name": "geroell",
+   "prompt": "Loose rocks and gravel sliding down a slope like a small avalanche, a piece of bark scraping as it surfs",
+   "dauer": 3,
+   "einsaetze": [
+    {
+     "t": 299.0,
+     "db": -12,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "wurf",
+   "prompt": "A fast overhand throw whoosh, sharp",
+   "dauer": 1.5,
+   "einsaetze": [
+    {
+     "t": 308.6,
+     "db": -12,
+     "pan": -0.2
+    },
+    {
+     "t": 373.8,
+     "db": -12,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "spur_steine",
+   "prompt": "A glowing projectile whooshing through falling stones, small rock ticks around it",
+   "dauer": 2,
+   "einsaetze": [
+    {
+     "t": 314.0,
+     "db": -13,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "treffer_brille",
+   "prompt": "A soft berry hitting glasses with a wet splat, light and comic",
+   "dauer": 1,
+   "einsaetze": [
+    {
+     "t": 317.0,
+     "db": -12,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "plumpsen",
+   "prompt": "A child sitting down hard on grass, soft bump",
+   "dauer": 1,
+   "einsaetze": [
+    {
+     "t": 318.8,
+     "db": -15,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "heben",
+   "prompt": "Someone big lifting a child onto his shoulder, cloth rustling and a soft effort shuffle",
+   "dauer": 2,
+   "einsaetze": [
+    {
+     "t": 340.4,
+     "db": -18,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "rueckblende_ein",
+   "prompt": "A soft magical transition swell into a memory, gentle airy whoosh with a faint chime",
+   "dauer": 1.5,
+   "einsaetze": [
+    {
+     "t": 362.6,
+     "db": -17,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "rollen",
+   "prompt": "A body rolling over on grass and coming up on one knee, rustling impacts",
+   "dauer": 3,
+   "einsaetze": [
+    {
+     "t": 381.5,
+     "db": -15,
+     "pan": -0.2
+    }
+   ]
+  },
+  {
+   "name": "abzug",
+   "prompt": "Footsteps of a small group walking away into the distance on grass, receding",
+   "dauer": 6,
+   "einsaetze": [
+    {
+     "t": 384.0,
+     "db": -20,
+     "pan": 0.4
+    }
+   ]
+  },
+  {
+   "name": "fass",
+   "prompt": "Fingers tapping slowly on a wooden barrel, dull hollow taps",
+   "dauer": 2,
+   "einsaetze": [
+    {
+     "t": 414.9,
+     "db": -18,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "name": "krone",
+   "prompt": "Leaves rustling high in a tree crown, branches swaying, rising perspective",
+   "dauer": 6,
+   "einsaetze": [
+    {
+     "t": 430.0,
+     "db": -18,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "name": "gong",
+   "prompt": "One deep temple gong strike with a long shimmering decay",
+   "dauer": 6,
+   "einsaetze": [
+    {
+     "t": 436.2,
+     "db": -7,
+     "pan": 0
+    }
+   ]
+  }
+ ],
+ "musik": [
+  {
+   "name": "m_prolog",
+   "start": 0.0,
+   "abschnitte": [
+    {
+     "dauer": 11,
+     "text": "[Intro] Solo wooden flute melody over harp arpeggios and a warm string pad, golden late-summer light, nostalgic, calm",
+     "stile": [
+      "wooden flute",
+      "harp",
+      "warm strings"
+     ]
+    },
+    {
+     "dauer": 11,
+     "text": "[Build] Low string pedal tone with soft tremolo, distant taiko drums, tension rising slowly",
+     "stile": [
+      "low strings",
+      "tremolo",
+      "distant taiko"
+     ]
+    },
+    {
+     "dauer": 5,
+     "text": "[Swell] Deep brass swell and wordless low choir, dark and grand, then fading",
+     "stile": [
+      "low brass",
+      "wordless choir",
+      "swell"
+     ]
+    }
+   ],
+   "db": -18,
+   "schluss": null
+  },
+  {
+   "name": "m_b01",
+   "start": 27.0,
+   "abschnitte": [
+    {
+     "dauer": 10,
+     "text": "[Intro] Sparse solo cello, sad and quiet, two brothers who became enemies",
+     "stile": [
+      "solo cello",
+      "melancholic",
+      "sparse"
+     ]
+    },
+    {
+     "dauer": 9,
+     "text": "[Tension] Low string drone with a slow pulse like a heartbeat, tension building, ends abruptly",
+     "stile": [
+      "low strings drone",
+      "slow pulse",
+      "tense"
+     ]
+    }
+   ],
+   "db": -19,
+   "schluss": 46.0
+  },
+  {
+   "name": "m_b02",
+   "start": 50.0,
+   "abschnitte": [
+    {
+     "dauer": 29,
+     "text": "[Camp] Light playful pizzicato strings and flute, children preparing for a game, warm and cozy afternoon",
+     "stile": [
+      "pizzicato strings",
+      "flute",
+      "playful",
+      "warm"
+     ]
+    },
+    {
+     "dauer": 16,
+     "text": "[Wistful] Gentle melancholic flute and soft strings, missing an old friend",
+     "stile": [
+      "flute",
+      "soft strings",
+      "wistful"
+     ]
+    },
+    {
+     "dauer": 15,
+     "text": "[Shadow] Dark mysterious low strings and a faint shimmer, someone hiding in the shadows",
+     "stile": [
+      "low strings",
+      "mysterious",
+      "dark shimmer"
+     ]
+    }
+   ],
+   "db": -20,
+   "schluss": null
+  },
+  {
+   "name": "m_b03a",
+   "start": 110.0,
+   "abschnitte": [
+    {
+     "dauer": 9,
+     "text": "[Plan] Quiet tense muted string ostinato, plotting a strategy, low and secretive",
+     "stile": [
+      "muted strings ostinato",
+      "tense",
+      "secretive"
+     ]
+    }
+   ],
+   "db": -20,
+   "schluss": 118.4
+  },
+  {
+   "name": "m_b03b",
+   "start": 125.0,
+   "abschnitte": [
+    {
+     "dauer": 4,
+     "text": "[Eyes] Eerie high string harmonics shimmer, mysterious",
+     "stile": [
+      "string harmonics",
+      "eerie"
+     ]
+    },
+    {
+     "dauer": 7,
+     "text": "[Battle call] Pounding taiko drums and a heroic brass call, the army charges",
+     "stile": [
+      "taiko drums",
+      "brass fanfare",
+      "epic"
+     ]
+    },
+    {
+     "dauer": 25,
+     "text": "[Hurry] Urgent driving string ostinato with light percussion, determination, steady build",
+     "stile": [
+      "driving strings ostinato",
+      "percussion",
+      "determined"
+     ]
+    }
+   ],
+   "db": -19,
+   "schluss": 161.0
+  },
+  {
+   "name": "m_b04",
+   "start": 163.0,
+   "abschnitte": [
+    {
+     "dauer": 19,
+     "text": "[March] Adventurous light march with snare drum, strings and horns, setting out across the meadow",
+     "stile": [
+      "snare march",
+      "horns",
+      "adventurous strings"
+     ]
+    },
+    {
+     "dauer": 25,
+     "text": "[Positions] Confident restrained heroic theme, quiet under talking, warm horns and strings",
+     "stile": [
+      "warm horns",
+      "restrained",
+      "heroic"
+     ]
+    },
+    {
+     "dauer": 5,
+     "text": "[Enemy] Ominous low brass and timpani roll, the enemy appears in the distance",
+     "stile": [
+      "low brass",
+      "timpani roll",
+      "ominous"
+     ]
+    }
+   ],
+   "db": -20,
+   "schluss": null
+  },
+  {
+   "name": "m_b05",
+   "start": 212.0,
+   "abschnitte": [
+    {
+     "dauer": 20,
+     "text": "[Approach] Battle tension: steady taiko pulse and low string ostinato, enemies crossing a river",
+     "stile": [
+      "taiko pulse",
+      "low string ostinato",
+      "battle tension"
+     ]
+    },
+    {
+     "dauer": 15,
+     "text": "[Slow motion] Suspended ethereal strings and wordless choir, time slowed down, breathless",
+     "stile": [
+      "ethereal strings",
+      "wordless choir",
+      "suspended"
+     ]
+    },
+    {
+     "dauer": 15,
+     "text": "[Taunt] Tense staccato strings back and forth, a rival taunting",
+     "stile": [
+      "staccato strings",
+      "tense",
+      "playful menace"
+     ]
+    },
+    {
+     "dauer": 11,
+     "text": "[Build] Crescendo with rising strings, timpani and brass, building to a huge impact",
+     "stile": [
+      "crescendo",
+      "timpani",
+      "rising brass"
+     ]
+    }
+   ],
+   "db": -18,
+   "schluss": 273.3
+  },
+  {
+   "name": "m_b06",
+   "start": 281.0,
+   "abschnitte": [
+    {
+     "dauer": 14,
+     "text": "[Relief] Light comic pizzicato and woodwinds, a quick funny moment after the blast",
+     "stile": [
+      "pizzicato",
+      "woodwinds",
+      "comic"
+     ]
+    },
+    {
+     "dauer": 21,
+     "text": "[Chase] Fast action strings and percussion, a chase down a rocky slope",
+     "stile": [
+      "fast strings",
+      "action percussion",
+      "chase"
+     ]
+    },
+    {
+     "dauer": 5,
+     "text": "[Hit] A short sting and then the music drops away",
+     "stile": [
+      "sting",
+      "drop"
+     ]
+    },
+    {
+     "dauer": 24,
+     "text": "[Sad] Tender sad solo piano and soft strings, a child crying, friends helping",
+     "stile": [
+      "solo piano",
+      "soft strings",
+      "tender",
+      "sad"
+     ]
+    },
+    {
+     "dauer": 5,
+     "text": "[Regret] Low quiet strings, regret",
+     "stile": [
+      "low strings",
+      "regret"
+     ]
+    }
+   ],
+   "db": -19,
+   "schluss": null
+  },
+  {
+   "name": "m_b07a",
+   "start": 350.0,
+   "abschnitte": [
+    {
+     "dauer": 13,
+     "text": "[Standoff] Tense sustained strings with a low drum like a heartbeat, a standoff between brothers",
+     "stile": [
+      "sustained strings",
+      "low drum",
+      "standoff"
+     ]
+    },
+    {
+     "dauer": 5,
+     "text": "[Memory] Warm nostalgic flute and music box melody, a happy summer memory, hazy",
+     "stile": [
+      "music box",
+      "flute",
+      "nostalgic"
+     ]
+    },
+    {
+     "dauer": 10,
+     "text": "[Doubt] Rising dissonant strings, doubt and hesitation, building tension",
+     "stile": [
+      "dissonant strings",
+      "rising",
+      "hesitation"
+     ]
+    }
+   ],
+   "db": -19,
+   "schluss": 377.5
+  },
+  {
+   "name": "m_b07b",
+   "start": 381.0,
+   "abschnitte": [
+    {
+     "dauer": 9,
+     "text": "[Retreat] War drums receding into the distance, proud and slow",
+     "stile": [
+      "war drums",
+      "receding",
+      "proud"
+     ]
+    },
+    {
+     "dauer": 15,
+     "text": "[Question] Melancholic quiet strings and a lonely flute, an unanswered question, unresolved",
+     "stile": [
+      "lonely flute",
+      "quiet strings",
+      "unresolved"
+     ]
+    }
+   ],
+   "db": -20,
+   "schluss": null
+  },
+  {
+   "name": "m_b08",
+   "start": 405.0,
+   "abschnitte": [
+    {
+     "dauer": 20,
+     "text": "[Aftermath] Quiet reflective solo flute with soft strings, the game is over for today",
+     "stile": [
+      "solo flute",
+      "soft strings",
+      "reflective"
+     ]
+    },
+    {
+     "dauer": 5,
+     "text": "[Resolve] Warm gentle resolve, the main theme in horns, holding the tree",
+     "stile": [
+      "warm horns",
+      "main theme",
+      "resolve"
+     ]
+    },
+    {
+     "dauer": 6,
+     "text": "[Omen] Mysterious rising shimmer and an ominous low drone, eyes opening in the dark",
+     "stile": [
+      "rising shimmer",
+      "ominous drone",
+      "mysterious"
+     ]
+    }
+   ],
+   "db": -19,
+   "schluss": 436.2
+  }
+ ],
+ "basis_pos": [
+  "orchestral fantasy anime score",
+  "1990s anime soundtrack",
+  "cinematic",
+  "live orchestra",
+  "D dorian",
+  "instrumental"
+ ],
+ "basis_neg": [
+  "vocals with lyrics",
+  "rap",
+  "electronic dance beat",
+  "pop",
+  "rock drum kit",
+  "guitar solo"
+ ]
+}

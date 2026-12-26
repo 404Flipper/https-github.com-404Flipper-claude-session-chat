@@ -1,0 +1,1158 @@
+{
+ "dauer": 440.0,
+ "einstellungen": [
+  {
+   "nr": "1",
+   "block": "Prolog",
+   "start": 0,
+   "dauer": 6,
+   "handlung": "Totale Alter Baum im goldenen Licht, Kamera fährt (Parallax). Off-UT „Das ist der Alte Baum.“",
+   "saetze": [
+    {
+     "text": "Das ist der Alte Baum.",
+     "start": 1.3,
+     "ende": 2.65
+    }
+   ]
+  },
+  {
+   "nr": "2",
+   "block": "Prolog",
+   "start": 6,
+   "dauer": 5,
+   "handlung": "Krone/Beerenbüschel nah, Glanz auf den Beeren. Off-UT „Wer ihn hält, hat Munition.“",
+   "saetze": [
+    {
+     "text": "Wer ihn hält, hat Munition.",
+     "start": 6.9,
+     "ende": 8.47
+    }
+   ]
+  },
+  {
+   "nr": "3",
+   "block": "Prolog",
+   "start": 11,
+   "dauer": 6,
+   "handlung": "Donnerfelsen, Wolken und Wind. Off-UT „Wer ihn verliert, hat nichts.“",
+   "saetze": [
+    {
+     "text": "Wer ihn verliert, hat nichts.",
+     "start": 12.4,
+     "ende": 13.85
+    }
+   ]
+  },
+  {
+   "nr": "4",
+   "block": "Prolog",
+   "start": 17,
+   "dauer": 5,
+   "handlung": "Rückblick: die eine Armee unter dem Baum. Off-UT „Früher gab es nur eine Armee.“",
+   "saetze": [
+    {
+     "text": "Früher gab es nur eine Armee.",
+     "start": 18.0,
+     "ende": 19.81
+    }
+   ]
+  },
+  {
+   "nr": "5",
+   "block": "Prolog",
+   "start": 22,
+   "dauer": 5,
+   "handlung": "Rückblick: Cali und Max als Brüder. Off-UT „Meine Armee. Und mein kleiner Bruder war der Beste darin.“",
+   "saetze": [
+    {
+     "text": "Meine Armee. Und mein kleiner Bruder war der Beste darin.",
+     "start": 22.75,
+     "ende": 25.76
+    }
+   ]
+  },
+  {
+   "nr": "6",
+   "block": "B01",
+   "start": 27.0,
+   "dauer": 5,
+   "handlung": "Calis Hand mit einer Beere. UT Cali: „Dann ist er gegangen. Einfach so.“",
+   "saetze": [
+    {
+     "text": "Dann ist er gegangen. Einfach so.",
+     "start": 27.6,
+     "ende": 30.6
+    }
+   ]
+  },
+  {
+   "nr": "7",
+   "block": "B01",
+   "start": 32.0,
+   "dauer": 5,
+   "handlung": "Max im Profil, Blick auf seinen Gürtel. UT Max: „Einer musste ja gehen.“",
+   "saetze": [
+    {
+     "text": "Einer musste ja gehen.",
+     "start": 32.7,
+     "ende": 35.2
+    }
+   ]
+  },
+  {
+   "nr": "8",
+   "block": "B01",
+   "start": 37.0,
+   "dauer": 5,
+   "handlung": "Calis Augen verengen sich. UT Cali: „Jetzt ist er der Feind.“ SFX Herzschlag.",
+   "saetze": [
+    {
+     "text": "Jetzt ist er der Feind.",
+     "start": 39.8,
+     "ende": 41.7
+    }
+   ]
+  },
+  {
+   "nr": "9",
+   "block": "B01",
+   "start": 42.0,
+   "dauer": 4,
+   "handlung": "Max’ Augen mit oranger Bemalung. UT Max: „Jetzt bin ich der Feind.“ SFX zweiter Herzschlag.",
+   "saetze": [
+    {
+     "text": "Jetzt bin ich der Feind.",
+     "start": 43.7,
+     "ende": 45.8
+    }
+   ]
+  },
+  {
+   "nr": "10",
+   "block": "B01",
+   "start": 46.0,
+   "dauer": 4,
+   "handlung": "Standbild Baum mit Speedlines (Titel im Schnitt). SFX Orchester-Schlag.",
+   "saetze": []
+  },
+  {
+   "nr": "11",
+   "block": "B02",
+   "start": 50.0,
+   "dauer": 6,
+   "handlung": "Brökk kniet am Kessel, Beeren in Reihe. UT Brökk: „Zweiundvierzig Schuss. Alle reif.“",
+   "saetze": [
+    {
+     "text": "Zweiundvierzig Schuss. Alle reif.",
+     "start": 50.8,
+     "ende": 53.8
+    }
+   ]
+  },
+  {
+   "nr": "12",
+   "block": "B02",
+   "start": 56.0,
+   "dauer": 5,
+   "handlung": "Zoom auf Max’ Gürtel mit sechs Büscheln. UT Max: „Sechs Büschel. Mehr gab die Hecke nicht her.“",
+   "saetze": [
+    {
+     "text": "Sechs Büschel. Mehr gab die Hecke nicht her.",
+     "start": 56.6,
+     "ende": 59.9
+    }
+   ]
+  },
+  {
+   "nr": "13",
+   "block": "B02",
+   "start": 61.0,
+   "dauer": 5,
+   "handlung": "Pip neben seinem Rucksack, Fläschchen mit orangem Trank. UT Pip: „Heiltränke sind auch fertig!“",
+   "saetze": [
+    {
+     "text": "Heiltränke sind auch fertig!",
+     "start": 61.6,
+     "ende": 64.2
+    }
+   ]
+  },
+  {
+   "nr": "14",
+   "block": "B02",
+   "start": 66.0,
+   "dauer": 5,
+   "handlung": "Toni kniet im Profil über einer gebogenen Rute. UT Toni: „Drei Fallen, Chef! Drei Stück!“",
+   "saetze": [
+    {
+     "text": "Drei Fallen, Chef! Drei Stück!",
+     "start": 66.6,
+     "ende": 69.4
+    }
+   ]
+  },
+  {
+   "nr": "15",
+   "block": "B02",
+   "start": 71.0,
+   "dauer": 4,
+   "handlung": "Max von hinten, dreht den Kopf nur halb. UT Max: „Mhm.“",
+   "saetze": [
+    {
+     "text": "Mhm.",
+     "start": 72.0,
+     "ende": 73.4
+    }
+   ]
+  },
+  {
+   "nr": "16",
+   "block": "B02",
+   "start": 75.0,
+   "dauer": 4,
+   "handlung": "Tonis große Ohren sinken langsam (Warp).",
+   "saetze": []
+  },
+  {
+   "nr": "17",
+   "block": "B02",
+   "start": 79.0,
+   "dauer": 5,
+   "handlung": "Pip im Profil, blickt zu Cali hoch. UT Pip: „Cali? Kommt Max heute auch?“",
+   "saetze": [
+    {
+     "text": "Cali? Kommt Max heute auch?",
+     "start": 79.7,
+     "ende": 82.6
+    }
+   ]
+  },
+  {
+   "nr": "18",
+   "block": "B02",
+   "start": 84.0,
+   "dauer": 5,
+   "handlung": "Cali von vorn, Kapuzenschatten. UT Cali: „Max kommt immer.“",
+   "saetze": [
+    {
+     "text": "Max kommt immer.",
+     "start": 84.8,
+     "ende": 86.9
+    }
+   ]
+  },
+  {
+   "nr": "19",
+   "block": "B02",
+   "start": 89.0,
+   "dauer": 6,
+   "handlung": "Pip senkt den Blick auf die Fläschchen. UT Pip: „Früher hat er mir die Tränke getragen.“ UT Cali (Off): „Früher.“",
+   "saetze": [
+    {
+     "text": "Früher hat er mir die Tränke getragen.",
+     "start": 89.6,
+     "ende": 92.4
+    },
+    {
+     "text": "Früher.",
+     "start": 93.0,
+     "ende": 94.6
+    }
+   ]
+  },
+  {
+   "nr": "20",
+   "block": "B02",
+   "start": 95.0,
+   "dauer": 5,
+   "handlung": "Grimm hinter dem runden Holzschild. UT Max (Off): „Grimm fragt nie was. Deshalb mag ich ihn.“ UT Grimm: „Hm.“",
+   "saetze": [
+    {
+     "text": "Grimm fragt nie was. Deshalb mag ich ihn.",
+     "start": 95.4,
+     "ende": 98.3
+    },
+    {
+     "text": "Hm.",
+     "start": 98.6,
+     "ende": 99.7
+    }
+   ]
+  },
+  {
+   "nr": "21",
+   "block": "B02",
+   "start": 100.0,
+   "dauer": 5,
+   "handlung": "Selin im Schatten, blickt nach links (lila Haut, orange Augen, Schal vor dem Mund). UT Selin: „Cali kommt bestimmt zuerst. Wie immer.“",
+   "saetze": [
+    {
+     "text": "Cali kommt bestimmt zuerst. Wie immer.",
+     "start": 100.6,
+     "ende": 103.7
+    }
+   ]
+  },
+  {
+   "nr": "22",
+   "block": "B02",
+   "start": 105.0,
+   "dauer": 5,
+   "handlung": "Max von hinten, Selin vor ihm im Schatten. UT Max: „Soll er ruhig. Der Kleine hat eh schon Angst.“",
+   "saetze": [
+    {
+     "text": "Soll er ruhig. Der Kleine hat eh schon Angst.",
+     "start": 105.6,
+     "ende": 109.0
+    }
+   ]
+  },
+  {
+   "nr": "23",
+   "block": "B03",
+   "start": 110.0,
+   "dauer": 6,
+   "handlung": "Von oben: Im Staub ist ein Baum gezeichnet, zwei Pfeile kommen von rechts. UT Max (Off): „Grimm vorn. Toni über den Hang.“",
+   "saetze": [
+    {
+     "text": "Grimm vorn. Toni über den Hang.",
+     "start": 110.8,
+     "ende": 114.2
+    }
+   ]
+  },
+  {
+   "nr": "24",
+   "block": "B03",
+   "start": 116.0,
+   "dauer": 4,
+   "handlung": "Eine Stockspitze zieht einen dritten Pfeil bis hinter den Baum (die Linie wächst animiert). UT Max (Off): „Und Selin …“ SFX: Trommelschlag, bricht ab.",
+   "saetze": [
+    {
+     "text": "Und Selin …",
+     "start": 116.4,
+     "ende": 118.4
+    }
+   ]
+  },
+  {
+   "nr": "25",
+   "block": "B03",
+   "start": 120.0,
+   "dauer": 5,
+   "handlung": "Max beugt sich von hinten zu Selin und flüstert, zu hören ist nur Wind.",
+   "saetze": []
+  },
+  {
+   "nr": "26",
+   "block": "B03",
+   "start": 125.0,
+   "dauer": 4,
+   "handlung": "Selin nickt, ihre orangen Augen leuchten kurz auf.",
+   "saetze": []
+  },
+  {
+   "nr": "27",
+   "block": "B03",
+   "start": 129.0,
+   "dauer": 5,
+   "handlung": "Max reißt den Arm nach vorn (Warp des Arms). UT Max: „Donnersippe! Zum Baum!“",
+   "saetze": [
+    {
+     "text": "Donnersippe! Zum Baum!",
+     "start": 130.1,
+     "ende": 132.6
+    }
+   ]
+  },
+  {
+   "nr": "27a",
+   "block": "B03",
+   "start": 134.0,
+   "dauer": 2,
+   "handlung": "Über dem Felskamm zucken Blitze, das Banner knattert.",
+   "saetze": []
+  },
+  {
+   "nr": "28",
+   "block": "B03",
+   "start": 136.0,
+   "dauer": 5,
+   "handlung": "Fenja springt aus den Farnen auf einen Stein (Sprungbogen mit Smear). UT Fenja: „Sie kommen!“",
+   "saetze": [
+    {
+     "text": "Sie kommen!",
+     "start": 138.0,
+     "ende": 139.6
+    }
+   ]
+  },
+  {
+   "nr": "29",
+   "block": "B03",
+   "start": 141.0,
+   "dauer": 6,
+   "handlung": "Über Calis Schulter: Fenja blickt nach rechts. UT Fenja: „Die Donnersippe. Zum Baum.“",
+   "saetze": [
+    {
+     "text": "Die Donnersippe. Zum Baum.",
+     "start": 141.7,
+     "ende": 144.9
+    }
+   ]
+  },
+  {
+   "nr": "30",
+   "block": "B03",
+   "start": 147.0,
+   "dauer": 5,
+   "handlung": "UT Cali: „Dann sind wir zuerst da.“",
+   "saetze": [
+    {
+     "text": "Dann sind wir zuerst da.",
+     "start": 147.8,
+     "ende": 150.4
+    }
+   ]
+  },
+  {
+   "nr": "31",
+   "block": "B03",
+   "start": 152.0,
+   "dauer": 5,
+   "handlung": "Fenja im Profil, Arme verschränkt. UT Fenja: „Gegen Max? Auf offenem Feld?“",
+   "saetze": [
+    {
+     "text": "Gegen Max? Auf offenem Feld?",
+     "start": 152.6,
+     "ende": 155.6
+    }
+   ]
+  },
+  {
+   "nr": "32",
+   "block": "B03",
+   "start": 157.0,
+   "dauer": 4,
+   "handlung": "UT Cali: „Gerade gegen Max.“",
+   "saetze": [
+    {
+     "text": "Gerade gegen Max.",
+     "start": 158.0,
+     "ende": 160.3
+    }
+   ]
+  },
+  {
+   "nr": "33",
+   "block": "B03",
+   "start": 161.0,
+   "dauer": 2,
+   "handlung": "Hinter der Hecke fährt ein Rad vorbei, nur der Helm ist sichtbar.",
+   "saetze": []
+  },
+  {
+   "nr": "34",
+   "block": "B04",
+   "start": 163.0,
+   "dauer": 5,
+   "handlung": "Brökk mit dem Kessel auf der Schulter und Pip gleiten nach rechts aus dem Bild. UT Brökk: „Abmarsch.“",
+   "saetze": [
+    {
+     "text": "Abmarsch.",
+     "start": 163.4,
+     "ende": 164.8
+    }
+   ]
+  },
+  {
+   "nr": "35",
+   "block": "B04",
+   "start": 168.0,
+   "dauer": 5,
+   "handlung": "Alle vier ziehen los: Grimm, Max, Toni, Selin. UT Max (Off): „Vier gegen vier. Gerecht.“",
+   "saetze": [
+    {
+     "text": "Vier gegen vier. Gerecht.",
+     "start": 168.6,
+     "ende": 171.2
+    }
+   ]
+  },
+  {
+   "nr": "36",
+   "block": "B04",
+   "start": 173.0,
+   "dauer": 4,
+   "handlung": "Fenja springt durch das hohe Gras voraus.",
+   "saetze": []
+  },
+  {
+   "nr": "37",
+   "block": "B04",
+   "start": 177.0,
+   "dauer": 5,
+   "handlung": "Pip rennt hinterher, der Rucksack hüpft. UT Pip: „Wartet auf mich!“",
+   "saetze": [
+    {
+     "text": "Wartet auf mich!",
+     "start": 177.8,
+     "ende": 179.9
+    }
+   ]
+  },
+  {
+   "nr": "38",
+   "block": "B04",
+   "start": 182.0,
+   "dauer": 5,
+   "handlung": "Die Wacht erreicht den Stamm als Erste. UT Cali (Off): „Erster.“",
+   "saetze": [
+    {
+     "text": "Erster.",
+     "start": 184.2,
+     "ende": 185.6
+    }
+   ]
+  },
+  {
+   "nr": "39",
+   "block": "B04",
+   "start": 187.0,
+   "dauer": 5,
+   "handlung": "Calis Hand mit einer Beere. UT Cali (Off): „Sieben Beeren. Sieben Treffer.“",
+   "saetze": [
+    {
+     "text": "Sieben Beeren. Sieben Treffer.",
+     "start": 187.7,
+     "ende": 190.6
+    }
+   ]
+  },
+  {
+   "nr": "40",
+   "block": "B04",
+   "start": 192.0,
+   "dauer": 5,
+   "handlung": "Brökk stellt den Kessel zwischen die Wurzeln. UT Brökk: „Der Kessel bleibt hier. Wer was braucht, fragt.“",
+   "saetze": [
+    {
+     "text": "Der Kessel bleibt hier. Wer was braucht, fragt.",
+     "start": 192.6,
+     "ende": 196.2
+    }
+   ]
+  },
+  {
+   "nr": "41",
+   "block": "B04",
+   "start": 197.0,
+   "dauer": 6,
+   "handlung": "Cali verteilt von hinten die Posten. UT Cali: „Fenja links am Stamm. Brökk am Kessel. Pip hinter die Wurzeln.“",
+   "saetze": [
+    {
+     "text": "Fenja links am Stamm. Brökk am Kessel. Pip hinter die Wurzeln.",
+     "start": 197.6,
+     "ende": 202.4
+    }
+   ]
+  },
+  {
+   "nr": "42",
+   "block": "B04",
+   "start": 203.0,
+   "dauer": 4,
+   "handlung": "Fenja im Profil, grinst. UT Fenja: „Mich trifft sowieso keiner.“",
+   "saetze": [
+    {
+     "text": "Mich trifft sowieso keiner.",
+     "start": 203.6,
+     "ende": 206.2
+    }
+   ]
+  },
+  {
+   "nr": "43",
+   "block": "B04",
+   "start": 207.0,
+   "dauer": 5,
+   "handlung": "Weit entfernt bleibt die Donnersippe am Wiesenrand stehen, noch zu VIERT. UT Max (Off): „Er war schneller. Natürlich war er schneller.“",
+   "saetze": [
+    {
+     "text": "Er war schneller. Natürlich war er schneller.",
+     "start": 207.6,
+     "ende": 211.4
+    }
+   ]
+  },
+  {
+   "nr": "44",
+   "block": "B05",
+   "start": 212.0,
+   "dauer": 6,
+   "handlung": "Nur drei kommen über den Graben: Grimm vorn, dahinter Max und Toni.",
+   "saetze": []
+  },
+  {
+   "nr": "44a",
+   "block": "B05",
+   "start": 218.0,
+   "dauer": 3,
+   "handlung": "Der Graben ist ein reißender Strom: Grimm stapft durch die Gischt, der Schild teilt das Wasser, Max und Toni warten auf Trittsteinen.",
+   "saetze": []
+  },
+  {
+   "nr": "44b",
+   "block": "B05",
+   "start": 221.0,
+   "dauer": 2,
+   "handlung": "Toni hüpft von Stein zu Stein, Wasser spritzt.",
+   "saetze": []
+  },
+  {
+   "nr": "45",
+   "block": "B05",
+   "start": 223.0,
+   "dauer": 5,
+   "handlung": "Fenja im Profil, die Ohren zucken. UT Fenja: „Nur drei. Wo ist die Dunkelelfe?“",
+   "saetze": [
+    {
+     "text": "Nur drei. Wo ist die Dunkelelfe?",
+     "start": 224.2,
+     "ende": 227.4
+    }
+   ]
+  },
+  {
+   "nr": "46",
+   "block": "B05",
+   "start": 228.0,
+   "dauer": 4,
+   "handlung": "UT Cali: „Egal. Erst Max.“",
+   "saetze": [
+    {
+     "text": "Egal. Erst Max.",
+     "start": 228.8,
+     "ende": 231.2
+    }
+   ]
+  },
+  {
+   "nr": "47",
+   "block": "B05",
+   "start": 232.0,
+   "dauer": 4,
+   "handlung": "Calis Pupille zieht sich zusammen. SFX „Ziiing“.",
+   "saetze": []
+  },
+  {
+   "nr": "48",
+   "block": "B05",
+   "start": 236.0,
+   "dauer": 6,
+   "handlung": "Cali wirft, Zeitlupe im Profil, Handwurf mit lesbarem Ausholen.",
+   "saetze": []
+  },
+  {
+   "nr": "49",
+   "block": "B05",
+   "start": 242.0,
+   "dauer": 5,
+   "handlung": "Leuchtspur über die Wiese.",
+   "saetze": []
+  },
+  {
+   "nr": "50",
+   "block": "B05",
+   "start": 247.0,
+   "dauer": 4,
+   "handlung": "Die Beere prallt am Holzschild ab, Spritzer.",
+   "saetze": []
+  },
+  {
+   "nr": "50a",
+   "block": "B05",
+   "start": 251.0,
+   "dauer": 2,
+   "handlung": "Grimm rutscht einen Schritt zurück und zieht zwei Furchen.",
+   "saetze": []
+  },
+  {
+   "nr": "51",
+   "block": "B05",
+   "start": 253.0,
+   "dauer": 5,
+   "handlung": "Max lugt hinter dem Schild hervor. UT Max: „Ein Wurf, ein Treffer? Von wegen!“",
+   "saetze": [
+    {
+     "text": "Ein Wurf, ein Treffer? Von wegen!",
+     "start": 254.3,
+     "ende": 257.4
+    }
+   ]
+  },
+  {
+   "nr": "52",
+   "block": "B05",
+   "start": 258.0,
+   "dauer": 4,
+   "handlung": "UT Max (Off): „Guter Wurf, Kleiner. Aber nicht gut genug.“",
+   "saetze": [
+    {
+     "text": "Guter Wurf, Kleiner. Aber nicht gut genug.",
+     "start": 258.4,
+     "ende": 261.6
+    }
+   ]
+  },
+  {
+   "nr": "53",
+   "block": "B05",
+   "start": 262.0,
+   "dauer": 6,
+   "handlung": "Max holt mit einem Büschel aus, Zeitlupe von hinten. SFX Zündschnur (nur Geräusch, keine sichtbare Schnur).",
+   "saetze": []
+  },
+  {
+   "nr": "54",
+   "block": "B05",
+   "start": 268.0,
+   "dauer": 5,
+   "handlung": "Das Büschel rotiert auf die Kamera zu.",
+   "saetze": []
+  },
+  {
+   "nr": "55",
+   "block": "B05",
+   "start": 273.0,
+   "dauer": 5,
+   "handlung": "Große Explosion am Stamm, Blätterregen (Fiederblätter, keine Ovale).",
+   "saetze": []
+  },
+  {
+   "nr": "55a",
+   "block": "B05",
+   "start": 278.0,
+   "dauer": 3,
+   "handlung": "Von oben: Eine Druckwelle fegt das hohe Gras ringförmig flach.",
+   "saetze": []
+  },
+  {
+   "nr": "56",
+   "block": "B06",
+   "start": 281.0,
+   "dauer": 4,
+   "handlung": "Fenja springt unberührt heraus. UT Fenja: „Daneben!“",
+   "saetze": [
+    {
+     "text": "Daneben!",
+     "start": 282.4,
+     "ende": 284.4
+    }
+   ]
+  },
+  {
+   "nr": "57",
+   "block": "B06",
+   "start": 285.0,
+   "dauer": 5,
+   "handlung": "Pip liegt flach unter seinem Rucksack, seitlich. UT Pip (gedämpft): „Ist es vorbei?“",
+   "saetze": [
+    {
+     "text": "Ist es vorbei?",
+     "start": 286.2,
+     "ende": 288.6
+    }
+   ]
+  },
+  {
+   "nr": "58",
+   "block": "B06",
+   "start": 290.0,
+   "dauer": 5,
+   "handlung": "Brökk sieht Spritzer auf seiner Schürze. UT Brökk: „Spritzer zählen nicht. Nur Treffer.“",
+   "saetze": [
+    {
+     "text": "Spritzer zählen nicht. Nur Treffer.",
+     "start": 290.7,
+     "ende": 293.9
+    }
+   ]
+  },
+  {
+   "nr": "59",
+   "block": "B06",
+   "start": 295.0,
+   "dauer": 4,
+   "handlung": "Toni rennt geduckt am Hang. UT Max (Off): „Toni. Natürlich läuft er allein los.“",
+   "saetze": [
+    {
+     "text": "Toni. Natürlich läuft er allein los.",
+     "start": 295.5,
+     "ende": 298.6
+    }
+   ]
+  },
+  {
+   "nr": "59a",
+   "block": "B06",
+   "start": 299.0,
+   "dauer": 3,
+   "handlung": "Der Hang wird zur Geröllhalde, Toni surft auf einem Stück Rinde abwärts.",
+   "saetze": []
+  },
+  {
+   "nr": "60",
+   "block": "B06",
+   "start": 302.0,
+   "dauer": 4,
+   "handlung": "UT Fenja: „Rechts! Der Goblin!“",
+   "saetze": [
+    {
+     "text": "Rechts! Der Goblin!",
+     "start": 302.5,
+     "ende": 305.0
+    }
+   ]
+  },
+  {
+   "nr": "60a",
+   "block": "B06",
+   "start": 306.0,
+   "dauer": 2,
+   "handlung": "Calis Augen folgen Toni.",
+   "saetze": []
+  },
+  {
+   "nr": "61",
+   "block": "B06",
+   "start": 308.0,
+   "dauer": 6,
+   "handlung": "Cali dreht sich, wirft, Standbild mit Speedlines.",
+   "saetze": []
+  },
+  {
+   "nr": "61a",
+   "block": "B06",
+   "start": 314.0,
+   "dauer": 2,
+   "handlung": "Die Leuchtspur schneidet durch die rutschenden Steine.",
+   "saetze": []
+  },
+  {
+   "nr": "62",
+   "block": "B06",
+   "start": 316.0,
+   "dauer": 5,
+   "handlung": "Treffer auf Tonis Brille, er plumpst hin. UT Toni: „Waaah!“",
+   "saetze": [
+    {
+     "text": "Waaah!",
+     "start": 317.1,
+     "ende": 318.6
+    }
+   ]
+  },
+  {
+   "nr": "63",
+   "block": "B06",
+   "start": 321.0,
+   "dauer": 5,
+   "handlung": "Toni sitzt mit verschmierter Brille. UT Toni: „Ich bin getroffen …“",
+   "saetze": [
+    {
+     "text": "Ich bin getroffen …",
+     "start": 322.0,
+     "ende": 324.8
+    }
+   ]
+  },
+  {
+   "nr": "64",
+   "block": "B06",
+   "start": 326.0,
+   "dauer": 5,
+   "handlung": "Pip im Profil, blickt über die Wurzeln zu Toni. UT Pip: „Er weint ja.“",
+   "saetze": [
+    {
+     "text": "Er weint ja.",
+     "start": 327.0,
+     "ende": 329.2
+    }
+   ]
+  },
+  {
+   "nr": "65",
+   "block": "B06",
+   "start": 331.0,
+   "dauer": 5,
+   "handlung": "UT Brökk: „Die Tränke sind für die Wacht. Regel.“",
+   "saetze": [
+    {
+     "text": "Die Tränke sind für die Wacht. Regel.",
+     "start": 331.6,
+     "ende": 334.4
+    }
+   ]
+  },
+  {
+   "nr": "66",
+   "block": "B06",
+   "start": 336.0,
+   "dauer": 4,
+   "handlung": "Pip senkt den Blick, die Fläschchen klirren.",
+   "saetze": []
+  },
+  {
+   "nr": "67",
+   "block": "B06",
+   "start": 340.0,
+   "dauer": 5,
+   "handlung": "Grimm hebt Toni auf die Schulter. UT Grimm: „Ich hab dich.“",
+   "saetze": [
+    {
+     "text": "Ich hab dich.",
+     "start": 342.0,
+     "ende": 343.8
+    }
+   ]
+  },
+  {
+   "nr": "68",
+   "block": "B06",
+   "start": 345.0,
+   "dauer": 5,
+   "handlung": "Max von hinten, sieht Toni nach. UT Max (Off): „Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen.“",
+   "saetze": [
+    {
+     "text": "Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen.",
+     "start": 345.6,
+     "ende": 349.4
+    }
+   ]
+  },
+  {
+   "nr": "69",
+   "block": "B07",
+   "start": 350.0,
+   "dauer": 5,
+   "handlung": "Über Calis Schulter tritt Max ungeschützt vor, die Arme offen. UT Max: „Na los, Kleiner! Wirf!“",
+   "saetze": [
+    {
+     "text": "Na los, Kleiner! Wirf!",
+     "start": 351.4,
+     "ende": 354.2
+    }
+   ]
+  },
+  {
+   "nr": "70",
+   "block": "B07",
+   "start": 355.0,
+   "dauer": 4,
+   "handlung": "Max ungeschützt, aus der Nähe. UT Max (Off): „Wirf schon. Zeig’s mir.“",
+   "saetze": [
+    {
+     "text": "Wirf schon. Zeig’s mir.",
+     "start": 355.6,
+     "ende": 358.2
+    }
+   ]
+  },
+  {
+   "nr": "71",
+   "block": "B07",
+   "start": 359.0,
+   "dauer": 4,
+   "handlung": "Calis Hand mit der Beere, Herzschlag.",
+   "saetze": []
+  },
+  {
+   "nr": "72",
+   "block": "B07",
+   "start": 363.0,
+   "dauer": 5,
+   "handlung": "Rückblende in verwaschenen Farben: Max und Cali von hinten, Max’ Arm um Calis Schulter. UT Cali (Off): „Letzten Sommer hat er mir das Werfen beigebracht.“",
+   "saetze": [
+    {
+     "text": "Letzten Sommer hat er mir das Werfen beigebracht.",
+     "start": 363.6,
+     "ende": 367.4
+    }
+   ]
+  },
+  {
+   "nr": "73",
+   "block": "B07",
+   "start": 368.0,
+   "dauer": 4,
+   "handlung": "Zweifel in Calis Augen.",
+   "saetze": []
+  },
+  {
+   "nr": "74",
+   "block": "B07",
+   "start": 372.0,
+   "dauer": 5,
+   "handlung": "Max wirft grinsend. UT Max (Off): „Dann eben nicht.“",
+   "saetze": [
+    {
+     "text": "Dann eben nicht.",
+     "start": 374.3,
+     "ende": 376.3
+    }
+   ]
+  },
+  {
+   "nr": "75",
+   "block": "B07",
+   "start": 377.0,
+   "dauer": 4,
+   "handlung": "Cali hechtet weg, Explosion.",
+   "saetze": []
+  },
+  {
+   "nr": "75a",
+   "block": "B07",
+   "start": 381.0,
+   "dauer": 3,
+   "handlung": "Die Druckwelle hebt Cali von den Füßen, er rollt ab und kommt auf einem Knie hoch.",
+   "saetze": []
+  },
+  {
+   "nr": "76",
+   "block": "B07",
+   "start": 384.0,
+   "dauer": 6,
+   "handlung": "Max und Grimm mit Toni auf der Schulter ziehen nach rechts ab. UT Max: „Das war erst der Anfang!“",
+   "saetze": [
+    {
+     "text": "Das war erst der Anfang!",
+     "start": 384.6,
+     "ende": 387.4
+    }
+   ]
+  },
+  {
+   "nr": "77",
+   "block": "B07",
+   "start": 390.0,
+   "dauer": 5,
+   "handlung": "Die drei werden in der Ferne kleiner. UT Max (Off): „Er ist noch nicht so weit. Aber bald.“",
+   "saetze": [
+    {
+     "text": "Er ist noch nicht so weit. Aber bald.",
+     "start": 390.6,
+     "ende": 394.2
+    }
+   ]
+  },
+  {
+   "nr": "78",
+   "block": "B07",
+   "start": 395.0,
+   "dauer": 5,
+   "handlung": "Fenja neben dem knienden Cali. UT Fenja: „Du hattest ihn. Warum hast du nicht geworfen?“",
+   "saetze": [
+    {
+     "text": "Du hattest ihn. Warum hast du nicht geworfen?",
+     "start": 395.6,
+     "ende": 399.4
+    }
+   ]
+  },
+  {
+   "nr": "79",
+   "block": "B07",
+   "start": 400.0,
+   "dauer": 5,
+   "handlung": "Cali steht auf und sieht der Donnersippe nach. UT Cali: „… Der Wind war falsch.“",
+   "saetze": [
+    {
+     "text": "… Der Wind war falsch.",
+     "start": 401.6,
+     "ende": 404.2
+    }
+   ]
+  },
+  {
+   "nr": "80",
+   "block": "B08",
+   "start": 405.0,
+   "dauer": 4,
+   "handlung": "Brökk mustert ihn schweigend.",
+   "saetze": []
+  },
+  {
+   "nr": "81",
+   "block": "B08",
+   "start": 409.0,
+   "dauer": 5,
+   "handlung": "Pip sitzt an den Wurzeln und blickt in die Richtung, in die Toni getragen wurde.",
+   "saetze": []
+  },
+  {
+   "nr": "82",
+   "block": "B08",
+   "start": 414.0,
+   "dauer": 5,
+   "handlung": "Toni sitzt am Trommelfass, die Brille verschmiert. UT Toni: „Meine Fallen hab ich nicht mal benutzt.“",
+   "saetze": [
+    {
+     "text": "Meine Fallen hab ich nicht mal benutzt.",
+     "start": 414.6,
+     "ende": 418.2
+    }
+   ]
+  },
+  {
+   "nr": "83",
+   "block": "B08",
+   "start": 419.0,
+   "dauer": 6,
+   "handlung": "Max von hinten, wendet sich halb zu Toni. UT Max: „Die brauchen wir noch.“ UT Max (Off): „Sag’s ihm einfach. Gut gemacht.“",
+   "saetze": [
+    {
+     "text": "Die brauchen wir noch.",
+     "start": 419.6,
+     "ende": 421.6
+    },
+    {
+     "text": "Sag’s ihm einfach. Gut gemacht.",
+     "start": 422.0,
+     "ende": 424.6
+    }
+   ]
+  },
+  {
+   "nr": "84",
+   "block": "B08",
+   "start": 425.0,
+   "dauer": 5,
+   "handlung": "Die Wacht am Stamm, ruhig. UT Cali (Off): „Wir halten den Baum. Heute gehört er uns.“",
+   "saetze": [
+    {
+     "text": "Wir halten den Baum. Heute gehört er uns.",
+     "start": 425.6,
+     "ende": 429.4
+    }
+   ]
+  },
+  {
+   "nr": "85",
+   "block": "B08",
+   "start": 430.0,
+   "dauer": 6,
+   "handlung": "Die Kamera steigt in die Krone, dort öffnen sich Selins orange Augen.",
+   "saetze": []
+  },
+  {
+   "nr": "86",
+   "block": "B08",
+   "start": 436.0,
+   "dauer": 4,
+   "handlung": "Standbild von Selins Augen. Gong. ENDE.",
+   "saetze": []
+  }
+ ]
+}
