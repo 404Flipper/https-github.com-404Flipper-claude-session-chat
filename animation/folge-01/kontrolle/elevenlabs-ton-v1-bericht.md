@@ -1,0 +1,48 @@
+# ElevenLabs-Tonspur Folge 1 (v1): Prüfung
+
+Geprüft wurde Branch `claude/beerenkrieg-elevenlabs`, Commit baf9a95, Datei `ergebnis/folge-01-elevenlabs/folge-01-elevenlabs_720p.mp4`. Satzzeiten aus `ton-elevenlabs/zeitleiste.json` (66 Sätze).
+
+**Ich habe nicht gehört, nur gemessen.** Ob Musik und Geräusche zu Bild und Stimmung passen und ob Baum und Hain nie bedrohlich klingen, kann ich daher nicht beurteilen. Das entscheidet Phils Ohr.
+
+## Messungen
+
+| Punkt | Messung | Urteil |
+|---|---|---|
+| Bild | Videostrom-MD5 identisch mit Gesamtfassung v8 (cc52f991…) | OK |
+| Lautheit | −16,2 LUFS, LRA 13,5 LU, Spitze −4,1 dBFS | OK |
+| Treffer | Die Hüllkurve steigt am Sollzeitpunkt und erreicht 50 ms später das Maximum:<br>• Explosion 55 (273,3 s) und 75 (377,5 s)<br>• Schild (248,0 s)<br>• Blitze (134,29 s)<br>• Gong (436,2 s, +0 ms)<br>• Trommel (118,4 s, +0 ms)<br>Titel 46,0 s: Die Musik bricht hart ab, danach folgt der Schlag. | OK |
+| Schnitte | Sprünge > 8 dB nur bei 42, 100, 110, 262, 299, 436 s. 262 (Wurf 53), 436 (Gong) und 110 (Blockgrenze B03) sind gewollte Einsätze; 42, 100, 299 sind vermutlich Musikabschnitte. Beim Hören prüfen. | Hinweis |
+| **Satzlücken** | 52 von 66 Sätzen mit Lücke ≥ 6 dB (vor oder nach dem Satz). Problemfälle siehe unten. **Die NOTIZ-Angabe „Bett im Satz ≤ −30,1 dBFS“ stimmt im fertigen Mix nicht:** Ich messe im Satz bis −18,3 dB. | **Muss** |
+| Wind von links | Höhenband 3–7 kHz L−R je Block −0,8 … +1,4 dB. **Keine Richtung**: Die Atmo ist praktisch mittig. Die freigegebene Prolog-Spur der Musikabteilung hatte +3 … +9 dB. | Sollte |
+
+## Satzlücken im Einzelnen (Hüllkurve 0,25 s um den Satz)
+
+| Einst. | Satz | Befund |
+|---|---|---|
+| **79** (401,6 s) | „… Der Wind war falsch.“ | **Keine Lücke.** Das Bett liegt durchgehend bei −16 … −19 dB, auch im Satz. |
+| **20** (95,4 s) | „Grimm fragt nie was …“ | Die ersten **1,2 s des Satzes laut** (−18 … −25 dB), erst dann fällt das Bett auf −33 dB. |
+| **23** (110,8 s) | „Grimm vorn. Toni über den Hang …“ | Die ersten **≈ 1,5 s laut** (−18 … −23 dB), dann −29 … −35 dB. |
+| **24** (116,4 s) | „Und Selin …“ | Die ersten ≈ 1 s laut (−18 dB), am Ende Spitze −14 dB (Vorlauf der Trommel 118,4 s) |
+| 6, 7, 11, 13, 35, 37, 40, 59, 82, 83 | – | Bett im Satz −25 … −34 dB, die Lücke gegen das Umfeld liegt aber nur bei 2–6 dB, weil das Umfeld selbst leise ist (Schnitt bzw. Ausklang). Einzelne Geräuschspitzen im Satz (40: Kessel −18 dB) sind Handlung und vertretbar. |
+
+Vermutung: In 20, 23 und 24 setzt die Absenkung **zu spät** ein, die Rampe beginnt erst am Satzanfang oder läuft zu langsam. In 79 greift sie gar nicht; vielleicht fehlt der Satz in der Steuerung oder er wird vom Abzugsthema überdeckt.
+
+## Urteil
+
+**Nicht freigegeben (1 Muss).**
+- Lautheit, Spitze, Bild und Treffer sind sauber.
+- Muss: Satzlücken in 79 (keine), 20, 23, 24 (zu spät).
+- Sollte: Wind ohne Links-Richtung.
+
+## Anweisungen
+
+```
+[F01 ElevenLabs · Satzlücken · Muss]
+Ist: 79 ohne Absenkung; 20/23/24 erst 1–1,5 s nach Satzbeginn abgesenkt.
+Soll: Absenkung -9 dB mit Rampe, die 0,3 s VOR Satzbeginn startet und am Satzbeginn voll greift;
+      Musik UND Geräusche-Bett (außer Handlungsgeräusch) begrenzen. 79 in die Steuerung aufnehmen.
+Prüfung: Hüllkurve 0,25 s ab Satzbeginn ≤ −28 dB in allen 66 Sätzen; Lücke ≥ 6 dB.
+
+[F01 ElevenLabs · Wind · Sollte]
+Atmo-Wind mit Richtung von links: Höhenband L−R ≥ +2 dB in Außenszenen.
+```
