@@ -1,4 +1,16 @@
-# Beerenkrieg – Folge 1, Gesamtfassung (v9: Bild = v8, Ton ohne Satzlücken)
+# Beerenkrieg – Folge 1, Gesamtfassung (v10: Bild = v8, Ton ohne Satzlücken, Prolog mit Filmmusik Runde 8)
+
+**v10 (26.12., abends) – nur Ton**
+- **Prolog:** Die freigegebene Filmmusik der Musikabteilung, Runde 8 ohne Satzlücken (c78d8a0, Freigabe 7feebab), ist **unverändert** übernommen. Kein Höhenabsenker, kein Ausgleich, kein Limiter darüber. Die Spur ist genau 27,0 s lang; der Vergleich mit der Musikspur zeigt eine maximale Abweichung von 1,5·10⁻⁵, also identisch. Eine Kopie liegt in `ergebnis/v7-musik-8/`.
+- **Blöcke:** wie v9, ohne Satzlücken, lebhafte Musik, 10-dB-Fenster mit Gate (in `block_ton`). Prolog und Blöcke liegen je bei −16 LUFS und werden ohne weitere Bearbeitung aneinandergesetzt.
+- **Messung:**
+  - Master −16,1 LUFS, LRA 3,3 LU, Peak −1,4 dBFS.
+  - Teil 1 −16,1 LUFS / −1,5 dBTP, Teil 2 −16,4 / −2,9.
+  - 720p −16,3 / −1,1 dBTP: Die Donnerspitze im Prolog ist nach AAC 128k knapp, aber im Standard (≤ −1).
+  - Die Naht bei 27 s verhält sich wie in v9 (Schlag, Ausklang, Einblendung von Block 01), kein neuer Sprung.
+- **Bild** bitgleich zu v8/v9: 5088 / 5472 / 10 560 Bilder, 16 gezeichnete Einstellungen. Größen 48,4 / 48,3 / 48,4 MB.
+
+## v9
 
 **v9 (26.12., abends) – nur Ton**
 - **Anlass:** Entscheidung von Sir am 26.12. um 20:56 (SERIENREGELN 304250b, Prüfliste cf7af06): In der ganzen Folge werden Musik und Atmo unter Sätzen nicht mehr abgesenkt. Die Regel „Satzlücken bleiben“ vom Morgen ist aufgehoben.

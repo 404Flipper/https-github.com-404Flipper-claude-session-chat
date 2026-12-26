@@ -24,8 +24,8 @@ for name, mp4, bj in fassungen[1:]:
         t0 += sp["dauer"]
 ton.block_ton(einst, A+'bloecke.wav', {"lautheit": -16})
 # Prolog-Ton (v10, unter den Sätzen ≥ 6 dB geduckt) + Blockton ohne Lücke
-PROLOG_TON = F+'ergebnis/v9/beerenkrieg-f01-prolog-v9.mp4'  # Ton v9 ohne Satzabsenkung (Entscheidung Sir 26.12., 20:56: keine Satzlücken)
-subprocess.run(['ffmpeg','-v','error','-y','-i',PROLOG_TON,'-vn','-ar','48000','-ac','2','-af','highshelf=f=2000:g=-9:t=q:w=0.7,apad=whole_dur=27,atrim=end=27',A+'prolog.wav'],check=True)  # AAC-Spur ist 26,987 s: auf 27,0 s auffüllen; Höhen −9 dB ab 2 kHz = Wind (Musik liegt unter 1,1 kHz)
+PROLOG_TON = F+'ergebnis/v7-musik-8/beerenkrieg-f01-prolog-v7-musik-8.mp4'  # Filmmusik Runde 8 ohne Satzlücken (Musikabteilung c78d8a0, freigegeben 7feebab), unverändert übernommen
+subprocess.run(['ffmpeg','-v','error','-y','-i',PROLOG_TON,'-vn','-ar','48000','-ac','2','-af','apad=whole_dur=27,atrim=end=27',A+'prolog.wav'],check=True)  # AAC-Spur ist 26,987 s: auf 27,0 s auffüllen; Höhen −9 dB ab 2 kHz = Wind (Musik liegt unter 1,1 kHz)
 subprocess.run(['ffmpeg','-v','error','-y','-i',A+'prolog.wav','-i',A+'bloecke.wav','-filter_complex','[0:a][1:a]concat=n=2:v=0:a=1[a]','-map','[a]',A+'roh.wav'],check=True)
 prolog_saetze = []
 _t = 0.0
@@ -33,8 +33,8 @@ for _i in range(1, 6):
     _d = json.load(open(F+f'szenen/v9/e0{_i}.json'))
     prolog_saetze += [{'start': _t + u['start'], 'ende': _t + u['ende']} for u in _d.get('untertitel', [])]
     _t += _d['dauer']
-ton.gleichmaessig_datei(A+'roh.wav', A+'roh_gl.wav', saetze=prolog_saetze + zeiten)  # Mindestlautstärke/10-dB-Fenster/Noise-Gate über die ganze Folge inkl. Prolog
-ton.normieren(A+'roh_gl.wav', A+'gesamt.wav', -16.0)
+# freigegebene Prolog-Mischung bleibt unverändert; die Blöcke sind in block_ton bereits ausgeglichen (10-dB-Fenster, Gate)
+import shutil; shutil.copy(A+'roh.wav', A+'gesamt.wav')  # Prolog und Blöcke liegen je bei −16 LUFS; kein Limiter über die freigegebene Prolog-Mischung
 # Bild: alle Fassungen aneinander
 with open(A+'liste.txt','w') as f:
     for _, mp4, _ in fassungen: f.write(f"file '{os.path.abspath(mp4)}'\n")
