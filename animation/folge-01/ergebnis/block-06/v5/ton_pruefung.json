@@ -1,0 +1,62 @@
+{
+ "lufs": -16.2,
+ "true_peak": -3.0,
+ "absenkung_min_db": -1.3,
+ "saetze": [
+  {
+   "satz": "Daneben!",
+   "start": 1.4,
+   "absenkung_db": 1.5
+  },
+  {
+   "satz": "Ist es vorbei?",
+   "start": 5.2,
+   "absenkung_db": 0.1
+  },
+  {
+   "satz": "Spritzer zählen nicht. Nur Treffer.",
+   "start": 9.7,
+   "absenkung_db": 1.1
+  },
+  {
+   "satz": "Toni. Natürlich läuft er allein los.",
+   "start": 14.5,
+   "absenkung_db": 1.5
+  },
+  {
+   "satz": "Rechts! Der Goblin!",
+   "start": 21.5,
+   "absenkung_db": -0.2
+  },
+  {
+   "satz": "Waaah!",
+   "start": 36.1,
+   "absenkung_db": 1.7
+  },
+  {
+   "satz": "Ich bin getroffen …",
+   "start": 41.0,
+   "absenkung_db": 0.1
+  },
+  {
+   "satz": "Er weint ja.",
+   "start": 46.0,
+   "absenkung_db": 1.9
+  },
+  {
+   "satz": "Die Tränke sind für die Wacht. Regel.",
+   "start": 50.6,
+   "absenkung_db": 0.6
+  },
+  {
+   "satz": "Ich hab dich.",
+   "start": 61.0,
+   "absenkung_db": 0.6
+  },
+  {
+   "satz": "Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen.",
+   "start": 64.6,
+   "absenkung_db": -1.3
+  }
+ ]
+}

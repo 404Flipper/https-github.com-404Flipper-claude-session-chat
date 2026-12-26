@@ -474,7 +474,7 @@ def _partikel(img, e, p, nr, dauer, fps):
         for i in range(n):
             x = (start[i, 0] + t * tempo[i] * 0.35 * e.get("wind", 1.0) + 0.01 * math.sin(t * 1.7 + i)) % 1.0
             y = (start[i, 1] + 0.012 * math.sin(t * 1.1 + i * 2.3)) % 1.0
-            cv2.circle(ebene, (int(x * W), int(y * H)), max(1, int((1.5 + (i % 3)) * W / 1280)), 0.35 + 0.25 * ((i * 7) % 3) / 2, -1)
+            cv2.circle(ebene, (int(x * W), int(y * H)), max(1, int((2.5 + (i % 4)) * W / 1280)), 0.5 + 0.3 * ((i * 7) % 3) / 2, -1)
         ebene = cv2.GaussianBlur(ebene, (0, 0), 1.2 * W / 1280)[..., None]
         img[:] = img * (1 - ebene) + np.array([236, 214, 170], np.float32) * ebene
         return
