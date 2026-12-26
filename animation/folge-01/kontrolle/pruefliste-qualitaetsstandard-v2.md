@@ -1,0 +1,28 @@
+# Prüfliste der Kontrolle nach Qualitätsstandard v2 (ab 26.12.)
+
+Grundlage: `animation/QUALITAETSSTANDARD-v2.md` (Branch `claude/charming-darwin-3h2ryu`, b70012b), Anordnung von Sir über die Koordination. Gilt für alle Neulieferungen, zuerst den Pilot 53–55a. Die Serienregeln gelten weiter.
+
+**Jede Einstellung wird einzeln geprüft, nicht nur in Stichproben. Ein einziger Muss-Punkt verhindert die Freigabe.**
+
+## Je Einstellung
+
+| # | Prüfung | Verfahren | Muss, wenn … |
+|---|---|---|---|
+| 1 | Für die Einstellung gezeichnet | Vergleich mit Sheet und mit Assets der Bibliothek; Pixel-Diff gegen bekannte Sheet-Ausschnitte; Warp-Spuren (gedehnte Textur, Kanten-Treppen) 4-fach | ausgeschnitten, gewarpt oder retuschiert statt gezeichnet |
+| 2 | Keine Notlösung | Pose laut Plan vorhanden? | Rückansicht, Totale, abgeschnittene Hände oder Knie oder Silhouette als Ersatz |
+| 3 | Model-Sheet-Treue | Tafel Einstellungsbild neben Sheet (Gesicht, Kostüm, Requisiten, Proportionen laut Größenvergleich). Farben: ΔE (CIEDE2000) je Fläche ≤ 6 | ΔE > 6 an Haut, Haar, Kostüm-Grundfarbe oder sichtbare Abweichung von Gesicht oder Kostüm |
+| 4 | Eine Bildsprache | Linienstärke Figur gegen HG (Strichbreite messen), Lichtrichtung (Schattenseite), Bodenschatten vorhanden | flacher Ausschnitt vor gemaltem HG, fehlender Bodenschatten, Licht gegenläufig |
+| 5 | Bildrate | mpdecimate bzw. eindeutige Bilder je Sekunde in Bewegungsabschnitten: Action ≈ 12/s, sonst ≈ 8/s | Action deutlich unter 12/s oder Normalbewegung über 12/s (zu flüssig) |
+| 6 | Kein Standbild > 1,5 s | Längste Folge identischer Bilder (Figurmaske) ohne Nebenbewegung (Atem, Blinzeln, Haar, Stoff, Wind) | Stillstand > 1,5 s |
+| 7 | Schlüsselposen | Antizipation, Aktion, Nachschwung als Einzelbilder belegt; Wurf ≥ 5 Zeichnungen | fehlende Antizipation oder Nachschwung, Wurf < 5 Zeichnungen |
+| 8 | Zwischenbilder sauber | Alle Zwischenbilder 4-fach: kein Morphing, kein Geisterbild, keine schwimmenden Linien | sichtbares Morphing bzw. Überblendung zwischen Posen |
+| 9 | Kein Gleiten | Fußpunkt-Verfolgung: Fuß in Standphase ortsfest (≤ 2 px), Laufzyklus vorhanden | Gleiten, rutschende Füße |
+| 10 | Kamera | Schwenk und Zoom mit Parallax ≥ 2 Ebenen (Ebenen-Verschiebung messen) | Schwenk ohne Parallax |
+| 11 | Kontinuität | Beeren, Büschel, Brille, Spritzer, Kessel, Blickrichtung, Achse | Bruch |
+| 12 | Synchro | Serienregel (kein sichtbarer Mund beim Sprechen, solange es keine Stimmen gibt) | sichtbarer Mund beim Satz |
+
+## Je Lieferung
+
+- 1080p; Kantenprüfung 4-fach, PSNR ≥ 40 dB gegen Master, keine Blockbildung.
+- Ton nach dem **von Sir bestätigten** Tonstandard. Offen: Widerspruch zur Satzabsenkung (Musikabteilung „Lücken bleiben“, 460d1aa, gegen Studio „entfällt“). Bis zur Klärung messe ich beide Standards und gebe nur unter Vorbehalt frei.
+- Bericht mit Tafel je Einstellung (Bild | Sheet), Messwerten und Muss/Sollte/Kann.
