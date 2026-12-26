@@ -112,3 +112,23 @@ Pauke und Arpeggio erzeugen unter den Sätzen rhythmische Spitzen (Median 5,7 dB
 ### Urteil
 
 **Ton v4: FREIGEGEBEN.** Alle Normen sind eingehalten, die Absenkung beträgt mindestens 8 dB, Explosionen und Treffer stehen frei, und das Bild ist bitgleich.
+
+## Abnahme Gesamtfassung v6 (Commit ea0aadd)
+
+**Ich habe nur gemessen, nicht gehört.** Bild verglichen mit der zuletzt freigegebenen Gesamtfassung v4 (Stichprobe alle 4 s, PSNR).
+
+| Punkt | Befund | Urteil |
+|---|---|---|
+| Bildzahlen | Teil 1 5088, Teil 2 5472, 720p 10 560 | OK |
+| Änderungen gegenüber v4 | Nur dort, wo die NOTIZ es angibt:<br>• Prolog (Krone flattert)<br>• 10 (Wind)<br>• 13 (Pip gezeichnet)<br>• 23/24 (Plan-Krone jetzt mit Zacken, das Kann aus Block 03 ist erfüllt)<br>• 49 (Gras)<br>• 53–55a (gezeichnet)<br>Alle übrigen Stichproben sind gleich. | OK |
+| Nebenbewegung | Krone im Prolog bewegt sich auf Zweiern als leichtes Wiegen, Linien bleiben 4-fach intakt, kein Schwimmen | OK |
+| Gezeichnete Einstellungen | wie in Block 02 v4 und Block 05 v5 freigegeben | OK |
+| Lautheit | 720p −16,3 LUFS / −2,6 dBFS; Teil 1 **−17,1** / −2,8; Teil 2 −15,5 / −2,0. Laut Anordnung gilt der Standard für die ganze Folge (Master −16,1); Teil 1 liegt 0,1 LU unter der Spanne der Einzeldatei, weil der erste Teil ruhiger ist. | OK (Hinweis) |
+| Satzlücken, 51 Gruppen | Gegen das Bett vor dem Satz überall ≥ 8,6 dB. Wo das Fenster danach in den nächsten Satz fällt, ist das eine Satzgruppe, kein Mangel. | OK |
+| Ausnahme 50,8 s | Davor liegt die Stille der Titelkarte, danach das Bett ≈ 12 dB über dem Satz. **Als Ausnahme akzeptiert.** Der Satz ist frei; die Regel will Platz für die Stimme, und der ist gegeben. | OK |
+
+### Urteil
+
+**Gesamtfassung v6: FREIGEGEBEN.**
+
+**Wichtiger Hinweis zum Qualitätsstandard v2:** Nach Standard v2 gezeichnet sind bisher nur **5 von 95 Einstellungen** (13, 53, 54, 55, 55a). Alle übrigen Einstellungen sind die bisherige, nach Standard v1 freigegebene Werkstatt-Animation, mit Nebenbewegung ergänzt. Gegen Standard v2 gemessen (keine Notlösung, Figuren für die Einstellung gezeichnet) würden sie nicht bestehen. Die Freigabe gilt daher als **Zwischenstand**: technisch sauber und vollständig, aber noch nicht „richtig animiert“ im Sinne von Sirs Anordnung. Offen sind die Neuzeichnungen 14 und 45; danach folgen alle weiteren Einstellungen.
