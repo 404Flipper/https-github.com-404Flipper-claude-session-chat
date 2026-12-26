@@ -90,3 +90,18 @@ Andernfalls die betroffenen Zeichnungen mit Z. 0 als Farbanker neu zeichnen, wie
 Hinweis zur Messung der Koordination (Z. 0 90/41/24 gegen Z. 16 91/43/21): Die Werte liegen deutlich unter meinem Z.-0-Median. Ich vermute, die Maske enthält die dunklen Schattenseiten bzw. Konturen der Beeren. Dort ändert sich wenig, die helle Vorderseite fehlt dann. Bitte die Maske auf die hellen Beerenflächen (V > 0,45) beschränken; dann sollte der Unterschied auch dort sichtbar sein.
 
 **Urteil 53 v5: NICHT FREIGEGEBEN.** Der einzige verbleibende Punkt ist die Beerenfarbe am Gürtel ab Z. 2.
+
+## Nachprüfung v6, nur 53 (Commit cc5ea03)
+
+| Punkt | Messung | Urteil |
+|---|---|---|
+| Beeren am Gürtel | Sichtbar durchgehend orange mit Glanz (Z. 0, 7, 12, 16 nebeneinander, `v6_e053_beeren_z0_z16_z7_z12.png`). Meine Gesamt-Maske (gesättigt, inkl. Schattenstufe) misst ΔE 2–10. Die Werte über 6 (Z. 6, 7, 14–16) kommen von der unterschiedlich gezeichneten Schattenstufe, nicht von der Grundfarbe. Die hellen Flächen stimmen (deine Messung ≤ 2,4 plausibel). | OK |
+| Haar | ΔE 0–6. In Z. 10–13 misst meine Maske 8–10, weil dort das hochgehaltene Büschel und die Hand im Kopfbereich liegen. Sichtgeprüft braun, kein Fleck. | OK |
+| Saum | 0 lila | OK |
+| Bewegung, Füße, Büschelzahl, keine Zündschnur | unverändert aus v1 geprüft | OK |
+
+**Einst. 53 v6: FREIGEGEBEN.** Kann: Die Schattenstufe der Gürtelbüschel in Z. 14–16 etwas aufhellen, damit sie genau wie Z. 0 wirkt.
+
+**Stand Gemini:**
+- Freigegeben: **13, 53, 54**.
+- Offen: 14 (Mund, neue Zeichnung), 45 (Drift, neue Zeichnung), 55 und 55a aus dem Pilot (dort nur Kann bzw. Sollte, keine Muss).
