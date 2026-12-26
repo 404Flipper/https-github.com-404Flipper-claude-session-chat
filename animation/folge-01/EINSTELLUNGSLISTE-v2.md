@@ -65,7 +65,7 @@ Stand 26.12.2026, Studio. Grundlage: `PRODUKTIONSPLAN.md` (Drehbuch Rev. 17), di
 | 50a | B05 v3 | 2 s | Grimm rutscht einen Schritt zurück und zieht zwei Furchen. | 4 (Ausgang, Antizipation, Aktion, Nachschwung) | nein (0,8 s) |  |
 | 51 | B05 v3 | 5 s | Max lugt hinter dem Schild hervor. UT Max: „Ein Wurf, ein Treffer? Von wegen!“ | 3 (Anfang, Umkehr/Aktion, Ende) + Blinzeln | nein (0,6 s) |  |
 | 52 | B05 v3 | 4 s | UT Max (Off): „Guter Wurf, Kleiner. Aber nicht gut genug.“ | 2 (Haltepose + Atem/Blinzeln-Zwischenbild je Figur) | nein (0,8 s) |  |
-| 53 | B05 v3 | 6 s | Max holt mit einem Büschel aus, Zeitlupe von hinten, die Zündschnur glimmt. | 6 (Ausholen, Antizipation, Wurf, Smear, Nachschwung, Ruhe) | nein (0,8 s) | ja |
+| 53 | B05 v3 | 6 s | Max holt mit einem Büschel aus, Zeitlupe von hinten. SFX Zündschnur (nur Geräusch, keine sichtbare Schnur). | 6 (Ausholen, Antizipation, Wurf, Smear, Nachschwung, Ruhe) | nein (0,8 s) | ja |
 | 54 | B05 v3 | 5 s | Das Büschel rotiert auf die Kamera zu. | 6–8 Effektzeichnungen (Explosion/Spur/Blätter), keine Figurpose | nein (0,0 s) |  |
 | 55 | B05 v3 | 5 s | Große Explosion am Stamm, Blätterregen (Fiederblätter, keine Ovale). | 6–8 Effektzeichnungen (Explosion/Spur/Blätter), keine Figurpose | nein (0,4 s) |  |
 | 55a | B05 v3 | 3 s | Von oben: Eine Druckwelle fegt das hohe Gras ringförmig flach. | 6–8 Effektzeichnungen (Explosion/Spur/Blätter), keine Figurpose | nein (0,0 s) |  |
@@ -108,7 +108,7 @@ Stand 26.12.2026, Studio. Grundlage: `PRODUKTIONSPLAN.md` (Drehbuch Rev. 17), di
 **Summe:** 95 Einstellungen. Heute steht in **11** davon ein Standbild über 1,5 s.
 
 **Pilot 53–55a** (Max’ Wurf und Explosion), Bedarf an Zeichnungen:
-- **53:** Max holt aus und wirft, 6 Schlüsselposen auf Zweiern. Bei 6 s mit Zeitlupe sind das etwa 24–30 Zeichnungen inklusive Zwischenbilder. Die Zündschnur glimmt als eigene Folge mit 3 Bildern im Wechsel. Der Standard verbietet die Rückansicht als Notlösung; ob Max hier sichtbar ins Gesicht gezeichnet werden darf (Synchro-Regel), entscheidet der Koordinator.
+- **53:** Max holt aus und wirft, 6 Schlüsselposen auf Zweiern. Bei 6 s mit Zeitlupe sind das etwa 24–30 Zeichnungen inklusive Zwischenbilder. Keine Zündschnur: Die Büschel haben laut Sheet keine, sie ist nur als Geräusch vorhanden (Korrektur 26.12.). Entscheid Koordinator: Die Rückansicht ist hier Einstellungsdesign laut Drehbuch („Zeitlupe von hinten“), keine Notlösung. Die Wurfpose wird vollständig gezeichnet.
 - **54:** Das Büschel rotiert auf die Kamera zu. Rotationszyklus mit 8 Zeichnungen auf Zweiern, dazu ein wachsender Maßstab in der Werkstatt.
 - **55:** Große Explosion am Stamm, 10–12 Effektzeichnungen (Blitz, Feuerball, Rauch, Ausklingen) und eine Blätterfolge mit 6 Zeichnungen in Schleife.
 - **55a:** Druckwelle von oben, 8 Effektzeichnungen. Das flachgedrückte Gras als Folge mit 4 Zeichnungen.

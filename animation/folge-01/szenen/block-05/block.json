@@ -189,6 +189,12 @@
     {
      "art": "herzschlag",
      "zeit": 0.5
+    },
+    {
+     "art": "zuendschnur",
+     "zeit": 1.25,
+     "dauer": 1.8,
+     "staerke": 0.7
     }
    ],
    "akkord": [

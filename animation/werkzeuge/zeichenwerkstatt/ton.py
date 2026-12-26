@@ -7,7 +7,7 @@ Beschreibung im Block-JSON unter "ton":
    "lautheit": -16}
 Je Einstellung im Block: "atmo": "wind" | "hain" | "fels" | "wiese" | "stille" | "realitaet" | "rueckblende",
   "geraeusche": [{"art": "herzschlag"|"orchesterschlag"|"trommel"|"donner"|"wusch"|"ziing"|"glitzer"|
-                  "gong"|"rascheln"|"plopp"|"klirren"|"explosion"|"aufprall"|"wasser"|"kichern"|"rad",
+                  "gong"|"zuendschnur"|"rascheln"|"plopp"|"klirren"|"explosion"|"aufprall"|"wasser"|"kichern"|"rad",
                   "zeit": s (relativ zur Einstellung), "staerke": 1.0}]
 """
 import math
@@ -117,6 +117,16 @@ def geraeusch(art, saat=1):
                 x += np.sign(np.sin(2 * np.pi * f * tt)) * 0.12 * np.exp(-tt / 0.6) * np.minimum(1, tt / 0.01)
             x = _tp(x.astype(np.float32), 2500)
         return x.astype(np.float32) * 0.8
+    if art == "zuendschnur":  # Drehbuch „SFX: Zündschnur“: knisterndes Zischen (nur Ton, keine sichtbare Schnur)
+        n = int(2.5 * SR); tt = np.arange(n) / SR
+        rausch = rng.standard_normal(n).astype(np.float32)
+        zisch = rausch - _tp(rausch, 2500)            # Höhen: Zischen
+        zisch = _tp(zisch, 7000) * (0.55 + 0.45 * np.sin(2 * np.pi * 9 * tt + rng.random() * 6.28) ** 2)
+        knister = np.zeros(n, np.float32)
+        for k0 in rng.integers(0, n - 400, size=int(2.5 * 38)):  # ca. 38 Knackser je Sekunde
+            lz = int(rng.integers(40, 160)); knister[k0:k0 + lz] += rng.standard_normal(lz).astype(np.float32) * np.exp(-np.arange(lz) / (lz / 4)) * rng.uniform(0.4, 1.0)
+        x = 0.28 * zisch + 0.5 * (knister - _tp(knister, 1500))
+        return (x * np.minimum(1, tt / 0.03) * np.minimum(1, (2.5 - tt) / 0.15)).astype(np.float32)
     if art in ("donner", "explosion"):
         n = int((3.0 if art == "donner" else 2.2) * SR); tt = np.arange(n) / SR
         br = np.cumsum(_rausch(n, saat)) / 300
@@ -195,6 +205,9 @@ def block_ton(einstellungen, ausgabe, ton=None):
         bett[a0:ende] += seg[:ende - a0]
         for g in e.get("geraeusche", []):
             x = geraeusch(g["art"], 31 + i)
+            if g.get("dauer"):  # Geräusch auf eine Länge kürzen (weiches Ende 0,1 s), z. B. Zündschnur bis zum Wurf
+                m_ = min(len(x), int(g["dauer"] * SR)); x = x[:m_].copy(); r_ = min(m_, int(0.1 * SR))
+                x[m_ - r_:] *= np.linspace(1, 0, r_)
             b0 = a0 + int(g["zeit"] * SR); ende = min(n, b0 + len(x))
             pan = g.get("pan", 0.0)
             fx[b0:ende, 0] += x[:ende - b0] * g.get("staerke", 1.0) * (1 - max(0, pan))

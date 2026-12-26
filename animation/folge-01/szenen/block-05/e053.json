@@ -219,24 +219,6 @@
      "linear": true
     }
    ]
-  },
-  {
-   "bild": "../../assets/figurteile/glimmen.png",
-   "pos": [
-    0.672,
-    0.2
-   ],
-   "hoehe": 0.09,
-   "tiefe": 0.653,
-   "atmen": 0,
-   "schatten": 0,
-   "additiv": true,
-   "staerke": 1.6,
-   "flackern": true,
-   "sichtbar": [
-    1.25,
-    3.04
-   ]
   }
  ],
  "effekte": [

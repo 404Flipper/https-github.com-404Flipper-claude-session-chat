@@ -98,7 +98,7 @@ Arbeite die Blöcke nacheinander ab. Jeder Block wird einzeln geliefert: Video, 
 - 50a · 2 s · HG12 · GR1 · W + Speedlines — Grimm rutscht einen Schritt zurück und zieht zwei Furchen.
 - 51 · 5 s · HG8 · MA3 · L Blinzeln — Max lugt hinter dem Schild hervor. UT Max: „Ein Wurf, ein Treffer? Von wegen!“
 - 52 · 4 s · HG8 · MA3 · L Blinzeln — UT Max (Off): „Guter Wurf, Kleiner. Aber nicht gut genug.“
-- 53 · 6 s · HG8 · MA4 · A2 — Max holt mit einem Büschel aus, Zeitlupe von hinten, die Zündschnur glimmt. *(→ GEMINI)*
+- 53 · 6 s · HG8 · MA4 · A2 — Max holt mit einem Büschel aus, Zeitlupe von hinten. SFX Zündschnur (nur Geräusch). *(→ GEMINI)* *(Korrektur 26.12.: Die Büschel haben laut Sheet KEINE Zündschnur. Das Drehbuch Rev. 17 schreibt nur „SFX: Zündschnur“ – kein sichtbarer Glimmpunkt.)*
 - 54 · 5 s · HG12 · A5 — Das Büschel rotiert auf die Kamera zu.
 - 55 · 5 s · HG5 · A4 groß + Wackeln — Große Explosion am Stamm, Blätterregen (Fiederblätter, keine Ovale).
 - 55a · 3 s · HG7 · A25 + K Zoom raus — Von oben: Eine Druckwelle fegt das hohe Gras ringförmig flach.
@@ -127,7 +127,7 @@ Arbeite die Blöcke nacheinander ab. Jeder Block wird einzeln geliefert: Video, 
 - 71 · 4 s · – · CA6 · B + Zittern — Calis Hand mit der Beere, Herzschlag.
 - 72 · 5 s · Hain · RB1 · S + Schwenk — Rückblende in verwaschenen Farben: Max und Cali von hinten, Max’ Arm um Calis Schulter. UT Cali (Off): „Letzten Sommer hat er mir das Werfen beigebracht.“ *(→ GEMINI)*
 - 73 · 4 s · CA4 · B — Zweifel in Calis Augen.
-- 74 · 5 s · HG8 · MA4 · A2↺ — Max wirft grinsend. UT Max (Off): „Dann eben nicht.“
+- 74 · 5 s · HG8 · MA4 · A2↺ — Max wirft grinsend. UT Max (Off): „Dann eben nicht.“ SFX Zündschnur (nur Geräusch, keine sichtbare Schnur, Korrektur 26.12.).
 - 75 · 4 s · HG6 · A6 + A4↺ — Cali hechtet weg, Explosion.
 - 75a · 3 s · HG12 · A6↺ Zeitlupe + Speedlines — Die Druckwelle hebt Cali von den Füßen, er rollt ab und kommt auf einem Knie hoch.
 - 76 · 6 s · HG8 · DS2 · K Gleiten — Max und Grimm mit Toni auf der Schulter ziehen nach rechts ab. UT Max: „Das war erst der Anfang!“ *(Max klein oder von hinten)*

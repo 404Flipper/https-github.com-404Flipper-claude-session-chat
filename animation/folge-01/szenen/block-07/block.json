@@ -83,6 +83,12 @@
     {
      "art": "wusch",
      "zeit": 1.45
+    },
+    {
+     "art": "zuendschnur",
+     "zeit": 0.75,
+     "dauer": 0.8,
+     "staerke": 0.7
     }
    ],
    "akkord": [
