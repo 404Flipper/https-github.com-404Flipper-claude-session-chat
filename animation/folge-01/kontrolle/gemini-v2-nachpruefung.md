@@ -78,3 +78,15 @@ Vorschlag:
 Andernfalls die betroffenen Zeichnungen mit Z. 0 als Farbanker neu zeichnen, wie geplant.
 
 **Urteil v4:** 53, 14 und 45 **nicht freigegeben**. Freigegeben bleiben 13 und 54.
+
+## Nachprüfung v5, nur 53 (Commit f857378)
+
+| Punkt | Messung | Urteil |
+|---|---|---|
+| Haar | ΔE gegen Z. 0: 0–5, nur Z. 13 bei 7. Keine Flecken mehr. Am Haarrand oben ein ganz feiner rötlicher Rand (Z. 16, 2-fach), nicht störend. | OK |
+| Saum | 0 lila Kantenpixel | OK |
+| **Beeren am Gürtel** | Meine Maske (gesättigte Rot- und Orangetöne im Gürtelband, ohne Schatten): Median Z. 0 **132/71/48**, P75 170/79/53. Z. 4 105/55/31; Z. 16 **102/49/23**, P75 120/60/38. ΔE gegen Z. 0 steigt ab Z. 2 auf 11–16. Sichtbar: Z. 0 hellorange mit Glanzpunkten, Z. 16 **dunkel rotbraun ohne Glanz** (`v5_e053_beeren_z0_z16.png`). | **Muss** |
+
+Hinweis zur Messung der Koordination (Z. 0 90/41/24 gegen Z. 16 91/43/21): Die Werte liegen deutlich unter meinem Z.-0-Median. Ich vermute, die Maske enthält die dunklen Schattenseiten bzw. Konturen der Beeren. Dort ändert sich wenig, die helle Vorderseite fehlt dann. Bitte die Maske auf die hellen Beerenflächen (V > 0,45) beschränken; dann sollte der Unterschied auch dort sichtbar sein.
+
+**Urteil 53 v5: NICHT FREIGEGEBEN.** Der einzige verbleibende Punkt ist die Beerenfarbe am Gürtel ab Z. 2.
