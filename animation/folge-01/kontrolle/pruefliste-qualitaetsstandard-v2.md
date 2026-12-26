@@ -25,7 +25,7 @@ Grundlage: `animation/QUALITAETSSTANDARD-v2.md` (Branch `claude/charming-darwin-
 ## Je Lieferung
 
 - 1080p; Kantenprüfung 4-fach, PSNR ≥ 40 dB gegen Master, keine Blockbildung.
-- Ton: **Von Sir direkt bestätigt (26.12., im Chat mit der Kontrolle): Die Satzlücken bleiben in der ganzen Folge.** Unter jedem Satz liegt das Bett ≥ 6 dB tiefer; Einheitlichkeit gilt nur außerhalb der Satzfenster (wie LEITMOTIVE.md, 460d1aa). Der Studio-Standard „keine Satzabsenkung“ (Gesamtfassung v5) ist damit ungültig.
+- Ton: **Von Sir direkt entschieden (26.12., später im Chat mit der Kontrolle): KEINE Satzlücken, in der ganzen Folge.** Die frühere Bestätigung „Satzlücken bleiben“ ist damit aufgehoben. Der Prüfpunkt „≥ 6 dB unter jedem Satz“ entfällt. Weiter geprüft werden: Lautheit −16 ± 1 LUFS, True Peak ≤ −1 dBTP, Balance, Schnittsprünge, Treffer, kein Pumpen. Hinweis an Sir bei der Endmischung mit Stimmen: Die Stimmen müssen dann über dem Bett stehen (Verständlichkeit wird separat geprüft).
 - Bericht mit Tafel je Einstellung (Bild | Sheet), Messwerten und Muss/Sollte/Kann.
 
 ## Zusatz für Gemini-Zeichnungen (Anordnung über die Koordination, 26.12.)
