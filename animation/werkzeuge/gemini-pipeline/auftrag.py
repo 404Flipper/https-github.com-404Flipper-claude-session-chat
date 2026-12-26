@@ -10,29 +10,31 @@ REF = "ref"; KUL = "kulissen"
 BASE = ("{name} from the model sheet (reference 1), {ansicht}, FULL BODY unless stated otherwise, on a perfectly flat solid pure magenta (#FF00FF) background filling the whole image, nothing else: no shadow, no ground, no glow, no gradient. "
         "1990s TV anime cel look, clean dark ink lines, flat cel colours with one hard shadow tone, light from the upper left. Berry tufts never have a fuse or spark. {fest} ")
 def freistellen_folge(ordner, namen, ziel, figurname, nr):
-    """Alle Zeichnungen einer Folge auf gleiche Leinwand, Unterkante = Bodenlinie, mit Alpha."""
+    """Alle Zeichnungen einer Folge auf gleiche Leinwand, Unterkante = Bodenlinie, mit Alpha.
+    Palette fest auf Zeichnung 0 (gegen Farbdrift), Beeren auf Sheet-Orange, Kante eingezogen, Saum in Tusche."""
+    import palette
     os.makedirs(ziel, exist_ok=True)
     W, H = 1600, 1000; BODEN = 980
-    erst = None
+    erst = None; pal = None; TUSCHE = np.array([42, 30, 40], float)
     for i, n in enumerate(namen):
         a, m = figur.maske(f"{ordner}/{n}.png")
         m = ndimage.binary_opening(m, iterations=1)
         lab, k = ndimage.label(m)
         if k > 1:
             s = ndimage.sum(m, lab, range(1, k+1)); m = np.isin(lab, [j+1 for j, v in enumerate(s) if v > 150])
-        al = ndimage.gaussian_filter(m.astype(float), 0.7)
-        rgb = a.astype(float); edge = (al > 0.02) & (al < 0.98)
-        # Magenta-Säume entfernen
-        rgb[edge, 0] = np.minimum(rgb[edge, 0], rgb[edge, 1] + 30); rgb[edge, 2] = np.minimum(rgb[edge, 2], rgb[edge, 1] + 30)
-        ring = ndimage.binary_dilation(m, iterations=2) & ~ndimage.binary_erosion(m, iterations=2)
-        spill = ring & (rgb[..., 0] > rgb[..., 1] + 40) & (rgb[..., 2] > rgb[..., 1] + 40)
-        rgb[spill, 0] = rgb[spill, 1]; rgb[spill, 2] = rgb[spill, 1]
-        ys, xs = np.where(m); y1 = ys.max()
+        innen = ndimage.binary_erosion(m, iterations=2)
+        rgb = palette.beeren_orange(a.astype(np.float32), innen)
+        if pal is None: pal = (rgb.copy(), innen.copy())
+        else: rgb = palette.beeren_orange(palette.farbstich_weg(rgb, innen, pal[0], pal[1]), innen)
+        m2 = ndimage.binary_erosion(m, iterations=1)            # Kante 1 px einziehen
+        saum = m2 & ~innen
+        rgb[saum] = rgb[saum] * 0.2 + TUSCHE * 0.8             # Saum als Tuschelinie, kein Magenta
+        al = ndimage.gaussian_filter(m2.astype(float), 0.6)
+        ys, xs = np.where(m2); y1 = ys.max()
         if erst is None:
             leg = ys > y1 - 0.15*(y1-ys.min()); erst = ((xs[leg].min()+xs[leg].max())/2, y1)
         im = Image.fromarray(np.dstack([rgb.clip(0,255).astype(np.uint8), (al*255).astype(np.uint8)]), "RGBA")
         can = Image.new("RGBA", (W, H), (0,0,0,0))
-        # gleiche Lage wie die Quelle: Quelle ist überall 1376x768, Fußpunkt der ersten Zeichnung → Mitte/Boden
         can.alpha_composite(im, (int(W/2 - erst[0]), int(BODEN - erst[1])))
         can.save(f"{ziel}/e{nr}_{figurname}_{i:03d}.png")
 def ausfuehren(pfad, ausgabe="lieferung"):
@@ -60,8 +62,9 @@ def ausfuehren(pfad, ausgabe="lieferung"):
             if bibpfad and os.path.exists(bibpfad) and not os.path.exists(out):
                 Image.open(bibpfad).save(out); print("BIB", s["bib"], flush=True)
             if not os.path.exists(out):
-                refs = [sheet] + ([prev] if prev else [])
-                extra = (" Reference 2 is the PREVIOUS drawing of this animation: keep design, size on the canvas, foot position, proportions, colours and line style IDENTICAL and make only the change described."
+                anker = f"{roh}/{name}_{f['folge'][0]['id']}.png"
+                refs = [sheet] + ([prev] if prev else []) + ([anker] if prev and os.path.exists(anker) and anker != prev else [])
+                extra = (" Reference 2 is the PREVIOUS drawing of this animation: keep design, size on the canvas, foot position, proportions, colours and line style IDENTICAL and make only the change described. COLOURS must match the first drawing of the sequence exactly (last reference if given): same hair brown, same skin green, same orange berries, same clothing colours."
                          if prev else " Place the figure so the feet are near the bottom of the image and the figure fills about 85% of the image height.")
                 ok = zeichne(base + "Pose: " + s["pose"] + extra, out, refs, seite=(s.get("seite") if name in ("max","cali") and not nah else None), h_ref=(None if nah else h_ref), tol=0.08, versuche=6, nah=nah, spiegeln_ok=False,
                              sheet=sheet, vorher=prev, auftrag=f"{name}, {f.get('ansicht','')}. {f.get('fest','')} Pose: {s['pose']}")
