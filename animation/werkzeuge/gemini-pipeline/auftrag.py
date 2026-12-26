@@ -9,7 +9,7 @@ from scipy import ndimage
 REF = "ref"; KUL = "kulissen"
 BASE = ("{name} from the model sheet (reference 1), {ansicht}, FULL BODY unless stated otherwise, on a perfectly flat solid pure magenta (#FF00FF) background filling the whole image, nothing else: no shadow, no ground, no glow, no gradient. "
         "1990s TV anime cel look, clean dark ink lines, flat cel colours with one hard shadow tone, light from the upper left. Berry tufts never have a fuse or spark. {fest} ")
-def freistellen_folge(ordner, namen, ziel, figurname, nr):
+def freistellen_folge(ordner, namen, ziel, figurname, nr, haar=False):
     """Alle Zeichnungen einer Folge auf gleiche Leinwand, Unterkante = Bodenlinie, mit Alpha.
     Palette fest auf Zeichnung 0 (gegen Farbdrift), Beeren auf Sheet-Orange, Kante eingezogen, Saum in Tusche."""
     import palette
@@ -25,7 +25,10 @@ def freistellen_folge(ordner, namen, ziel, figurname, nr):
         innen = ndimage.binary_erosion(m, iterations=2)
         rgb = palette.beeren_orange(a.astype(np.float32), innen)
         if pal is None: pal = (rgb.copy(), innen.copy())
-        else: rgb = palette.beeren_orange(palette.haar_angleich(palette.flaechen_angleich(palette.farbstich_weg(rgb, innen, pal[0], pal[1]), innen, pal[0], pal[1]), innen, pal[0], pal[1]), innen)
+        else:
+            rgb = palette.farbstich_weg(rgb, innen, pal[0], pal[1])
+            if haar: rgb = palette.haar_angleich(rgb, innen, pal[0], pal[1])
+            rgb = palette.beeren_orange(palette.beeren_hell(rgb, innen, pal[0], pal[1]), innen)
         m2 = ndimage.binary_erosion(m, iterations=1)            # Kante 1 px einziehen
         saum = m2 & ~innen
         rgb[saum] = rgb[saum] * 0.2 + TUSCHE * 0.8             # Saum als Tuschelinie, kein Magenta

@@ -89,7 +89,18 @@ def haar_angleich(rgb, maske, ref_rgb, ref_maske):
     L = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
     R = cv2.cvtColor(np.clip(ref_rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
     d = np.median(R[kr], 0) - np.median(L[km], 0)
+    d = np.clip(d, -0.10 * 255, 0.10 * 255)
     D = np.zeros_like(L); D[km] = d
-    for c in range(3): D[..., c] = cv2.GaussianBlur(D[..., c], (0, 0), 2.0)
+    for c in range(3): D[..., c] = cv2.GaussianBlur(D[..., c], (0, 0), 4.0)
     L[maske] += D[maske]
     return cv2.cvtColor(np.clip(L, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
+def beeren_hell(rgb, maske, ref_rgb, ref_maske):
+    """Beeren als eigene Fläche: Helligkeit und Farbe auf den Median von Zeichnung 0, begrenzt, weich."""
+    def sel(x, m):
+        hsv = cv2.cvtColor(np.clip(x, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(int)
+        h = hsv[..., 0] * 2; return m & ((h <= 30) | (h >= 330)) & (hsv[..., 1] > 140)
+    b = sel(rgb, maske); br = sel(ref_rgb, ref_maske)
+    if b.sum() < 300 or br.sum() < 300: return rgb
+    f = np.clip(np.median(ref_rgb[br], 0) / np.maximum(1, np.median(rgb[b], 0)), 0.75, 1.35)
+    W = cv2.GaussianBlur(b.astype(np.float32), (0, 0), 3)[..., None]
+    return rgb * (1 + W * (f - 1))
