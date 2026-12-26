@@ -38,3 +38,10 @@ Gemini prüft sich bei solchen Regeln offenbar nicht zuverlässig selbst.
 Vorschläge ohne Guthaben:
 - **32:** Den Halt von Z. 13 durch eine Atem- bzw. Blinzelabwechslung mit Z. 11 oder 12 unterbrechen (z. B. 13 · 12 · 13 · 12 je 8–10 Bilder), oder den Halt auf ≤ 1,5 s kürzen und die Zeit an Z. 7–12 geben.
 - **75a:** Z. 2/3 (stehend) ganz streichen. Flug Z. 0/1 → Smear-Bild (Z. 1, in Bewegungsrichtung gestreckt, 2 Bilder) → kniend Z. 4. Das Abrollen fehlt dann zwar, aber es gibt keine falsche Pose. Das Abrollen selbst kommt mit der nächsten Zeichnungsrunde.
+
+## Nachprüfung 2: 32 und 75a (Commit 0ad56cd, nur X-Sheets)
+
+| Einst. | X-Sheet | Befund | Urteil |
+|---|---|---|---|
+| 32 | 96 Bilder; am Ende 13 · 12 · 13 · 12 (10/9/10/10) | Z. 12 und 13 sind verschiedene Zeichnungen (Atem- bzw. Blinzelwechsel). Längster Halt einer Zeichnung: 10 Bilder. Z. 5 = Z. 6 bitgleich, damit 13 Bilder (0,54 s). Kein Standbild über 1,5 s, keine schwebende Beere. | **FREIGEGEBEN** |
+| 75a | 72 Bilder; 0 (4) → 1 (2) → 4 (13) → 5 (4) … | Kapuze durchgehend, keine falsche Stehpose. Z. 4 = Z. 5 bitgleich, also 17 Bilder (0,71 s) Halt, zulässig. Aber: Vom Flug geht es in 2 Bildern direkt ins Knien. **Aufprall und Abrollen fehlen** als Schlüsselposen (Plan 75a: „rollt ab und kommt auf einem Knie hoch“). | **Zwischenstand akzeptiert, nicht endgültig freigegeben.** Besser als die Werkstatt-Fassung und ohne Fehler im Bild, aber nach Standard v2 unvollständig. Neu zu zeichnen: Aufprall und Abrollen (2–3 Zeichnungen). |
