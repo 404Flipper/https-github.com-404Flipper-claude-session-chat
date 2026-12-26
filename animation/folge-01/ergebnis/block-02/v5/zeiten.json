@@ -1,0 +1,150 @@
+[
+ {
+  "nr": "011",
+  "start": 0.0,
+  "dauer": 6,
+  "saetze": [
+   {
+    "text": "Zweiundvierzig Schuss. Alle reif.",
+    "start": 0.8,
+    "ende": 3.8
+   }
+  ]
+ },
+ {
+  "nr": "012",
+  "start": 6.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Sechs Büschel. Mehr gab die Hecke nicht her.",
+    "start": 6.6,
+    "ende": 9.9
+   }
+  ]
+ },
+ {
+  "nr": "013",
+  "start": 11.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Heiltränke sind auch fertig!",
+    "start": 11.6,
+    "ende": 14.2
+   }
+  ]
+ },
+ {
+  "nr": "014",
+  "start": 16.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Drei Fallen, Chef! Drei Stück!",
+    "start": 16.6,
+    "ende": 19.4
+   }
+  ]
+ },
+ {
+  "nr": "015",
+  "start": 21.0,
+  "dauer": 4,
+  "saetze": [
+   {
+    "text": "Mhm.",
+    "start": 22.0,
+    "ende": 23.4
+   }
+  ]
+ },
+ {
+  "nr": "016",
+  "start": 25.0,
+  "dauer": 4,
+  "saetze": []
+ },
+ {
+  "nr": "017",
+  "start": 29.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Cali? Kommt Max heute auch?",
+    "start": 29.7,
+    "ende": 32.6
+   }
+  ]
+ },
+ {
+  "nr": "018",
+  "start": 34.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Max kommt immer.",
+    "start": 34.8,
+    "ende": 36.9
+   }
+  ]
+ },
+ {
+  "nr": "019",
+  "start": 39.0,
+  "dauer": 6,
+  "saetze": [
+   {
+    "text": "Früher hat er mir die Tränke getragen.",
+    "start": 39.6,
+    "ende": 42.4
+   },
+   {
+    "text": "Früher.",
+    "start": 43.0,
+    "ende": 44.6
+   }
+  ]
+ },
+ {
+  "nr": "020",
+  "start": 45.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Grimm fragt nie was. Deshalb mag ich ihn.",
+    "start": 45.4,
+    "ende": 48.3
+   },
+   {
+    "text": "Hm.",
+    "start": 48.6,
+    "ende": 49.7
+   }
+  ]
+ },
+ {
+  "nr": "021",
+  "start": 50.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Cali kommt bestimmt zuerst. Wie immer.",
+    "start": 50.6,
+    "ende": 53.7
+   }
+  ]
+ },
+ {
+  "nr": "022",
+  "start": 55.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Soll er ruhig. Der Kleine hat eh schon Angst.",
+    "start": 55.6,
+    "ende": 59.0
+   }
+  ]
+ }
+]
