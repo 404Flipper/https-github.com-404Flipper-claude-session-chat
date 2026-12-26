@@ -6,22 +6,6 @@
  "fps": 24,
  "dauer": 5,
  "stufe": 2,
- "kamera": {
-  "zoom": [
-   1.0,
-   4.0
-  ],
-  "zentrum": [
-   [
-    0.5,
-    0.5
-   ],
-   [
-    0.5,
-    0.5
-   ]
-  ]
- },
  "ebenen": [
   {
    "bild": "../../assets/hg/hg12_fokus.png",
@@ -34,26 +18,55 @@
    ]
   }
  ],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": [],
+ "kamera": {
+  "zoom": [
+   1.0,
+   1.0
+  ],
+  "zentrum": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    0.5,
+    0.5
+   ]
+  ]
+ },
  "figuren": [
   {
-   "bild": "../../assets/figurteile/max_bueschel.png",
+   "bild": "../../gemini/e054/e054_bueschel_000.png",
+   "folge": {
+    "bilder": "../../gemini/e054/e054_bueschel_*.png",
+    "auf": 2,
+    "schleife": true
+   },
    "pos": [
     0.5,
-    0.62
+    0.5
    ],
-   "hoehe": 0.12,
+   "anker": "mitte",
+   "hoehe": 1.0,
+   "skala": {
+    "von": 0.18,
+    "bis": 1.53,
+    "exponent": 2.2
+   },
    "tiefe": 0.62,
-   "atmen": 0,
+   "cel": false,
+   "licht": {
+    "farbe": 0.12,
+    "hell": 0.05,
+    "verlauf": 0.1
+   },
    "schatten": 0,
-   "alpha_einziehen": 1,
-   "pendel": {
-    "winkel": 60,
-    "periode": 0.9,
-    "punkt": [
-     0.5,
-     0.5
-    ]
-   }
+   "max_zoom": 1.6
   }
  ],
  "effekte": [
@@ -61,14 +74,9 @@
    "art": "speedlines",
    "x": 0.5,
    "y": 0.5,
-   "anzahl": 50,
+   "anzahl": 60,
    "von": 0.0,
    "bis": 5.0
   }
- ],
- "nachbearbeitung": {
-  "waerme": 0.9,
-  "korn": 0.0175
- },
- "untertitel": []
+ ]
 }

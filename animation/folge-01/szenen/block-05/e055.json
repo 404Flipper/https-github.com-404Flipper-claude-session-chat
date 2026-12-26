@@ -40,41 +40,1722 @@
    }
   }
  ],
- "figuren": [],
- "effekte": [
-  {
-   "art": "explosion",
-   "zeit": 0.4,
-   "x": 0.45,
-   "y": 0.72,
-   "groesse": 0.32,
-   "dauer": 1.8,
-   "saat": 3
-  },
-  {
-   "art": "wackeln",
-   "zeit": 0.4,
-   "dauer": 1.0,
-   "staerke": 0.03
-  },
-  {
-   "art": "blaetter",
-   "von": 0.6,
-   "anzahl": 40,
-   "bereich": [
-    0,
-    0,
-    1,
-    0.5
-   ],
-   "groesse": 0.05,
-   "fallen": 0.35,
-   "saat": 2
-  }
- ],
  "nachbearbeitung": {
   "waerme": 0.9,
   "korn": 0.0175
  },
- "untertitel": []
+ "untertitel": [],
+ "figuren": [
+  {
+   "bild": "../../gemini/e055/e055_explosion_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_explosion_*.png",
+    "takte": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      16
+     ],
+     [
+      6,
+      20
+     ],
+     [
+      7,
+      24
+     ]
+    ],
+    "start": 0.4
+   },
+   "pos": [
+    0.4614,
+    1.0028
+   ],
+   "anker": "mitte",
+   "hoehe": 0.733,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": false,
+   "schatten": 0,
+   "sichtbar": [
+    0.4,
+    5.0
+   ],
+   "ausblenden_zeit": [
+    3.067,
+    4.067
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.465
+   },
+   "pos": [
+    0.1523,
+    0.6256
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0665,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    2.691,
+    4.701
+   ],
+   "weg": [
+    {
+     "t": 2.691,
+     "pos": [
+      0.1523,
+      0.6256
+     ]
+    },
+    {
+     "t": 4.701,
+     "pos": [
+      0.2188,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.884
+   },
+   "pos": [
+    0.3741,
+    0.4953
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0598,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.188,
+    5.34
+   ],
+   "weg": [
+    {
+     "t": 2.188,
+     "pos": [
+      0.3741,
+      0.4953
+     ]
+    },
+    {
+     "t": 5.34,
+     "pos": [
+      0.4192,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.371
+   },
+   "pos": [
+    0.686,
+    0.3695
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0791,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    1.544,
+    4.091
+   ],
+   "weg": [
+    {
+     "t": 1.544,
+     "pos": [
+      0.686,
+      0.3695
+     ]
+    },
+    {
+     "t": 4.091,
+     "pos": [
+      0.7223,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.295
+   },
+   "pos": [
+    0.6746,
+    0.5366
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0568,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    1.855,
+    4.828
+   ],
+   "weg": [
+    {
+     "t": 1.855,
+     "pos": [
+      0.6746,
+      0.5366
+     ]
+    },
+    {
+     "t": 4.828,
+     "pos": [
+      0.5503,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.582
+   },
+   "pos": [
+    0.2412,
+    0.3935
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0747,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    2.282,
+    4.657
+   ],
+   "weg": [
+    {
+     "t": 2.282,
+     "pos": [
+      0.2412,
+      0.3935
+     ]
+    },
+    {
+     "t": 4.657,
+     "pos": [
+      0.1872,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 0.982
+   },
+   "pos": [
+    0.3392,
+    0.4348
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0681,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    1.397,
+    3.481
+   ],
+   "weg": [
+    {
+     "t": 1.397,
+     "pos": [
+      0.3392,
+      0.4348
+     ]
+    },
+    {
+     "t": 3.481,
+     "pos": [
+      0.3303,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 0.812
+   },
+   "pos": [
+    0.4493,
+    0.5249
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0562,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    1.264,
+    3.246
+   ],
+   "weg": [
+    {
+     "t": 1.264,
+     "pos": [
+      0.4493,
+      0.5249
+     ]
+    },
+    {
+     "t": 3.246,
+     "pos": [
+      0.5042,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.175
+   },
+   "pos": [
+    0.1664,
+    0.608
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0736,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.399,
+    5.446
+   ],
+   "weg": [
+    {
+     "t": 2.399,
+     "pos": [
+      0.1664,
+      0.608
+     ]
+    },
+    {
+     "t": 5.446,
+     "pos": [
+      0.0982,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 0.373
+   },
+   "pos": [
+    0.3047,
+    0.5292
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0555,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    0.785,
+    3.164
+   ],
+   "weg": [
+    {
+     "t": 0.785,
+     "pos": [
+      0.3047,
+      0.5292
+     ]
+    },
+    {
+     "t": 3.164,
+     "pos": [
+      0.2911,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 0.36
+   },
+   "pos": [
+    0.1815,
+    0.455
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0707,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    1.094,
+    3.677
+   ],
+   "weg": [
+    {
+     "t": 1.094,
+     "pos": [
+      0.1815,
+      0.455
+     ]
+    },
+    {
+     "t": 3.677,
+     "pos": [
+      0.1739,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.719
+   },
+   "pos": [
+    0.7538,
+    0.5583
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0567,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    2.199,
+    4.497
+   ],
+   "weg": [
+    {
+     "t": 2.199,
+     "pos": [
+      0.7538,
+      0.5583
+     ]
+    },
+    {
+     "t": 4.497,
+     "pos": [
+      0.7312,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.863
+   },
+   "pos": [
+    0.1058,
+    0.6988
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0575,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.168,
+    4.248
+   ],
+   "weg": [
+    {
+     "t": 2.168,
+     "pos": [
+      0.1058,
+      0.6988
+     ]
+    },
+    {
+     "t": 4.248,
+     "pos": [
+      0.0579,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 0.535
+   },
+   "pos": [
+    0.624,
+    0.6015
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0704,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    1.059,
+    4.174
+   ],
+   "weg": [
+    {
+     "t": 1.059,
+     "pos": [
+      0.624,
+      0.6015
+     ]
+    },
+    {
+     "t": 4.174,
+     "pos": [
+      0.5539,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.833
+   },
+   "pos": [
+    0.4537,
+    0.5704
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0859,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.024,
+    3.838
+   ],
+   "weg": [
+    {
+     "t": 2.024,
+     "pos": [
+      0.4537,
+      0.5704
+     ]
+    },
+    {
+     "t": 3.838,
+     "pos": [
+      0.5885,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.859
+   },
+   "pos": [
+    0.4831,
+    0.6715
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0588,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    2.013,
+    4.391
+   ],
+   "weg": [
+    {
+     "t": 2.013,
+     "pos": [
+      0.4831,
+      0.6715
+     ]
+    },
+    {
+     "t": 4.391,
+     "pos": [
+      0.378,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.011
+   },
+   "pos": [
+    0.5121,
+    0.6981
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0626,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.164,
+    4.274
+   ],
+   "weg": [
+    {
+     "t": 2.164,
+     "pos": [
+      0.5121,
+      0.6981
+     ]
+    },
+    {
+     "t": 4.274,
+     "pos": [
+      0.5976,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 0.747
+   },
+   "pos": [
+    0.4366,
+    0.4976
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0782,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    1.398,
+    3.58
+   ],
+   "weg": [
+    {
+     "t": 1.398,
+     "pos": [
+      0.4366,
+      0.4976
+     ]
+    },
+    {
+     "t": 3.58,
+     "pos": [
+      0.4161,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 0.179
+   },
+   "pos": [
+    0.3518,
+    0.6283
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0906,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    0.724,
+    3.574
+   ],
+   "weg": [
+    {
+     "t": 0.724,
+     "pos": [
+      0.3518,
+      0.6283
+     ]
+    },
+    {
+     "t": 3.574,
+     "pos": [
+      0.3336,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.655
+   },
+   "pos": [
+    0.6315,
+    0.6661
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0763,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    2.403,
+    4.581
+   ],
+   "weg": [
+    {
+     "t": 2.403,
+     "pos": [
+      0.6315,
+      0.6661
+     ]
+    },
+    {
+     "t": 4.581,
+     "pos": [
+      0.7261,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.261
+   },
+   "pos": [
+    0.546,
+    0.3841
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0693,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    1.528,
+    4.357
+   ],
+   "weg": [
+    {
+     "t": 1.528,
+     "pos": [
+      0.546,
+      0.3841
+     ]
+    },
+    {
+     "t": 4.357,
+     "pos": [
+      0.607,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 0.529
+   },
+   "pos": [
+    0.6532,
+    0.4491
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0917,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    0.631,
+    3.003
+   ],
+   "weg": [
+    {
+     "t": 0.631,
+     "pos": [
+      0.6532,
+      0.4491
+     ]
+    },
+    {
+     "t": 3.003,
+     "pos": [
+      0.7689,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.547
+   },
+   "pos": [
+    0.5606,
+    0.5904
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0558,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    1.953,
+    4.154
+   ],
+   "weg": [
+    {
+     "t": 1.953,
+     "pos": [
+      0.5606,
+      0.5904
+     ]
+    },
+    {
+     "t": 4.154,
+     "pos": [
+      0.565,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.133
+   },
+   "pos": [
+    0.1287,
+    0.5726
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0871,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    1.644,
+    3.475
+   ],
+   "weg": [
+    {
+     "t": 1.644,
+     "pos": [
+      0.1287,
+      0.5726
+     ]
+    },
+    {
+     "t": 3.475,
+     "pos": [
+      0.2575,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.665
+   },
+   "pos": [
+    0.1098,
+    0.6687
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0652,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.407,
+    5.186
+   ],
+   "weg": [
+    {
+     "t": 2.407,
+     "pos": [
+      0.1098,
+      0.6687
+     ]
+    },
+    {
+     "t": 5.186,
+     "pos": [
+      -0.0091,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.568
+   },
+   "pos": [
+    0.1542,
+    0.6
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0596,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    2.615,
+    5.506
+   ],
+   "weg": [
+    {
+     "t": 2.615,
+     "pos": [
+      0.1542,
+      0.6
+     ]
+    },
+    {
+     "t": 5.506,
+     "pos": [
+      0.0859,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.326
+   },
+   "pos": [
+    0.5404,
+    0.396
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0586,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.372,
+    4.727
+   ],
+   "weg": [
+    {
+     "t": 2.372,
+     "pos": [
+      0.5404,
+      0.396
+     ]
+    },
+    {
+     "t": 4.727,
+     "pos": [
+      0.494,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.182
+   },
+   "pos": [
+    0.5546,
+    0.6509
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0659,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    2.401,
+    5.589
+   ],
+   "weg": [
+    {
+     "t": 2.401,
+     "pos": [
+      0.5546,
+      0.6509
+     ]
+    },
+    {
+     "t": 5.589,
+     "pos": [
+      0.4447,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.564
+   },
+   "pos": [
+    0.7276,
+    0.6655
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0855,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.67,
+    5.673
+   ],
+   "weg": [
+    {
+     "t": 2.67,
+     "pos": [
+      0.7276,
+      0.6655
+     ]
+    },
+    {
+     "t": 5.673,
+     "pos": [
+      0.7621,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.772
+   },
+   "pos": [
+    0.3614,
+    0.6173
+   ],
+   "anker": "mitte",
+   "hoehe": 0.061,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    2.215,
+    4.684
+   ],
+   "weg": [
+    {
+     "t": 2.215,
+     "pos": [
+      0.3614,
+      0.6173
+     ]
+    },
+    {
+     "t": 4.684,
+     "pos": [
+      0.4362,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.145
+   },
+   "pos": [
+    0.6895,
+    0.6639
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0765,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.639,
+    4.577
+   ],
+   "weg": [
+    {
+     "t": 2.639,
+     "pos": [
+      0.6895,
+      0.6639
+     ]
+    },
+    {
+     "t": 4.577,
+     "pos": [
+      0.5638,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 0.547
+   },
+   "pos": [
+    0.4629,
+    0.5941
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0787,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    1.188,
+    4.366
+   ],
+   "weg": [
+    {
+     "t": 1.188,
+     "pos": [
+      0.4629,
+      0.5941
+     ]
+    },
+    {
+     "t": 4.366,
+     "pos": [
+      0.5199,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.443
+   },
+   "pos": [
+    0.2713,
+    0.5444
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0684,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.188,
+    4.122
+   ],
+   "weg": [
+    {
+     "t": 2.188,
+     "pos": [
+      0.2713,
+      0.5444
+     ]
+    },
+    {
+     "t": 4.122,
+     "pos": [
+      0.2233,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 0.251
+   },
+   "pos": [
+    0.6103,
+    0.6936
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0751,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    0.837,
+    3.753
+   ],
+   "weg": [
+    {
+     "t": 0.837,
+     "pos": [
+      0.6103,
+      0.6936
+     ]
+    },
+    {
+     "t": 3.753,
+     "pos": [
+      0.6825,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.017
+   },
+   "pos": [
+    0.515,
+    0.6217
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0564,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.063,
+    3.94
+   ],
+   "weg": [
+    {
+     "t": 2.063,
+     "pos": [
+      0.515,
+      0.6217
+     ]
+    },
+    {
+     "t": 3.94,
+     "pos": [
+      0.4801,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 1.078
+   },
+   "pos": [
+    0.2501,
+    0.4737
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0563,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    1.129,
+    3.21
+   ],
+   "weg": [
+    {
+     "t": 1.129,
+     "pos": [
+      0.2501,
+      0.4737
+     ]
+    },
+    {
+     "t": 3.21,
+     "pos": [
+      0.2425,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.006
+   },
+   "pos": [
+    0.0905,
+    0.7076
+   ],
+   "anker": "mitte",
+   "hoehe": 0.062,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.24,
+    4.592
+   ],
+   "weg": [
+    {
+     "t": 2.24,
+     "pos": [
+      0.0905,
+      0.7076
+     ]
+    },
+    {
+     "t": 4.592,
+     "pos": [
+      0.2257,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.174
+   },
+   "pos": [
+    0.9053,
+    0.567
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0803,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    2.651,
+    5.011
+   ],
+   "weg": [
+    {
+     "t": 2.651,
+     "pos": [
+      0.9053,
+      0.567
+     ]
+    },
+    {
+     "t": 5.011,
+     "pos": [
+      0.7912,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.108
+   },
+   "pos": [
+    0.197,
+    0.3623
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0705,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.445,
+    4.727
+   ],
+   "weg": [
+    {
+     "t": 2.445,
+     "pos": [
+      0.197,
+      0.3623
+     ]
+    },
+    {
+     "t": 4.727,
+     "pos": [
+      0.1463,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 0.808
+   },
+   "pos": [
+    0.1887,
+    0.436
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0661,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": false,
+   "sichtbar": [
+    1.278,
+    4.111
+   ],
+   "weg": [
+    {
+     "t": 1.278,
+     "pos": [
+      0.1887,
+      0.436
+     ]
+    },
+    {
+     "t": 4.111,
+     "pos": [
+      0.2594,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  },
+  {
+   "bild": "../../gemini/e055/e055_blatt_000.png",
+   "folge": {
+    "bilder": "../../gemini/e055/e055_blatt_*.png",
+    "auf": 3,
+    "schleife": true,
+    "start": 2.449
+   },
+   "pos": [
+    0.4023,
+    0.6327
+   ],
+   "anker": "mitte",
+   "hoehe": 0.0766,
+   "tiefe": 0.6,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0,
+   "spiegeln": true,
+   "sichtbar": [
+    2.766,
+    5.638
+   ],
+   "weg": [
+    {
+     "t": 2.766,
+     "pos": [
+      0.4023,
+      0.6327
+     ]
+    },
+    {
+     "t": 5.638,
+     "pos": [
+      0.5017,
+      1.3345
+     ],
+     "linear": true
+    }
+   ]
+  }
+ ],
+ "effekte": [
+  {
+   "art": "blitz",
+   "zeit": 0.4
+  },
+  {
+   "art": "wackeln",
+   "zeit": 0.4,
+   "dauer": 1.2,
+   "staerke": 0.03
+  }
+ ]
 }

@@ -1,0 +1,14 @@
+{
+ "nr": "055a",
+ "fps": 24,
+ "hintergrund": [
+  "hg_aufrecht.png",
+  "hg_flach.png (radial freigelegt hinter dem Ring)"
+ ],
+ "effekte": {
+  "ring": {
+   "dateien": "e055a_ring_###.png (schwarz = transparent, Ring 2 nicht verwenden)",
+   "takte": "0,1,1,3,4 über 46 Bilder, Ringradius = Freilegeradius"
+  }
+ }
+}

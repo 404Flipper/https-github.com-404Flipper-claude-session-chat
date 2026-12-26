@@ -429,6 +429,9 @@ class Figur:
 
     def welt_box(self, W, H, p, t=None):
         h_anteil = self.s.get("hoehe", 0.6)
+        sk = self.s.get("skala")
+        if sk:  # Größe über die Einstellung: hoehe × (von + (bis − von) · p^exponent), z. B. Büschel fliegt auf die Kamera zu
+            h_anteil *= sk.get("von", 1.0) + (sk.get("bis", 1.0) - sk.get("von", 1.0)) * max(0.0, min(1.0, p)) ** sk.get("exponent", 1.0)
         pos = self.s.get("pos", [0.5, 0.95])
         if self.s.get("weg") and t is not None:
             x, y = self.weg_pos(t)
@@ -439,6 +442,8 @@ class Figur:
             y -= wp.get("hoehe", 0.015) * abs(math.sin(math.pi * wp.get("takt", 4) * (t - wp.get("von", 0))))
         bh, bw = self.bild.shape[:2]
         w_anteil = h_anteil * bw / bh * H / W
+        if self.s.get("anker") == "mitte":  # pos ist die Bildmitte der Figur (z. B. skalierendes Objekt im Raum)
+            y += h_anteil / 2
         return (x - w_anteil / 2, y - h_anteil, x + w_anteil / 2, y)
 
 
@@ -751,6 +756,22 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
                 if e.get("wind"):  # schaukelnde Zweige, Gras: auf Zweien wie die Figuren
                     b = figuren.wind(b, t_zeichnung, e["wind"], e.get("wind_richtung", 1), e.get("wind_ab", 0.0), e.get("wind_achse", "unten"))
                 m = kamera.matrix(p, tiefe, b.shape[1], b.shape[0], box)
+                if e.get("freilegen"):  # zweite Kulisse nur innerhalb eines wachsenden Kreises (z. B. flachgedrücktes Gras hinter der Druckwelle)
+                    fl = e["freilegen"]
+                    ks = fl["radius"]  # [[t, r], ...], r als Anteil der Bildhöhe
+                    tt = nr / fps
+                    r = ks[-1][1] if tt >= ks[-1][0] else (ks[0][1] if tt <= ks[0][0] else next(
+                        r0 + (r1 - r0) * (tt - t0) / max(1e-6, t1 - t0) for (t0, r0), (t1, r1) in zip(ks, ks[1:]) if t0 <= tt <= t1))
+                    if r > 0:  # Kreis im Bildraum der Ebene (läuft mit Kamera und Parallax mit); mitte/radius als Anteil der Ebene
+                        ih, iw = b.shape[:2]
+                        kreis = np.zeros((ih, iw), np.float32)
+                        cv2.circle(kreis, (int(fl.get("mitte", [0.5, 0.5])[0] * iw), int(fl.get("mitte", [0.5, 0.5])[1] * ih)), int(r * ih), 1.0, -1)
+                        kreis = cv2.GaussianBlur(kreis, (0, 0), max(1.0, fl.get("rand", 0.02) * ih))
+                        kreis = cv2.warpAffine(kreis, m, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
+                        lag = cv2.warpAffine(b, m, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+                        a = lag[:, :, 3].astype(np.float32) / 255 * kreis
+                        bild[:] = bild * (1 - a[..., None]) + lag[:, :, :3].astype(np.float32) * a[..., None]
+                    continue
                 if e.get("puls"):  # additive Leuchtebene (z. B. Beeren im Gegenlicht), auf Zweien
                     _leuchten(bild, b, m, _puls(e["puls"], t_zeichnung))
                 else:
@@ -760,6 +781,12 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
                     continue  # Figur nur in diesem Zeitfenster (z. B. Wechsel der Blickrichtung beim Landen)
                 obj.nr = nr  # Zeichnungsfolgen wechseln bildgenau nach ihrem X-Sheet
                 z = obj.zeichnung(round(t_zeichnung, 4))
+                if obj.s.get("ausblenden_zeit"):  # Figur über [t0, t1] ausblenden (z. B. letzte Explosionszeichnung)
+                    a0, a1 = obj.s["ausblenden_zeit"]; tt = nr / fps
+                    if tt >= a1:
+                        continue
+                    if tt > a0:
+                        z = z.copy(); z[:, :, 3] = (z[:, :, 3] * (1 - (tt - a0) / max(1e-6, a1 - a0))).astype(np.uint8)
                 p_folie = min(1.0, (t_zeichnung * fps) / max(1, gesamt - 1))  # Figurenwege auf der Stufe (12 Bilder/s)
                 m = kamera.matrix(p, tiefe, z.shape[1], z.shape[0], obj.welt_box(W, H, p_folie, t_zeichnung))
                 if obj.s.get("smear") == "streck" and obj.s.get("weg"):  # gestreckte Smear-Form: bei schneller Bewegung länger und schmaler

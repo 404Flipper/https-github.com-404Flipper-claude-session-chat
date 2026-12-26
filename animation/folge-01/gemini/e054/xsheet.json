@@ -1,0 +1,11 @@
+{
+ "nr": "054",
+ "fps": 24,
+ "figuren": {
+  "bueschel": {
+   "dateien": "e054_bueschel_###.png",
+   "takte": "Zyklus 0-7 auf Zweiern, Maßstab 0.18→1.53 (t^2.2)"
+  }
+ },
+ "hintergrund": "assets/hg/hg12_fokus.png"
+}
