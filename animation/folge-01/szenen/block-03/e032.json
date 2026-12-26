@@ -36,39 +36,90 @@
  ],
  "figuren": [
   {
-   "bild": "../../assets/korrigiert/cali_profil_v9.png",
+   "bild": "../../gemini/e032/e032_cali_000.png",
+   "folge": {
+    "bilder": "../../gemini/e032/e032_cali_*.png",
+    "takte": [
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      10,
+      2
+     ],
+     [
+      11,
+      3
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      12,
+      9
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      12,
+      10
+     ]
+    ]
+   },
    "pos": [
-    0.45,
-    1.0
+    0.438,
+    1.0258
    ],
-   "hoehe": 0.95,
+   "hoehe": 1.3591,
    "tiefe": 0.61,
-   "atmen": 1,
-   "schatten": 0.3,
-   "alpha_einziehen": 2,
-   "kante_haerten": 2,
-   "spiegeln": true,
-   "rig": "../../szenen/block-03/rig_cali_profil.json",
-   "posen": [
-    {
-     "t": 0,
-     "pose": {
-      "kopf": [
-       -0.01,
-       0
-      ]
-     }
-    },
-    {
-     "t": 0.8,
-     "pose": {
-      "kopf": [
-       0.01,
-       0
-      ]
-     }
-    }
-   ]
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
   }
  ],
  "effekte": [],

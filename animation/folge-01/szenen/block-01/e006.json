@@ -9,7 +9,7 @@
  "kamera": {
   "zoom": [
    1.0,
-   1.15
+   1.06
   ],
   "zentrum": [
    [
@@ -17,8 +17,8 @@
     0.5
    ],
    [
-    0.52,
-    0.5
+    0.5,
+    0.48
    ]
   ]
  },
@@ -36,18 +36,82 @@
  ],
  "figuren": [
   {
-   "bild": "../../assets/korrigiert/cali_hand_beere.png",
+   "bild": "../../gemini/e006/e006_cali_000.png",
+   "folge": {
+    "bilder": "../../gemini/e006/e006_cali_*.png",
+    "takte": [
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      6
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      14,
+      10
+     ]
+    ]
+   },
    "pos": [
-    0.375,
-    1.38
+    0.5,
+    1.02
    ],
-   "hoehe": 1.68,
-   "tiefe": 0.62,
-   "atmen": 0,
-   "wind": 0.08,
-   "wind_ab": 0.6,
+   "hoehe": 1.04,
+   "tiefe": 1.0,
+   "cel": false,
+   "licht": false,
    "schatten": 0,
-   "alpha_einziehen": 3
+   "schatten_breite": 0.3
   }
  ],
  "effekte": [
