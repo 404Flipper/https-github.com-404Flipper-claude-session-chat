@@ -17,3 +17,9 @@ Entschieden von Phil am 21.12.2026. Diese Liste geht den Serienregeln im Skill `
 Gleicher Grundsatz, von der Kontrolle nicht gemeldet: **Brökk** trägt im Sheet ein senfgelbes Hemd, die Regel sagt „grau oder grün“. Es gilt das Sheet, also senfgelb.
 
 Bereits angepasst: Drehbuch Folge 1 (Einst. 8 ohne Narbe, Einst. 9 und MA7 orange Bemalung, Einst. 13 oranger Trank, Einst. 26 orange Augen) und das Punkt-Animatic Folge 1. Die Drehbücher von Folge 2 und 3 enthalten keine dieser Angaben.
+
+## Ton: Satzlücken bleiben (26.12.)
+In der ganzen Folge liegt das Musik- und Atmo-Bett unter jedem Satz mindestens 6 dB tiefer. Einheitliche Lautheit (10-dB-Fenster, Noise-Gate, lebhaftere Musik) gilt nur außerhalb der Satzfenster. Der Studio-Stand „keine Satzabsenkung“ (Gesamtfassung v5) ist damit ungültig; gültig bleibt v4, bis eine neue Mischung mit Satzlücken kommt. Entscheidung von Sir (Phil) am 26.12., im Chat mit der Kontrolle; deckt sich mit LEITMOTIVE.md der Musikabteilung.
+
+## Keine sichtbare Zündschnur (26.12.)
+Beerenbüschel haben keine Zündschnur und keinen Glimmpunkt. Das Drehbuch nennt in 53 und 74 nur „SFX: Zündschnur“ als Geräusch. Von Sir bemerkt, Fehler lag im Produktionsplan.
