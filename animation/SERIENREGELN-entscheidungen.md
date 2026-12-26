@@ -18,7 +18,10 @@ Gleicher Grundsatz, von der Kontrolle nicht gemeldet: **Brökk** trägt im Sheet
 
 Bereits angepasst: Drehbuch Folge 1 (Einst. 8 ohne Narbe, Einst. 9 und MA7 orange Bemalung, Einst. 13 oranger Trank, Einst. 26 orange Augen) und das Punkt-Animatic Folge 1. Die Drehbücher von Folge 2 und 3 enthalten keine dieser Angaben.
 
-## Ton: Satzlücken bleiben (26.12.)
+## Ton: keine Satzlücken (26.12., abends)
+In der ganzen Folge (Studio-Gesamtfassung und ElevenLabs-Spur) wird Musik und Atmo unter Sätzen nicht mehr abgesenkt. Die Prüfung „≥ 6 dB unter jedem Satz“ entfällt. Weiter gelten Lautheit, True Peak, Balance, Schnittsprünge, Treffer und kein Pumpen. Entscheidung von Sir (Phil) am 26.12. um 20:56 Berlin, im Chat mit der Kontrolle (Prüfliste cf7af06). Sie hebt die Entscheidung „Satzlücken bleiben“ vom selben Tag auf.
+
+## ~~Ton: Satzlücken bleiben (26.12.)~~ – aufgehoben, siehe oben
 In der ganzen Folge liegt das Musik- und Atmo-Bett unter jedem Satz mindestens 6 dB tiefer. Einheitliche Lautheit (10-dB-Fenster, Noise-Gate, lebhaftere Musik) gilt nur außerhalb der Satzfenster. Der Studio-Stand „keine Satzabsenkung“ (Gesamtfassung v5) ist damit ungültig; gültig bleibt v4, bis eine neue Mischung mit Satzlücken kommt. Entscheidung von Sir (Phil) am 26.12., im Chat mit der Kontrolle; deckt sich mit LEITMOTIVE.md der Musikabteilung.
 
 ## Keine sichtbare Zündschnur (26.12.)
