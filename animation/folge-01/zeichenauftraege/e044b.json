@@ -43,37 +43,37 @@
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "Toni crouches on a stone, antic",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "01",
-     "pose": "Toni leaps left",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "02",
-     "pose": "Toni mid-air over the water",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "03",
-     "pose": "Toni lands on the next stone, knees bent",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "04",
-     "pose": "Toni settles",
-     "seite": null,
-     "halten": 2
-    },
-    {
      "id": "05",
+     "wie": "00",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "wie": "01",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "07",
+     "wie": "02",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "08",
+     "wie": "03",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "09",
+     "wie": "04",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "10",
      "pose": "Toni crouched on a stone",
      "seite": null,
      "halten": 24
@@ -110,74 +110,74 @@
      "halten": 6
     },
     {
-     "id": "00",
-     "pose": "splash at the landing stone",
+     "id": "04",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "splash spreads",
+     "id": "05",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "splash falls",
+     "id": "06",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "no splash",
+     "id": "07",
+     "wie": "03",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "00",
-     "pose": "splash at the landing stone",
+     "id": "08",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "splash spreads",
+     "id": "09",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "splash falls",
+     "id": "10",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "no splash",
+     "id": "11",
+     "wie": "03",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "00",
-     "pose": "splash at the landing stone",
+     "id": "12",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "splash spreads",
+     "id": "13",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "splash falls",
+     "id": "14",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "no splash",
+     "id": "15",
+     "wie": "03",
      "seite": null,
      "halten": 6
     }

@@ -31,98 +31,98 @@
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "Pip sitting at the roots, hugging his knees, looking to the right — blink: eyelids half closed",
+     "id": "03",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
+     "id": "04",
      "pose": "Pip sitting at the roots, hugging his knees, looking to the right — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Pip sitting at the roots, hugging his knees, looking to the right",
+     "id": "05",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "03",
-     "pose": "Pip sitting at the roots, hugging his knees, looking to the right — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "06",
+     "wie": "04",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Pip sitting at the roots, hugging his knees, looking to the right",
+     "id": "07",
+     "wie": "00",
      "seite": null,
      "halten": 1
     },
     {
-     "id": "04",
+     "id": "08",
      "pose": "Pip turns his head 10° further right",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
+     "id": "09",
      "pose": "Pip's head 20° right, gazing into the distance",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "06",
+     "id": "10",
      "pose": "Pip sitting, gazing right into the distance",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "07",
+     "id": "11",
      "pose": "Pip sitting, gazing right into the distance — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "08",
+     "id": "12",
      "pose": "Pip sitting, gazing right into the distance — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "09",
+     "id": "13",
      "pose": "Pip sitting, gazing right into the distance — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "08",
-     "pose": "Pip sitting, gazing right into the distance — blink: eyelids half closed",
+     "id": "14",
+     "wie": "12",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "06",
-     "pose": "Pip sitting, gazing right into the distance",
+     "id": "15",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "07",
-     "pose": "Pip sitting, gazing right into the distance — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "16",
+     "wie": "11",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
-     "pose": "Pip sitting, gazing right into the distance",
+     "id": "17",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "07",
-     "pose": "Pip sitting, gazing right into the distance — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "18",
+     "wie": "11",
      "seite": null,
      "halten": 9
     }

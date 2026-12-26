@@ -14,85 +14,88 @@
    "folge": [
     {
      "id": "00",
-     "pose": "Cali over the shoulder from behind in the left foreground",
+     "pose": "Cali seen over the shoulder from behind-left in the foreground left: hooded head and left shoulder",
+     "bib": "cali_schulter_hinten_5beeren",
      "seite": null,
      "halten": 10
     },
     {
      "id": "01",
-     "pose": "Cali over the shoulder from behind in the left foreground — breathing in: shoulders and chest rise about 2 px, otherwise identical",
-     "seite": null,
-     "halten": 10
-    },
-    {
-     "id": "00",
-     "pose": "Cali over the shoulder from behind in the left foreground",
+     "pose": "Cali seen over the shoulder from behind-left in the foreground left: hooded head and left shoulder — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "bib": "cali_schulter_hinten_5beeren_atem",
      "seite": null,
      "halten": 10
     },
     {
      "id": "02",
-     "pose": "Cali over the shoulder from behind in the left foreground — hair and cloth edges stir slightly in the wind",
+     "wie": "00",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "03",
+     "pose": "Cali seen over the shoulder from behind-left in the foreground left: hooded head and left shoulder — hood edge and robe fold lift 2 px in the wind",
+     "bib": "cali_schulter_hinten_5beeren_wind",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "02",
-     "pose": "Cali over the shoulder from behind in the left foreground — hair and cloth edges stir slightly in the wind",
+     "id": "04",
+     "wie": "03",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "01",
-     "pose": "Cali over the shoulder from behind in the left foreground — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "05",
+     "wie": "01",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Cali over the shoulder from behind in the left foreground",
+     "id": "06",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "01",
-     "pose": "Cali over the shoulder from behind in the left foreground — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "07",
+     "wie": "01",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "02",
-     "pose": "Cali over the shoulder from behind in the left foreground — hair and cloth edges stir slightly in the wind",
+     "id": "08",
+     "wie": "03",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "02",
-     "pose": "Cali over the shoulder from behind in the left foreground — hair and cloth edges stir slightly in the wind",
+     "id": "09",
+     "wie": "03",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "00",
-     "pose": "Cali over the shoulder from behind in the left foreground",
+     "id": "10",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "01",
-     "pose": "Cali over the shoulder from behind in the left foreground — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "11",
+     "wie": "01",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Cali over the shoulder from behind in the left foreground",
+     "id": "12",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "01",
-     "pose": "Cali over the shoulder from behind in the left foreground — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "13",
+     "wie": "01",
      "seite": null,
      "halten": 6
     }
@@ -117,104 +120,104 @@
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size)",
+     "id": "02",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "02",
+     "id": "03",
      "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
+     "id": "04",
      "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — blink: eyelids half closed",
+     "id": "05",
+     "wie": "03",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — blink: eyelids half closed",
+     "id": "06",
+     "wie": "03",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — blink: eyes closed",
+     "id": "07",
+     "wie": "04",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — blink: eyelids half closed",
+     "id": "08",
+     "wie": "03",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "09",
+     "wie": "01",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size)",
+     "id": "10",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "01",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "11",
+     "wie": "01",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "02",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — blink: eyelids half closed",
+     "id": "12",
+     "wie": "03",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — blink: eyes closed",
+     "id": "13",
+     "wie": "04",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — blink: eyelids half closed",
+     "id": "14",
+     "wie": "03",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size)",
+     "id": "15",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "01",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "16",
+     "wie": "01",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size)",
+     "id": "17",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "01",
-     "pose": "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not readable at this size) — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "18",
+     "wie": "01",
      "seite": null,
      "halten": 9
     }

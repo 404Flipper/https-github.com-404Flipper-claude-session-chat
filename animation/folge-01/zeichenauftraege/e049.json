@@ -12,127 +12,146 @@
    "folge": [
     {
      "id": "00",
-     "pose": "glowing orange berry streak at 0% across the frame",
+     "pose": "glowing orange berry with a short light streak behind it, flying to the right",
      "seite": null,
      "halten": 2
     },
     {
      "id": "01",
-     "pose": "glowing orange berry streak at 5% across the frame",
+     "von": "00",
+     "transform": "verschieben:5,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "02",
-     "pose": "glowing orange berry streak at 10% across the frame",
+     "von": "00",
+     "transform": "verschieben:10,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "03",
-     "pose": "glowing orange berry streak at 15% across the frame",
+     "von": "00",
+     "transform": "verschieben:15,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "04",
-     "pose": "glowing orange berry streak at 20% across the frame",
+     "von": "00",
+     "transform": "verschieben:20,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "05",
-     "pose": "glowing orange berry streak at 25% across the frame",
+     "von": "00",
+     "transform": "verschieben:25,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "06",
-     "pose": "glowing orange berry streak at 30% across the frame",
+     "von": "00",
+     "transform": "verschieben:30,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "07",
-     "pose": "glowing orange berry streak at 35% across the frame",
+     "von": "00",
+     "transform": "verschieben:35,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "08",
-     "pose": "glowing orange berry streak at 40% across the frame",
+     "von": "00",
+     "transform": "verschieben:40,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "09",
-     "pose": "glowing orange berry streak at 45% across the frame",
+     "von": "00",
+     "transform": "verschieben:45,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "10",
-     "pose": "glowing orange berry streak at 50% across the frame",
+     "von": "00",
+     "transform": "verschieben:50,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "11",
-     "pose": "glowing orange berry streak at 55% across the frame",
+     "von": "00",
+     "transform": "verschieben:55,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "12",
-     "pose": "glowing orange berry streak at 60% across the frame",
+     "von": "00",
+     "transform": "verschieben:60,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "pose": "glowing orange berry streak at 65% across the frame",
+     "von": "00",
+     "transform": "verschieben:65,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "14",
-     "pose": "glowing orange berry streak at 70% across the frame",
+     "von": "00",
+     "transform": "verschieben:70,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "15",
-     "pose": "glowing orange berry streak at 75% across the frame",
+     "von": "00",
+     "transform": "verschieben:75,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "16",
-     "pose": "glowing orange berry streak at 80% across the frame",
+     "von": "00",
+     "transform": "verschieben:80,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "17",
-     "pose": "glowing orange berry streak at 85% across the frame",
+     "von": "00",
+     "transform": "verschieben:85,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "18",
-     "pose": "glowing orange berry streak at 90% across the frame",
+     "von": "00",
+     "transform": "verschieben:90,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "19",
-     "pose": "glowing orange berry streak at 95% across the frame",
+     "von": "00",
+     "transform": "verschieben:95,0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "20",
-     "pose": "streak tail fading",
+     "pose": "streak tail fading at the right edge",
      "seite": null,
      "halten": 4
     },

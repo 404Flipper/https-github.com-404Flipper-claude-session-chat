@@ -61,98 +61,98 @@
      "halten": 3
     },
     {
-     "id": "00",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "id": "08",
+     "wie": "00",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "id": "09",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "id": "10",
+     "wie": "02",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "03",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "id": "11",
+     "wie": "03",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "04",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "id": "12",
+     "wie": "04",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on left leg, knee bent ~20°, body lowest ",
+     "id": "13",
+     "wie": "05",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "06",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: right leg swings past the standing left leg, body rising ",
+     "id": "14",
+     "wie": "06",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "id": "15",
+     "wie": "07",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "00",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "id": "16",
+     "wie": "00",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
+     "id": "17",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: left leg swings past the standing right leg, body rising ",
+     "id": "18",
+     "wie": "02",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "03",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "id": "19",
+     "wie": "03",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "04",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "id": "20",
+     "wie": "04",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on left leg, knee bent ~20°, body lowest ",
+     "id": "21",
+     "wie": "05",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "06",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: right leg swings past the standing left leg, body rising ",
+     "id": "22",
+     "wie": "06",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "id": "23",
+     "wie": "07",
      "seite": null,
      "halten": 3
     }
@@ -183,32 +183,32 @@
      "halten": 6
     },
     {
-     "id": "00",
-     "pose": "Max from behind standing on a stepping stone, waiting",
+     "id": "03",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "01",
-     "pose": "Max from behind standing on a stepping stone, waiting — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "04",
+     "wie": "01",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Max from behind standing on a stepping stone, waiting",
+     "id": "05",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "01",
-     "pose": "Max from behind standing on a stepping stone, waiting — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "06",
+     "wie": "01",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Max from behind standing on a stepping stone, waiting",
+     "id": "07",
+     "wie": "00",
      "seite": null,
      "halten": 6
     }
@@ -245,38 +245,38 @@
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Toni on a stepping stone, crouched, waiting, ears up — blink: eyelids half closed",
+     "id": "04",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "Toni on a stepping stone, crouched, waiting, ears up",
+     "id": "05",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "01",
-     "pose": "Toni on a stepping stone, crouched, waiting, ears up — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "06",
+     "wie": "01",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Toni on a stepping stone, crouched, waiting, ears up",
+     "id": "07",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "01",
-     "pose": "Toni on a stepping stone, crouched, waiting, ears up — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "08",
+     "wie": "01",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Toni on a stepping stone, crouched, waiting, ears up",
+     "id": "09",
+     "wie": "00",
      "seite": null,
      "halten": 5
     }
@@ -306,200 +306,200 @@
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "spray around Grimm's shield, set A",
+     "id": "03",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "set B",
+     "id": "04",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "set C",
+     "id": "05",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "spray around Grimm's shield, set A",
+     "id": "06",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "set B",
+     "id": "07",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "set C",
+     "id": "08",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "spray around Grimm's shield, set A",
+     "id": "09",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "set B",
+     "id": "10",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "set C",
+     "id": "11",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "spray around Grimm's shield, set A",
+     "id": "12",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "set B",
+     "id": "13",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "set C",
+     "id": "14",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "spray around Grimm's shield, set A",
+     "id": "15",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "set B",
+     "id": "16",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "set C",
+     "id": "17",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "spray around Grimm's shield, set A",
+     "id": "18",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "set B",
+     "id": "19",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "set C",
+     "id": "20",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "spray around Grimm's shield, set A",
+     "id": "21",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "set B",
+     "id": "22",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "set C",
+     "id": "23",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "spray around Grimm's shield, set A",
+     "id": "24",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "set B",
+     "id": "25",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "set C",
+     "id": "26",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "spray around Grimm's shield, set A",
+     "id": "27",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "set B",
+     "id": "28",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "set C",
+     "id": "29",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "spray around Grimm's shield, set A",
+     "id": "30",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "set B",
+     "id": "31",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "set C",
+     "id": "32",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "spray around Grimm's shield, set A",
+     "id": "33",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "set B",
+     "id": "34",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "set C",
+     "id": "35",
+     "wie": "02",
      "seite": null,
      "halten": 2
     }

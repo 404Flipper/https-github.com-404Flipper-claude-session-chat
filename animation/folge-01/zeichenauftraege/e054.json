@@ -12,343 +12,399 @@
    "folge": [
     {
      "id": "00",
-     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
+     "pose": "Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre",
      "seite": null,
      "halten": 2
     },
     {
      "id": "01",
-     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
+     "von": "00",
+     "transform": "drehen:45|skalieren:1.08",
      "seite": null,
      "halten": 2
     },
     {
      "id": "02",
-     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
+     "von": "00",
+     "transform": "drehen:90|skalieren:1.16",
      "seite": null,
      "halten": 2
     },
     {
      "id": "03",
-     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
+     "von": "00",
+     "transform": "drehen:135|skalieren:1.24",
      "seite": null,
      "halten": 2
     },
     {
      "id": "04",
-     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
+     "von": "00",
+     "transform": "drehen:180|skalieren:1.32",
      "seite": null,
      "halten": 2
     },
     {
      "id": "05",
-     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
+     "von": "00",
+     "transform": "drehen:225|skalieren:1.40",
      "seite": null,
      "halten": 2
     },
     {
      "id": "06",
-     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
+     "von": "00",
+     "transform": "drehen:270|skalieren:1.48",
      "seite": null,
      "halten": 2
     },
     {
      "id": "07",
-     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "00",
-     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "01",
-     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "02",
-     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "03",
-     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "04",
-     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "05",
-     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "06",
-     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "07",
-     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "00",
-     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "01",
-     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "02",
-     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "03",
-     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "04",
-     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "05",
-     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "06",
-     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "07",
-     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "00",
-     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "01",
-     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "02",
-     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "03",
-     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "04",
-     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "05",
-     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "06",
-     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "07",
-     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "00",
-     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "01",
-     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "02",
-     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "03",
-     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "04",
-     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "05",
-     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "06",
-     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "07",
-     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "00",
-     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "01",
-     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "02",
-     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "03",
-     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "04",
-     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "05",
-     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "06",
-     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "07",
-     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "00",
-     "pose": "berry bunch (NO fuse) rotated 0°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "01",
-     "pose": "berry bunch (NO fuse) rotated 45°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "02",
-     "pose": "berry bunch (NO fuse) rotated 90°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "03",
-     "pose": "berry bunch (NO fuse) rotated 135°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "04",
-     "pose": "berry bunch (NO fuse) rotated 180°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "05",
-     "pose": "berry bunch (NO fuse) rotated 225°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "06",
-     "pose": "berry bunch (NO fuse) rotated 270°, growing toward camera",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "07",
-     "pose": "berry bunch (NO fuse) rotated 315°, growing toward camera",
+     "von": "00",
+     "transform": "drehen:315|skalieren:1.56",
      "seite": null,
      "halten": 2
     },
     {
      "id": "08",
-     "pose": "bunch fills the frame",
+     "von": "00",
+     "transform": "drehen:0|skalieren:1.64",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "09",
+     "von": "00",
+     "transform": "drehen:45|skalieren:1.72",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "10",
+     "von": "00",
+     "transform": "drehen:90|skalieren:1.80",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "11",
+     "von": "00",
+     "transform": "drehen:135|skalieren:1.88",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "12",
+     "von": "00",
+     "transform": "drehen:180|skalieren:1.96",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "13",
+     "von": "00",
+     "transform": "drehen:225|skalieren:2.04",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "14",
+     "von": "00",
+     "transform": "drehen:270|skalieren:2.12",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "15",
+     "von": "00",
+     "transform": "drehen:315|skalieren:2.20",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "16",
+     "von": "00",
+     "transform": "drehen:0|skalieren:2.28",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "17",
+     "von": "00",
+     "transform": "drehen:45|skalieren:2.36",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "18",
+     "von": "00",
+     "transform": "drehen:90|skalieren:2.44",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "19",
+     "von": "00",
+     "transform": "drehen:135|skalieren:2.52",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "20",
+     "von": "00",
+     "transform": "drehen:180|skalieren:2.60",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "21",
+     "von": "00",
+     "transform": "drehen:225|skalieren:2.68",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "22",
+     "von": "00",
+     "transform": "drehen:270|skalieren:2.76",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "23",
+     "von": "00",
+     "transform": "drehen:315|skalieren:2.84",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "24",
+     "von": "00",
+     "transform": "drehen:0|skalieren:2.92",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "25",
+     "von": "00",
+     "transform": "drehen:45|skalieren:3.00",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "26",
+     "von": "00",
+     "transform": "drehen:90|skalieren:3.08",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "27",
+     "von": "00",
+     "transform": "drehen:135|skalieren:3.16",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "28",
+     "von": "00",
+     "transform": "drehen:180|skalieren:3.24",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "29",
+     "von": "00",
+     "transform": "drehen:225|skalieren:3.32",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "30",
+     "von": "00",
+     "transform": "drehen:270|skalieren:3.40",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "31",
+     "von": "00",
+     "transform": "drehen:315|skalieren:3.48",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "32",
+     "von": "00",
+     "transform": "drehen:0|skalieren:3.56",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "33",
+     "von": "00",
+     "transform": "drehen:45|skalieren:3.64",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "34",
+     "von": "00",
+     "transform": "drehen:90|skalieren:3.72",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "35",
+     "von": "00",
+     "transform": "drehen:135|skalieren:3.80",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "36",
+     "von": "00",
+     "transform": "drehen:180|skalieren:3.88",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "37",
+     "von": "00",
+     "transform": "drehen:225|skalieren:3.96",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "38",
+     "von": "00",
+     "transform": "drehen:270|skalieren:4.04",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "39",
+     "von": "00",
+     "transform": "drehen:315|skalieren:4.12",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "40",
+     "von": "00",
+     "transform": "drehen:0|skalieren:4.20",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "41",
+     "von": "00",
+     "transform": "drehen:45|skalieren:4.28",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "42",
+     "von": "00",
+     "transform": "drehen:90|skalieren:4.36",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "43",
+     "von": "00",
+     "transform": "drehen:135|skalieren:4.44",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "44",
+     "von": "00",
+     "transform": "drehen:180|skalieren:4.52",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "45",
+     "von": "00",
+     "transform": "drehen:225|skalieren:4.60",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "46",
+     "von": "00",
+     "transform": "drehen:270|skalieren:4.68",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "47",
+     "von": "00",
+     "transform": "drehen:315|skalieren:4.76",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "48",
+     "von": "00",
+     "transform": "drehen:0|skalieren:4.84",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "49",
+     "von": "00",
+     "transform": "drehen:45|skalieren:4.92",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "50",
+     "von": "00",
+     "transform": "drehen:90|skalieren:5.00",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "51",
+     "von": "00",
+     "transform": "drehen:135|skalieren:5.08",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "52",
+     "von": "00",
+     "transform": "drehen:180|skalieren:5.16",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "53",
+     "von": "00",
+     "transform": "drehen:225|skalieren:5.24",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "54",
+     "von": "00",
+     "transform": "drehen:270|skalieren:5.32",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "55",
+     "von": "00",
+     "transform": "drehen:315|skalieren:5.40",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "56",
+     "von": "00",
+     "transform": "drehen:0|skalieren:5.60",
      "seite": null,
      "halten": 8
     }

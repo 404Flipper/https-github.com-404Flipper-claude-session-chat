@@ -67,50 +67,50 @@
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Cali head turned 45° right, mouth hidden in the hood shadow, determined — blink: eyelids half closed",
+     "id": "09",
+     "wie": "07",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "07",
-     "pose": "Cali head turned 45° right, mouth hidden in the hood shadow, determined — blink: eyelids half closed",
+     "id": "10",
+     "wie": "07",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "08",
-     "pose": "Cali head turned 45° right, mouth hidden in the hood shadow, determined — blink: eyes closed",
+     "id": "11",
+     "wie": "08",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Cali head turned 45° right, mouth hidden in the hood shadow, determined — blink: eyelids half closed",
+     "id": "12",
+     "wie": "07",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "09",
+     "id": "13",
      "pose": "Cali head turned 45° right, mouth hidden in the hood shadow, determined — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
-     "pose": "Cali head turned 45° right, mouth hidden in the hood shadow, determined",
+     "id": "14",
+     "wie": "06",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "09",
-     "pose": "Cali head turned 45° right, mouth hidden in the hood shadow, determined — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "15",
+     "wie": "13",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
-     "pose": "Cali head turned 45° right, mouth hidden in the hood shadow, determined",
+     "id": "16",
+     "wie": "06",
      "seite": null,
      "halten": 9
     }

@@ -14,241 +14,249 @@
    "folge": [
     {
      "id": "00",
-     "pose": "Max, small in the distance, from behind walking away to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "pose": "Max from behind-right walking to the right away from camera, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "bib": "max_gehen_rechts_hinten_4bueschel_0",
      "seite": null,
      "halten": 3
     },
     {
      "id": "01",
-     "pose": "Max, small in the distance, from behind walking away to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on right leg, knee bent ~20°, body lowest ",
+     "bib": "max_gehen_rechts_hinten_4bueschel_1",
      "seite": null,
      "halten": 3
     },
     {
      "id": "02",
-     "pose": "Max, small in the distance, from behind walking away to the right, passing: left leg swings past the standing right leg, body rising ",
+     "pose": "Max from behind-right walking to the right away from camera, passing: left leg swings past the standing right leg, body rising ",
+     "bib": "max_gehen_rechts_hinten_4bueschel_2",
      "seite": null,
      "halten": 3
     },
     {
      "id": "03",
-     "pose": "Max, small in the distance, from behind walking away to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "bib": "max_gehen_rechts_hinten_4bueschel_3",
      "seite": null,
      "halten": 3
     },
     {
      "id": "04",
-     "pose": "Max, small in the distance, from behind walking away to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "pose": "Max from behind-right walking to the right away from camera, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "bib": "max_gehen_rechts_hinten_4bueschel_4",
      "seite": null,
      "halten": 3
     },
     {
      "id": "05",
-     "pose": "Max, small in the distance, from behind walking away to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "pose": "Max from behind-right walking to the right away from camera, down: weight on left leg, knee bent ~20°, body lowest ",
+     "bib": "max_gehen_rechts_hinten_4bueschel_5",
      "seite": null,
      "halten": 3
     },
     {
      "id": "06",
-     "pose": "Max, small in the distance, from behind walking away to the right, passing: right leg swings past the standing left leg, body rising ",
+     "pose": "Max from behind-right walking to the right away from camera, passing: right leg swings past the standing left leg, body rising ",
+     "bib": "max_gehen_rechts_hinten_4bueschel_6",
      "seite": null,
      "halten": 3
     },
     {
      "id": "07",
-     "pose": "Max, small in the distance, from behind walking away to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "pose": "Max from behind-right walking to the right away from camera, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "bib": "max_gehen_rechts_hinten_4bueschel_7",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "00",
-     "pose": "Max, small in the distance, from behind walking away to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "id": "08",
+     "wie": "00",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "Max, small in the distance, from behind walking away to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "id": "09",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Max, small in the distance, from behind walking away to the right, passing: left leg swings past the standing right leg, body rising ",
+     "id": "10",
+     "wie": "02",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "03",
-     "pose": "Max, small in the distance, from behind walking away to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "id": "11",
+     "wie": "03",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "04",
-     "pose": "Max, small in the distance, from behind walking away to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "id": "12",
+     "wie": "04",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
-     "pose": "Max, small in the distance, from behind walking away to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "id": "13",
+     "wie": "05",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "06",
-     "pose": "Max, small in the distance, from behind walking away to the right, passing: right leg swings past the standing left leg, body rising ",
+     "id": "14",
+     "wie": "06",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Max, small in the distance, from behind walking away to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "id": "15",
+     "wie": "07",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "00",
-     "pose": "Max, small in the distance, from behind walking away to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "id": "16",
+     "wie": "00",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "Max, small in the distance, from behind walking away to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "id": "17",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Max, small in the distance, from behind walking away to the right, passing: left leg swings past the standing right leg, body rising ",
+     "id": "18",
+     "wie": "02",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "03",
-     "pose": "Max, small in the distance, from behind walking away to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "id": "19",
+     "wie": "03",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "04",
-     "pose": "Max, small in the distance, from behind walking away to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "id": "20",
+     "wie": "04",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
-     "pose": "Max, small in the distance, from behind walking away to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "id": "21",
+     "wie": "05",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "06",
-     "pose": "Max, small in the distance, from behind walking away to the right, passing: right leg swings past the standing left leg, body rising ",
+     "id": "22",
+     "wie": "06",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Max, small in the distance, from behind walking away to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "id": "23",
+     "wie": "07",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "00",
-     "pose": "Max, small in the distance, from behind walking away to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "id": "24",
+     "wie": "00",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "Max, small in the distance, from behind walking away to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "id": "25",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Max, small in the distance, from behind walking away to the right, passing: left leg swings past the standing right leg, body rising ",
+     "id": "26",
+     "wie": "02",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "03",
-     "pose": "Max, small in the distance, from behind walking away to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "id": "27",
+     "wie": "03",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "04",
-     "pose": "Max, small in the distance, from behind walking away to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "id": "28",
+     "wie": "04",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
-     "pose": "Max, small in the distance, from behind walking away to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "id": "29",
+     "wie": "05",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "06",
-     "pose": "Max, small in the distance, from behind walking away to the right, passing: right leg swings past the standing left leg, body rising ",
+     "id": "30",
+     "wie": "06",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Max, small in the distance, from behind walking away to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "id": "31",
+     "wie": "07",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "00",
-     "pose": "Max, small in the distance, from behind walking away to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "id": "32",
+     "wie": "00",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "Max, small in the distance, from behind walking away to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "id": "33",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Max, small in the distance, from behind walking away to the right, passing: left leg swings past the standing right leg, body rising ",
+     "id": "34",
+     "wie": "02",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "03",
-     "pose": "Max, small in the distance, from behind walking away to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "id": "35",
+     "wie": "03",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "04",
-     "pose": "Max, small in the distance, from behind walking away to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "id": "36",
+     "wie": "04",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
-     "pose": "Max, small in the distance, from behind walking away to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "id": "37",
+     "wie": "05",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "06",
-     "pose": "Max, small in the distance, from behind walking away to the right, passing: right leg swings past the standing left leg, body rising ",
+     "id": "38",
+     "wie": "06",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Max, small in the distance, from behind walking away to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "id": "39",
+     "wie": "07",
      "seite": null,
      "halten": 3
     }
@@ -262,241 +270,249 @@
    "folge": [
     {
      "id": "00",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "bib": "grimm_traegt_toni_gehen_rechts_0",
      "seite": null,
      "halten": 3
     },
     {
      "id": "01",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on right leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "bib": "grimm_traegt_toni_gehen_rechts_1",
      "seite": null,
      "halten": 3
     },
     {
      "id": "02",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, passing: left leg swings past the standing right leg, body rising ",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: left leg swings past the standing right leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "bib": "grimm_traegt_toni_gehen_rechts_2",
      "seite": null,
      "halten": 3
     },
     {
      "id": "03",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "bib": "grimm_traegt_toni_gehen_rechts_3",
      "seite": null,
      "halten": 3
     },
     {
      "id": "04",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "bib": "grimm_traegt_toni_gehen_rechts_4",
      "seite": null,
      "halten": 3
     },
     {
      "id": "05",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on left leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "bib": "grimm_traegt_toni_gehen_rechts_5",
      "seite": null,
      "halten": 3
     },
     {
      "id": "06",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, passing: right leg swings past the standing left leg, body rising ",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: right leg swings past the standing left leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "bib": "grimm_traegt_toni_gehen_rechts_6",
      "seite": null,
      "halten": 3
     },
     {
      "id": "07",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "bib": "grimm_traegt_toni_gehen_rechts_7",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "00",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "id": "08",
+     "wie": "00",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "id": "09",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, passing: left leg swings past the standing right leg, body rising ",
+     "id": "10",
+     "wie": "02",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "03",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "id": "11",
+     "wie": "03",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "04",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "id": "12",
+     "wie": "04",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "id": "13",
+     "wie": "05",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "06",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, passing: right leg swings past the standing left leg, body rising ",
+     "id": "14",
+     "wie": "06",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "id": "15",
+     "wie": "07",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "00",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "id": "16",
+     "wie": "00",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "id": "17",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, passing: left leg swings past the standing right leg, body rising ",
+     "id": "18",
+     "wie": "02",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "03",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "id": "19",
+     "wie": "03",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "04",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "id": "20",
+     "wie": "04",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "id": "21",
+     "wie": "05",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "06",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, passing: right leg swings past the standing left leg, body rising ",
+     "id": "22",
+     "wie": "06",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "id": "23",
+     "wie": "07",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "00",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "id": "24",
+     "wie": "00",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "id": "25",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, passing: left leg swings past the standing right leg, body rising ",
+     "id": "26",
+     "wie": "02",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "03",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "id": "27",
+     "wie": "03",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "04",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "id": "28",
+     "wie": "04",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "id": "29",
+     "wie": "05",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "06",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, passing: right leg swings past the standing left leg, body rising ",
+     "id": "30",
+     "wie": "06",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "id": "31",
+     "wie": "07",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "00",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
+     "id": "32",
+     "wie": "00",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, down: weight on right leg, knee bent ~20°, body lowest ",
+     "id": "33",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, passing: left leg swings past the standing right leg, body rising ",
+     "id": "34",
+     "wie": "02",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "03",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, up: on the ball of the right foot, left leg reaching forward, body highest ",
+     "id": "35",
+     "wie": "03",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "04",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
+     "id": "36",
+     "wie": "04",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, down: weight on left leg, knee bent ~20°, body lowest ",
+     "id": "37",
+     "wie": "05",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "06",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, passing: right leg swings past the standing left leg, body rising ",
+     "id": "38",
+     "wie": "06",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Grimm, small in the distance, carrying Toni over his shoulder walking away to the right, up: on the ball of the left foot, right leg reaching forward, body highest ",
+     "id": "39",
+     "wie": "07",
      "seite": null,
      "halten": 3
     }

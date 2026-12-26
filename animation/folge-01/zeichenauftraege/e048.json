@@ -97,56 +97,56 @@
      "halten": 10
     },
     {
-     "id": "12",
-     "pose": "Cali in profile facing right, upright after the throw, eyes following the berry to the right",
+     "id": "14",
+     "wie": "12",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "14",
+     "id": "15",
      "pose": "Cali in profile facing right, upright after the throw, eyes following the berry to the right — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "15",
+     "id": "16",
      "pose": "Cali in profile facing right, upright after the throw, eyes following the berry to the right — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "14",
-     "pose": "Cali in profile facing right, upright after the throw, eyes following the berry to the right — blink: eyelids half closed",
+     "id": "17",
+     "wie": "15",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "13",
-     "pose": "Cali in profile facing right, upright after the throw, eyes following the berry to the right — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "18",
+     "wie": "13",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "12",
-     "pose": "Cali in profile facing right, upright after the throw, eyes following the berry to the right",
+     "id": "19",
+     "wie": "12",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "13",
-     "pose": "Cali in profile facing right, upright after the throw, eyes following the berry to the right — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "20",
+     "wie": "13",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "12",
-     "pose": "Cali in profile facing right, upright after the throw, eyes following the berry to the right",
+     "id": "21",
+     "wie": "12",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "13",
-     "pose": "Cali in profile facing right, upright after the throw, eyes following the berry to the right — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "22",
+     "wie": "13",
      "seite": null,
      "halten": 10
     }
@@ -182,8 +182,8 @@
      "halten": 4
     },
     {
-     "id": "00",
-     "pose": "no effect",
+     "id": "04",
+     "wie": "00",
      "seite": null,
      "halten": 97
     }

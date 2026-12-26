@@ -67,32 +67,32 @@
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Toni with ears drooped 65°, looking down, lips closed — blink: eyelids half closed",
+     "id": "09",
+     "wie": "07",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "09",
+     "id": "10",
      "pose": "Toni with ears drooped 65°, looking down, lips closed — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
-     "pose": "Toni with ears drooped 65°, looking down, lips closed",
+     "id": "11",
+     "wie": "06",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "09",
-     "pose": "Toni with ears drooped 65°, looking down, lips closed — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "12",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
-     "pose": "Toni with ears drooped 65°, looking down, lips closed",
+     "id": "13",
+     "wie": "06",
      "seite": null,
      "halten": 7
     }

@@ -31,74 +31,74 @@
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "close-up of Cali's open left hand, palm up, holding one rowan berry between thumb and fingers, grey robe sleeve at the wrist",
+     "id": "03",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "02",
-     "pose": "close-up of Cali's open left hand, palm up, holding one rowan berry between thumb and fingers, grey robe sleeve at the wrist — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "04",
+     "wie": "02",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "close-up of Cali's open left hand, palm up, holding one rowan berry between thumb and fingers, grey robe sleeve at the wrist",
+     "id": "05",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
+     "id": "06",
      "pose": "Cali's fingers close 10° around the berry",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "04",
+     "id": "07",
      "pose": "fingers close further, berry half hidden",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
+     "id": "08",
      "pose": "Cali's hand loosely closed around the berry, thumb on top",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
+     "id": "09",
      "pose": "Cali's hand loosely closed around the berry, thumb on top — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "07",
+     "id": "10",
      "pose": "Cali's closed hand, slight tremble 1 px",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "05",
-     "pose": "Cali's hand loosely closed around the berry, thumb on top",
+     "id": "11",
+     "wie": "08",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
-     "pose": "Cali's hand loosely closed around the berry, thumb on top — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "12",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "05",
-     "pose": "Cali's hand loosely closed around the berry, thumb on top",
+     "id": "13",
+     "wie": "08",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
-     "pose": "Cali's hand loosely closed around the berry, thumb on top — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "14",
+     "wie": "09",
      "seite": null,
      "halten": 10
     }

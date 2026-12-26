@@ -15,360 +15,368 @@
     {
      "id": "00",
      "pose": "Pip running to the right, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward (backpack bounces up on the down beat, bottles clink)",
+     "bib": "pip_rennen_rechts_0",
      "seite": null,
      "halten": 2
     },
     {
      "id": "01",
      "pose": "Pip running to the right, down: right knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "bib": "pip_rennen_rechts_1",
      "seite": null,
      "halten": 2
     },
     {
      "id": "02",
      "pose": "Pip running to the right, push-off: right leg extends behind, left knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "bib": "pip_rennen_rechts_2",
      "seite": null,
      "halten": 2
     },
     {
      "id": "03",
      "pose": "Pip running to the right, flight: both feet off the ground, left leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "bib": "pip_rennen_rechts_3",
      "seite": null,
      "halten": 2
     },
     {
      "id": "04",
      "pose": "Pip running to the right, contact: left foot strikes ground ahead, right arm forward (backpack bounces up on the down beat, bottles clink)",
+     "bib": "pip_rennen_rechts_4",
      "seite": null,
      "halten": 2
     },
     {
      "id": "05",
      "pose": "Pip running to the right, down: left knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "bib": "pip_rennen_rechts_5",
      "seite": null,
      "halten": 2
     },
     {
      "id": "06",
      "pose": "Pip running to the right, push-off: left leg extends behind, right knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "bib": "pip_rennen_rechts_6",
      "seite": null,
      "halten": 2
     },
     {
      "id": "07",
      "pose": "Pip running to the right, flight: both feet off the ground, right leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "bib": "pip_rennen_rechts_7",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "Pip running to the right, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "08",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "Pip running to the right, down: right knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "09",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "Pip running to the right, push-off: right leg extends behind, left knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "10",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "Pip running to the right, flight: both feet off the ground, left leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "11",
+     "wie": "03",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "04",
-     "pose": "Pip running to the right, contact: left foot strikes ground ahead, right arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "12",
+     "wie": "04",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "05",
-     "pose": "Pip running to the right, down: left knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "13",
+     "wie": "05",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "06",
-     "pose": "Pip running to the right, push-off: left leg extends behind, right knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "14",
+     "wie": "06",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "07",
-     "pose": "Pip running to the right, flight: both feet off the ground, right leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "15",
+     "wie": "07",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "Pip running to the right, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "16",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "Pip running to the right, down: right knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "17",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "Pip running to the right, push-off: right leg extends behind, left knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "18",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "Pip running to the right, flight: both feet off the ground, left leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "19",
+     "wie": "03",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "04",
-     "pose": "Pip running to the right, contact: left foot strikes ground ahead, right arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "20",
+     "wie": "04",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "05",
-     "pose": "Pip running to the right, down: left knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "21",
+     "wie": "05",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "06",
-     "pose": "Pip running to the right, push-off: left leg extends behind, right knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "22",
+     "wie": "06",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "07",
-     "pose": "Pip running to the right, flight: both feet off the ground, right leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "23",
+     "wie": "07",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "Pip running to the right, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "24",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "Pip running to the right, down: right knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "25",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "Pip running to the right, push-off: right leg extends behind, left knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "26",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "Pip running to the right, flight: both feet off the ground, left leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "27",
+     "wie": "03",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "04",
-     "pose": "Pip running to the right, contact: left foot strikes ground ahead, right arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "28",
+     "wie": "04",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "05",
-     "pose": "Pip running to the right, down: left knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "29",
+     "wie": "05",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "06",
-     "pose": "Pip running to the right, push-off: left leg extends behind, right knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "30",
+     "wie": "06",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "07",
-     "pose": "Pip running to the right, flight: both feet off the ground, right leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "31",
+     "wie": "07",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "Pip running to the right, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "32",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "Pip running to the right, down: right knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "33",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "Pip running to the right, push-off: right leg extends behind, left knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "34",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "Pip running to the right, flight: both feet off the ground, left leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "35",
+     "wie": "03",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "04",
-     "pose": "Pip running to the right, contact: left foot strikes ground ahead, right arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "36",
+     "wie": "04",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "05",
-     "pose": "Pip running to the right, down: left knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "37",
+     "wie": "05",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "06",
-     "pose": "Pip running to the right, push-off: left leg extends behind, right knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "38",
+     "wie": "06",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "07",
-     "pose": "Pip running to the right, flight: both feet off the ground, right leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "39",
+     "wie": "07",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "Pip running to the right, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "40",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "Pip running to the right, down: right knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "41",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "Pip running to the right, push-off: right leg extends behind, left knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "42",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "Pip running to the right, flight: both feet off the ground, left leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "43",
+     "wie": "03",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "04",
-     "pose": "Pip running to the right, contact: left foot strikes ground ahead, right arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "44",
+     "wie": "04",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "05",
-     "pose": "Pip running to the right, down: left knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "45",
+     "wie": "05",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "06",
-     "pose": "Pip running to the right, push-off: left leg extends behind, right knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "46",
+     "wie": "06",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "07",
-     "pose": "Pip running to the right, flight: both feet off the ground, right leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "47",
+     "wie": "07",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "Pip running to the right, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "48",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "Pip running to the right, down: right knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "49",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "Pip running to the right, push-off: right leg extends behind, left knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "50",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "Pip running to the right, flight: both feet off the ground, left leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "51",
+     "wie": "03",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "04",
-     "pose": "Pip running to the right, contact: left foot strikes ground ahead, right arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "52",
+     "wie": "04",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "05",
-     "pose": "Pip running to the right, down: left knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "53",
+     "wie": "05",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "06",
-     "pose": "Pip running to the right, push-off: left leg extends behind, right knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "54",
+     "wie": "06",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "07",
-     "pose": "Pip running to the right, flight: both feet off the ground, right leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "55",
+     "wie": "07",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "00",
-     "pose": "Pip running to the right, contact: right foot strikes ground ahead, body leaning forward ~15°, left arm forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "56",
+     "wie": "00",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
-     "pose": "Pip running to the right, down: right knee bent ~35°, body lowest (backpack bounces up on the down beat, bottles clink)",
+     "id": "57",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "Pip running to the right, push-off: right leg extends behind, left knee drives forward and up (backpack bounces up on the down beat, bottles clink)",
+     "id": "58",
+     "wie": "02",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "Pip running to the right, flight: both feet off the ground, left leg reaching forward (backpack bounces up on the down beat, bottles clink)",
+     "id": "59",
+     "wie": "03",
      "seite": null,
      "halten": 2
     }

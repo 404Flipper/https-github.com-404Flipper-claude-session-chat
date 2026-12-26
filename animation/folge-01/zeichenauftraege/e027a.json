@@ -41,25 +41,25 @@
      "halten": 2
     },
     {
-     "id": "02",
-     "pose": "dark, banner right",
+     "id": "05",
+     "wie": "02",
      "seite": null,
      "halten": 4
     },
     {
-     "id": "05",
+     "id": "06",
      "pose": "lightning bolt C",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "06",
+     "id": "07",
      "pose": "bolt C fades",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "07",
+     "id": "08",
      "pose": "dark",
      "seite": null,
      "halten": 28

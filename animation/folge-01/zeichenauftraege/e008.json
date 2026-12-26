@@ -55,56 +55,56 @@
      "halten": 10
     },
     {
-     "id": "05",
-     "pose": "Cali's eyes narrowed hard under the hood (lids lowered 45%), no scar",
+     "id": "07",
+     "wie": "05",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "07",
+     "id": "08",
      "pose": "Cali's eyes narrowed hard under the hood (lids lowered 45%), no scar — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "08",
+     "id": "09",
      "pose": "Cali's eyes narrowed hard under the hood (lids lowered 45%), no scar — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Cali's eyes narrowed hard under the hood (lids lowered 45%), no scar — blink: eyelids half closed",
+     "id": "10",
+     "wie": "08",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "06",
-     "pose": "Cali's eyes narrowed hard under the hood (lids lowered 45%), no scar — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "11",
+     "wie": "06",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "05",
-     "pose": "Cali's eyes narrowed hard under the hood (lids lowered 45%), no scar",
+     "id": "12",
+     "wie": "05",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
-     "pose": "Cali's eyes narrowed hard under the hood (lids lowered 45%), no scar — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "13",
+     "wie": "06",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "05",
-     "pose": "Cali's eyes narrowed hard under the hood (lids lowered 45%), no scar",
+     "id": "14",
+     "wie": "05",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
-     "pose": "Cali's eyes narrowed hard under the hood (lids lowered 45%), no scar — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "15",
+     "wie": "06",
      "seite": null,
      "halten": 10
     }

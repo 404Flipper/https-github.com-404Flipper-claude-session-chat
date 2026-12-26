@@ -35,56 +35,56 @@
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "glint fades",
+     "id": "04",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "no glint",
+     "id": "05",
+     "wie": "02",
      "seite": null,
      "halten": 18
     },
     {
-     "id": "00",
-     "pose": "glint on berry A",
+     "id": "06",
+     "wie": "00",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "glint fades",
+     "id": "07",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "no glint",
+     "id": "08",
+     "wie": "02",
      "seite": null,
      "halten": 18
     },
     {
-     "id": "03",
-     "pose": "glint on berry B",
+     "id": "09",
+     "wie": "03",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "glint fades",
+     "id": "10",
+     "wie": "01",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "02",
-     "pose": "no glint",
+     "id": "11",
+     "wie": "02",
      "seite": null,
      "halten": 18
     },
     {
-     "id": "02",
-     "pose": "no glint",
+     "id": "12",
+     "wie": "02",
      "seite": null,
      "halten": 24
     }

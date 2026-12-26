@@ -67,32 +67,32 @@
      "halten": 3
     },
     {
-     "id": "07",
-     "pose": "Cali on one knee, head up, breathing hard — blink: eyelids half closed",
+     "id": "09",
+     "wie": "07",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "09",
+     "id": "10",
      "pose": "Cali on one knee, head up, breathing hard — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
-     "pose": "Cali on one knee, head up, breathing hard",
+     "id": "11",
+     "wie": "06",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "09",
-     "pose": "Cali on one knee, head up, breathing hard — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "12",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
-     "pose": "Cali on one knee, head up, breathing hard",
+     "id": "13",
+     "wie": "06",
      "seite": null,
      "halten": 2
     }

@@ -106,187 +106,187 @@
      "halten": 3
     },
     {
-     "id": "00",
-     "pose": "pinnate rowan leaves falling, set A",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "01",
-     "pose": "set B",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "02",
-     "pose": "set C",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "03",
-     "pose": "set D",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "04",
-     "pose": "set E",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "05",
-     "pose": "set F",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "00",
-     "pose": "pinnate rowan leaves falling, set A",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "01",
-     "pose": "set B",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "02",
-     "pose": "set C",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "03",
-     "pose": "set D",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "04",
-     "pose": "set E",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "05",
-     "pose": "set F",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "00",
-     "pose": "pinnate rowan leaves falling, set A",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "01",
-     "pose": "set B",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "02",
-     "pose": "set C",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "03",
-     "pose": "set D",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "04",
-     "pose": "set E",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "05",
-     "pose": "set F",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "00",
-     "pose": "pinnate rowan leaves falling, set A",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "01",
-     "pose": "set B",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "02",
-     "pose": "set C",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "03",
-     "pose": "set D",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "04",
-     "pose": "set E",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "05",
-     "pose": "set F",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "00",
-     "pose": "pinnate rowan leaves falling, set A",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "01",
-     "pose": "set B",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "02",
-     "pose": "set C",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "03",
-     "pose": "set D",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "04",
-     "pose": "set E",
-     "seite": null,
-     "halten": 3
-    },
-    {
-     "id": "05",
-     "pose": "set F",
-     "seite": null,
-     "halten": 3
-    },
-    {
      "id": "06",
+     "wie": "00",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "07",
+     "wie": "01",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "08",
+     "wie": "02",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "09",
+     "wie": "03",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "10",
+     "wie": "04",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "11",
+     "wie": "05",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "12",
+     "wie": "00",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "13",
+     "wie": "01",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "14",
+     "wie": "02",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "15",
+     "wie": "03",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "16",
+     "wie": "04",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "17",
+     "wie": "05",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "18",
+     "wie": "00",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "19",
+     "wie": "01",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "20",
+     "wie": "02",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "21",
+     "wie": "03",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "22",
+     "wie": "04",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "23",
+     "wie": "05",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "24",
+     "wie": "00",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "25",
+     "wie": "01",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "26",
+     "wie": "02",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "27",
+     "wie": "03",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "28",
+     "wie": "04",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "29",
+     "wie": "05",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "30",
+     "wie": "00",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "31",
+     "wie": "01",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "32",
+     "wie": "02",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "33",
+     "wie": "03",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "34",
+     "wie": "04",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "35",
+     "wie": "05",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "36",
      "pose": "set A",
      "seite": null,
      "halten": 12

@@ -83,23 +83,42 @@ def _id(i):
 
 
 class Folge:
-    """Sammelt Zeichnungen; gleiche Pose → gleiche id (Wiederverwendung)."""
+    """Sammelt Zeichnungen. Jeder Eintrag hat eine eigene id.
+    - gleiche Pose noch einmal  → {"id","wie": erste id}            (Wiederholung, nicht neu zeichnen)
+    - bib="name"                → {"id","pose","bib": name}          (gemeinsame Bibliothek über Einstellungen)
+    - t(von, transform)         → {"id","von","transform"}           (nur gedreht/skaliert/gespiegelt/verschoben)"""
 
     def __init__(self):
         self.folge = []
         self.ids = {}
 
-    def z(self, pose, halten, seite=None):
-        if pose not in self.ids:
-            self.ids[pose] = _id(len(self.ids))
-        self.folge.append({"id": self.ids[pose], "pose": pose, "seite": seite, "halten": int(halten)})
+    def _neu(self):
+        return _id(len(self.folge))
+
+    def z(self, pose, halten, seite=None, bib=None):
+        e = {"id": self._neu()}
+        if pose in self.ids:
+            e["wie"] = self.ids[pose]
+        else:
+            self.ids[pose] = e["id"]
+            e["pose"] = pose
+            if bib:
+                e["bib"] = bib
+        e["seite"] = seite
+        e["halten"] = int(halten)
+        self.folge.append(e)
+        return self
+
+    def t(self, von_pose, transform, halten, seite=None):
+        self.folge.append({"id": self._neu(), "von": self.ids[von_pose], "transform": transform, "seite": seite,
+                           "halten": int(halten)})
         return self
 
     def summe(self):
         return sum(e["halten"] for e in self.folge)
 
 
-def ruhe(f, basis, frames, augen=True, seite=None, wind=None):
+def ruhe(f, basis, frames, augen=True, seite=None, wind=None, bib=None):
     """Haltepose mit Nebenbewegung: Atem-Wechsel (je ≤ 12 Bilder) und Blinzeln (2+3+2) bzw. Wind."""
     a = basis
     b = basis + " — breathing in: shoulders and chest rise about 2 px, otherwise identical"
@@ -125,18 +144,25 @@ def ruhe(f, basis, frames, augen=True, seite=None, wind=None):
         schritt += 1
         rest -= h
         t += h
+    namen = {a: bib, b: bib and bib + "_atem"}
+    if augen:
+        namen[blink[0][0]] = bib and bib + "_blinzeln_halb"
+        namen[blink[1][0]] = bib and bib + "_blinzeln_zu"
+    else:
+        namen[blink[0][0]] = bib and bib + "_wind"
     for p, h in plan:
-        f.z(p, h, seite)
+        f.z(p, h, seite, namen.get(p))
     return f
 
 
-def zyklus(f, phasen, frames, halten, seite=None):
-    """Lauf-/Gehzyklus: Phasen der Reihe nach wiederholen, bis frames gefüllt sind."""
+def zyklus(f, phasen, frames, halten, seite=None, bib=None):
+    """Lauf-/Gehzyklus: Phasen der Reihe nach wiederholen, bis frames gefüllt sind (bib: <name>_<phase>)."""
     i = 0
     rest = frames
     while rest > 0:
         h = min(halten, rest)
-        f.z(phasen[i % len(phasen)], h, seite)
+        k = i % len(phasen)
+        f.z(phasen[k], h, seite, bib and f"{bib}_{k}")
         rest -= h
         i += 1
     return f
@@ -164,6 +190,43 @@ def rennen(wer, richtung, extra=""):
             f"{wer} running {r}, down: left knee bent ~35°, body lowest {extra}",
             f"{wer} running {r}, push-off: left leg extends behind, right knee drives forward and up {extra}",
             f"{wer} running {r}, flight: both feet off the ground, right leg reaching forward {extra}"]
+
+
+def kont(name, nr):
+    """Kontinuitäts-Suffix für Bibliotheksnamen (gleiche Pose, aber andere Beeren-/Büschelzahl usw. = andere Zeichnung)."""
+    if name == "max":
+        return f"_{6 if nr < 53 else (5 if nr < 74 else 4)}bueschel"
+    if name == "cali":
+        return f"_{7 if nr < 48 else (6 if nr < 61 else 5)}beeren"
+    if name == "toni":
+        return "_brille_verschmiert" if nr >= 62 else "_brille_sauber"
+    if name == "broekk":
+        return "_schuerze_spritzer" if nr >= 55 else "_schuerze_sauber"
+    return ""
+
+
+MAX_RUECK = "Max from behind, standing upright, arms at his sides, facing away"
+CALI_VORN = ("Cali from the front, hood pulled low, the lower face (mouth) in deep hood shadow, eyes visible, "
+             "determined")
+CALI_SCHULTER = "Cali seen over the shoulder from behind-left in the foreground left: hooded head and left shoulder"
+MAX_LUGEN = "Max peeking over Grimm's shield, eyes and war paint visible, mouth hidden behind the rim"
+BROEKK_ARME = "Brökk standing beside the cauldron with arms crossed, mouth hidden by his beard, stern look"
+SELIN_34 = "Selin in deep shadow, three-quarter view facing left, scarf up to the nose, orange eyes, arms crossed"
+CALI_KNIEND = ("Cali kneeling on his right knee seen from behind-right, head lowered, robe pooled on the ground, left "
+               "hand on his left knee")
+
+
+def eff_bewegt(name, basis, schritte, vorher=(), nachher=()):
+    """Effekt aus EINER Zeichnung, die nur gedreht/skaliert/verschoben wird (transform)."""
+    f = Folge()
+    for p, h in vorher:
+        f.z(p, h)
+    f.z(basis, schritte[0][1])
+    for tr, h in schritte[1:]:
+        f.t(basis, tr, h)
+    for p, h in nachher:
+        f.z(p, h)
+    return {"name": name, "folge": f.folge}
 
 
 def fig(name, nr, ansicht, folge, extra="", spricht=False):
@@ -320,9 +383,8 @@ def _028(nr=28):
 @einst("029", 6)
 def _029(nr=29):
     c = Folge()
-    ruhe(c, "Cali seen over the shoulder from behind-left in the foreground left: hooded head and left shoulder fill "
-            "the left third, hood edge sharp", F(6), augen=False,
-         wind="Cali over-the-shoulder, hood edge and robe fold lift 2 px in the wind")
+    ruhe(c, CALI_SCHULTER, F(6), augen=False, wind=CALI_SCHULTER + " — hood edge and robe fold lift 2 px in the wind",
+         bib="cali_schulter_hinten" + kont("cali", nr))
     f = Folge()
     ruhe(f, "Fenja in the mid-ground right, standing in three-quarter view, looking to the right off-screen, arm "
             "relaxed", F(2))
@@ -434,8 +496,8 @@ def _062(nr=62):
 @einst("078", 5)
 def _078(nr=78):
     c = Folge()
-    ruhe(c, "Cali kneeling on his right knee seen from behind-right, head lowered, robe pooled on the ground, left hand "
-            "on his left knee", F(5), augen=False, wind="Cali kneeling, robe hem and hood edge lift 2 px in the wind")
+    ruhe(c, CALI_KNIEND, F(5), augen=False, wind=CALI_KNIEND + " — robe hem and hood edge lift 2 px in the wind",
+         bib="cali_kniend_hinten" + kont("cali", nr))
     f = Folge()
     ruhe(f, "Fenja standing beside Cali in profile facing left (toward him), arms hanging, mouth hidden as she looks "
             "down at him over her shoulder", F(2))
@@ -452,8 +514,7 @@ def _078(nr=78):
 @einst("083", 6)
 def _083(nr=83):
     m = Folge()
-    ruhe(m, "Max from behind, standing, facing the rock, Toni off to the right", F(2), augen=False,
-         wind="Max from behind, vest edge and quiff stir in the wind")
+    ruhe(m, MAX_RUECK, F(2), augen=False, wind=MAX_RUECK + " — quiff and vest edge stir in the wind", bib="max_rueck_stehend" + kont("max", nr))
     for p in ["Max turns his head 15° to the right (we still see only the back of his head and a tusk tip)",
               "Max head turned 30° right, right shoulder drops slightly",
               "Max head turned 45° right, cheek silhouette visible, mouth NOT visible"]:
@@ -504,12 +565,12 @@ def _008(nr=8):
 @einst("015", 4)
 def _015(nr=15):
     m = Folge()
-    ruhe(m, "Max from behind at the rock, facing away", F(1), augen=False, wind="Max from behind, quiff stirs")
+    ruhe(m, MAX_RUECK, F(1), augen=False, wind=MAX_RUECK + " — quiff and vest edge stir in the wind", bib="max_rueck_stehend" + kont("max", nr))
     for p in ["Max turns his head 15° to the right", "Max head 30° right, ear and tusk tip visible",
               "Max holds the half-turn (mouth not visible)"]:
         m.z(p, 3)
     m.z("Max turns his head back 15°", 3)
-    ruhe(m, "Max from behind, facing away again", F(4) - F(1) - 12, augen=False, wind="Max from behind, quiff stirs")
+    ruhe(m, MAX_RUECK, F(4) - F(1) - 12, augen=False, wind=MAX_RUECK + " — quiff and vest edge stir in the wind", bib="max_rueck_stehend" + kont("max", nr))
     return {"hintergrund": hg(HG["HG10"], f"Donnerfelsen, {licht(nr)}; medium shot from behind"),
             "figuren": [fig("max", nr, "from behind", m, spricht=True)], "effekte": []}
 
@@ -528,11 +589,9 @@ def _016(nr=16):
 @einst("022", 5)
 def _022(nr=22):
     m = Folge()
-    ruhe(m, "Max from behind in the left foreground, facing right toward Selin, shoulders relaxed", F(5), augen=False,
-         wind="Max from behind, quiff and vest edge stir in the wind")
+    ruhe(m, MAX_RUECK, F(5), augen=False, wind=MAX_RUECK + " — quiff and vest edge stir in the wind", bib="max_rueck_stehend" + kont("max", nr))
     s = Folge()
-    ruhe(s, "Selin in the shadow of the rock in front of Max, three-quarter view facing left, arms crossed, scarf up "
-            "to the nose, orange eyes", F(5))
+    ruhe(s, SELIN_34, F(5), bib="selin_34_links")
     return {"hintergrund": hg(HG["HG10"], f"shadowed side of the Donnerfelsen, {licht(nr)}; Max from behind left, Selin "
                                          "in shadow right"),
             "figuren": [fig("max", nr, "from behind", m, spricht=True), fig("selin", nr, "three-quarter facing left", s)],
@@ -638,10 +697,11 @@ def _072(nr=72):
 @einst("076", 6)
 def _076(nr=76):
     m = Folge()
-    zyklus(m, gehen("Max from behind-right", "to the right away from camera"), F(6), 3)
+    zyklus(m, gehen("Max from behind-right", "to the right away from camera"), F(6), 3, bib="max_gehen_rechts_hinten" + kont("max", nr))
     g = Folge()
     zyklus(g, gehen("Grimm in profile with Toni over his shoulder", "to the right",
-                    "(Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)"), F(6), 3)
+                    "(Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)"), F(6), 3,
+           bib="grimm_traegt_toni_gehen_rechts")
     return {"hintergrund": hg(HG["HG8"], f"meadow by the ditch, {licht(nr)}; medium-wide, camera static, the group walks "
                                         "out to the right; feet must stay planted on the ground line"),
             "figuren": [fig("max", nr, "from behind-right, walking", m, spricht=True),
@@ -652,18 +712,20 @@ def _076(nr=76):
 @einst("077", 5)
 def _077(nr=77):
     m = Folge()
-    zyklus(m, gehen("Max, small in the distance, from behind", "away to the right"), F(5), 3)
+    zyklus(m, gehen("Max from behind-right", "to the right away from camera"), F(5), 3, bib="max_gehen_rechts_hinten" + kont("max", nr))
     g = Folge()
-    zyklus(g, gehen("Grimm, small in the distance, carrying Toni over his shoulder", "away to the right"), F(5), 3)
+    zyklus(g, gehen("Grimm in profile with Toni over his shoulder", "to the right",
+                    "(Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)"), F(5), 3,
+           bib="grimm_traegt_toni_gehen_rechts")
     return {"hintergrund": hg(HG["HG7"], f"high wide shot of the no-man's-land, {licht(nr)}; the three are small and "
                                         "get smaller (scale in compositing)"),
             "figuren": [fig("max", nr, "from behind, small", m), fig("grimm", nr, "from behind, small", g)],
             "effekte": []}
 
 
-def standard_ruhe(nr, dauer, name, ansicht, pose, hgk, beschr, spricht=False, augen=True, extra=""):
+def standard_ruhe(nr, dauer, name, ansicht, pose, hgk, beschr, spricht=False, augen=True, extra="", bib=None):
     f = Folge()
-    ruhe(f, pose, F(dauer), augen=augen)
+    ruhe(f, pose, F(dauer), augen=augen, bib=bib and bib + kont(name, nr))
     return {"hintergrund": hg(HG[hgk] if hgk in HG else hgk, beschr + f", {licht(nr)}"),
             "figuren": [fig(name, nr, ansicht, f, extra, spricht)], "effekte": []}
 
@@ -758,9 +820,8 @@ def _017(nr=17):
 
 @einst("018", 5)
 def _018(nr=18):
-    return standard_ruhe(nr, 5, "cali", "front, hood shadow over the lower face",
-                         "Cali from the front, hood pulled low, the lower face (mouth) in deep hood shadow, eyes visible",
-                         "HG2", "Hain clearing, medium close-up", spricht=True)
+    return standard_ruhe(nr, 5, "cali", "front, hood shadow over the lower face", CALI_VORN,
+                         "HG2", "Hain clearing, medium close-up", spricht=True, bib="cali_vorn_kapuze")
 
 
 @einst("019", 6)
@@ -789,7 +850,7 @@ def _020(nr=20):
 @einst("021", 5)
 def _021(nr=21):
     s = Folge()
-    ruhe(s, "Selin in deep shadow, three-quarter view, looking left, scarf up to the nose", F(2))
+    ruhe(s, SELIN_34, F(2), bib="selin_34_links")
     s.z("Selin's eyes slide further left", 3)
     s.z("Selin's scarf end lifts in the wind", 3)
     ruhe(s, "Selin looking left, scarf end lifted", F(5) - F(2) - 6)
@@ -839,8 +900,8 @@ def _027a(nr=27):
 
 @einst("030", 5)
 def _030(nr=30):
-    return standard_ruhe(nr, 5, "cali", "front, hood shadow over the lower face",
-                         "Cali from the front, mouth in hood shadow, determined eyes", "HG2", "Hain clearing", spricht=True)
+    return standard_ruhe(nr, 5, "cali", "front, hood shadow over the lower face", CALI_VORN,
+                         "HG2", "Hain clearing", spricht=True, bib="cali_vorn_kapuze")
 
 
 @einst("031", 5)
@@ -857,16 +918,17 @@ def _031(nr=31):
 @einst("033", 2)
 def _033(nr=33):
     return {"hintergrund": hg(HG["HG11"], "present-day housing estate behind a long hedge, desaturated reality look"),
-            "figuren": [], "effekte": [eff("Radfahrer-Helm", [(f"a bicycle helmet glides along above the hedge, position {i*12}% from left, "
-                                                               "slight bob " + ("up" if i % 2 else "down"), 3) for i in range(16)])]}
+            "figuren": [], "effekte": [eff_bewegt("Radfahrer-Helm", "a bicycle helmet (realistic, desaturated) seen above the "
+                                                  "hedge line, moving right",
+                                                  [(f"verschieben:{6 * i},{1 if i % 2 else 0}", 3) for i in range(16)])]}
 
 
 @einst("034", 5)
 def _034(nr=34):
     b = Folge()
-    zyklus(b, gehen("Brökk with the black cauldron on his right shoulder, holding it with both hands", "to the right"), F(5), 3)
+    zyklus(b, gehen("Brökk with the black cauldron on his right shoulder, holding it with both hands", "to the right"), F(5), 3, bib="broekk_kessel_gehen_rechts")
     p = Folge()
-    zyklus(p, gehen("Pip with his big backpack", "to the right", "(backpack bounces with each step)"), F(5), 3)
+    zyklus(p, gehen("Pip with his big backpack", "to the right", "(backpack bounces with each step)"), F(5), 3, bib="pip_gehen_rechts")
     return {"hintergrund": hg(HG["HG1"], f"Hain clearing, {licht(nr)}; both walk out of frame to the right, feet planted"),
             "figuren": [fig("broekk", nr, "profile facing right, walking", b, spricht=True),
                         fig("pip", nr, "profile facing right, walking", p)], "effekte": []}
@@ -877,7 +939,7 @@ def _035(nr=35):
     figs = []
     for n in ["grimm", "max", "toni", "selin"]:
         f = Folge()
-        zyklus(f, gehen(n.capitalize(), "to the left, seen from behind-left" if n == "max" else "to the left"), F(5), 3)
+        zyklus(f, gehen(n.capitalize(), "to the left, seen from behind-left" if n == "max" else "to the left"), F(5), 3, bib=f"{n}_gehen_links" + kont(n, nr))
         figs.append(fig(n, nr, "from behind-left, walking" if n == "max" else "profile facing left, walking", f))
     return {"hintergrund": hg(HG["HG10"], f"foot of the Donnerfelsen, {licht(nr)}; the four set off to the left"),
             "figuren": figs, "effekte": []}
@@ -899,7 +961,7 @@ def _036(nr=36):
 @einst("037", 5)
 def _037(nr=37):
     p = Folge()
-    zyklus(p, rennen("Pip", "to the right", "(backpack bounces up on the down beat, bottles clink)"), F(5), 2)
+    zyklus(p, rennen("Pip", "to the right", "(backpack bounces up on the down beat, bottles clink)"), F(5), 2, bib="pip_rennen_rechts")
     return {"hintergrund": hg(HG["HG9"], f"tall grass, {licht(nr)}; pan following Pip"),
             "figuren": [fig("pip", nr, "profile facing right, running", p, "mouth hidden behind his raised arm when calling",
                             spricht=True)], "effekte": []}
@@ -910,7 +972,7 @@ def _038(nr=38):
     figs = []
     for n in ["cali", "fenja", "broekk", "pip"]:
         f = Folge()
-        zyklus(f, gehen(n.capitalize(), "to the right toward the trunk"), F(5), 3)
+        zyklus(f, gehen(n.capitalize(), "to the right"), F(5), 3, bib=f"{n}_gehen_rechts" + kont(n, nr))
         figs.append(fig(n, nr, "profile facing right, walking", f))
     return {"hintergrund": hg(HG["HG5"], f"the Old Rowan trunk, {licht(nr)}; the Wacht arrives from the left"),
             "figuren": figs, "effekte": []}
@@ -950,7 +1012,7 @@ def _043(nr=43):
     figs = []
     for n in ["grimm", "max", "toni", "selin"]:
         f = Folge()
-        zyklus(f, gehen(n.capitalize() + ", small in the distance", "to the left")[:4], F(2), 3)
+        zyklus(f, gehen(n.capitalize(), "to the left, seen from behind-left" if n == "max" else "to the left"), F(2), 3, bib=f"{n}_gehen_links" + kont(n, nr))
         f.z(f"{n.capitalize()}, small, stops: feet together", 3)
         ruhe(f, f"{n.capitalize()}, small in the distance, standing at the meadow edge", F(5) - F(2) - 3)
         figs.append(fig(n, nr, "small in the distance", f))
@@ -963,7 +1025,7 @@ def _044(nr=44):
     figs = []
     for n in ["grimm", "max", "toni"]:
         f = Folge()
-        zyklus(f, gehen(n.capitalize(), "to the left across the ditch"), F(6), 3)
+        zyklus(f, gehen(n.capitalize(), "to the left, seen from behind-left" if n == "max" else "to the left"), F(6), 3, bib=f"{n}_gehen_links" + kont(n, nr))
         figs.append(fig(n, nr, "profile facing left, walking" if n != "max" else "from behind-left, walking", f))
     return {"hintergrund": hg(HG["HG8"], f"the ditch in the no-man's-land, {licht(nr)}; only THREE cross (no Selin)"),
             "figuren": figs, "effekte": []}
@@ -1000,8 +1062,8 @@ def _044b(nr=44):
 
 @einst("046", 4)
 def _046(nr=46):
-    return standard_ruhe(nr, 4, "cali", "front, hood shadow", "Cali from the front, mouth in hood shadow, hard eyes",
-                         "HG6", "roots of the Old Rowan", spricht=True)
+    return standard_ruhe(nr, 4, "cali", "front, hood shadow", CALI_VORN,
+                         "HG6", "roots of the Old Rowan", spricht=True, bib="cali_vorn_kapuze")
 
 
 @einst("047", 4)
@@ -1020,9 +1082,11 @@ def _047(nr=47):
 @einst("049", 5)
 def _049(nr=49):
     return {"hintergrund": hg(HG["HG12"], "speed-line background, the meadow blurred below"),
-            "figuren": [], "effekte": [eff("Leuchtspur", [(f"glowing orange berry streak at {p}% across the frame", 2)
-                                                          for p in range(0, 100, 5)] + [("streak tail fading", 4),
-                                                                                         ("no effect", F(5) - 44)])]}
+            "figuren": [], "effekte": [eff_bewegt("Leuchtspur", "glowing orange berry with a short light streak behind it, "
+                                                  "flying to the right",
+                                                  [(f"verschieben:{5 * i},0", 2) for i in range(20)],
+                                                  nachher=[("streak tail fading at the right edge", 4),
+                                                           ("no effect", F(5) - 44)])]}
 
 
 @einst("050", 4)
@@ -1057,23 +1121,24 @@ def _051(nr=51):
     m.z("only the shield visible, Max hidden behind it", 9)
     m.z("Max peeks out from behind the shield edge: top of head and one eye", 3)
     m.z("Max peeks further: both eyes, nose; mouth hidden behind the shield rim", 3)
-    ruhe(m, "Max peeking over the shield, eyes and war paint visible, mouth hidden behind the rim", F(5) - 15)
+    ruhe(m, MAX_LUGEN, F(5) - 15, bib="max_schild_lugen" + kont("max", nr))
     return {"hintergrund": hg(HG["HG8"], f"meadow by the ditch, {licht(nr)}"),
             "figuren": [fig("max", nr, "front, peeking from behind the shield", m, spricht=True)], "effekte": []}
 
 
 @einst("052", 4)
 def _052(nr=52):
-    return standard_ruhe(nr, 4, "max", "front, peeking from behind the shield",
-                         "Max peeking over Grimm's shield, mouth hidden behind the rim, smug eyes", "HG8",
-                         "meadow by the ditch")
+    return standard_ruhe(nr, 4, "max", "front, peeking from behind the shield", MAX_LUGEN, "HG8",
+                         "meadow by the ditch", bib="max_schild_lugen")
 
 
 @einst("054", 5)
 def _054(nr=54):
     return {"hintergrund": hg(HG["HG12"], "speed-line tunnel toward camera"),
-            "figuren": [], "effekte": [eff("Büschel rotiert", [(f"berry bunch (NO fuse) rotated {a}°, growing toward camera", 2)
-                                                               for a in range(0, 360, 45)] * 7 + [("bunch fills the frame", 8)])]}
+            "figuren": [], "effekte": [eff_bewegt("Büschel rotiert", "Max's rowan berry bunch (NO fuse), tied stems, seen "
+                                                  "from the side, small in the centre",
+                                                  [(f"drehen:{(45 * i) % 360}|skalieren:{1 + 0.08 * i:.2f}", 2)
+                                                   for i in range(56)] + [("drehen:0|skalieren:5.60", 8)])]}
 
 
 @einst("055", 5)
@@ -1127,7 +1192,7 @@ def _058(nr=58):
 @einst("059", 4)
 def _059(nr=59):
     t = Folge()
-    zyklus(t, rennen("Toni crouched low", "to the left on the slope"), F(4), 2)
+    zyklus(t, rennen("Toni crouched low", "to the left on the slope"), F(4), 2, bib="toni_rennen_geduckt_links_brille_sauber")
     return {"hintergrund": hg(HG["HG9"], f"grassy slope, {licht(nr)}; pan following Toni"),
             "figuren": [fig("toni", nr, "profile facing left, running crouched", t)], "effekte": []}
 
@@ -1169,8 +1234,9 @@ def _060a(nr=60):
 @einst("061a", 2)
 def _061a(nr=61):
     return {"hintergrund": hg(HG["HG23"], "scree slope with sliding stones"),
-            "figuren": [], "effekte": [eff("Leuchtspur", [(f"glowing streak at {p}% through the sliding stones", 2)
-                                                          for p in range(0, 100, 10)] + [("streak tail fading", F(2) - 20)])]}
+            "figuren": [], "effekte": [eff_bewegt("Leuchtspur", "glowing orange berry with a short light streak, flying left",
+                                                  [(f"verschieben:{-10 * i},0", 2) for i in range(10)],
+                                                  nachher=[("streak tail fading", F(2) - 20)])]}
 
 
 @einst("063", 5)
@@ -1189,9 +1255,8 @@ def _064(nr=64):
 
 @einst("065", 5)
 def _065(nr=65):
-    return standard_ruhe(nr, 5, "broekk", "three-quarter facing left",
-                         "Brökk with arms crossed beside the cauldron, mouth hidden by his beard, stern",
-                         "HG6", "roots", spricht=True)
+    return standard_ruhe(nr, 5, "broekk", "three-quarter facing left", BROEKK_ARME, "HG6", "roots", spricht=True,
+                         bib="broekk_arme_verschraenkt")
 
 
 @einst("066", 4)
@@ -1223,7 +1288,8 @@ def _067(nr=67):
 @einst("069", 5)
 def _069(nr=69):
     c = Folge()
-    ruhe(c, "Cali over the shoulder from behind in the left foreground", F(5), augen=False)
+    ruhe(c, CALI_SCHULTER, F(5), augen=False, wind=CALI_SCHULTER + " — hood edge and robe fold lift 2 px in the wind",
+         bib="cali_schulter_hinten" + kont("cali", nr))
     m = Folge()
     ruhe(m, "Max small in the background stepping forward with arms open, unprotected, head tilted down (mouth not "
             "readable at this size)", F(5))
@@ -1292,7 +1358,7 @@ def _075a(nr=75):
 @einst("079", 5)
 def _079(nr=79):
     c = Folge()
-    c.z("Cali kneeling on one knee from behind-right, head lowered", 9)
+    c.z(CALI_KNIEND, 9, bib="cali_kniend_hinten" + kont("cali", nr))
     for p in ["Cali lifts his head", "Cali pushes up from the knee", "Cali rising halfway", "Cali standing, slight overshoot",
               "Cali settles, standing", "Cali turns his head right toward the Donnersippe"]:
         c.z(p, 3)
@@ -1304,8 +1370,8 @@ def _079(nr=79):
 
 @einst("080", 4)
 def _080(nr=80):
-    return standard_ruhe(nr, 4, "broekk", "three-quarter facing right", "Brökk silently looking at Cali, arms crossed",
-                         "HG6", "roots")
+    return standard_ruhe(nr, 4, "broekk", "three-quarter facing left", BROEKK_ARME, "HG6", "roots",
+                         bib="broekk_arme_verschraenkt")
 
 
 @einst("081", 5)

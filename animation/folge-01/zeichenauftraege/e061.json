@@ -122,8 +122,8 @@
      "halten": 24
     },
     {
-     "id": "00",
-     "pose": "no effect",
+     "id": "04",
+     "wie": "00",
      "seite": null,
      "halten": 39
     }

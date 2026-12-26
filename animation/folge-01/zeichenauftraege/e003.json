@@ -23,62 +23,62 @@
      "halten": 12
     },
     {
-     "id": "00",
-     "pose": "clouds drift, grass leans left",
+     "id": "02",
+     "wie": "00",
      "seite": null,
      "halten": 12
     },
     {
-     "id": "01",
-     "pose": "grass upright",
+     "id": "03",
+     "wie": "01",
      "seite": null,
      "halten": 12
     },
     {
-     "id": "00",
-     "pose": "clouds drift, grass leans left",
+     "id": "04",
+     "wie": "00",
      "seite": null,
      "halten": 12
     },
     {
-     "id": "01",
-     "pose": "grass upright",
+     "id": "05",
+     "wie": "01",
      "seite": null,
      "halten": 12
     },
     {
-     "id": "00",
-     "pose": "clouds drift, grass leans left",
+     "id": "06",
+     "wie": "00",
      "seite": null,
      "halten": 12
     },
     {
-     "id": "01",
-     "pose": "grass upright",
+     "id": "07",
+     "wie": "01",
      "seite": null,
      "halten": 12
     },
     {
-     "id": "00",
-     "pose": "clouds drift, grass leans left",
+     "id": "08",
+     "wie": "00",
      "seite": null,
      "halten": 12
     },
     {
-     "id": "01",
-     "pose": "grass upright",
+     "id": "09",
+     "wie": "01",
      "seite": null,
      "halten": 12
     },
     {
-     "id": "00",
-     "pose": "clouds drift, grass leans left",
+     "id": "10",
+     "wie": "00",
      "seite": null,
      "halten": 12
     },
     {
-     "id": "01",
-     "pose": "grass upright",
+     "id": "11",
+     "wie": "01",
      "seite": null,
      "halten": 12
     }

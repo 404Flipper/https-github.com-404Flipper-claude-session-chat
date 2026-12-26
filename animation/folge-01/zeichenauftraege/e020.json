@@ -31,98 +31,98 @@
      "halten": 3
     },
     {
-     "id": "01",
-     "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim — blink: eyelids half closed",
+     "id": "03",
+     "wie": "01",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
+     "id": "04",
      "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim",
+     "id": "05",
+     "wie": "00",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "03",
-     "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "06",
+     "wie": "04",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "00",
-     "pose": "Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim",
+     "id": "07",
+     "wie": "00",
      "seite": null,
      "halten": 1
     },
     {
-     "id": "04",
+     "id": "08",
      "pose": "Grimm's left bear ear twitches",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "05",
+     "id": "09",
      "pose": "Grimm's ear back upright",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "06",
+     "id": "10",
      "pose": "Grimm behind the shield, eyes calm",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "07",
+     "id": "11",
      "pose": "Grimm behind the shield, eyes calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "08",
+     "id": "12",
      "pose": "Grimm behind the shield, eyes calm — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "09",
+     "id": "13",
      "pose": "Grimm behind the shield, eyes calm — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "08",
-     "pose": "Grimm behind the shield, eyes calm — blink: eyelids half closed",
+     "id": "14",
+     "wie": "12",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "06",
-     "pose": "Grimm behind the shield, eyes calm",
+     "id": "15",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "07",
-     "pose": "Grimm behind the shield, eyes calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "16",
+     "wie": "11",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "06",
-     "pose": "Grimm behind the shield, eyes calm",
+     "id": "17",
+     "wie": "10",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "07",
-     "pose": "Grimm behind the shield, eyes calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "18",
+     "wie": "11",
      "seite": null,
      "halten": 9
     }

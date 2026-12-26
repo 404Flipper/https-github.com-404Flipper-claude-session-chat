@@ -29,128 +29,128 @@
      "halten": 6
     },
     {
-     "id": "01",
-     "pose": "leaves and grass upright",
+     "id": "03",
+     "wie": "01",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "00",
-     "pose": "leaves and grass lean left",
+     "id": "04",
+     "wie": "00",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "01",
-     "pose": "leaves and grass upright",
+     "id": "05",
+     "wie": "01",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "02",
-     "pose": "leaves and grass lean right",
+     "id": "06",
+     "wie": "02",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "01",
-     "pose": "leaves and grass upright",
+     "id": "07",
+     "wie": "01",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "00",
-     "pose": "leaves and grass lean left",
+     "id": "08",
+     "wie": "00",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "01",
-     "pose": "leaves and grass upright",
+     "id": "09",
+     "wie": "01",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "02",
-     "pose": "leaves and grass lean right",
+     "id": "10",
+     "wie": "02",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "01",
-     "pose": "leaves and grass upright",
+     "id": "11",
+     "wie": "01",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "00",
-     "pose": "leaves and grass lean left",
+     "id": "12",
+     "wie": "00",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "01",
-     "pose": "leaves and grass upright",
+     "id": "13",
+     "wie": "01",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "02",
-     "pose": "leaves and grass lean right",
+     "id": "14",
+     "wie": "02",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "01",
-     "pose": "leaves and grass upright",
+     "id": "15",
+     "wie": "01",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "00",
-     "pose": "leaves and grass lean left",
+     "id": "16",
+     "wie": "00",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "01",
-     "pose": "leaves and grass upright",
+     "id": "17",
+     "wie": "01",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "02",
-     "pose": "leaves and grass lean right",
+     "id": "18",
+     "wie": "02",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "01",
-     "pose": "leaves and grass upright",
+     "id": "19",
+     "wie": "01",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "00",
-     "pose": "leaves and grass lean left",
+     "id": "20",
+     "wie": "00",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "01",
-     "pose": "leaves and grass upright",
+     "id": "21",
+     "wie": "01",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "02",
-     "pose": "leaves and grass lean right",
+     "id": "22",
+     "wie": "02",
      "seite": null,
      "halten": 6
     },
     {
-     "id": "01",
-     "pose": "leaves and grass upright",
+     "id": "23",
+     "wie": "01",
      "seite": null,
      "halten": 6
     }

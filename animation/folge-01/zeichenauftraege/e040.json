@@ -67,62 +67,62 @@
      "halten": 10
     },
     {
-     "id": "07",
-     "pose": "Brökk standing beside the cauldron between the roots, hands on hips, mouth hidden by his beard",
+     "id": "09",
+     "wie": "07",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "09",
+     "id": "10",
      "pose": "Brökk standing beside the cauldron between the roots, hands on hips, mouth hidden by his beard — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "10",
+     "id": "11",
      "pose": "Brökk standing beside the cauldron between the roots, hands on hips, mouth hidden by his beard — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "09",
-     "pose": "Brökk standing beside the cauldron between the roots, hands on hips, mouth hidden by his beard — blink: eyelids half closed",
+     "id": "12",
+     "wie": "10",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "08",
-     "pose": "Brökk standing beside the cauldron between the roots, hands on hips, mouth hidden by his beard — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "13",
+     "wie": "08",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "07",
-     "pose": "Brökk standing beside the cauldron between the roots, hands on hips, mouth hidden by his beard",
+     "id": "14",
+     "wie": "07",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "08",
-     "pose": "Brökk standing beside the cauldron between the roots, hands on hips, mouth hidden by his beard — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "15",
+     "wie": "08",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "07",
-     "pose": "Brökk standing beside the cauldron between the roots, hands on hips, mouth hidden by his beard",
+     "id": "16",
+     "wie": "07",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "08",
-     "pose": "Brökk standing beside the cauldron between the roots, hands on hips, mouth hidden by his beard — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "id": "17",
+     "wie": "08",
      "seite": null,
      "halten": 10
     },
     {
-     "id": "07",
-     "pose": "Brökk standing beside the cauldron between the roots, hands on hips, mouth hidden by his beard",
+     "id": "18",
+     "wie": "07",
      "seite": null,
      "halten": 6
     }
