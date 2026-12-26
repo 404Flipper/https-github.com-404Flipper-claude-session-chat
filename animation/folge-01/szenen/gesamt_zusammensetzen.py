@@ -2,7 +2,7 @@ import json, os, subprocess, sys
 sys.path.insert(0, '.')
 from zeichenwerkstatt import ton, block
 F = '../folge-01/'
-fassungen = [('Prolog', F+'ergebnis/v10/beerenkrieg-f01-prolog-v10.mp4', None),
+fassungen = [('Prolog', F+'ergebnis/v11/beerenkrieg-f01-prolog-v11.mp4', None),
              ('Block 01', F+'ergebnis/block-01/v2/block-01.mp4', F+'szenen/block-01/block.json'),
              ('Block 02', F+'ergebnis/block-02/v3/block-02.mp4', F+'szenen/block-02/block.json'),
              ('Block 03', F+'ergebnis/block-03/v2/block-03.mp4', F+'szenen/block-03/block.json'),
@@ -24,10 +24,16 @@ for name, mp4, bj in fassungen[1:]:
         t0 += sp["dauer"]
 ton.block_ton(einst, A+'bloecke.wav', {"lautheit": -16})
 # Prolog-Ton (v10, unter den Sätzen ≥ 6 dB geduckt) + Blockton ohne Lücke
-PROLOG_TON = F+'ergebnis/v9/beerenkrieg-f01-prolog-v9.mp4'  # Ton aus v9 (ohne die v10-Satzabsenkung; Anordnung Sir: unter den Untertiteln nicht leiser), Bild aus v10 (= v9)
+PROLOG_TON = F+'ergebnis/v10/beerenkrieg-f01-prolog-v10.mp4'  # Ton v10 (Satzlücken ≥ 9 dB; Entscheidung Sir 26.12.: Satzlücken bleiben)
 subprocess.run(['ffmpeg','-v','error','-y','-i',PROLOG_TON,'-vn','-ar','48000','-ac','2','-af','highshelf=f=2000:g=-9:t=q:w=0.7,apad=whole_dur=27,atrim=end=27',A+'prolog.wav'],check=True)  # AAC-Spur ist 26,987 s: auf 27,0 s auffüllen; Höhen −9 dB ab 2 kHz = Wind (Musik liegt unter 1,1 kHz)
 subprocess.run(['ffmpeg','-v','error','-y','-i',A+'prolog.wav','-i',A+'bloecke.wav','-filter_complex','[0:a][1:a]concat=n=2:v=0:a=1[a]','-map','[a]',A+'roh.wav'],check=True)
-ton.gleichmaessig_datei(A+'roh.wav', A+'roh_gl.wav')  # Mindestlautstärke/10-dB-Fenster/Noise-Gate über die ganze Folge inkl. Prolog
+prolog_saetze = []
+_t = 0.0
+for _i in range(1, 6):
+    _d = json.load(open(F+f'szenen/v9/e0{_i}.json'))
+    prolog_saetze += [{'start': _t + u['start'], 'ende': _t + u['ende']} for u in _d.get('untertitel', [])]
+    _t += _d['dauer']
+ton.gleichmaessig_datei(A+'roh.wav', A+'roh_gl.wav', saetze=prolog_saetze + zeiten)  # Mindestlautstärke/10-dB-Fenster/Noise-Gate über die ganze Folge inkl. Prolog
 ton.normieren(A+'roh_gl.wav', A+'gesamt.wav', -16.0)
 # Bild: alle Fassungen aneinander
 with open(A+'liste.txt','w') as f:

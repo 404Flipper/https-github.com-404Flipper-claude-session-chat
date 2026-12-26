@@ -298,7 +298,7 @@ def block_ton(einstellungen, ausgabe, ton=None):
         g = np.interp(np.arange(n) / schritt, np.arange(len(g_db)), 10 ** (g_db / 20)).astype(np.float32)
         mix *= g[:, None]
     if ton.get("gleichmaessig", True):
-        mix = gleichmaessig(mix)
+        mix = gleichmaessig(mix, duck=absenkung)
     fade = int(0.5 * SR)
     mix[:fade] *= np.linspace(0, 1, fade)[:, None]; mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
     roh = ausgabe + ".roh.f32"
@@ -309,42 +309,64 @@ def block_ton(einstellungen, ausgabe, ton=None):
     return ausgabe
 
 
-ABSENKUNG = 1.0  # Anordnung Sir: unter den Untertiteln nicht leiser (früherer Standard: mindestens 6 dB); Wert < 1.0 aktiviert die Absenkung wieder
+ABSENKUNG = 10 ** (-12 / 20)  # Entscheidung Sir 26.12. (SERIENREGELN): Satzlücken ≥ 6 dB; 12 dB (wie v4) mit weicher Kosinusrampe
 
 FENSTER_DB = 10.0   # Kurzzeitlautheit (0,4 s) bleibt in einem Fenster von höchstens 10 dB
 FENSTER_OBEN = 2.5  # davon über dem Median
 GATE_DB = -30.0     # Noise-Gate: was mehr als 30 dB unter dem Median liegt, gilt als Stille
 
 
-def gleichmaessig(mix, sr=None, fenster=FENSTER_DB, oben=FENSTER_OBEN, gate=GATE_DB):
+def gleichmaessig(mix, sr=None, fenster=FENSTER_DB, oben=FENSTER_OBEN, gate=GATE_DB, satz=None, duck=None):
     """Mindestlautstärke + Obergrenze + Noise-Gate (Sir: „Ton schwankt extrem“).
     Die Kurzzeitlautheit (RMS über 0,4 s, Schritt 50 ms) wird in [Median − (fenster − oben), Median + oben] gezwungen:
     Leises wird angehoben, Lautes abgesenkt. Ausnahme Noise-Gate: Abschnitte, die mehr als |gate| dB unter dem Median
     liegen (Stille, Titelkarte, Abblende), werden nicht angehoben, sondern weiter geschlossen (−20 dB), damit kein
-    Rauschen hochgezogen wird. Die Verstärkung wird weich geglättet (Hann 0,3 s)."""
+    Rauschen hochgezogen wird. Die Verstärkung wird weich geglättet (Hann 0,3 s).
+    satz: bool je Sample (True = Satzfenster). Fenster und Gate gelten nur AUSSERHALB der Sätze (Entscheidung Sir 26.12.):
+    Median und Schwellen werden am Bett außerhalb gemessen; in den Satzfenstern läuft die Verstärkung der Umgebung weiter,
+    die Satzabsenkung bleibt also erhalten."""
     sr = sr or SR
     m = np.asarray(mix, np.float32)
     mono = m.mean(1) if m.ndim == 2 else m
     hop = int(0.05 * sr); w = int(0.4 * sr)
+    if duck is None and satz is not None:  # Absenkungskurve aus den Satzfenstern nachbilden (Datei-Variante)
+        duck = np.where(np.asarray(satz), ABSENKUNG, 1.0).astype(np.float32)
+        fen = np.hanning(int(0.3 * sr)); fen /= fen.sum(); duck = np.convolve(duck, fen, mode="same")
+    if duck is not None:  # Messung OHNE Satzabsenkung: der Ausgleich darf die Satzlücken nicht wieder auffüllen
+        mono = mono / np.maximum(np.asarray(duck, np.float32), 0.2)
+        satz = np.asarray(duck) < 0.999
     q = np.add.reduceat(mono.astype(np.float64) ** 2, np.arange(0, len(mono), hop)) / hop
     k = max(1, w // hop)
     L = 10 * np.log10(np.convolve(q, np.ones(k) / k, mode="same") + 1e-12)
     aktiv = L > L.max() - 60
-    M = float(np.median(L[aktiv])) if np.any(aktiv) else float(np.median(L))
+    if satz is not None:
+        sf = np.add.reduceat(np.asarray(satz, np.float32), np.arange(0, len(mono), hop)) > 0
+        sf = np.convolve(sf.astype(np.float32), np.ones(k), mode="same") > 0  # Messfenster berühren den Satz nicht
+    else:
+        sf = np.zeros(len(L), bool)
+    aussen = aktiv & ~sf
+    M = float(np.median(L[aussen])) if np.any(aussen) else (float(np.median(L[aktiv])) if np.any(aktiv) else float(np.median(L)))
     unten, ob = M - (fenster - oben), M + oben
     g = np.clip(L, unten, ob) - L
-    tor = L < M + gate
-    g[tor] = -20.0  # Gate zu
+    tor = (L < M + gate) & ~sf
+    g[tor] = -20.0  # Gate zu (nie in Satzfenstern)
+    # in Satzfenstern gilt derselbe Ausgleich wie außerhalb (gemessen ohne Absenkung), nur das Gate bleibt offen
     gl = np.hanning(max(3, int(0.3 * sr / hop))); gl /= gl.sum()
     g = np.convolve(np.pad(g, len(gl), mode="edge"), gl, mode="same")[len(gl):-len(gl)]
     gain = np.interp(np.arange(len(mono)) / hop, np.arange(len(g)), 10 ** (g / 20)).astype(np.float32)
     return m * (gain[:, None] if m.ndim == 2 else gain)
 
 
-def gleichmaessig_datei(quelle, ausgabe):
-    """gleichmaessig() auf eine WAV-Datei (48 kHz Stereo) anwenden."""
+def gleichmaessig_datei(quelle, ausgabe, saetze=None):
+    """gleichmaessig() auf eine WAV-Datei (48 kHz Stereo) anwenden; saetze = [{"start", "ende"}] (s) schützt die Satzfenster."""
     roh = subprocess.run(["ffmpeg", "-v", "error", "-i", quelle, "-ar", str(SR), "-ac", "2", "-f", "f32le", "-"], capture_output=True, check=True).stdout
-    x = gleichmaessig(np.frombuffer(roh, np.float32).reshape(-1, 2))
+    x = np.frombuffer(roh, np.float32).reshape(-1, 2)
+    satz = None
+    if saetze:
+        satz = np.zeros(len(x), bool)
+        for u in saetze:
+            satz[max(0, int((u["start"] - 0.45) * SR)):int((u["ende"] + 0.45) * SR)] = True
+    x = gleichmaessig(x, satz=satz)
     tmp = ausgabe + ".f32"; np.clip(x, -1, 1).astype(np.float32).tofile(tmp)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", tmp, ausgabe], check=True)
     import os; os.remove(tmp)
