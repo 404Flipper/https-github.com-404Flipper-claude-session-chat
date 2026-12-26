@@ -132,3 +132,12 @@ Pauke und Arpeggio erzeugen unter den Sätzen rhythmische Spitzen (Median 5,7 dB
 **Gesamtfassung v6: FREIGEGEBEN.**
 
 **Wichtiger Hinweis zum Qualitätsstandard v2:** Nach Standard v2 gezeichnet sind bisher nur **5 von 95 Einstellungen** (13, 53, 54, 55, 55a). Alle übrigen Einstellungen sind die bisherige, nach Standard v1 freigegebene Werkstatt-Animation, mit Nebenbewegung ergänzt. Gegen Standard v2 gemessen (keine Notlösung, Figuren für die Einstellung gezeichnet) würden sie nicht bestehen. Die Freigabe gilt daher als **Zwischenstand**: technisch sauber und vollständig, aber noch nicht „richtig animiert“ im Sinne von Sirs Anordnung. Offen sind die Neuzeichnungen 14 und 45; danach folgen alle weiteren Einstellungen.
+
+## Kurzabnahme Gesamtfassung v7 (Commit 7163131)
+
+- 720p: 10 560 Bilder, −16,3 LUFS, Spitze −2,6 dBFS.
+- Alle 51 Satzgruppen mit Lücke ≥ 8,6 dB.
+- Gezeichnete Einstellungen 7, 11, 13, 16, 48, 53–55a, 61, 62 sind eingebaut (Stichproben `v7_stichproben.png`).
+- In 7 ist Max im Bild oberhalb der Brust angeschnitten, der Kopf liegt außerhalb. Das ist für die Synchro zulässig. Es verschenkt aber das gezeichnete Profil. Kann: Bildausschnitt so legen, dass der Kopf im Profil im Bild ist; der Mund ist dort geschlossen.
+
+**v7: FREIGEGEBEN als Zwischenstand.** Die volle Prüfung folgt mit v8 (zusätzlich 6, 25, 32, 68, 75a).
