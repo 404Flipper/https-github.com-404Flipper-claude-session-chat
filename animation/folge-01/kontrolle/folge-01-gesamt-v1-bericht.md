@@ -141,3 +141,21 @@ Pauke und Arpeggio erzeugen unter den Sätzen rhythmische Spitzen (Median 5,7 dB
 - In 7 ist Max im Bild oberhalb der Brust angeschnitten, der Kopf liegt außerhalb. Das ist für die Synchro zulässig. Es verschenkt aber das gezeichnete Profil. Kann: Bildausschnitt so legen, dass der Kopf im Profil im Bild ist; der Mund ist dort geschlossen.
 
 **v7: FREIGEGEBEN als Zwischenstand.** Die volle Prüfung folgt mit v8 (zusätzlich 6, 25, 32, 68, 75a).
+
+## Volle Abnahme Gesamtfassung v8 (Commit 558fa57)
+
+| Punkt | Befund | Urteil |
+|---|---|---|
+| Bildzahlen | Teil 1 5088, Teil 2 5472, 720p 10 560 | OK |
+| Lautheit | Teil 1 −17,1 / −2,8; Teil 2 −15,5 / −2,0; 720p −16,3 LUFS / −2,6 dBFS | OK |
+| Satzlücken | alle 51 Gruppen ≥ 8,6 dB | OK |
+| Gezeichnete Einstellungen (16) | Eingebaut sind 6, 7, 11, 13, 16, 25, 32, 48, 53–55a, 61, 62, 68, 75a, jeweils mit Mittelbild geprüft (`v8_gezeichnete_einstellungen.png`). Fußpunkte, Bodenschatten, Lichtangleich und Untertitel passen. | OK |
+| 7 | Max' Profil ist jetzt im Bild, Mund geschlossen, Kriegsbemalung, Abendlicht. Das Kann aus v7 ist erfüllt. | OK |
+| 75a | Flug → Smear → Knie mit Speedlines; Kapuze durchgehend. Zwischenstand wie vereinbart, Abrollen fehlt. | Zwischenstand |
+| **32** | **Calis Kapuze liegt auf den Schultern**, nur die Mütze ist auf dem Kopf (`v8_e32_kapuze_e7.png`). Sheet und Serie: Kapuze über der Mütze. In 78 war genau das ein Muss. **Ich habe das bei der Freigabe von 32 übersehen.** Auf der Thumbnail-Tafel habe ich die Mütze für die Kapuze gehalten. | **Muss** |
+
+### Urteil v8
+
+**FREIGABE mit Auflage.** Technik, Ton und 15 der 16 gezeichneten Einstellungen sind in Ordnung. Auflage: 32 mit Kapuze über der Mütze neu zeichnen (nächste Gemini-Runde). Bis dahin ist 32 als Zwischenstand vertretbar, weil Cali im Profil mit der Mütze erkennbar bleibt. Einen Bruch zu 30/31, wo die Kapuze auf ist, gibt es aber.
+
+Stand nach Standard v2: 16 von 95 Einstellungen gezeichnet, davon 14 ohne Vorbehalt freigegeben; 32 und 75a sind Zwischenstand.
