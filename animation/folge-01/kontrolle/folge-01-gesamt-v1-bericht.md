@@ -199,3 +199,24 @@ Anfrage der Koordination. Maßstab ist Sirs Regel „keine Satzlücken“.
 - Den zusätzlichen Höhenabsenker gegen Wind weglassen, weil Runde 8 den Wind bereits ausgleicht.
 - Danach Teil 1 und 720p neu ausgeben; Teil 2 bleibt unverändert.
 - Bei der Nachprüfung wird die Wellenform-Korrelation der ersten 27 s gegen Runde 8 erwartet, mit höchstens 1 dB Pegelunterschied.
+
+---
+
+## Gesamtfassung v10 (Commit ca30464), Nachprüfung der v9-Auflage, 26.12.2026
+
+### Ergebnis: FREIGEGEBEN
+
+| Punkt | Gemessen | Urteil |
+|---|---|---|
+| Bild | Video-MD5 aller drei Dateien bitgleich zu v8/v9 | ok |
+| Teil 1 | −16,1 LUFS / −1,5 dBTP, LRA 3,3 | ok |
+| Teil 2 | −16,4 LUFS / −2,9 dBTP, LRA 2,8 | ok |
+| 720p | −16,3 LUFS / **−1,1 dBTP**, LRA 3,1 | ok, knapp (Grenze ≤ −1,0) |
+| Prolog = Runde 8 | Wellenform-Korrelation 0,988 (Teil 1) / 0,98 (720p), Versatz 0, Pegelabweichung im Median −0,02 / +0,08 dB, P1–P99 innerhalb ±0,7 dB | **Auflage erfüllt** |
+| Naht bei 27 s | Donner 2 klingt auf −81 dB aus; danach blendet Block 01 über etwa 0,5 s ein. Größter Sample-Sprung 0,019 (normal sind 0,10). Kein Klick, kein Pegelsprung. | ok |
+| Blöcke gegen v9 | Teil 2 −0,2 dB im Median (P5–P95 −0,4…0,0), weil der zweite Ausgleich über die ganze Folge entfällt | ok |
+| Satzlücken | keine neuen. 6,8 s gehört zur freigegebenen Runde 8, 116,4 s ist laut Drehbuch ein Abbruch, 130,1 s ist ein Treffer vor dem Satz (wie in v9) | ok |
+
+Hinweis, keine Auflage:
+- Die 720p-Fassung hat nur 0,1 dB Abstand zur True-Peak-Grenze. Ursache ist die Donnerspitze im AAC-Kodierer.
+- Wird die 720p-Fassung neu kodiert, sollte sie erneut gemessen werden. Wer Luft möchte, kann dafür −0,3 dB nur auf die 720p-Spur legen.
