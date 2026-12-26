@@ -65,3 +65,8 @@ Soll: Ein unscharfer Ausschnitt von HG8 (Wiese, Graben) wie in 69/70.
 | – | Ton | −16,6 LUFS, Spitze −2,5 dBFS | OK |
 
 **Block 07 v2: FREIGEGEBEN.**
+
+
+## Korrektur (26.12.)
+
+In B habe ich das „Glimmen an der Faust“ in 74 als OK gewertet. Nach der neuen Kontinuitätsregel (Drehbuch: Zündschnur nur als Geräusch) ist ein sichtbarer Glimmpunkt am Büschel ein **Muss-Fehler**. Das Studio entfernt ihn; die Nachprüfung folgt.

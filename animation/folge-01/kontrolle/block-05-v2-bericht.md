@@ -62,3 +62,8 @@ Soll: Dieselbe Orange-Beerenfarbe wie die Büschel am Gürtel
 | Ton | −16,3 LUFS, Spitze −2,6 dBFS | OK |
 
 **Block 05 v3: FREIGEGEBEN** (Kann aus v2 zum Ärmel in 48 bleibt optional).
+
+
+## Korrektur (26.12.)
+
+Meine Sollte-Anweisung in C/D, eine **sichtbare** Zündschnur mit Glimmen in 53 nachzurüsten, war falsch. Ich hatte sie aus der Studio-NOTIZ übernommen, statt im Drehbuch nachzusehen. Laut Drehbuch ist die Zündschnur in 53 und 74 nur ein Geräusch („SFX: Zündschnur“). Neue Kontinuitätsregel (von Sir bemerkt): Beerenbüschel haben **keine** sichtbare Zündschnur und keinen Glimmpunkt. Das Glimmen aus v3 wird entfernt; die Nachprüfung folgt mit der neuen Lieferung.

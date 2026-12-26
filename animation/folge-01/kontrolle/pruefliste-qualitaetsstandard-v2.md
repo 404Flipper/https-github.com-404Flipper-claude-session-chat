@@ -19,6 +19,7 @@ Grundlage: `animation/QUALITAETSSTANDARD-v2.md` (Branch `claude/charming-darwin-
 | 9 | Kein Gleiten | Fußpunkt-Verfolgung: Fuß in Standphase ortsfest (≤ 2 px), Laufzyklus vorhanden | Gleiten, rutschende Füße |
 | 10 | Kamera | Schwenk und Zoom mit Parallax ≥ 2 Ebenen (Ebenen-Verschiebung messen) | Schwenk ohne Parallax |
 | 11 | Kontinuität | Beeren, Büschel, Brille, Spritzer, Kessel, Blickrichtung, Achse | Bruch |
+| 11a | Keine sichtbare Zündschnur | Büschel in jeder Einstellung 4-fach: kein Docht, kein Glimmpunkt, kein Funke am Büschel (Drehbuch 53/74: „SFX: Zündschnur“ nur als Geräusch) | sichtbare Zündschnur oder Glimmpunkt am Büschel |
 | 12 | Synchro | Serienregel (kein sichtbarer Mund beim Sprechen, solange es keine Stimmen gibt) | sichtbarer Mund beim Satz |
 
 ## Je Lieferung
