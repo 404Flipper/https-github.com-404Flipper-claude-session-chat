@@ -29,6 +29,12 @@ def freistellen_folge(ordner, namen, ziel, figurname, nr):
         m2 = ndimage.binary_erosion(m, iterations=1)            # Kante 1 px einziehen
         saum = m2 & ~innen
         rgb[saum] = rgb[saum] * 0.2 + TUSCHE * 0.8             # Saum als Tuschelinie, kein Magenta
+        # Restliches Lila/Magenta in der Figur entsättigen (Prüfung: lila Pixel = 0)
+        rr, gg, bb = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        lila = m2 & (rr > gg + 40) & (bb > gg + 40) & (np.abs(rr - bb) < 70)
+        grau = (rr + gg + bb) / 3
+        for c in range(3): rgb[..., c][lila] = grau[lila] * 0.9
+        rgb[~m2] = TUSCHE                                          # Außenkante (weicher Alpha-Rand) in Tusche, nie Magenta
         al = ndimage.gaussian_filter(m2.astype(float), 0.6)
         ys, xs = np.where(m2); y1 = ys.max()
         if erst is None:
@@ -67,6 +73,7 @@ def ausfuehren(pfad, ausgabe="lieferung"):
                 extra = (" Reference 2 is the PREVIOUS drawing of this animation: keep design, size on the canvas, foot position, proportions, colours and line style IDENTICAL and make only the change described. COLOURS must match the first drawing of the sequence exactly (last reference if given): same hair brown, same skin green, same orange berries, same clothing colours."
                          if prev else " Place the figure so the feet are near the bottom of the image and the figure fills about 85% of the image height.")
                 ok = zeichne(base + "Pose: " + s["pose"] + extra, out, refs, seite=(s.get("seite") if name in ("max","cali") and not nah else None), h_ref=(None if nah else h_ref), tol=0.08, versuche=6, nah=nah, spiegeln_ok=False,
+                             modell=(os.environ.get('KLEIN_MODELL') if any(w in s['pose'].lower() for w in ('blink','breath','breathing','wind','identical','eyes closed','half closed')) else None),
                              sheet=sheet, vorher=prev, auftrag=f"{name}, {f.get('ansicht','')}. {f.get('fest','')} Pose: {s['pose']}")
                 if not ok:
                     print("FEHLT", nr, name, s["id"], flush=True); return False

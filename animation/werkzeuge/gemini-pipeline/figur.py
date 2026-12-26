@@ -4,7 +4,7 @@ from PIL import Image, ImageOps
 def maske(path):
     a = np.asarray(Image.open(path).convert("RGB")).astype(int)
     r,g,b = a[...,0],a[...,1],a[...,2]
-    mag = (r>170)&(b>170)&(g<110)&(abs(r-b)<70)
+    mag = ((r>170)&(b>170)&(g<110)&(abs(r-b)<70)) | ((r>g+55)&(b>g+55)&(abs(r-b)<60))
     return a, ~mag
 def pruefe(path):
     a, m = maske(path)
