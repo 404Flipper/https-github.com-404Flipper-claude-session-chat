@@ -101,6 +101,35 @@ def beeren_hell(rgb, maske, ref_rgb, ref_maske):
         h = hsv[..., 0] * 2; return m & ((h <= 30) | (h >= 330)) & (hsv[..., 1] > 140)
     b = sel(rgb, maske); br = sel(ref_rgb, ref_maske)
     if b.sum() < 300 or br.sum() < 300: return rgb
-    f = np.clip(np.median(ref_rgb[br], 0) / np.maximum(1, np.median(rgb[b], 0)), 0.75, 1.35)
-    W = cv2.GaussianBlur(b.astype(np.float32), (0, 0), 3)[..., None]
-    return rgb * (1 + W * (f - 1))
+    hell = lambda x, m: m & (x.max(2) > 0.45 * 255)
+    bh = hell(rgb, b); brh = hell(ref_rgb, br)
+    if bh.sum() < 100: bh = b & (rgb.max(2) >= np.percentile(rgb.max(2)[b], 60))
+    out = rgb.copy()
+    for q in (50, 75, 92):                                   # Tonwerte (Fläche, Licht, Glanz) einzeln angleichen
+        pass
+    # Tonkurve je Kanal: Quantile der Beeren auf Z. 0 abbilden (Schatten bleibt, Licht und Glanz kommen zurück)
+    qs = np.linspace(0, 100, 21)
+    for c in range(3):
+        src = np.percentile(rgb[..., c][b], qs); ref = np.percentile(ref_rgb[..., c][br], qs)
+        src = np.maximum.accumulate(src + np.arange(len(src)) * 1e-3)
+        out[..., c][b] = np.interp(rgb[..., c][b], src, ref)
+    W = cv2.GaussianBlur(b.astype(np.float32), (0, 0), 1.5)[..., None]
+    return rgb * (1 - W) + out * W
+def beeren_lab(rgb, maske, ref_rgb, ref_maske):
+    """Beeren: Lab-Verschiebung so, dass der Median der hellen Beerenflächen (V > 0,45) Zeichnung 0 trifft; Schatten zieht mit."""
+    def sel(x, m):
+        hsv = cv2.cvtColor(np.clip(x, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(int)
+        h = hsv[..., 0] * 2; b = m & ((h <= 30) | (h >= 330)) & (hsv[..., 1] > 140)
+        return b, b & (hsv[..., 2] > 115)
+    b, bh = sel(rgb, maske); _, brh = sel(ref_rgb, ref_maske)
+    if bh.sum() < 100 or brh.sum() < 100: return rgb
+    L = cv2.cvtColor(np.clip(rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
+    R = cv2.cvtColor(np.clip(ref_rgb, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB).astype(np.float32)
+    d = np.median(R[brh], 0) - np.median(L[bh], 0)
+    # Glanz: oberstes Dezil der Helligkeit an Z. 0 angleichen
+    g_ref = np.percentile(R[..., 0][brh], 92); g = np.percentile(L[..., 0][bh], 92)
+    W = cv2.GaussianBlur(b.astype(np.float32), (0, 0), 0.8) * b
+    L += W[..., None] * d
+    glanz = bh & (L[..., 0] > np.percentile(L[..., 0][bh], 85))
+    L[..., 0][glanz] += max(0, (g_ref - g) - d[0]) * 0.8
+    return cv2.cvtColor(np.clip(L, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
