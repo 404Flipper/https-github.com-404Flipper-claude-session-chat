@@ -1,0 +1,37 @@
+{
+ "lufs": -16.2,
+ "true_peak": -3.1,
+ "absenkung_min_db": -19.3,
+ "saetze": [
+  {
+   "satz": "Na los, Kleiner! Wirf! / Wirf schon. Zeig’s mir.",
+   "start": 1.4,
+   "absenkung_db": -0.3
+  },
+  {
+   "satz": "Letzten Sommer hat er mir das Werfen beigebracht.",
+   "start": 13.6,
+   "absenkung_db": 0.9
+  },
+  {
+   "satz": "Dann eben nicht.",
+   "start": 24.3,
+   "absenkung_db": 2.2
+  },
+  {
+   "satz": "Das war erst der Anfang!",
+   "start": 34.6,
+   "absenkung_db": 1.2
+  },
+  {
+   "satz": "Er ist noch nicht so weit. Aber bald. / Du hattest ihn. Warum hast du nicht geworfen?",
+   "start": 40.6,
+   "absenkung_db": -3.7
+  },
+  {
+   "satz": "… Der Wind war falsch.",
+   "start": 51.6,
+   "absenkung_db": -19.3
+  }
+ ]
+}
