@@ -206,8 +206,11 @@ ev.glints.forEach((t, k) => {
 // Musik und Atmo machen also genau dort Platz, wo die Sätze hinkommen; die Aufnahmen passen später ohne Neumischung.
 const key = bus();
 for (const f of sc.musik.voFenster) for (let i = Math.max(0, Math.floor(f.t0 * SR)); i < Math.min(N, Math.floor(f.t1 * SR)); i++) { key.L[i] = 1; key.R[i] = 1; }
-MIX.duck([music], key, { depth: 0.7, attack: 0.06, release: 0.35, threshold: 0.5 }); // Musik ≈ −10,5 dB unter einem Satz
-MIX.duck([wind, nature, fx], key, { depth: 0.45, attack: 0.06, release: 0.4, threshold: 0.5 }); // Atmo wie bisher ≈ −5 dB
+// Serienregel ab 26.12.: KEINE Satzlücken (SERIENREGELN-entscheidungen.md, 304250b). Die Absenkung ist abgeschaltet;
+// SATZLUECKEN=1 baut die alte Fassung (Runde 6) mit Absenkung nach.
+const SATZLUECKEN = !!process.env.SATZLUECKEN;
+if (SATZLUECKEN) MIX.duck([music], key, { depth: 0.7, attack: 0.06, release: 0.35, threshold: 0.5 }); // Musik ≈ −10,5 dB unter einem Satz
+if (SATZLUECKEN) MIX.duck([wind, nature, fx], key, { depth: 0.45, attack: 0.06, release: 0.4, threshold: 0.5 }); // Atmo wie bisher ≈ −5 dB
 // MIT_STIMME=1: Referenzmischung mit den Platzhalter-Stimmen aus assets/vo (nur zum Messen und Anhören der Lücken).
 const MIT_STIMME = !!process.env.MIT_STIMME;
 const GAIN = { voice: 1.0, music: 1.2, wind: 0.4, nature: 0.9, fx: 0.55 };
@@ -256,7 +259,7 @@ function einheitlich(b, { win = 0.4, hop = 0.01, smooth = 0.35, maxCut = 15, max
 // Schwenks (Crescendo) und am ersten Donner (Beginn der Donnersippe). Je Abschnitt EIN fester Wert (kein Regeln),
 // Übergang ≥ 0,4 s und ≤ 3 dB/s, endet an der Grenze. Gemessen außerhalb der Satzfenster; ausgeglichen auf den Median der Abschnitte, ±6 dB.
 const shotsS = (() => { const g = [0, ev.drum - 0.3, S.s2[0], S.s3[0], (S.s3[0] + S.s3[1]) / 2, S.s4[0], ev.thunder[0] - 0.3, DURATION]; return g.slice(0, -1).map((a, k) => [a, g[k + 1]]); })();
-const fenster = (t) => sc.musik.voFenster.some((f) => t >= f.t0 - 0.3 && t < f.t1 + 0.3);
+const fenster = (t) => SATZLUECKEN && sc.musik.voFenster.some((f) => t >= f.t0 - 0.3 && t < f.t1 + 0.3);
 const treffZeiten = [ev.drum, ...ev.thunder];
 function anheben(b, { maxDb = 6, ramp = 0.4 } = {}) {
   const lev = shotsS.map(([a, c]) => { let e = 0, k = 0; for (let i = Math.floor(Math.max(a, 0.7) * SR); i < Math.floor(Math.min(c, DURATION - 0.9) * SR); i++) { if (fenster(i / SR)) continue; e += (b.L[i] ** 2 + b.R[i] ** 2) / 2; k++; } return k ? 10 * Math.log10(e / k + 1e-12) : null; });
@@ -278,7 +281,7 @@ function verdichten(b, { ratio = 2, attack = 0.03, release = 0.4, maxRed = 6, kn
   vals.sort((x, y) => x - y); const thr = vals[Math.floor(vals.length * (process.env.QUANTIL ? +process.env.QUANTIL : 0.6))] + knee;
   const aA = Math.exp(-1 / (attack * SR)), aR = Math.exp(-1 / (release * SR));
   // Ausnahme-Hüllkurve (0 = verdichten, 1 = ausnehmen), weich mit 0,15 s
-  const aus = (t) => Math.max(sc.musik.voFenster.reduce((m, f) => Math.max(m, inShot(t, [f.t0, f.t1], 0.15)), 0), treffZeiten.reduce((m, x) => Math.max(m, inShot(t, [x - 0.05, x === ev.thunder[1] ? DURATION + 1 : x + 1.2], 0.15)), 0)); // Donner 2 bis zum Ende ausgenommen (Ausklang)
+  const aus = (t) => Math.max(SATZLUECKEN ? sc.musik.voFenster.reduce((m, f) => Math.max(m, inShot(t, [f.t0, f.t1], 0.15)), 0) : 0, treffZeiten.reduce((m, x) => Math.max(m, inShot(t, [x - 0.05, x === ev.thunder[1] ? DURATION + 1 : x + 1.2], 0.15)), 0)); // Donner 2 bis zum Ende ausgenommen (Ausklang)
   let red = 0, maxR = 0;
   for (let i = 0; i < n; i++) {
     const over = Math.max(0, lvl(i) - thr), want = Math.min(maxRed, over * (1 - 1 / ratio)) * (1 - aus(i / SR));

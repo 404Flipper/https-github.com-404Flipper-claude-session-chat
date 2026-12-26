@@ -1,0 +1,15 @@
+beerenkrieg-f01-prolog-v7-musik-8.mp4: -16.0 LUFS, LRA 4.4 LU (Ziel ≤ 4), Kurzzeit-Spanne 3–26 s 5.6 LU (Ziel ≤ 6)   | beerenkrieg-f01-prolog-v7-musik-7.mp4: -16.0 LUFS, LRA 6.2, Spanne 7.3
+Absenkung unter den Sätzen (0,8 s davor − im Satz, Ziel ≥ 6 dB): c1 3.3 (8.8) · m2 3.7 (10.6) · c3 2.5 (8.2) · c4 2.6 (8.1) · m5 0.9 (7.1)
+Donner 2 über Trommel: 5.1 dB (Ziel ≥ 3) (4.3)
+Effekt über Bett (Max 100 ms gegen 1 s davor), Ziel ≥ 60 % von Vergleich:
+  Trommel       7.7 dB  Vergleich   9.7 dB → 80 % ok
+  Glitzern 1    4.6 dB  Vergleich   9.2 dB → 50 % ZU WENIG
+  Glitzern 2    2.5 dB  Vergleich   5.0 dB → 51 % ZU WENIG
+  Glitzern 3    0.9 dB  Vergleich   1.0 dB → 87 % ok
+  Banner 1      1.7 dB  Vergleich   2.1 dB → 81 % ok
+  Banner 2      1.9 dB  Vergleich   6.4 dB → 30 % ZU WENIG
+  Banner 3      2.0 dB  Vergleich   2.0 dB → 98 % ok
+  Umhang 1      1.1 dB  Vergleich   1.2 dB → 91 % ok
+  Umhang 2      2.1 dB  Vergleich   6.7 dB → 32 % ZU WENIG
+  Donner 1      4.7 dB  Vergleich   5.5 dB → 86 % ok
+  Donner 2     13.4 dB  Vergleich  14.3 dB → 94 % ok
