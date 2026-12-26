@@ -1,4 +1,21 @@
-# Beerenkrieg – Folge 1, Gesamtfassung (v8: 16 gezeichnete Einstellungen)
+# Beerenkrieg – Folge 1, Gesamtfassung (v9: Bild = v8, Ton ohne Satzlücken)
+
+**v9 (26.12., abends) – nur Ton**
+- **Anlass:** Entscheidung von Sir am 26.12. um 20:56 (SERIENREGELN 304250b, Prüfliste cf7af06): In der ganzen Folge werden Musik und Atmo unter Sätzen nicht mehr abgesenkt. Die Regel „Satzlücken bleiben“ vom Morgen ist aufgehoben.
+- **Umsetzung:**
+  - `ABSENKUNG = 1.0` in `ton.py`, auch die Geräusche werden nicht mehr abgesenkt.
+  - Der Prologton kommt wieder aus v9, ohne die zusätzliche Absenkung aus v10; der Höhenabsenker gegen Wind bleibt.
+  - Lebhafte Musik, 10-dB-Fenster und Noise-Gate gelten jetzt für die ganze Folge.
+- **Messung:**
+  - Master −16,0 LUFS / −3,1 dBTP; 720p −16,2 / −2,5.
+  - **Teil 1 −16,1 / −2,4, Teil 2 −16,2 / −2,9.** Beide Teile sind jetzt gleich laut (v8: −17,1 / −15,5).
+  - Loudness Range 3,4 LU (v8: 11,8). Kurzzeitpegel P5–P95 8,1 dB (v8: 15,8).
+  - Pegeländerung je 50 ms im Median 0,23 dB (v8: 0,28), also kein Pumpen.
+  - `ton_pruefung.json` zeigt die Satzabsenkung nur noch informativ (Median 0,7 dB).
+- **Bild** bitgleich zu v8 (Videospur kopiert): 5088 / 5472 / 10 560 Bilder, 16 gezeichnete Einstellungen.
+- Größen 48,4 / 48,3 / 48,4 MB.
+
+## v8
 
 **v8 (26.12.)**
 - **Fassungen:** Prolog v11 · B01 v5 · B02 v5 · B03 v4 · B04 v3 · B05 v6 · B06 v7 · B07 v4 · B08 v5.

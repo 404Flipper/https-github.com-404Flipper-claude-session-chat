@@ -24,7 +24,7 @@ for name, mp4, bj in fassungen[1:]:
         t0 += sp["dauer"]
 ton.block_ton(einst, A+'bloecke.wav', {"lautheit": -16})
 # Prolog-Ton (v10, unter den Sätzen ≥ 6 dB geduckt) + Blockton ohne Lücke
-PROLOG_TON = F+'ergebnis/v10/beerenkrieg-f01-prolog-v10.mp4'  # Ton v10 (Satzlücken ≥ 9 dB; Entscheidung Sir 26.12.: Satzlücken bleiben)
+PROLOG_TON = F+'ergebnis/v9/beerenkrieg-f01-prolog-v9.mp4'  # Ton v9 ohne Satzabsenkung (Entscheidung Sir 26.12., 20:56: keine Satzlücken)
 subprocess.run(['ffmpeg','-v','error','-y','-i',PROLOG_TON,'-vn','-ar','48000','-ac','2','-af','highshelf=f=2000:g=-9:t=q:w=0.7,apad=whole_dur=27,atrim=end=27',A+'prolog.wav'],check=True)  # AAC-Spur ist 26,987 s: auf 27,0 s auffüllen; Höhen −9 dB ab 2 kHz = Wind (Musik liegt unter 1,1 kHz)
 subprocess.run(['ffmpeg','-v','error','-y','-i',A+'prolog.wav','-i',A+'bloecke.wav','-filter_complex','[0:a][1:a]concat=n=2:v=0:a=1[a]','-map','[a]',A+'roh.wav'],check=True)
 prolog_saetze = []

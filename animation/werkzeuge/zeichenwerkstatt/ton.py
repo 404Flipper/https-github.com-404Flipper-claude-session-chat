@@ -309,7 +309,7 @@ def block_ton(einstellungen, ausgabe, ton=None):
     return ausgabe
 
 
-ABSENKUNG = 10 ** (-12 / 20)  # Entscheidung Sir 26.12. (SERIENREGELN): Satzlücken ≥ 6 dB; 12 dB (wie v4) mit weicher Kosinusrampe
+ABSENKUNG = 1.0  # Entscheidung Sir 26.12., 20:56 (SERIENREGELN 304250b): keine Satzlücken mehr; Wert < 1.0 schaltet die Absenkung wieder ein
 
 FENSTER_DB = 10.0   # Kurzzeitlautheit (0,4 s) bleibt in einem Fenster von höchstens 10 dB
 FENSTER_OBEN = 2.5  # davon über dem Median
