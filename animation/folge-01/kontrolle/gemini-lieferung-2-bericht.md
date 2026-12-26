@@ -27,3 +27,14 @@ Hinweis an den Zweitprüfer: Die Punkte 15, 83 und 8 waren als Vorgabe ausdrück
 - Kopfhöhe in Pixeln gegen Z. 0.
 
 Gemini prüft sich bei solchen Regeln offenbar nicht zuverlässig selbst.
+
+## Nachprüfung 32 und 75a (Commit a050576, Nachbarzeichnungen statt neuer Zeichnungen)
+
+| Einst. | Befund | Urteil |
+|---|---|---|
+| 32 | Die schwebende Beere ist weg. Aber: Z. 13–16 sind jetzt **bitgleich** (MD5), und laut X-Sheet stehen sie 10 + 10 + 10 + 9 = **39 Bilder = 1,63 s** ohne jede Änderung. Das ist ein Standbild über 1,5 s ohne Nebenbewegung (Standard v2: Muss). | **Muss** |
+| 75a | Kapuze und Mütze bleiben jetzt durchgehend. Aber: Mit Z. 2 für Z. 3 ist **das Abrollen weg**. Die Folge lautet jetzt Flug (Z. 0/1) → **aufrecht stehend** (Z. 2/3, 7 Bilder) → kniend (Z. 4/5) → kniend. Cali steht mitten in der Druckwelle kurz aufrecht, Aufprall und Abrollen fehlen als Schlüsselposen (`v2_e075a_z0-7.png`). | **Muss** |
+
+Vorschläge ohne Guthaben:
+- **32:** Den Halt von Z. 13 durch eine Atem- bzw. Blinzelabwechslung mit Z. 11 oder 12 unterbrechen (z. B. 13 · 12 · 13 · 12 je 8–10 Bilder), oder den Halt auf ≤ 1,5 s kürzen und die Zeit an Z. 7–12 geben.
+- **75a:** Z. 2/3 (stehend) ganz streichen. Flug Z. 0/1 → Smear-Bild (Z. 1, in Bewegungsrichtung gestreckt, 2 Bilder) → kniend Z. 4. Das Abrollen fehlt dann zwar, aber es gibt keine falsche Pose. Das Abrollen selbst kommt mit der nächsten Zeichnungsrunde.
