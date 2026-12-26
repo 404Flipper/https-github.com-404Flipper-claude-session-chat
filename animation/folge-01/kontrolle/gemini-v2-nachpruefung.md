@@ -23,3 +23,32 @@ Bilder:
 - Weiter nicht freigegeben: **53** (Haar Z. 14–17 und Drift Z. 7–17, Halo), **14** (Drift ab Z. 13, offener Mund beim Satz), **45** (Drift ab Z. 7, Halo).
 
 Neu zeichnen mit Zeichnung 0 als Farbanker, wie angekündigt, ist der richtige Weg. Für 14 dabei bitte den Mund geschlossen zeichnen.
+
+## Nachprüfung v3 (Commit d15e905, fester Nachbearbeitungsschritt)
+
+| Einst. | Saum/Halo | Farbkonstanz gegen Z. 0 | Weiteres | Urteil |
+|---|---|---|---|---|
+| 13 Pip | sauber | Haar ΔE ≤ 4 | Flaschenglas: Drift laut Werkstatt offen (Sollte) | **FREIGEGEBEN** (bleibt) |
+| 54 | sauber | – | – | **FREIGEGEBEN** (bleibt) |
+| 53 Max | **behoben**: Kontur dunkel, kein Magenta- oder Orange-Halo (Z. 16) | Haar ΔE 5–9 ab Z. 6, Z. 14–17 weiter olivgrau. **Beeren dunkeln fortlaufend nach:** Median-Beerenfarbe am Gürtel Z. 0 (153/69/43) → Z. 6 (120/58/27) → Z. 16 (107/46/15), ΔE gegen Z. 0 steigt von 3 auf 16. Sichtbar orange → rotbraun (`v3_e053_guertel_z0_4_7_12_16.png`). | – | **Muss** |
+| 14 Toni | sauber | Haar ΔE 7–10 ab Z. 13 | offener Mund beim Satz (offen) | **Muss** |
+| 45 Fenja | Halo behoben | ΔE 6–7 ab Z. 7, also knapp über der Grenze | – | **Muss (knapp)** |
+
+### Büschelzahl in 53 (Rückfrage)
+
+Ich habe in allen 18 Zeichnungen am Gürtel gezählt, 1,6-fach. **Jede Zeichnung zeigt 5 Büschel am Gürtel.** Von links:
+1. halb verdeckt,
+2. links,
+3. Mitte,
+4. rechts,
+5. rechts außen, halb verdeckt.
+
+Dazu kommt in Z. 0–13 das Büschel in der Hand. **Keine Zeichnung weicht ab.** 5 am Gürtel + 1 in der Hand = 6 vor dem Wurf, danach 5. Das entspricht der Kontinuität (Block 05: 6 → 5). Wenn das Studio 6 + 1 zählt, hält es vermutlich die halb verdeckten Außenbüschel für zwei. Belegbild: `v3_e053_guertel_z0_4_7_12_16.png`.
+
+### Urteil v3
+
+- Saum und Halo sind in allen Lieferungen behoben. Der Nachbearbeitungsschritt wirkt.
+- Freigegeben bleiben **13 und 54**.
+- **53, 14, 45 nicht freigegeben**, weil die Farbe von Zeichnung zu Zeichnung driftet (53 zusätzlich bei den Beeren, 14 offener Mund).
+
+Empfehlung: Der Farbangleich gleicht derzeit offenbar nur einen globalen Farbstich an. Gegen die fortlaufende Abdunkelung hilft ein Angleich **je Fläche** (Haar, Beeren, Haut), z. B. per Palettenabbildung auf die Farben von Z. 0. Das wäre ohne Gemini-Guthaben möglich.
