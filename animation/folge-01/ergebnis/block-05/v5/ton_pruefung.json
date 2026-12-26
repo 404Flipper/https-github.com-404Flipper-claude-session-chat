@@ -1,0 +1,17 @@
+{
+ "lufs": -16.2,
+ "true_peak": -2.9,
+ "absenkung_min_db": 9.7,
+ "saetze": [
+  {
+   "satz": "Nur drei. Wo ist die Dunkelelfe? / Egal. Erst Max.",
+   "start": 12.2,
+   "absenkung_db": 9.7
+  },
+  {
+   "satz": "Ein Wurf, ein Treffer? Von wegen! / Guter Wurf, Kleiner. Aber nicht gut genug.",
+   "start": 42.3,
+   "absenkung_db": 11.6
+  }
+ ]
+}
