@@ -995,7 +995,7 @@ def _035(nr=35):
     figs = []
     for n in ["grimm", "max", "toni", "selin"]:
         f = Folge()
-        zyklus(f, gehen(n.capitalize(), "to the left, seen from behind-left" if n == "max" else "to the left"), F(5), 3, bib=f"{n}_gehen_links" + kont(n, nr))
+        zyklus(f, gehen(("Brökk" if n == "broekk" else n.capitalize()), "to the left, seen from behind-left" if n == "max" else "to the left"), F(5), 3, bib=f"{n}_gehen_links" + kont(n, nr))
         figs.append(fig(n, nr, "from behind-left, walking" if n == "max" else "profile facing left, walking", f))
     return {"hintergrund": hg(HG["HG10"], f"foot of the Donnerfelsen, {licht(nr)}; the four set off to the left"),
             "figuren": figs, "effekte": []}
@@ -1028,7 +1028,7 @@ def _038(nr=38):
     figs = []
     for n in ["cali", "fenja", "broekk", "pip"]:
         f = Folge()
-        zyklus(f, gehen(n.capitalize(), "to the right"), F(5), 3, bib=f"{n}_gehen_rechts" + kont(n, nr))
+        zyklus(f, gehen(("Brökk" if n == "broekk" else n.capitalize()), "to the right"), F(5), 3, bib=f"{n}_gehen_rechts" + kont(n, nr))
         figs.append(fig(n, nr, "profile facing right, walking", f))
     return {"hintergrund": hg(HG["HG5"], f"the Old Rowan trunk, {licht(nr)}; the Wacht arrives from the left"),
             "figuren": figs, "effekte": []}
@@ -1068,9 +1068,9 @@ def _043(nr=43):
     figs = []
     for n in ["grimm", "max", "toni", "selin"]:
         f = Folge()
-        zyklus(f, gehen(n.capitalize(), "to the left, seen from behind-left" if n == "max" else "to the left"), F(2), 3, bib=f"{n}_gehen_links" + kont(n, nr))
-        f.z(f"{n.capitalize()}, small, stops: feet together", 3)
-        ruhe(f, f"{n.capitalize()}, small in the distance, standing at the meadow edge", F(5) - F(2) - 3)
+        zyklus(f, gehen(("Brökk" if n == "broekk" else n.capitalize()), "to the left, seen from behind-left" if n == "max" else "to the left"), F(2), 3, bib=f"{n}_gehen_links" + kont(n, nr))
+        f.z(f"{("Brökk" if n == "broekk" else n.capitalize())}, small, stops: feet together", 3)
+        ruhe(f, f"{("Brökk" if n == "broekk" else n.capitalize())}, small in the distance, standing at the meadow edge", F(5) - F(2) - 3)
         figs.append(fig(n, nr, "small in the distance", f))
     return {"hintergrund": hg(HG["HG7"], f"high wide shot of the meadow, {licht(nr)}; the four (still FOUR) stop at the "
                                         "meadow edge"), "figuren": figs, "effekte": []}
@@ -1081,7 +1081,7 @@ def _044(nr=44):
     figs = []
     for n in ["grimm", "max", "toni"]:
         f = Folge()
-        zyklus(f, gehen(n.capitalize(), "to the left, seen from behind-left" if n == "max" else "to the left"), F(6), 3, bib=f"{n}_gehen_links" + kont(n, nr))
+        zyklus(f, gehen(("Brökk" if n == "broekk" else n.capitalize()), "to the left, seen from behind-left" if n == "max" else "to the left"), F(6), 3, bib=f"{n}_gehen_links" + kont(n, nr))
         figs.append(fig(n, nr, "profile facing left, walking" if n != "max" else "from behind-left, walking", f))
     return {"hintergrund": hg(HG["HG8"], f"the ditch in the no-man's-land, {licht(nr)}; only THREE cross (no Selin)"),
             "figuren": figs, "effekte": []}
@@ -1464,7 +1464,7 @@ def _084(nr=84):
     figs = []
     for n in ["cali", "fenja", "broekk", "pip"]:
         f = Folge()
-        ruhe(f, f"{n.capitalize()} standing calmly at the trunk", F(5))
+        ruhe(f, f"{("Brökk" if n == "broekk" else n.capitalize())} standing calmly at the trunk", F(5))
         figs.append(fig(n, nr, "three-quarter", f))
     return {"hintergrund": hg(HG["HG5"], f"the Old Rowan trunk, {licht(nr)}"), "figuren": figs, "effekte": []}
 
