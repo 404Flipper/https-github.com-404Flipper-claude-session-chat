@@ -14,19 +14,19 @@
    "folge": [
     {
      "id": "00",
-     "pose": "younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind",
+     "pose": "younger cali standing in the row, calm",
      "seite": null,
      "halten": 10
     },
     {
      "id": "01",
-     "pose": "younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyelids half closed",
+     "pose": "younger cali standing in the row, calm — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "02",
-     "pose": "younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyes closed",
+     "pose": "younger cali standing in the row, calm — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
@@ -38,7 +38,7 @@
     },
     {
      "id": "04",
-     "pose": "younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger cali standing in the row, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
@@ -62,37 +62,37 @@
     },
     {
      "id": "08",
-     "pose": "younger cali turns the head 8° to the right toward the neighbour, hair lifts in the wind",
+     "pose": "younger cali turns head 8° right",
      "seite": null,
      "halten": 3
     },
     {
      "id": "09",
-     "pose": "younger cali head turned 15° to the right, small smile with closed mouth",
+     "pose": "younger cali head 15° right, closed smile",
      "seite": null,
      "halten": 3
     },
     {
      "id": "10",
-     "pose": "younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind",
+     "pose": "younger cali head 15° right toward the neighbour, closed smile",
      "seite": null,
      "halten": 10
     },
     {
      "id": "11",
-     "pose": "younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger cali head 15° right toward the neighbour, closed smile — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "pose": "younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind — blink: eyelids half closed",
+     "pose": "younger cali head 15° right toward the neighbour, closed smile — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "pose": "younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind — blink: eyes closed",
+     "pose": "younger cali head 15° right toward the neighbour, closed smile — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
@@ -136,19 +136,19 @@
    "folge": [
     {
      "id": "00",
-     "pose": "younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind",
+     "pose": "younger max standing in the row, calm",
      "seite": null,
      "halten": 10
     },
     {
      "id": "01",
-     "pose": "younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyelids half closed",
+     "pose": "younger max standing in the row, calm — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "02",
-     "pose": "younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyes closed",
+     "pose": "younger max standing in the row, calm — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
@@ -160,7 +160,7 @@
     },
     {
      "id": "04",
-     "pose": "younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger max standing in the row, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
@@ -184,37 +184,37 @@
     },
     {
      "id": "08",
-     "pose": "younger max turns the head 8° to the left toward the neighbour, hair lifts in the wind",
+     "pose": "younger max turns head 8° left",
      "seite": null,
      "halten": 3
     },
     {
      "id": "09",
-     "pose": "younger max head turned 15° to the left, small smile with closed mouth",
+     "pose": "younger max head 15° left, closed smile",
      "seite": null,
      "halten": 3
     },
     {
      "id": "10",
-     "pose": "younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind",
+     "pose": "younger max head 15° left toward the neighbour, closed smile",
      "seite": null,
      "halten": 10
     },
     {
      "id": "11",
-     "pose": "younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger max head 15° left toward the neighbour, closed smile — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "pose": "younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind — blink: eyelids half closed",
+     "pose": "younger max head 15° left toward the neighbour, closed smile — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "pose": "younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind — blink: eyes closed",
+     "pose": "younger max head 15° left toward the neighbour, closed smile — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
@@ -258,19 +258,19 @@
    "folge": [
     {
      "id": "00",
-     "pose": "younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind",
+     "pose": "younger fenja standing in the row, calm",
      "seite": null,
      "halten": 10
     },
     {
      "id": "01",
-     "pose": "younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyelids half closed",
+     "pose": "younger fenja standing in the row, calm — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "02",
-     "pose": "younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyes closed",
+     "pose": "younger fenja standing in the row, calm — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
@@ -282,7 +282,7 @@
     },
     {
      "id": "04",
-     "pose": "younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger fenja standing in the row, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
@@ -306,37 +306,37 @@
     },
     {
      "id": "08",
-     "pose": "younger fenja turns the head 8° to the right toward the neighbour, hair lifts in the wind",
+     "pose": "younger fenja turns head 8° right",
      "seite": null,
      "halten": 3
     },
     {
      "id": "09",
-     "pose": "younger fenja head turned 15° to the right, small smile with closed mouth",
+     "pose": "younger fenja head 15° right, closed smile",
      "seite": null,
      "halten": 3
     },
     {
      "id": "10",
-     "pose": "younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind",
+     "pose": "younger fenja head 15° right toward the neighbour, closed smile",
      "seite": null,
      "halten": 10
     },
     {
      "id": "11",
-     "pose": "younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger fenja head 15° right toward the neighbour, closed smile — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "pose": "younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind — blink: eyelids half closed",
+     "pose": "younger fenja head 15° right toward the neighbour, closed smile — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "pose": "younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind — blink: eyes closed",
+     "pose": "younger fenja head 15° right toward the neighbour, closed smile — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
@@ -380,19 +380,19 @@
    "folge": [
     {
      "id": "00",
-     "pose": "younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind",
+     "pose": "younger grimm standing in the row, calm",
      "seite": null,
      "halten": 10
     },
     {
      "id": "01",
-     "pose": "younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyelids half closed",
+     "pose": "younger grimm standing in the row, calm — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "02",
-     "pose": "younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind — blink: eyes closed",
+     "pose": "younger grimm standing in the row, calm — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
@@ -404,7 +404,7 @@
     },
     {
      "id": "04",
-     "pose": "younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger grimm standing in the row, calm — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
@@ -428,37 +428,37 @@
     },
     {
      "id": "08",
-     "pose": "younger grimm turns the head 8° to the left toward the neighbour, hair lifts in the wind",
+     "pose": "younger grimm turns head 8° left",
      "seite": null,
      "halten": 3
     },
     {
      "id": "09",
-     "pose": "younger grimm head turned 15° to the left, small smile with closed mouth",
+     "pose": "younger grimm head 15° left, closed smile",
      "seite": null,
      "halten": 3
     },
     {
      "id": "10",
-     "pose": "younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind",
+     "pose": "younger grimm head 15° left toward the neighbour, closed smile",
      "seite": null,
      "halten": 10
     },
     {
      "id": "11",
-     "pose": "younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger grimm head 15° left toward the neighbour, closed smile — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "pose": "younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind — blink: eyelids half closed",
+     "pose": "younger grimm head 15° left toward the neighbour, closed smile — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "pose": "younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind — blink: eyes closed",
+     "pose": "younger grimm head 15° left toward the neighbour, closed smile — blink: eyes closed",
      "seite": null,
      "halten": 3
     },

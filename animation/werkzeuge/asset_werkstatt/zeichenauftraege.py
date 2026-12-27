@@ -818,12 +818,10 @@ def _004(nr=4):
     for i, (n, a) in enumerate(reihe):
         zu = "right" if i % 2 == 0 else "left"
         f = Folge()
-        ruhe(f, f"younger {n} standing in a row under the tree, one united army, calm, hair and clothes in the wind",
-             F(2))
-        f.z(f"younger {n} turns the head 8° to the {zu} toward the neighbour, hair lifts in the wind", 3)
-        f.z(f"younger {n} head turned 15° to the {zu}, small smile with closed mouth", 3)
-        ruhe(f, f"younger {n} head turned 15° to the {zu}, smiling with closed mouth, hair moving in the wind",
-             F(5) - F(2) - 6)
+        ruhe(f, f"younger {n} standing in the row, calm", F(2))
+        f.z(f"younger {n} turns head 8° {zu}", 3)
+        f.z(f"younger {n} head 15° {zu}, closed smile", 3)
+        ruhe(f, f"younger {n} head 15° {zu} toward the neighbour, closed smile", F(5) - F(2) - 6)
         figs.append(fig(n, nr, a, f, "flashback, washed-out colours"))
     return {"hintergrund": hg(HG["HG3"], "flashback: the Old Rowan, one army beneath it, washed-out warm colours, wind"),
             "figuren": figs,
