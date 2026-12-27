@@ -137,7 +137,9 @@ def _phasen(folge, dauer):
                 bloecke[-1][2] += d
             continue
         ruhig = (neben or d >= 0.5) and not p.startswith("CYCLE")
-        if ruhig:
+        if ruhig and bloecke and bloecke[-1][0] == "halt" and bloecke[-1][1][0] != "FREEZE":
+            bloecke[-1][2] += d  # aufeinanderfolgende Halte (Atem/Wind-Wechsel) = eine Haltephase
+        elif ruhig:
             bloecke.append(["halt", [p], d])
         elif bloecke and bloecke[-1][0] == "akt":
             bloecke[-1][1].append(p)
