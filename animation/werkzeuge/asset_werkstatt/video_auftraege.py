@@ -84,6 +84,10 @@ def _pruefung(nr, figuren):
     return p
 
 
+def ANZEIGE(n):
+    return "Brökk" if n == "broekk" else n.capitalize()
+
+
 KURZ = {
     "cali": "Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar",
     "max": "Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse)",
@@ -265,7 +269,7 @@ def bewegung_v2(nr, dauer, d, push):
     for f in figuren:
         z, nb = _figur_zeilen(f, dauer)
         zeitachse.append({"figur": f["name"], "phasen": z})
-        teile.append(f"{f['name'].capitalize()}: " + " ; ".join(z))
+        teile.append(f"{ANZEIGE(f['name'])}: " + " ; ".join(z))
         nachbearbeitung += [x for x in nb if x not in nachbearbeitung]
     eff = [x for x in (_effekt_zeile(e, dauer) for e in d.get("effekte", [])) if x]
     if any(re.search("speed", e["name"], re.I) for e in d.get("effekte", [])):
@@ -299,7 +303,7 @@ def verdichte(nr, dauer, d):
     for f in figuren:
         p0 = f["folge"][0].get("pose", "")
         g = f" Face: {GESICHT[f['name']]}." if f["name"] in GESICHT else ""
-        erste.append(f"{f['name'].capitalize()} ({f['ansicht']}): {NEBEN.split(p0)[0]}. Fixed design: {f['fest']}.{g}")
+        erste.append(f"{ANZEIGE(f['name'])} ({f['ansicht']}): {NEBEN.split(p0)[0]}. Fixed design: {f['fest']}.{g}")
     schluessel = {
         "prompt": (f"{STIL} Single still frame, 1920×1080, 16:9. Setting: {d['hintergrund']['beschreibung']}; match "
                    "the attached background painting. " + " ".join(erste) +
