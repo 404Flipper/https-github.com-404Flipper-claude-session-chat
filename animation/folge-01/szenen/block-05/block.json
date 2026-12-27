@@ -192,9 +192,13 @@
     },
     {
      "art": "zuendschnur",
-     "zeit": 1.25,
-     "dauer": 1.8,
+     "zeit": 1.5,
+     "dauer": 1.55,
      "staerke": 0.7
+    },
+    {
+     "art": "wusch",
+     "zeit": 3.1
     }
    ],
    "akkord": [
