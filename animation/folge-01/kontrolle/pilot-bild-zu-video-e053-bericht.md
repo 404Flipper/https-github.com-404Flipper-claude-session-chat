@@ -46,3 +46,22 @@ Gegenüber der Einzelbild-Fassung ist das ein Sprung:
 - Durch den Push-in berühren die Stiefelsohlen am Ende die Bildunterkante (ab etwa 5 s). Das stört nicht. Für spätere Einstellungen mit Push-in sollte man im Schlüsselbild etwas mehr Luft unter den Füßen lassen.
 - Für die Ausweitung je Einstellung zuerst das Schlüsselbild abnehmen (Sheet, Hex, Büschel), dann animieren. Danach prüfe ich 4-fach auf Geisterbilder an Stellen, wo Teile sich überlappen (Büschelpaare, Hände vor dem Körper). Dort entstehen diese Fehler.
 - Kosten von höchstens 2,65 € je 6 s sind für die Qualität angemessen.
+
+---
+
+## Nachprüfung v2 (`e053_pilot_zweier_v2.mp4`, Commit cce9f12), 27.12.2026
+
+### Ergebnis: FREIGEGEBEN
+
+| Auflage | Gemessen | Urteil |
+|---|---|---|
+| 1 Geisterbild 3,0 s | Filmbilder 72–73 entsprechen Quellbild 71: mittlere Abweichung 1,6 gegen Quelle 71, 4,5 gegen 72. Am Gürtel sind die Büschel einzeln und scharf, ohne Doppelkontur. Beleg: `bilder/pilot53-v2-bild72.png`, links v1, rechts v2. | erfüllt |
+| 2 Beerenfarbe | ΔE gegen #E8682A an den hellen Beeren, jedes 6. Bild: Median **4,6**, höchstens **5,7** (v1: 14,2). Bild 0: #EC7333. | erfüllt |
+
+Weitere Ergebnisse:
+- Die Korrektur bleibt auf Figur und Handbüschel begrenzt. Felshang, Graben und Himmel sind unverändert; am Baum ändern sich nur Einzelpixel.
+- Kein Farbsaum an den Beerenkanten.
+- Die längste Halte ist 2 Filmbilder, die Zweier-Struktur ist durch den Tausch also nicht gebrochen. Kein Standbild.
+- Büschel weiterhin 5 + 1. Wurfarm rechts. Keine Zündschnur.
+
+Zum Messunterschied: Die Koordination misst 6,3 im Median, ich 4,6. Ich nehme die hellere Hälfte der Beerenpixel in einem größeren Gürtelfenster mit Handbüschel. Beide Werte liegen unter oder an der Grenze und streuen in die gleiche Richtung. Ein zweiter Durchgang mit ±20 % ist **nicht nötig**.
