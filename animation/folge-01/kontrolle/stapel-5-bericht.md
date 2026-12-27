@@ -133,3 +133,10 @@ Sir hat selbst einen doppelten Arm gesehen. In v2 steckt der Arm vor dem Mund in
 | 050a v3 (2,0 s) | Grimm bleibt im Profil, Ohren am Kopf, Menschengesicht, kein Bärengesicht. Zwei Arme, zwei Beine. **Aber das Geschoss ist ein roter APFEL mit Stiel und Blatt** (Bild 4–11, `bilder/clip050a-v3-apfel.jpg`). | **frei mit Auflage**: Apfel in Bild 4–11 lokal durch eine kleine orange Beere ersetzen (Kirschgröße, ohne Stiel); der orange Spritzer bleibt. Sonst neu erzeugen mit „a small orange rowan berry the size of a cherry, NO apple“. |
 
 Für die Werkstatt: Die Geschossbeschreibung muss Farbe und Größe nennen: „a single small ORANGE rowan berry (#E8682A, cherry-sized, no stem, no leaf; never an apple, never red)“.
+
+### Nachprüfung aller bisher freigegebenen Clips auf Gliedmaßen und Ärmel
+
+Nach dem 062-Fehler habe ich jeden bisher freigegebenen Clip in jedem 6. Bild nachgezählt: 053, 074, 075a, 028 v3, 034, 036, 037, 044b, 056 v2, 059, 059a, 061.
+- Überall sind es zwei Arme und zwei Beine je Figur.
+- Die Ärmel entsprechen dem Sheet: Fenja lang hellgrün, Pip lang grün, Brökk aufgekrempelt, Cali Robe, Max kurz mit Armbändern, Toni kurz.
+- Keine Freigabe muss deshalb zurückgezogen werden. Die bestehenden Rückgaben (035, 044, 067, 076 wegen Grimm) bleiben.
