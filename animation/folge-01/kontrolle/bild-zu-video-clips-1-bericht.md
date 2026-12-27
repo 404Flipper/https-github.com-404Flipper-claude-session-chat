@@ -41,3 +41,23 @@ Bewertung der Vorschläge:
 ## Zusammenfassung
 
 Beide Einstellungen lassen sich ohne weitere Kosten retten. Dafür werden sie gekürzt, 074 um 1,0 s und 75a um 0,25 s, und bei 75a werden die Augen lokal eingefärbt. Ob gekürzt wird oder nachgekauft, entscheidet Sir.
+
+---
+
+## Nachprüfung der Rettungsfassungen (Commit 6f93988), 27.12.2026
+
+### 074, `e074_zweier_4s.mp4`: FREIGEGEBEN (vorbehaltlich Sirs Entscheidung über die Kürzung)
+- 97 Bilder, also 4,04 s. **Ein Bild zu viel:** bitte auf 96 Bilder (4,00 s) kürzen, das letzte Haltebild fällt weg.
+- Die längste Halte ist 31 Bilder lang (1,29 s): das Zweier-Paar von Bild 66 plus die Halte. Grenze 1,5 s eingehalten.
+- Größter Sprung 7,4, kein Nachgreifen mehr.
+
+### 075a, `e075a_zweier_2_75s.mp4`: FREIGEGEBEN mit zwei Auflagen
+1. **Halte zu lang:**
+   - Bild 29 steht mit seinem Zweier-Partner 28 insgesamt **38 Bilder = 1,58 s** (Grenze 1,5 s).
+   - Bitte die angehängte Halte um 2 Bilder kürzen. Dann steht das Bild 36 Bilder lang, gesamt 64 Bilder = 2,67 s.
+   - Einstellung 75a wird damit um 0,33 s kürzer.
+2. **Augenfarbe:** Weg (a) ist richtig, aber **nur die Iris übernehmen.**
+   - Bild 29 per Gemini-Edit auf „grey iris as on the model sheet“ ändern lassen (ca. 0,14 €).
+   - Aus dem Ergebnis **nur den Augenbereich** mit weicher Maske in das Original-Bild 29 einsetzen (und in 28, das identisch ist). Den Rest des Edits verwerfen.
+   - So gibt es keinen Sprung bei 27→28 außer der Irisfarbe selbst.
+   - Die braunen Augen in Bild 24–27 sind 4 Bilder (0,17 s) lang und in Bewegung. Das ist vertretbar.
