@@ -1,0 +1,46 @@
+{
+ "nr": "078",
+ "dauer_s": 5,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: by the roots of the Old Rowan after the explosion, scorched grass, late afternoon turning golden toward evening, warm light from the upper left, long shadows to the right; medium shot; Cali kneels left of centre, Fenja right of him; match the attached background painting. Cali (from behind-right, kneeling): Cali kneeling on his right knee seen from behind-right, head lowered, robe pooled on the ground, left hand on his left knee. Fixed design: elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; core colours (keep exact, no drift): hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, trousers #51453B, boots #72503D, berries orange #E8682A; exactly 5 berries in his berry pouch (a berry in his hand is extra). Fenja (profile facing left): Fenja standing beside Cali in profile facing left (toward him), arms hanging, mouth hidden as she looks down at him over her shoulder. Fixed design: fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch; core colours (keep exact, no drift): hair, ears and tail red #9E4C37 (tail tip white), skin #F1D0BD, shirt light green #C7C29D, vest brown #65463C, trousers #825846, berries orange #E8682A; mouth closed and identical in every drawing (dub rule: no visible lip movement). Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/cali.png",
+   "referenzen/figuren/fenja.jpg",
+   "kulissen-ebenen/vogelbeerbaum-nah_01_land.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Cali: 0.0–5.0 s: Cali kneeling on his right knee seen from behind-right, head lowered, robe pooled on the ground, left hand on his left knee (alive: subtle breathing, blinks / hair and cloth in the wind) | Fenja: 0.0–2.0 s: Fenja standing beside Cali in profile facing left (toward him), arms hanging, mouth hidden as she looks down at him over her shoulder (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: Fenja tilts her head 10° down toward Cali, ears fold back slightly; 2.1–2.2 s: Fenja ears fold back further, tail droops; 2.2–5.0 s: Fenja looking down at Cali, ears back, tail low, mouth hidden (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "cali",
+    "takte": [
+     "0.0–5.0 s: Cali kneeling on his right knee seen from behind-right, head lowered, robe pooled on the ground, left hand on his left knee (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   },
+   {
+    "figur": "fenja",
+    "takte": [
+     "0.0–2.0 s: Fenja standing beside Cali in profile facing left (toward him), arms hanging, mouth hidden as she looks down at him over her shoulder (alive: subtle breathing, blinks / hair and cloth in the wind)",
+     "2.0–2.1 s: Fenja tilts her head 10° down toward Cali, ears fold back slightly",
+     "2.1–2.2 s: Fenja ears fold back further, tail droops",
+     "2.2–5.0 s: Fenja looking down at Cali, ears back, tail low, mouth hidden (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": []
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Cali: exactly 5 berries in his berry pouch (a berry in his hand is extra); keine Schleuder, keine Narbe",
+  "Wurf: derselbe Wurfarm durchgehend (Seite laut 'seite'), lesbar als Ausholen – Pause – Wurf – Nachschwung",
+  "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen",
+  "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)"
+ ],
+ "quelle": "zeichenauftraege/e078.json"
+}

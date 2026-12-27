@@ -1,0 +1,40 @@
+{
+ "nr": "003",
+ "dauer_s": 6,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: the Donnerfelsen with moving clouds and wind; parallax; match the attached background painting.  Leave extra ground below the feet for a slow camera push-in. Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "kulissen-ebenen/donnerfelsen_00_himmel.png + _05_fels_v9.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera as described in the setting. Timeline:  | Effects: Wolken und Wind: 0.0–0.5 s: clouds drift, grass leans left; 0.5–1.0 s: grass upright; 1.0–1.5 s: clouds drift, grass leans left; 1.5–2.0 s: grass upright; 2.0–2.5 s: clouds drift, grass leans left; 2.5–3.0 s: grass upright; 3.0–3.5 s: clouds drift, grass leans left; 3.5–4.0 s: grass upright; 4.0–4.5 s: clouds drift, grass leans left; 4.5–5.0 s: grass upright; 5.0–5.5 s: clouds drift, grass leans left; 5.5–6.0 s: grass upright. Berry bunches never have a fuse or sparks.",
+  "zeitachse": [],
+  "effekte": [
+   {
+    "name": "Wolken und Wind",
+    "takte": [
+     "0.0–0.5 s: clouds drift, grass leans left",
+     "0.5–1.0 s: grass upright",
+     "1.0–1.5 s: clouds drift, grass leans left",
+     "1.5–2.0 s: grass upright",
+     "2.0–2.5 s: clouds drift, grass leans left",
+     "2.5–3.0 s: grass upright",
+     "3.0–3.5 s: clouds drift, grass leans left",
+     "3.5–4.0 s: grass upright",
+     "4.0–4.5 s: clouds drift, grass leans left",
+     "4.5–5.0 s: grass upright",
+     "5.0–5.5 s: clouds drift, grass leans left",
+     "5.5–6.0 s: grass upright"
+    ]
+   }
+  ]
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "reine Kulisse/Effekt: Stil wie die Kulisse, kein Flackern, Nebenbewegung ≤ 1,5 s Standbild"
+ ],
+ "quelle": "zeichenauftraege/e003.json"
+}

@@ -1,0 +1,85 @@
+{
+ "nr": "054",
+ "dauer_s": 5,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: speed-line tunnel toward camera; match the attached background painting.  Leave extra ground below the feet for a slow camera push-in. Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "prozedural: Speedlines / Fokus-Verlauf (Werkstatt)"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera as described in the setting. Timeline:  | Effects: Büschel rotiert: 0.0–0.1 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre; 0.1–0.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:1.08); 0.2–0.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:1.16); 0.2–0.3 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:1.24); 0.3–0.4 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:1.32); 0.4–0.5 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:1.40); 0.5–0.6 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:1.48); 0.6–0.7 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:1.56); 0.7–0.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:1.64); 0.8–0.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:1.72); 0.8–0.9 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:1.80); 0.9–1.0 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:1.88); 1.0–1.1 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:1.96); 1.1–1.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:2.04); 1.2–1.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:2.12); 1.2–1.3 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:2.20); 1.3–1.4 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:2.28); 1.4–1.5 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:2.36); 1.5–1.6 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:2.44); 1.6–1.7 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:2.52); 1.7–1.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:2.60); 1.8–1.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:2.68); 1.8–1.9 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:2.76); 1.9–2.0 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:2.84); 2.0–2.1 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:2.92); 2.1–2.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:3.00); 2.2–2.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:3.08); 2.2–2.3 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:3.16); 2.3–2.4 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:3.24); 2.4–2.5 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:3.32); 2.5–2.6 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:3.40); 2.6–2.7 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:3.48); 2.7–2.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:3.56); 2.8–2.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:3.64); 2.8–2.9 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:3.72); 2.9–3.0 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:3.80); 3.0–3.1 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:3.88); 3.1–3.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:3.96); 3.2–3.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:4.04); 3.2–3.3 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:4.12); 3.3–3.4 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:4.20); 3.4–3.5 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:4.28); 3.5–3.6 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:4.36); 3.6–3.7 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:4.44); 3.7–3.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:4.52); 3.8–3.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:4.60); 3.8–3.9 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:4.68); 3.9–4.0 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:4.76); 4.0–4.1 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:4.84); 4.1–4.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:4.92); 4.2–4.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:5.00); 4.2–4.3 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:5.08); 4.3–4.4 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:5.16); 4.4–4.5 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:5.24); 4.5–4.6 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:5.32); 4.6–4.7 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:5.40); 4.7–5.0 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:5.60). Berry bunches never have a fuse or sparks.",
+  "zeitachse": [],
+  "effekte": [
+   {
+    "name": "Büschel rotiert",
+    "takte": [
+     "0.0–0.1 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre",
+     "0.1–0.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:1.08)",
+     "0.2–0.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:1.16)",
+     "0.2–0.3 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:1.24)",
+     "0.3–0.4 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:1.32)",
+     "0.4–0.5 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:1.40)",
+     "0.5–0.6 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:1.48)",
+     "0.6–0.7 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:1.56)",
+     "0.7–0.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:1.64)",
+     "0.8–0.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:1.72)",
+     "0.8–0.9 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:1.80)",
+     "0.9–1.0 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:1.88)",
+     "1.0–1.1 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:1.96)",
+     "1.1–1.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:2.04)",
+     "1.2–1.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:2.12)",
+     "1.2–1.3 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:2.20)",
+     "1.3–1.4 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:2.28)",
+     "1.4–1.5 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:2.36)",
+     "1.5–1.6 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:2.44)",
+     "1.6–1.7 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:2.52)",
+     "1.7–1.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:2.60)",
+     "1.8–1.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:2.68)",
+     "1.8–1.9 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:2.76)",
+     "1.9–2.0 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:2.84)",
+     "2.0–2.1 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:2.92)",
+     "2.1–2.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:3.00)",
+     "2.2–2.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:3.08)",
+     "2.2–2.3 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:3.16)",
+     "2.3–2.4 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:3.24)",
+     "2.4–2.5 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:3.32)",
+     "2.5–2.6 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:3.40)",
+     "2.6–2.7 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:3.48)",
+     "2.7–2.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:3.56)",
+     "2.8–2.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:3.64)",
+     "2.8–2.9 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:3.72)",
+     "2.9–3.0 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:3.80)",
+     "3.0–3.1 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:3.88)",
+     "3.1–3.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:3.96)",
+     "3.2–3.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:4.04)",
+     "3.2–3.3 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:4.12)",
+     "3.3–3.4 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:4.20)",
+     "3.4–3.5 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:4.28)",
+     "3.5–3.6 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:4.36)",
+     "3.6–3.7 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:4.44)",
+     "3.7–3.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:4.52)",
+     "3.8–3.8 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:4.60)",
+     "3.8–3.9 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:4.68)",
+     "3.9–4.0 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:4.76)",
+     "4.0–4.1 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:4.84)",
+     "4.1–4.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:45|skalieren:4.92)",
+     "4.2–4.2 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:90|skalieren:5.00)",
+     "4.2–4.3 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:135|skalieren:5.08)",
+     "4.3–4.4 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:180|skalieren:5.16)",
+     "4.4–4.5 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:225|skalieren:5.24)",
+     "4.5–4.6 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:270|skalieren:5.32)",
+     "4.6–4.7 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:315|skalieren:5.40)",
+     "4.7–5.0 s: Max's rowan berry bunch (NO fuse), tied stems, seen from the side, small in the centre (drehen:0|skalieren:5.60)"
+    ]
+   }
+  ]
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "reine Kulisse/Effekt: Stil wie die Kulisse, kein Flackern, Nebenbewegung ≤ 1,5 s Standbild"
+ ],
+ "quelle": "zeichenauftraege/e054.json"
+}

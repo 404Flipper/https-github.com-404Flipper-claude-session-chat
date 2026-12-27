@@ -1,0 +1,58 @@
+{
+ "nr": "061",
+ "dauer_s": 6,
+ "prioritaet": 1,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: by the roots of the Old Rowan, slope visible to the right, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; full body; during the freeze the background is replaced by speed lines (HG12); match the attached background painting. Cali (three-quarter back turning to profile facing right): Cali standing three-quarter from behind, facing left, looking over his shoulder to the right toward the slope. Fixed design: elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; core colours (keep exact, no drift): hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, trousers #51453B, boots #72503D, berries orange #E8682A; exactly 5 berries in his berry pouch (a berry in his hand is extra); pouch holds 5 throughout, the 6th berry is the one in his hand, thrown here. Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/cali.png",
+   "kulissen-ebenen/vogelbeerbaum-nah_01_land.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Cali: 0.0–0.4 s: Cali standing three-quarter from behind, facing left, looking over his shoulder to the right toward the slope; 0.4–0.5 s: Cali turns: hips rotate toward the right, head already facing right; 0.5–0.6 s: Cali turned to profile facing right, berry in his near (left) hand; 0.6–0.7 s: Cali wind-up: arm back at shoulder height, torso twisted away; 0.7–0.8 s: Cali wind-up: arm fully back, elbow at 100°, front knee up; 0.8–0.9 s: Cali throw: front foot plants, hips rotate, elbow leads; 0.9–1.0 s: Cali release: arm extended forward, berry leaving the fingers; 1.0–1.0 s: Cali smear: arm as blurred arc, speed lines; 1.0–2.0 s: Cali freeze frame: follow-through pose, arm across the body, robe and hood flared, speed lines radiate behind him (held as freeze); 2.0–3.0 s: Cali freeze, speed lines shift (second speed-line drawing); 3.0–4.0 s: Cali freeze, speed lines shift (third speed-line drawing); 4.0–4.5 s: Cali recovers from the follow-through, upright, eyes to the right; 4.5–6.0 s: Cali upright, breathing in, eyes to the right | Effects: Speedlines-Freeze: 0.0–1.4 s: no effect; 1.4–2.4 s: radial speed lines, set A; 2.4–3.4 s: radial speed lines, set B; 3.4–4.4 s: radial speed lines, set C; 4.4–6.0 s: no effect. Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "cali",
+    "takte": [
+     "0.0–0.4 s: Cali standing three-quarter from behind, facing left, looking over his shoulder to the right toward the slope",
+     "0.4–0.5 s: Cali turns: hips rotate toward the right, head already facing right",
+     "0.5–0.6 s: Cali turned to profile facing right, berry in his near (left) hand",
+     "0.6–0.7 s: Cali wind-up: arm back at shoulder height, torso twisted away",
+     "0.7–0.8 s: Cali wind-up: arm fully back, elbow at 100°, front knee up",
+     "0.8–0.9 s: Cali throw: front foot plants, hips rotate, elbow leads",
+     "0.9–1.0 s: Cali release: arm extended forward, berry leaving the fingers",
+     "1.0–1.0 s: Cali smear: arm as blurred arc, speed lines",
+     "1.0–2.0 s: Cali freeze frame: follow-through pose, arm across the body, robe and hood flared, speed lines radiate behind him (held as freeze)",
+     "2.0–3.0 s: Cali freeze, speed lines shift (second speed-line drawing)",
+     "3.0–4.0 s: Cali freeze, speed lines shift (third speed-line drawing)",
+     "4.0–4.5 s: Cali recovers from the follow-through, upright, eyes to the right",
+     "4.5–6.0 s: Cali upright, breathing in, eyes to the right"
+    ]
+   }
+  ],
+  "effekte": [
+   {
+    "name": "Speedlines-Freeze",
+    "takte": [
+     "0.0–1.4 s: no effect",
+     "1.4–2.4 s: radial speed lines, set A",
+     "2.4–3.4 s: radial speed lines, set B",
+     "3.4–4.4 s: radial speed lines, set C",
+     "4.4–6.0 s: no effect"
+    ]
+   }
+  ]
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Cali: exactly 5 berries in his berry pouch (a berry in his hand is extra); keine Schleuder, keine Narbe",
+  "Wurf: derselbe Wurfarm durchgehend (Seite laut 'seite'), lesbar als Ausholen – Pause – Wurf – Nachschwung",
+  "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen"
+ ],
+ "quelle": "zeichenauftraege/e061.json"
+}

@@ -1,0 +1,39 @@
+{
+ "nr": "039",
+ "dauer_s": 5,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: roots of the Old Rowan, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; slow zoom; match the attached background painting. Cali (close-up of his hand): close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries. Fixed design: elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; core colours (keep exact, no drift): hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, trousers #51453B, boots #72503D, berries orange #E8682A; exactly 7 berries in his berry pouch (a berry in his hand is extra). Leave extra ground below the feet for a slow camera push-in. Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/cali.png",
+   "kulissen-ebenen/vogelbeerbaum-nah_01_land.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera as described in the setting. Timeline: Cali: 0.0–1.2 s: close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive: subtle breathing, blinks / hair and cloth in the wind); 1.2–1.8 s: Cali's hand, fingers relax 1 px; 1.8–3.0 s: close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive: subtle breathing, blinks / hair and cloth in the wind); 3.0–3.5 s: Cali's hand, fingers relax 1 px; 3.5–5.0 s: close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "cali",
+    "takte": [
+     "0.0–1.2 s: close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive: subtle breathing, blinks / hair and cloth in the wind)",
+     "1.2–1.8 s: Cali's hand, fingers relax 1 px",
+     "1.8–3.0 s: close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive: subtle breathing, blinks / hair and cloth in the wind)",
+     "3.0–3.5 s: Cali's hand, fingers relax 1 px",
+     "3.5–5.0 s: close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": []
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Cali: exactly 7 berries in his berry pouch (a berry in his hand is extra); keine Schleuder, keine Narbe",
+  "Wurf: derselbe Wurfarm durchgehend (Seite laut 'seite'), lesbar als Ausholen – Pause – Wurf – Nachschwung",
+  "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen"
+ ],
+ "quelle": "zeichenauftraege/e039.json"
+}

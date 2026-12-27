@@ -1,0 +1,46 @@
+{
+ "nr": "050a",
+ "dauer_s": 2,
+ "prioritaet": 1,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: speed lines; match the attached background painting. Grimm (profile facing left): Grimm braced behind the shield. Fixed design: bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; core colours (keep exact, no drift): fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C with iron rim #6A5C56. Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/grimm.png",
+   "prozedural: Speedlines / Fokus-Verlauf (Werkstatt)"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 2 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Grimm: 0.0–0.2 s: Grimm braced behind the shield; 0.2–0.3 s: Grimm slides back, feet dragging; 0.3–0.4 s: Grimm slides further, two furrows in the ground; 0.4–0.5 s: Grimm stops, knees bent; 0.5–0.7 s: Grimm settles; 0.7–2.0 s: Grimm braced, furrows in front of his feet | Effects: Erdbrocken: 0.0–0.1 s: clods fly from the furrows; 0.1–0.2 s: clods fall; 0.2–2.0 s: no effect. Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "grimm",
+    "takte": [
+     "0.0–0.2 s: Grimm braced behind the shield",
+     "0.2–0.3 s: Grimm slides back, feet dragging",
+     "0.3–0.4 s: Grimm slides further, two furrows in the ground",
+     "0.4–0.5 s: Grimm stops, knees bent",
+     "0.5–0.7 s: Grimm settles",
+     "0.7–2.0 s: Grimm braced, furrows in front of his feet"
+    ]
+   }
+  ],
+  "effekte": [
+   {
+    "name": "Erdbrocken",
+    "takte": [
+     "0.0–0.1 s: clods fly from the furrows",
+     "0.1–0.2 s: clods fall",
+     "0.2–2.0 s: no effect"
+    ]
+   }
+  ]
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten"
+ ],
+ "quelle": "zeichenauftraege/e050a.json"
+}

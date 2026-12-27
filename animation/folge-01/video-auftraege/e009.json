@@ -1,0 +1,38 @@
+{
+ "nr": "009",
+ "dauer_s": 4,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: dark warm gradient, extreme close-up; match the attached background painting. Max (extreme close-up of the eyes): extreme close-up of Max's eyes with orange war paint, eyes calm. Fixed design: young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); core colours (keep exact, no drift): skin olive green #A6A072, hair dark brown #523D31, war paint orange #A46A3E, vest brown #705543, shirt #8A7A62, trousers #7A6A53, boots #644B3B, berry bunches orange #E8682A; exactly 6 berry bunches on his belt (a bunch in his hand is extra). Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/max.png",
+   "prozedural: dunkler Verlauf"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Max: 0.0–0.5 s: extreme close-up of Max's eyes with orange war paint, eyes calm; 0.5–1.0 s: same, breathing in (brow up 1 px); 1.0–1.1 s: Max's eyes harden: brows lower 10%; 1.1–1.2 s: Max's brows lower 20%, pupils narrow; 1.2–4.0 s: Max's eyes hard, brows lowered 20%, orange war paint (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "max",
+    "takte": [
+     "0.0–0.5 s: extreme close-up of Max's eyes with orange war paint, eyes calm",
+     "0.5–1.0 s: same, breathing in (brow up 1 px)",
+     "1.0–1.1 s: Max's eyes harden: brows lower 10%",
+     "1.1–1.2 s: Max's brows lower 20%, pupils narrow",
+     "1.2–4.0 s: Max's eyes hard, brows lowered 20%, orange war paint (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": []
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Max: exactly 6 berry bunches on his belt (a bunch in his hand is extra); KEINE Zündschnur; Büschelpaare 4-fach auf Geisterbilder",
+  "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen"
+ ],
+ "quelle": "zeichenauftraege/e009.json"
+}

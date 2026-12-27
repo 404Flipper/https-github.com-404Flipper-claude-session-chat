@@ -1,0 +1,39 @@
+{
+ "nr": "061a",
+ "dauer_s": 2,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: scree slope with sliding stones; match the attached background painting.  Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/kulissen/wiese-mauer-baum.jpg"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 2 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline:  | Effects: Leuchtspur: 0.0–0.1 s: glowing orange berry with a short light streak, flying left; 0.1–0.2 s: glowing orange berry with a short light streak, flying left (verschieben:-10,0); 0.2–0.2 s: glowing orange berry with a short light streak, flying left (verschieben:-20,0); 0.2–0.3 s: glowing orange berry with a short light streak, flying left (verschieben:-30,0); 0.3–0.4 s: glowing orange berry with a short light streak, flying left (verschieben:-40,0); 0.4–0.5 s: glowing orange berry with a short light streak, flying left (verschieben:-50,0); 0.5–0.6 s: glowing orange berry with a short light streak, flying left (verschieben:-60,0); 0.6–0.7 s: glowing orange berry with a short light streak, flying left (verschieben:-70,0); 0.7–0.8 s: glowing orange berry with a short light streak, flying left (verschieben:-80,0); 0.8–0.8 s: glowing orange berry with a short light streak, flying left (verschieben:-90,0); 0.8–2.0 s: streak tail fading. Berry bunches never have a fuse or sparks.",
+  "zeitachse": [],
+  "effekte": [
+   {
+    "name": "Leuchtspur",
+    "takte": [
+     "0.0–0.1 s: glowing orange berry with a short light streak, flying left",
+     "0.1–0.2 s: glowing orange berry with a short light streak, flying left (verschieben:-10,0)",
+     "0.2–0.2 s: glowing orange berry with a short light streak, flying left (verschieben:-20,0)",
+     "0.2–0.3 s: glowing orange berry with a short light streak, flying left (verschieben:-30,0)",
+     "0.3–0.4 s: glowing orange berry with a short light streak, flying left (verschieben:-40,0)",
+     "0.4–0.5 s: glowing orange berry with a short light streak, flying left (verschieben:-50,0)",
+     "0.5–0.6 s: glowing orange berry with a short light streak, flying left (verschieben:-60,0)",
+     "0.6–0.7 s: glowing orange berry with a short light streak, flying left (verschieben:-70,0)",
+     "0.7–0.8 s: glowing orange berry with a short light streak, flying left (verschieben:-80,0)",
+     "0.8–0.8 s: glowing orange berry with a short light streak, flying left (verschieben:-90,0)",
+     "0.8–2.0 s: streak tail fading"
+    ]
+   }
+  ]
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "reine Kulisse/Effekt: Stil wie die Kulisse, kein Flackern, Nebenbewegung ≤ 1,5 s Standbild"
+ ],
+ "quelle": "zeichenauftraege/e061a.json"
+}

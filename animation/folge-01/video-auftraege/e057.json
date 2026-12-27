@@ -1,0 +1,33 @@
+{
+ "nr": "057",
+ "dauer_s": 5,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: roots of the Old Rowan, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; match the attached background painting. Pip (side view, lying flat on his belly under the backpack): Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head. Fixed design: smallest, 7, brown curls, pointed ears, barefoot with hairy feet, green shirt, brown shorts, big leather backpack with coloured bottles; his healing potions are ORANGE; core colours (keep exact, no drift): hair brown #956E56, skin #F0CCB5, shirt green #7F906A, shorts #5D4439, backpack leather #7F5B48, healing potion orange #E8682A; mouth closed and identical in every drawing (dub rule: no visible lip movement). Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/pip.jpg",
+   "kulissen-ebenen/vogelbeerbaum-nah_01_land.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Pip: 0.0–5.0 s: Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "pip",
+    "takte": [
+     "0.0–5.0 s: Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": []
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)"
+ ],
+ "quelle": "zeichenauftraege/e057.json"
+}

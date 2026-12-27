@@ -1,0 +1,57 @@
+{
+ "nr": "028",
+ "dauer_s": 5,
+ "prioritaet": 1,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: Hain clearing with tall ferns on the left and a flat grey stone right of centre, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; wide medium shot; keep the arc from the ferns to the stone free; match the attached background painting. Fenja (profile facing right): Fenja crouching hidden in tall ferns, only ears, eyes and top of head visible, ears pricked, looking right. Fixed design: fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch; core colours (keep exact, no drift): hair, ears and tail red #9E4C37 (tail tip white), skin #F1D0BD, shirt light green #C7C29D, vest brown #65463C, trousers #825846, berries orange #E8682A; mouth closed and identical in every drawing (dub rule: no visible lip movement); berry pouch on her hip. Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/fenja.jpg",
+   "kulissen-ebenen/hain-der-wacht_00.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Fenja: 0.0–1.0 s: Fenja crouching hidden in tall ferns, only ears, eyes and top of head visible, ears pricked, looking right (alive: subtle breathing, blinks / hair and cloth in the wind); 1.0–1.1 s: Fenja antic: crouches deeper, ferns close over her ears, tail tip twitches; 1.1–1.2 s: Fenja antic: lowest crouch, knees fully bent, arms back; 1.2–1.3 s: Fenja take-off: legs extend, body bursts out of the ferns diagonally up-right, fern fronds flung aside; 1.3–1.4 s: Fenja smear: elongated body in a stretched arc up-right, tail streaming, speed lines; 1.4–1.5 s: Fenja flight: apex of the jump above the stone, knees tucked, arms out, tail curved; 1.5–1.6 s: Fenja flight: descending onto the stone, legs reaching down; 1.6–1.7 s: Fenja landing: both feet on the stone, knees deeply bent, one hand touches the stone; 1.7–1.8 s: Fenja settle: rising from the landing, knees bent ~45°, tail swings down; 1.8–1.9 s: Fenja settle: standing on the stone, slight overshoot upright, tail swings up; 1.9–2.0 s: Fenja standing on the stone in profile facing right, one hand cupped beside her mouth area, mouth hidden by the hand; 2.0–5.0 s: Fenja standing on the stone in profile facing right, hand cupped in front of her mouth (mouth hidden), ears pricked (alive: subtle breathing, blinks / hair and cloth in the wind) | Effects: Farnwedel: 0.0–1.2 s: fern fronds at rest; 1.2–1.3 s: fronds flung apart where she burst out; 1.3–1.5 s: fronds swinging back; 1.5–1.6 s: fronds overshoot; 1.6–1.7 s: fronds settle; 1.7–5.0 s: fronds at rest. Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "fenja",
+    "takte": [
+     "0.0–1.0 s: Fenja crouching hidden in tall ferns, only ears, eyes and top of head visible, ears pricked, looking right (alive: subtle breathing, blinks / hair and cloth in the wind)",
+     "1.0–1.1 s: Fenja antic: crouches deeper, ferns close over her ears, tail tip twitches",
+     "1.1–1.2 s: Fenja antic: lowest crouch, knees fully bent, arms back",
+     "1.2–1.3 s: Fenja take-off: legs extend, body bursts out of the ferns diagonally up-right, fern fronds flung aside",
+     "1.3–1.4 s: Fenja smear: elongated body in a stretched arc up-right, tail streaming, speed lines",
+     "1.4–1.5 s: Fenja flight: apex of the jump above the stone, knees tucked, arms out, tail curved",
+     "1.5–1.6 s: Fenja flight: descending onto the stone, legs reaching down",
+     "1.6–1.7 s: Fenja landing: both feet on the stone, knees deeply bent, one hand touches the stone",
+     "1.7–1.8 s: Fenja settle: rising from the landing, knees bent ~45°, tail swings down",
+     "1.8–1.9 s: Fenja settle: standing on the stone, slight overshoot upright, tail swings up",
+     "1.9–2.0 s: Fenja standing on the stone in profile facing right, one hand cupped beside her mouth area, mouth hidden by the hand",
+     "2.0–5.0 s: Fenja standing on the stone in profile facing right, hand cupped in front of her mouth (mouth hidden), ears pricked (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": [
+   {
+    "name": "Farnwedel",
+    "takte": [
+     "0.0–1.2 s: fern fronds at rest",
+     "1.2–1.3 s: fronds flung apart where she burst out",
+     "1.3–1.5 s: fronds swinging back",
+     "1.5–1.6 s: fronds overshoot",
+     "1.6–1.7 s: fronds settle",
+     "1.7–5.0 s: fronds at rest"
+    ]
+   }
+  ]
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen",
+  "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)"
+ ],
+ "quelle": "zeichenauftraege/e028.json"
+}

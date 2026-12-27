@@ -1,0 +1,57 @@
+{
+ "nr": "072",
+ "dauer_s": 5,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: flashback in washed-out warm colours (saturation 50%): Hain in summer light; slow pan; match the attached background painting. Max (from behind): younger Max (head 12% bigger, torso shorter) from behind, his near arm across Cali's back, hand on Cali's far shoulder. Fixed design: young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); core colours (keep exact, no drift): skin olive green #A6A072, hair dark brown #523D31, war paint orange #A46A3E, vest brown #705543, shirt #8A7A62, trousers #7A6A53, boots #644B3B, berry bunches orange #E8682A; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback: younger. Cali (from behind): younger Cali from behind next to Max, under Max's arm, head tilted 5° toward Max. Fixed design: elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; core colours (keep exact, no drift): hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, trousers #51453B, boots #72503D, berries orange #E8682A; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback: younger. Leave extra ground below the feet for a slow camera push-in. Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/max.png",
+   "referenzen/figuren/cali.png",
+   "kulissen-ebenen/hain-der-wacht_00.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera as described in the setting. Timeline: Max: 0.0–1.5 s: younger Max (head 12% bigger, torso shorter) from behind, his near arm across Cali's back, hand on Cali's far shoulder (alive: subtle breathing, blinks / hair and cloth in the wind); 1.5–1.6 s: younger Max lifts his hand from Cali's shoulder to Cali's head; 1.6–1.8 s: younger Max ruffles Cali's hair: hand on Cali's hood/cap, rubbing to the left; 1.8–1.9 s: younger Max ruffling, hand rubbing to the right; 1.9–2.0 s: younger Max ruffling, hand rubbing to the left; 2.0–2.1 s: younger Max lets go, hand rising, shoulders shake with a laugh; 2.1–2.2 s: younger Max hand back on Cali's far shoulder; 2.2–5.0 s: younger Max from behind, arm across Cali's back, hand on his far shoulder, relaxed (alive: subtle breathing, blinks / hair and cloth in the wind) | Cali: 0.0–1.5 s: younger Cali from behind next to Max, under Max's arm, head tilted 5° toward Max (alive: subtle breathing, blinks / hair and cloth in the wind); 1.5–1.6 s: younger Cali notices the hand, shoulders rise; 1.6–1.8 s: younger Cali ducks his head away to the right, laughing (shoulders shaking), hood pushed askew; 1.8–1.9 s: younger Cali ducked further, hood askew, shoulders shaking; 1.9–2.0 s: younger Cali ducked, shoulders down; 2.0–2.1 s: younger Cali straightens, still laughing, hood askew; 2.1–2.2 s: younger Cali upright, leans 5° into Max; 2.2–5.0 s: younger Cali from behind leaning 5° into Max, hood slightly askew (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "max",
+    "takte": [
+     "0.0–1.5 s: younger Max (head 12% bigger, torso shorter) from behind, his near arm across Cali's back, hand on Cali's far shoulder (alive: subtle breathing, blinks / hair and cloth in the wind)",
+     "1.5–1.6 s: younger Max lifts his hand from Cali's shoulder to Cali's head",
+     "1.6–1.8 s: younger Max ruffles Cali's hair: hand on Cali's hood/cap, rubbing to the left",
+     "1.8–1.9 s: younger Max ruffling, hand rubbing to the right",
+     "1.9–2.0 s: younger Max ruffling, hand rubbing to the left",
+     "2.0–2.1 s: younger Max lets go, hand rising, shoulders shake with a laugh",
+     "2.1–2.2 s: younger Max hand back on Cali's far shoulder",
+     "2.2–5.0 s: younger Max from behind, arm across Cali's back, hand on his far shoulder, relaxed (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   },
+   {
+    "figur": "cali",
+    "takte": [
+     "0.0–1.5 s: younger Cali from behind next to Max, under Max's arm, head tilted 5° toward Max (alive: subtle breathing, blinks / hair and cloth in the wind)",
+     "1.5–1.6 s: younger Cali notices the hand, shoulders rise",
+     "1.6–1.8 s: younger Cali ducks his head away to the right, laughing (shoulders shaking), hood pushed askew",
+     "1.8–1.9 s: younger Cali ducked further, hood askew, shoulders shaking",
+     "1.9–2.0 s: younger Cali ducked, shoulders down",
+     "2.0–2.1 s: younger Cali straightens, still laughing, hood askew",
+     "2.1–2.2 s: younger Cali upright, leans 5° into Max",
+     "2.2–5.0 s: younger Cali from behind leaning 5° into Max, hood slightly askew (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": []
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Max: exactly 5 berry bunches on his belt (a bunch in his hand is extra); KEINE Zündschnur; Büschelpaare 4-fach auf Geisterbilder",
+  "Cali: exactly 5 berries in his berry pouch (a berry in his hand is extra); keine Schleuder, keine Narbe",
+  "Wurf: derselbe Wurfarm durchgehend (Seite laut 'seite'), lesbar als Ausholen – Pause – Wurf – Nachschwung",
+  "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen"
+ ],
+ "quelle": "zeichenauftraege/e072.json"
+}

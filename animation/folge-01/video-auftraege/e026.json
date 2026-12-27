@@ -1,0 +1,40 @@
+{
+ "nr": "026",
+ "dauer_s": 4,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: shadowed rock, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; match the attached background painting. Selin (three-quarter facing left): Selin three-quarter facing left, scarf to the nose, eyes calm. Fixed design: dark elf girl, 11, lilac skin, white hair, orange-amber eyes, pointed ears, black hoodie with a scarf up to the nose (mouth always hidden); core colours (keep exact, no drift): skin lilac #A898A4, hair white #DED7D3, eyes orange-amber #C89556, hoodie and scarf black #2E3234, trousers #424649, berries orange #E8682A. Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/selin.jpg",
+   "kulissen-ebenen/donnerfelsen_05_fels_v9.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Selin: 0.0–0.5 s: Selin three-quarter facing left, scarf to the nose, eyes calm; 0.5–0.6 s: Selin Selin nods: head down 10°; 0.6–0.8 s: Selin head down 20°; 0.8–0.9 s: Selin head back up 10°; 0.9–1.0 s: Selin head level; 1.0–1.1 s: Selin's orange eyes flare with light; 1.1–1.2 s: Selin's eyes glow brightest; 1.2–1.4 s: Selin's eyes glow fading; 1.4–4.0 s: Selin three-quarter facing left, eyes normal orange (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "selin",
+    "takte": [
+     "0.0–0.5 s: Selin three-quarter facing left, scarf to the nose, eyes calm",
+     "0.5–0.6 s: Selin Selin nods: head down 10°",
+     "0.6–0.8 s: Selin head down 20°",
+     "0.8–0.9 s: Selin head back up 10°",
+     "0.9–1.0 s: Selin head level",
+     "1.0–1.1 s: Selin's orange eyes flare with light",
+     "1.1–1.2 s: Selin's eyes glow brightest",
+     "1.2–1.4 s: Selin's eyes glow fading",
+     "1.4–4.0 s: Selin three-quarter facing left, eyes normal orange (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": []
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten"
+ ],
+ "quelle": "zeichenauftraege/e026.json"
+}

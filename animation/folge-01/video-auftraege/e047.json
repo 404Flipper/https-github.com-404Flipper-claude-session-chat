@@ -1,0 +1,50 @@
+{
+ "nr": "047",
+ "dauer_s": 4,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: focus gradient with speed lines; match the attached background painting. Cali (extreme close-up of one eye): extreme close-up of Cali's eye, pupil wide. Fixed design: elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; core colours (keep exact, no drift): hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, trousers #51453B, boots #72503D, berries orange #E8682A; exactly 7 berries in his berry pouch (a berry in his hand is extra); NO scar. Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/cali.png",
+   "prozedural: Speedlines / Fokus-Verlauf (Werkstatt)"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Cali: 0.0–1.0 s: extreme close-up of Cali's eye, pupil wide; 1.0–1.1 s: Cali's pupil contracts to 80% of its size; 1.1–1.2 s: Cali's pupil contracts to 60% of its size; 1.2–1.2 s: Cali's pupil contracts to 40% of its size; 1.2–1.3 s: Cali's pupil contracts to 30% of its size; 1.3–4.0 s: Cali's eye, pupil contracted to 30%, focused (alive: subtle breathing, blinks / hair and cloth in the wind) | Effects: Ziiing-Glanz: 0.0–1.0 s: no effect; 1.0–1.1 s: glint streak across the eye; 1.1–1.2 s: glint fades; 1.2–4.0 s: no effect. Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "cali",
+    "takte": [
+     "0.0–1.0 s: extreme close-up of Cali's eye, pupil wide",
+     "1.0–1.1 s: Cali's pupil contracts to 80% of its size",
+     "1.1–1.2 s: Cali's pupil contracts to 60% of its size",
+     "1.2–1.2 s: Cali's pupil contracts to 40% of its size",
+     "1.2–1.3 s: Cali's pupil contracts to 30% of its size",
+     "1.3–4.0 s: Cali's eye, pupil contracted to 30%, focused (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": [
+   {
+    "name": "Ziiing-Glanz",
+    "takte": [
+     "0.0–1.0 s: no effect",
+     "1.0–1.1 s: glint streak across the eye",
+     "1.1–1.2 s: glint fades",
+     "1.2–4.0 s: no effect"
+    ]
+   }
+  ]
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Cali: exactly 7 berries in his berry pouch (a berry in his hand is extra); keine Schleuder, keine Narbe",
+  "Wurf: derselbe Wurfarm durchgehend (Seite laut 'seite'), lesbar als Ausholen – Pause – Wurf – Nachschwung",
+  "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen"
+ ],
+ "quelle": "zeichenauftraege/e047.json"
+}

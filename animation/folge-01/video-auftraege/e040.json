@@ -1,0 +1,41 @@
+{
+ "nr": "040",
+ "dauer_s": 5,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: roots of the Old Rowan, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; match the attached background painting. Broekk (three-quarter facing left): Brökk standing with the cauldron on his shoulder at the roots, three-quarter facing left. Fixed design: stocky dwarf boy, 9, red hair and beard, mustard-yellow shirt, leather apron, black cauldron full of rowan berries (42); core colours (keep exact, no drift): hair and beard red #AA3E21, skin #F1C4A5, shirt mustard #C78D45, apron leather #775136, trousers #3D322B, cauldron black #3B3A35, berries orange #E8682A; apron clean; mouth closed and identical in every drawing (dub rule: no visible lip movement). Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/broekk.jpg",
+   "kulissen-ebenen/vogelbeerbaum-nah_01_land.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Broekk: 0.0–0.4 s: Brökk standing with the cauldron on his shoulder at the roots, three-quarter facing left; 0.4–0.5 s: Brökk lifts the cauldron off his shoulder, elbows bent; 0.5–0.6 s: cauldron at chest height; 0.6–0.8 s: Brökk bends his knees, cauldron lowering; 0.8–0.9 s: cauldron touches the ground between the roots; 0.9–1.0 s: Brökk lets go, straightens 50%; 1.0–1.1 s: Brökk upright, hands on hips; 1.1–5.0 s: Brökk standing beside the cauldron between the roots, hands on hips, mouth hidden by his beard (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "broekk",
+    "takte": [
+     "0.0–0.4 s: Brökk standing with the cauldron on his shoulder at the roots, three-quarter facing left",
+     "0.4–0.5 s: Brökk lifts the cauldron off his shoulder, elbows bent",
+     "0.5–0.6 s: cauldron at chest height",
+     "0.6–0.8 s: Brökk bends his knees, cauldron lowering",
+     "0.8–0.9 s: cauldron touches the ground between the roots",
+     "0.9–1.0 s: Brökk lets go, straightens 50%",
+     "1.0–1.1 s: Brökk upright, hands on hips",
+     "1.1–5.0 s: Brökk standing beside the cauldron between the roots, hands on hips, mouth hidden by his beard (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": []
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen",
+  "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)"
+ ],
+ "quelle": "zeichenauftraege/e040.json"
+}

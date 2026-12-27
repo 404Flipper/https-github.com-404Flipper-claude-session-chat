@@ -1,0 +1,44 @@
+{
+ "nr": "033",
+ "dauer_s": 2,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: present-day housing estate behind a long hedge, desaturated reality look; match the attached background painting.  Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "kulissen-ebenen/siedlung-hecke_00_hinten.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 2 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline:  | Effects: Radfahrer-Helm: 0.0–0.1 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right; 0.1–0.2 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:6,1); 0.2–0.4 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:12,0); 0.4–0.5 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:18,1); 0.5–0.6 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:24,0); 0.6–0.8 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:30,1); 0.8–0.9 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:36,0); 0.9–1.0 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:42,1); 1.0–1.1 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:48,0); 1.1–1.2 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:54,1); 1.2–1.4 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:60,0); 1.4–1.5 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:66,1); 1.5–1.6 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:72,0); 1.6–1.8 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:78,1); 1.8–1.9 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:84,0); 1.9–2.0 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:90,1). Berry bunches never have a fuse or sparks.",
+  "zeitachse": [],
+  "effekte": [
+   {
+    "name": "Radfahrer-Helm",
+    "takte": [
+     "0.0–0.1 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right",
+     "0.1–0.2 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:6,1)",
+     "0.2–0.4 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:12,0)",
+     "0.4–0.5 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:18,1)",
+     "0.5–0.6 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:24,0)",
+     "0.6–0.8 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:30,1)",
+     "0.8–0.9 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:36,0)",
+     "0.9–1.0 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:42,1)",
+     "1.0–1.1 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:48,0)",
+     "1.1–1.2 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:54,1)",
+     "1.2–1.4 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:60,0)",
+     "1.4–1.5 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:66,1)",
+     "1.5–1.6 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:72,0)",
+     "1.6–1.8 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:78,1)",
+     "1.8–1.9 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:84,0)",
+     "1.9–2.0 s: a bicycle helmet (realistic, desaturated) seen above the hedge line, moving right (verschieben:90,1)"
+    ]
+   }
+  ]
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "reine Kulisse/Effekt: Stil wie die Kulisse, kein Flackern, Nebenbewegung ≤ 1,5 s Standbild"
+ ],
+ "quelle": "zeichenauftraege/e033.json"
+}

@@ -1,0 +1,95 @@
+{
+ "nr": "004",
+ "dauer_s": 5,
+ "prioritaet": 2,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: flashback: the Old Rowan, one army beneath it, washed-out warm colours, wind; match the attached background painting. Cali (front): younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind. Fixed design: elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand; core colours (keep exact, no drift): hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, trousers #51453B, boots #72503D, berries orange #E8682A; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback, washed-out colours. Max (front): younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind. Fixed design: young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); core colours (keep exact, no drift): skin olive green #A6A072, hair dark brown #523D31, war paint orange #A46A3E, vest brown #705543, shirt #8A7A62, trousers #7A6A53, boots #644B3B, berry bunches orange #E8682A; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback, washed-out colours. Fenja (front): younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind. Fixed design: fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch; core colours (keep exact, no drift): hair, ears and tail red #9E4C37 (tail tip white), skin #F1D0BD, shirt light green #C7C29D, vest brown #65463C, trousers #825846, berries orange #E8682A; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback, washed-out colours. Grimm (front): younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind. Fixed design: bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; core colours (keep exact, no drift): fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C with iron rim #6A5C56; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback, washed-out colours. Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/cali.png",
+   "referenzen/figuren/max.png",
+   "referenzen/figuren/fenja.jpg",
+   "referenzen/figuren/grimm.png",
+   "kulissen-ebenen/alter-baum-totale_01_baum_v8.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Cali: 0.0–2.0 s: younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: younger cali turns the head 8° to the right toward the neighbour, hair lifts in the wind; 2.1–2.2 s: younger cali head turned 15° to the right, small smile with closed mouth; 2.2–5.0 s: younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind) | Max: 0.0–2.0 s: younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: younger max turns the head 8° to the left toward the neighbour, hair lifts in the wind; 2.1–2.2 s: younger max head turned 15° to the left, small smile with closed mouth; 2.2–5.0 s: younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind) | Fenja: 0.0–2.0 s: younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: younger fenja turns the head 8° to the right toward the neighbour, hair lifts in the wind; 2.1–2.2 s: younger fenja head turned 15° to the right, small smile with closed mouth; 2.2–5.0 s: younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind) | Grimm: 0.0–2.0 s: younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: younger grimm turns the head 8° to the left toward the neighbour, hair lifts in the wind; 2.1–2.2 s: younger grimm head turned 15° to the left, small smile with closed mouth; 2.2–5.0 s: younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind) | Effects: Wind: 0.0–0.2 s: leaves and grass lean left; 0.2–0.5 s: leaves and grass upright; 0.5–0.8 s: leaves and grass lean left; 0.8–1.0 s: leaves and grass upright; 1.0–1.2 s: leaves and grass lean left; 1.2–1.5 s: leaves and grass upright; 1.5–1.8 s: leaves and grass lean left; 1.8–2.0 s: leaves and grass upright; 2.0–2.2 s: leaves and grass lean left; 2.2–2.5 s: leaves and grass upright; 2.5–2.8 s: leaves and grass lean left; 2.8–3.0 s: leaves and grass upright; 3.0–3.2 s: leaves and grass lean left; 3.2–3.5 s: leaves and grass upright; 3.5–3.8 s: leaves and grass lean left; 3.8–4.0 s: leaves and grass upright; 4.0–4.2 s: leaves and grass lean left; 4.2–4.5 s: leaves and grass upright; 4.5–4.8 s: leaves and grass lean left; 4.8–5.0 s: leaves and grass upright. Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "cali",
+    "takte": [
+     "0.0–2.0 s: younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)",
+     "2.0–2.1 s: younger cali turns the head 8° to the right toward the neighbour, hair lifts in the wind",
+     "2.1–2.2 s: younger cali head turned 15° to the right, small smile with closed mouth",
+     "2.2–5.0 s: younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   },
+   {
+    "figur": "max",
+    "takte": [
+     "0.0–2.0 s: younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)",
+     "2.0–2.1 s: younger max turns the head 8° to the left toward the neighbour, hair lifts in the wind",
+     "2.1–2.2 s: younger max head turned 15° to the left, small smile with closed mouth",
+     "2.2–5.0 s: younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   },
+   {
+    "figur": "fenja",
+    "takte": [
+     "0.0–2.0 s: younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)",
+     "2.0–2.1 s: younger fenja turns the head 8° to the right toward the neighbour, hair lifts in the wind",
+     "2.1–2.2 s: younger fenja head turned 15° to the right, small smile with closed mouth",
+     "2.2–5.0 s: younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   },
+   {
+    "figur": "grimm",
+    "takte": [
+     "0.0–2.0 s: younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)",
+     "2.0–2.1 s: younger grimm turns the head 8° to the left toward the neighbour, hair lifts in the wind",
+     "2.1–2.2 s: younger grimm head turned 15° to the left, small smile with closed mouth",
+     "2.2–5.0 s: younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": [
+   {
+    "name": "Wind",
+    "takte": [
+     "0.0–0.2 s: leaves and grass lean left",
+     "0.2–0.5 s: leaves and grass upright",
+     "0.5–0.8 s: leaves and grass lean left",
+     "0.8–1.0 s: leaves and grass upright",
+     "1.0–1.2 s: leaves and grass lean left",
+     "1.2–1.5 s: leaves and grass upright",
+     "1.5–1.8 s: leaves and grass lean left",
+     "1.8–2.0 s: leaves and grass upright",
+     "2.0–2.2 s: leaves and grass lean left",
+     "2.2–2.5 s: leaves and grass upright",
+     "2.5–2.8 s: leaves and grass lean left",
+     "2.8–3.0 s: leaves and grass upright",
+     "3.0–3.2 s: leaves and grass lean left",
+     "3.2–3.5 s: leaves and grass upright",
+     "3.5–3.8 s: leaves and grass lean left",
+     "3.8–4.0 s: leaves and grass upright",
+     "4.0–4.2 s: leaves and grass lean left",
+     "4.2–4.5 s: leaves and grass upright",
+     "4.5–4.8 s: leaves and grass lean left",
+     "4.8–5.0 s: leaves and grass upright"
+    ]
+   }
+  ]
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Max: exactly 6 berry bunches on his belt (a bunch in his hand is extra); KEINE Zündschnur; Büschelpaare 4-fach auf Geisterbilder",
+  "Cali: exactly 7 berries in his berry pouch (a berry in his hand is extra); keine Schleuder, keine Narbe",
+  "Wurf: derselbe Wurfarm durchgehend (Seite laut 'seite'), lesbar als Ausholen – Pause – Wurf – Nachschwung",
+  "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen"
+ ],
+ "quelle": "zeichenauftraege/e004.json"
+}

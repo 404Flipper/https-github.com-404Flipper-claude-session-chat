@@ -1,0 +1,59 @@
+{
+ "nr": "062",
+ "dauer_s": 5,
+ "prioritaet": 1,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: grassy slope of the no-man's-land, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; medium-wide side view; keep the centre free for the fall; match the attached background painting. Toni (profile facing left): Toni running crouched in profile facing left on the slope, goggles clean on his forehead. Fixed design: green-skinned goblin boy, 8, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, patched brown tunic and shorts, tool pouches, brown boots; core colours (keep exact, no drift): skin pale green #BDC0A2, hair black #212221, goggles brass #906F46 with lens #425457, tunic brown #93755B, shorts #826852, patches grey #66665E, boots #826852; goggles smeared with orange berry juice (since shot 62); mouth closed and identical in every drawing (dub rule: no visible lip movement); the goggles are CLEAN in the first two drawings and SMEARED ORANGE from the hit on. Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/toni.jpg",
+   "kulissen-ebenen/wiese-mauer-baum_01_land_v9.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Toni: 0.0–0.1 s: Toni running crouched in profile facing left on the slope, goggles clean on his forehead; 0.1–0.2 s: Toni running crouched, other leg forward; 0.2–0.2 s: Toni hit: berry bursts on his goggles, head snaps back 20°, orange splash on the lenses; 0.2–0.3 s: Toni recoil: arms fly up, body tilts backward, feet leave the ground; 0.3–0.5 s: Toni falling backward, legs up, ears flapping, goggles smeared orange; 0.5–0.5 s: Toni hits the ground sitting, squash: body compressed, dust puff; 0.5–0.6 s: Toni stretch: bounces up 3 cm, ears up; 0.6–0.8 s: Toni lands sitting again, legs splayed, arms behind him; 0.8–0.9 s: Toni sitting, head wobbling left, mouth hidden behind his raised arm; 0.9–1.0 s: Toni sitting, head wobbling right, mouth hidden behind his raised arm; 1.0–5.0 s: Toni sitting on the slope, legs splayed, goggles smeared orange, forearm raised in front of his mouth, dazed (alive: subtle breathing, blinks / hair and cloth in the wind) | Effects: Treffer-Spritzer: 0.0–0.2 s: no effect; 0.2–0.2 s: orange berry splash bursting from the goggles; 0.2–0.3 s: splash droplets spread; 0.3–0.5 s: droplets fall; 0.5–0.6 s: no effect; 0.6–0.7 s: dust puff under Toni; 0.7–0.8 s: dust spreading; 0.8–0.9 s: dust fading; 0.9–5.0 s: no effect. Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "toni",
+    "takte": [
+     "0.0–0.1 s: Toni running crouched in profile facing left on the slope, goggles clean on his forehead",
+     "0.1–0.2 s: Toni running crouched, other leg forward",
+     "0.2–0.2 s: Toni hit: berry bursts on his goggles, head snaps back 20°, orange splash on the lenses",
+     "0.2–0.3 s: Toni recoil: arms fly up, body tilts backward, feet leave the ground",
+     "0.3–0.5 s: Toni falling backward, legs up, ears flapping, goggles smeared orange",
+     "0.5–0.5 s: Toni hits the ground sitting, squash: body compressed, dust puff",
+     "0.5–0.6 s: Toni stretch: bounces up 3 cm, ears up",
+     "0.6–0.8 s: Toni lands sitting again, legs splayed, arms behind him",
+     "0.8–0.9 s: Toni sitting, head wobbling left, mouth hidden behind his raised arm",
+     "0.9–1.0 s: Toni sitting, head wobbling right, mouth hidden behind his raised arm",
+     "1.0–5.0 s: Toni sitting on the slope, legs splayed, goggles smeared orange, forearm raised in front of his mouth, dazed (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": [
+   {
+    "name": "Treffer-Spritzer",
+    "takte": [
+     "0.0–0.2 s: no effect",
+     "0.2–0.2 s: orange berry splash bursting from the goggles",
+     "0.2–0.3 s: splash droplets spread",
+     "0.3–0.5 s: droplets fall",
+     "0.5–0.6 s: no effect",
+     "0.6–0.7 s: dust puff under Toni",
+     "0.7–0.8 s: dust spreading",
+     "0.8–0.9 s: dust fading",
+     "0.9–5.0 s: no effect"
+    ]
+   }
+  ]
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)",
+  "Toni: goggles smeared with orange berry juice (since shot 62)"
+ ],
+ "quelle": "zeichenauftraege/e062.json"
+}

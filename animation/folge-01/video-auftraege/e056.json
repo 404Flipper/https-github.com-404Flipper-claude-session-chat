@@ -1,0 +1,39 @@
+{
+ "nr": "056",
+ "dauer_s": 4,
+ "prioritaet": 1,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: trunk area with fading smoke, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; match the attached background painting. Fenja (profile facing right): Fenja crouched in the smoke. Fixed design: fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch; core colours (keep exact, no drift): hair, ears and tail red #9E4C37 (tail tip white), skin #F1D0BD, shirt light green #C7C29D, vest brown #65463C, trousers #825846, berries orange #E8682A; mouth closed and identical in every drawing (dub rule: no visible lip movement). Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/fenja.jpg",
+   "kulissen-ebenen/alter-baum-totale_01_baum_v8.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Fenja: 0.0–0.2 s: Fenja crouched in the smoke; 0.2–0.3 s: Fenja leaps out up-right, untouched; 0.3–0.5 s: Fenja apex, arms out; 0.5–0.5 s: Fenja descends; 0.5–0.6 s: Fenja lands, knees bent; 0.6–0.8 s: Fenja settles, mouth hidden behind her raised arm; 0.8–4.0 s: Fenja standing, arm raised, mouth hidden, cheeky (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "fenja",
+    "takte": [
+     "0.0–0.2 s: Fenja crouched in the smoke",
+     "0.2–0.3 s: Fenja leaps out up-right, untouched",
+     "0.3–0.5 s: Fenja apex, arms out",
+     "0.5–0.5 s: Fenja descends",
+     "0.5–0.6 s: Fenja lands, knees bent",
+     "0.6–0.8 s: Fenja settles, mouth hidden behind her raised arm",
+     "0.8–4.0 s: Fenja standing, arm raised, mouth hidden, cheeky (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": []
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)"
+ ],
+ "quelle": "zeichenauftraege/e056.json"
+}

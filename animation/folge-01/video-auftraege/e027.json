@@ -1,0 +1,43 @@
+{
+ "nr": "027",
+ "dauer_s": 5,
+ "prioritaet": 1,
+ "schluesselbild": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: top of the Donnerfelsen, the meadow and the tree to the left, late afternoon, warm-neutral light from the upper left, soft cast shadows to the lower right; match the attached background painting. Max (three-quarter from the front, facing left): Max on the rock edge in three-quarter view from the front, facing left toward the meadow, arms at his sides, mouth closed. Fixed design: young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, rowan-berry bunches hanging on his belt (bunches have NO visible fuse); core colours (keep exact, no drift): skin olive green #A6A072, hair dark brown #523D31, war paint orange #A46A3E, vest brown #705543, shirt #8A7A62, trousers #7A6A53, boots #644B3B, berry bunches orange #E8682A; exactly 6 berry bunches on his belt (a bunch in his hand is extra); mouth closed and identical in every drawing (dub rule: no visible lip movement). Every berry, bunch and potion is orange #E8682A.",
+  "anhaenge": [
+   "referenzen/figuren/max.png",
+   "kulissen-ebenen/donnerfelsen_05_fels_v9.png"
+  ],
+  "abnahme_vor_animation": true
+ },
+ "bewegung": {
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Max: 0.0–1.0 s: Max on the rock edge in three-quarter view from the front, facing left toward the meadow, arms at his sides, mouth closed (alive: subtle breathing, blinks / hair and cloth in the wind); 1.0–1.1 s: Max antic: pulls his right arm back and down, shoulders twist away, mouth closed; 1.1–1.2 s: Max antic: arm fully back, knees bent, mouth closed; 1.2–1.3 s: Max throws the arm forward: arm at 45° up-forward, body leaning in; his raised arm and shoulder hide his mouth; 1.3–1.4 s: Max arm straight forward pointing left at the tree on the horizon, shoulder hides his mouth; 1.4–1.5 s: Max overshoot: arm 5° past, vest flaring, shoulder hides his mouth; 1.5–1.6 s: Max settle: arm pointing forward, steady, shoulder hides his mouth; 1.6–5.0 s: Max in three-quarter view pointing left with his right arm toward the tree, raised shoulder hides his mouth (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
+  "zeitachse": [
+   {
+    "figur": "max",
+    "takte": [
+     "0.0–1.0 s: Max on the rock edge in three-quarter view from the front, facing left toward the meadow, arms at his sides, mouth closed (alive: subtle breathing, blinks / hair and cloth in the wind)",
+     "1.0–1.1 s: Max antic: pulls his right arm back and down, shoulders twist away, mouth closed",
+     "1.1–1.2 s: Max antic: arm fully back, knees bent, mouth closed",
+     "1.2–1.3 s: Max throws the arm forward: arm at 45° up-forward, body leaning in; his raised arm and shoulder hide his mouth",
+     "1.3–1.4 s: Max arm straight forward pointing left at the tree on the horizon, shoulder hides his mouth",
+     "1.4–1.5 s: Max overshoot: arm 5° past, vest flaring, shoulder hides his mouth",
+     "1.5–1.6 s: Max settle: arm pointing forward, steady, shoulder hides his mouth",
+     "1.6–5.0 s: Max in three-quarter view pointing left with his right arm toward the tree, raised shoulder hides his mouth (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    ]
+   }
+  ],
+  "effekte": []
+ },
+ "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "pruefung": [
+  "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "Füße haften am Boden, kein Gleiten",
+  "Max: exactly 6 berry bunches on his belt (a bunch in his hand is extra); KEINE Zündschnur; Büschelpaare 4-fach auf Geisterbilder",
+  "Wurf: derselbe Wurfarm durchgehend (Seite laut 'seite'), lesbar als Ausholen – Pause – Wurf – Nachschwung",
+  "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen",
+  "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)"
+ ],
+ "quelle": "zeichenauftraege/e027.json"
+}
