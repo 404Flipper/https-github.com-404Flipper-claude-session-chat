@@ -44,3 +44,28 @@ Edits von Gemini zeichnen Nebenfiguren neu (076 Toni, 044 Grimm). Nach jedem Edi
 
 050a neu erzeugen mit: „a single orange rowan berry hits the shield and bursts into orange juice splashes; NO weapons, no blades, no swords, no spears, no arrows“.
 Alternative ohne neue Erzeugung: die Klinge in Bild 6–9 wegretuschieren und den Blitz mit orangem Spritzer stehen lassen (4 Bilder).
+
+---
+
+## Abgaben 1965f5c, 27.12.2026
+
+### Clips
+
+| Clip | Befund | Urteil |
+|---|---|---|
+| 056 v2 (4,0 s) | Absprung aus dem Rauch, Landung, Arm vor dem Mund. **Mund im ganzen Sprung geschlossen.** Kostüm konstant, Hose braun. | **FREIGEGEBEN** |
+| 062 v2 (5,0 s) | Treffer, Spritzer, Sturz, Sitzen mit Arm vor dem Mund. Beim Aufprall Augen zugekniffen, **Zähne zusammengebissen** (Grimasse, kein Sprechen), danach durchgehend verdeckt. Wie 050a als Grimasse vertretbar. Brille ab dem Treffer verschmiert, rundes Gesicht. | **FREIGEGEBEN** |
+| 059 (4,0 s) | Toni rennt geduckt nach links, rundes Gesicht, Brille sauber, konstant. | **FREIGEGEBEN** |
+| 059a (3,0 s) | Toni surft auf der Rinde, Steinchen spritzen, Gesicht und Kostüm konstant. | **FREIGEGEBEN** |
+
+### Schlüsselbilder (`bilder/stapel6-uebersicht-0..1.jpg`)
+
+| Nr | Befund | Urteil |
+|---|---|---|
+| 028 Endbild | Fenja aufrecht **auf** dem Findling, Profil rechts, Hand am Mund. Hose braun, Beutel, Zöpfe, Schwanz mit weißer Spitze. | **FREIGEGEBEN**, 028 v3 mit Start- und Endbild erzeugen |
+| 044 | Grimm bartlos mit Menschengesicht unter der Bärenfellkapuze. Alle drei gehen nach links. | **FREIGEGEBEN** (Büschelzahl nach Sirs Regel) |
+| 076 | Toni grün, mit Brille und Spitzohren, über Grimms Schulter. Max hat die Hände leer, Grimm ein Menschengesicht. Beide gehen nach rechts. | **FREIGEGEBEN** |
+| 067 | Grimm mit Menschengesicht (die Bärenschnauze gehört nur zur Kapuze), Toni mit rundem Gesicht. Grimm hält ihn am Kragen. | **FREIGEGEBEN** |
+| 061 | Dreiviertel von hinten, Blick über die Schulter zum Hang, Kapuze oben über der Kappe, keine Speedlines | **FREIGEGEBEN** |
+| 075 | Cali steht unter der Eberesche, Kapuze über der getrennten Kappe, nichts fliegt, Beutel ΔE 5,2. **Mund leicht geöffnet** und **ein Strich auf der rechten Wange** (liest sich als Narbe). Beleg: `bilder/kb075-v3-gesicht.png`. | **frei mit Auflage**: Mund schließen und Wangenstrich entfernen, nur lokal am Gesicht |
+| 077 | Weg und Büschel sichtbar orange. Meine Messung der hellen Gürtelbeeren ergibt aber **#EF620D, ΔE 10,9**: zu gesättigt, der Blauanteil fehlt. | **frei mit Auflage**: Gürtelbeeren auf #E8682A mit Blauanteil (B ≈ 42), Weg bleibt |
