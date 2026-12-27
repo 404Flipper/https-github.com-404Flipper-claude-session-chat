@@ -69,3 +69,15 @@ Alternative ohne neue Erzeugung: die Klinge in Bild 6–9 wegretuschieren und de
 | 061 | Dreiviertel von hinten, Blick über die Schulter zum Hang, Kapuze oben über der Kappe, keine Speedlines | **FREIGEGEBEN** |
 | 075 | Cali steht unter der Eberesche, Kapuze über der getrennten Kappe, nichts fliegt, Beutel ΔE 5,2. **Mund leicht geöffnet** und **ein Strich auf der rechten Wange** (liest sich als Narbe). Beleg: `bilder/kb075-v3-gesicht.png`. | **frei mit Auflage**: Mund schließen und Wangenstrich entfernen, nur lokal am Gesicht |
 | 077 | Weg und Büschel sichtbar orange. Meine Messung der hellen Gürtelbeeren ergibt aber **#EF620D, ΔE 10,9**: zu gesättigt, der Blauanteil fehlt. | **frei mit Auflage**: Gürtelbeeren auf #E8682A mit Blauanteil (B ≈ 42), Weg bleibt |
+
+---
+
+## Abgaben 9c85c5b und Werkstatt d1f7f5b, 27.12.2026
+
+| Was | Befund | Urteil |
+|---|---|---|
+| Clip 044b (2,0 s) | Toni hüpft von Stein zu Stein, Spritzwasser. Rundes Gesicht, Mund zu, Kostüm konstant, Wasser wie 044a. | **FREIGEGEBEN** |
+| Clip 050a v2 (2,0 s) | Die Beere fliegt heran und zerplatzt orange auf dem Schild, keine Klinge; das ist richtig. Grimm rutscht zurück, Erdbrocken. **Aber ab etwa 1,0 s wird aus der Fellkapuze ein Bärenkopf** mit Augen und Schnauze über der Stirn, und Grimm dreht sich vom Profil zur Kamera. Das ist Kostüm-Morphing und gegen das Sheet (Kapuze mit runden Ohren, kein Bärengesicht). Beleg: `bilder/clip050a-v2-kapuze.jpg`. | **zurück** |
+| Werkstatt d1f7f5b | Alle 94 Aufträge haben „Exactly ONE …“, Requisiten- und Waffenverbot. Längster Prompt 068 mit 3 032 Zeichen, akzeptiert. | **FREIGEGEBEN** |
+
+050a v3 bitte mit „Grimm stays in profile facing left the whole time; his hood is plain brown fur with two small round bear ears, NO bear face, no bear eyes, no snout on the hood“.
