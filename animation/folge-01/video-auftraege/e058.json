@@ -11,16 +11,18 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Broekk: 0.0–5.0 s: Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, black cauldron of berries; apron with orange berry splashes (since shot 55); mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Broekk: 0.0–5.0 s: hold — Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it (alive).",
+  "zeichen": 989,
+  "phasen": [
    {
     "figur": "broekk",
-    "takte": [
-     "0.0–5.0 s: Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–5.0 s: hold — Brökk looking down at his apron, holding the hem out with both hands, orange splashes on it (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

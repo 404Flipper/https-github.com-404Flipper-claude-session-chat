@@ -11,22 +11,22 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Max: 0.0–2.0 s: Max from behind, standing upright, arms at his sides, facing away (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: Max turns his head 15° to the right (we still see only the back of his head and a tusk tip); 2.1–2.2 s: Max head turned 30° right, right shoulder drops slightly; 2.2–2.4 s: Max head turned 45° right, cheek silhouette visible, mouth NOT visible; 2.4–3.6 s: Max from behind, head turned 45° to the right toward Toni, mouth not visible (alive: subtle breathing, blinks / hair and cloth in the wind); 3.6–3.9 s: Max half-turned, quiff stirs in the wind; 3.9–6.0 s: Max from behind, head turned 45° to the right toward Toni, mouth not visible (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds, on twos. Keep: Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse); exactly 4 berry bunches on his belt (a bunch in his hand is extra); mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Max: 0.0–1.8 s: hold — Max from behind, standing upright, arms at his sides, facing away (alive) ; 1.8–2.5 s: Max turns his head 15° to the right (we still see only the back of his head and a tusk tip) → Max head turned 30° right, right shoulder drops slightly → Max head turned 45° right, cheek silhouette visible, mouth NOT visible ; 2.5–3.6 s: hold — Max from behind, head turned 45° to the right toward Toni, mouth not visible (alive) ; 3.6–4.1 s: Max half-turned, quiff stirs in the wind ; 4.1–6.0 s: hold — Max from behind, head turned 45° to the right toward Toni, mouth not visible (alive).",
+  "zeichen": 1484,
+  "phasen": [
    {
     "figur": "max",
-    "takte": [
-     "0.0–2.0 s: Max from behind, standing upright, arms at his sides, facing away (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "2.0–2.1 s: Max turns his head 15° to the right (we still see only the back of his head and a tusk tip)",
-     "2.1–2.2 s: Max head turned 30° right, right shoulder drops slightly",
-     "2.2–2.4 s: Max head turned 45° right, cheek silhouette visible, mouth NOT visible",
-     "2.4–3.6 s: Max from behind, head turned 45° to the right toward Toni, mouth not visible (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "3.6–3.9 s: Max half-turned, quiff stirs in the wind",
-     "3.9–6.0 s: Max from behind, head turned 45° to the right toward Toni, mouth not visible (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.8 s: hold — Max from behind, standing upright, arms at his sides, facing away (alive)",
+     "1.8–2.5 s: Max turns his head 15° to the right (we still see only the back of his head and a tusk tip) → Max head turned 30° right, right shoulder drops slightly → Max head turned 45° right, cheek silhouette visible, mouth NOT visible",
+     "2.5–3.6 s: hold — Max from behind, head turned 45° to the right toward Toni, mouth not visible (alive)",
+     "3.6–4.1 s: Max half-turned, quiff stirs in the wind",
+     "4.1–6.0 s: hold — Max from behind, head turned 45° to the right toward Toni, mouth not visible (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

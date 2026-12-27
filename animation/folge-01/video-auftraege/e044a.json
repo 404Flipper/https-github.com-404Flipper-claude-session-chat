@@ -13,93 +13,32 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 3 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Grimm: 0.0–0.1 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ; 0.1–0.2 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on right leg, knee bent ~20°, body lowest ; 0.2–0.4 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: left leg swings past the standing right leg, body rising ; 0.4–0.5 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ; 0.5–0.6 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: left heel touches ground in front, right leg straight behind, arms opposite ; 0.6–0.8 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on left leg, knee bent ~20°, body lowest ; 0.8–0.9 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: right leg swings past the standing left leg, body rising ; 0.9–1.0 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the left foot, right leg reaching forward, body highest ; 1.0–1.1 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ; 1.1–1.2 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on right leg, knee bent ~20°, body lowest ; 1.2–1.4 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: left leg swings past the standing right leg, body rising ; 1.4–1.5 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ; 1.5–1.6 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: left heel touches ground in front, right leg straight behind, arms opposite ; 1.6–1.8 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on left leg, knee bent ~20°, body lowest ; 1.8–1.9 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: right leg swings past the standing left leg, body rising ; 1.9–2.0 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the left foot, right leg reaching forward, body highest ; 2.0–2.1 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ; 2.1–2.2 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on right leg, knee bent ~20°, body lowest ; 2.2–2.4 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: left leg swings past the standing right leg, body rising ; 2.4–2.5 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ; 2.5–2.6 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: left heel touches ground in front, right leg straight behind, arms opposite ; 2.6–2.8 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on left leg, knee bent ~20°, body lowest ; 2.8–2.9 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: right leg swings past the standing left leg, body rising ; 2.9–3.0 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the left foot, right leg reaching forward, body highest  | Max: 0.0–3.0 s: Max from behind standing on a stepping stone, waiting (alive: subtle breathing, blinks / hair and cloth in the wind) | Toni: 0.0–3.0 s: Toni on a stepping stone, crouched, waiting, ears up (alive: subtle breathing, blinks / hair and cloth in the wind) | Effects: Gischt: 0.0–0.1 s: spray around Grimm's shield, set A; 0.1–0.2 s: set B; 0.2–0.2 s: set C; 0.2–0.3 s: spray around Grimm's shield, set A; 0.3–0.4 s: set B; 0.4–0.5 s: set C; 0.5–0.6 s: spray around Grimm's shield, set A; 0.6–0.7 s: set B; 0.7–0.8 s: set C; 0.8–0.8 s: spray around Grimm's shield, set A; 0.8–0.9 s: set B; 0.9–1.0 s: set C; 1.0–1.1 s: spray around Grimm's shield, set A; 1.1–1.2 s: set B; 1.2–1.2 s: set C; 1.2–1.3 s: spray around Grimm's shield, set A; 1.3–1.4 s: set B; 1.4–1.5 s: set C; 1.5–1.6 s: spray around Grimm's shield, set A; 1.6–1.7 s: set B; 1.7–1.8 s: set C; 1.8–1.8 s: spray around Grimm's shield, set A; 1.8–1.9 s: set B; 1.9–2.0 s: set C; 2.0–2.1 s: spray around Grimm's shield, set A; 2.1–2.2 s: set B; 2.2–2.2 s: set C; 2.2–2.3 s: spray around Grimm's shield, set A; 2.3–2.4 s: set B; 2.4–2.5 s: set C; 2.5–2.6 s: spray around Grimm's shield, set A; 2.6–2.7 s: set B; 2.7–2.8 s: set C; 2.8–2.8 s: spray around Grimm's shield, set A; 2.8–2.9 s: set B; 2.9–3.0 s: set C. Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 3 seconds, on twos. Keep: Grimm: big bear boy, bear ears and fur, round wooden shield with iron rim | Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra) | Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown clothes; goggles clean, blue-green glass. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Grimm: 0.0–3.0 s: Grimm wading through rushing water with his round shield held in front, splitting the water walks to the left in a steady walk cycle, ~2 steps/s, feet planted on each contact, no sliding || Max: 0.0–3.0 s: hold — Max from behind standing on a stepping stone, waiting (alive) || Toni: 0.0–3.0 s: hold — Toni on a stepping stone, crouched, waiting, ears up (alive) || Effects: Gischt: 0.0 s spray around Grimm's shield, set A; 0.1 s set B; 0.2 s set C.",
+  "zeichen": 1525,
+  "phasen": [
    {
     "figur": "grimm",
-    "takte": [
-     "0.0–0.1 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
-     "0.1–0.2 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
-     "0.2–0.4 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: left leg swings past the standing right leg, body rising ",
-     "0.4–0.5 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
-     "0.5–0.6 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
-     "0.6–0.8 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on left leg, knee bent ~20°, body lowest ",
-     "0.8–0.9 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: right leg swings past the standing left leg, body rising ",
-     "0.9–1.0 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the left foot, right leg reaching forward, body highest ",
-     "1.0–1.1 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
-     "1.1–1.2 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
-     "1.2–1.4 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: left leg swings past the standing right leg, body rising ",
-     "1.4–1.5 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
-     "1.5–1.6 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
-     "1.6–1.8 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on left leg, knee bent ~20°, body lowest ",
-     "1.8–1.9 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: right leg swings past the standing left leg, body rising ",
-     "1.9–2.0 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the left foot, right leg reaching forward, body highest ",
-     "2.0–2.1 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: right heel touches ground in front, left leg straight behind, arms opposite ",
-     "2.1–2.2 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on right leg, knee bent ~20°, body lowest ",
-     "2.2–2.4 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: left leg swings past the standing right leg, body rising ",
-     "2.4–2.5 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the right foot, left leg reaching forward, body highest ",
-     "2.5–2.6 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, contact: left heel touches ground in front, right leg straight behind, arms opposite ",
-     "2.6–2.8 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, down: weight on left leg, knee bent ~20°, body lowest ",
-     "2.8–2.9 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, passing: right leg swings past the standing left leg, body rising ",
-     "2.9–3.0 s: Grimm wading through rushing water with his round shield held in front, splitting the water walking to the left, up: on the ball of the left foot, right leg reaching forward, body highest "
+    "phasen": [
+     "0.0–3.0 s: Grimm wading through rushing water with his round shield held in front, splitting the water walks to the left in a steady walk cycle, ~2 steps/s, feet planted on each contact, no sliding"
     ]
    },
    {
     "figur": "max",
-    "takte": [
-     "0.0–3.0 s: Max from behind standing on a stepping stone, waiting (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–3.0 s: hold — Max from behind standing on a stepping stone, waiting (alive)"
     ]
    },
    {
     "figur": "toni",
-    "takte": [
-     "0.0–3.0 s: Toni on a stepping stone, crouched, waiting, ears up (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–3.0 s: hold — Toni on a stepping stone, crouched, waiting, ears up (alive)"
     ]
    }
   ],
   "effekte": [
-   {
-    "name": "Gischt",
-    "takte": [
-     "0.0–0.1 s: spray around Grimm's shield, set A",
-     "0.1–0.2 s: set B",
-     "0.2–0.2 s: set C",
-     "0.2–0.3 s: spray around Grimm's shield, set A",
-     "0.3–0.4 s: set B",
-     "0.4–0.5 s: set C",
-     "0.5–0.6 s: spray around Grimm's shield, set A",
-     "0.6–0.7 s: set B",
-     "0.7–0.8 s: set C",
-     "0.8–0.8 s: spray around Grimm's shield, set A",
-     "0.8–0.9 s: set B",
-     "0.9–1.0 s: set C",
-     "1.0–1.1 s: spray around Grimm's shield, set A",
-     "1.1–1.2 s: set B",
-     "1.2–1.2 s: set C",
-     "1.2–1.3 s: spray around Grimm's shield, set A",
-     "1.3–1.4 s: set B",
-     "1.4–1.5 s: set C",
-     "1.5–1.6 s: spray around Grimm's shield, set A",
-     "1.6–1.7 s: set B",
-     "1.7–1.8 s: set C",
-     "1.8–1.8 s: spray around Grimm's shield, set A",
-     "1.8–1.9 s: set B",
-     "1.9–2.0 s: set C",
-     "2.0–2.1 s: spray around Grimm's shield, set A",
-     "2.1–2.2 s: set B",
-     "2.2–2.2 s: set C",
-     "2.2–2.3 s: spray around Grimm's shield, set A",
-     "2.3–2.4 s: set B",
-     "2.4–2.5 s: set C",
-     "2.5–2.6 s: spray around Grimm's shield, set A",
-     "2.6–2.7 s: set B",
-     "2.7–2.8 s: set C",
-     "2.8–2.8 s: spray around Grimm's shield, set A",
-     "2.8–2.9 s: set B",
-     "2.9–3.0 s: set C"
-    ]
-   }
-  ]
+   "Gischt: 0.0 s spray around Grimm's shield, set A; 0.1 s set B; 0.2 s set C"
+  ],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

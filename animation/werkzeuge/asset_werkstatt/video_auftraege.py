@@ -84,6 +84,186 @@ def _pruefung(nr, figuren):
     return p
 
 
+KURZ = {
+    "cali": "Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar",
+    "max": "Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse)",
+    "toni": "Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown clothes",
+    "pip": "Pip: smallest boy, brown curls, barefoot, green shirt, big leather backpack, orange potion",
+    "broekk": "Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, black cauldron of berries",
+    "fenja": "Fenja: fox girl, fox ears and tail, red braids, light green shirt, brown vest",
+    "grimm": "Grimm: big bear boy, bear ears and fur, round wooden shield with iron rim",
+    "selin": "Selin: dark elf girl, lilac skin, white hair, orange eyes, black hoodie with scarf over the mouth",
+}
+VERBOTE = ("Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, "
+           "no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never "
+           "have a fuse or sparks.")
+ZYKLUS = re.compile(r"^(.*?) (walking|running) (.*?), (contact|down|passing|up|push-off|flight)", re.I)
+MIN = [(re.compile(r"wind-up|antic|crouch|pulls .* back|draws her arm back|reaching|grips|notices", re.I), 0.3),
+       (re.compile(r"throw|release|leaps|jolts|hit:|recoil|dives|snaps", re.I), 0.2),
+       (re.compile(r"lifts|lift |swings Toni|stands upright|rising|pushes up|lowering|cauldron", re.I), 0.4),
+       (re.compile(r"follow-through|settle|overshoot|recover|lets go|straighten|bounces|lands|landing", re.I), 0.3),
+       (re.compile(r"turn|head|nod|ears?|eyes|pupil|lids|brows|lowers|tilts", re.I), 0.25)]
+WEG = re.compile(r"smear|freeze|speed-line|speed lines shift", re.I)
+
+
+def _min(pose):
+    for rx, m in MIN:
+        if rx.search(pose):
+            return m
+    return 0.2
+
+
+def _phasen(folge, dauer):
+    """Phasen ≥ 0,5 s: Ruhe-Halte (mit Nebenbewegung) und Aktionsblöcke (Posenfolge). Smear/Freeze → Nachbearbeitung."""
+    takte = _takte(folge)
+    nach = []
+    bloecke = []  # [art, poses, dauer_s]
+    for a, b, p, neben in takte:
+        d = (b - a) / 24
+        if WEG.search(p):
+            if re.search("freeze", p, re.I):
+                if bloecke and bloecke[-1][0] == "halt" and bloecke[-1][1][0].startswith("FREEZE"):
+                    bloecke[-1][2] += d
+                else:
+                    bloecke.append(["halt", ["FREEZE"], d])
+            elif bloecke:
+                bloecke[-1][2] += d
+            continue
+        ruhig = (neben or d >= 0.5) and not p.startswith("CYCLE")
+        if ruhig:
+            bloecke.append(["halt", [p], d])
+        elif bloecke and bloecke[-1][0] == "akt":
+            bloecke[-1][1].append(p)
+            bloecke[-1][2] += d
+        else:
+            bloecke.append(["akt", [p], d])
+    # Mindestdauern für Aktionsblöcke, Zeit von Halten nehmen
+    for bl in bloecke:
+        if bl[0] == "akt":
+            bl.append(max(0.5, sum(_min(p) for p in bl[1])))
+        else:
+            bl.append(0.0)
+    bedarf = sum(max(0, bl[3] - bl[2]) for bl in bloecke)
+    for bl in bloecke:
+        if bl[0] == "akt" and bl[3] > bl[2]:
+            bl[2] = bl[3]
+    halte = [bl for bl in bloecke if bl[0] == "halt"]
+    frei = sum(max(0, bl[2] - 0.5) for bl in halte)
+    if bedarf and frei:
+        f = min(1, bedarf / frei)
+        for bl in halte:
+            bl[2] -= max(0, bl[2] - 0.5) * f
+    gesamt = sum(bl[2] for bl in bloecke)
+    k = dauer / gesamt if gesamt else 1
+    t = 0.0
+    zeilen = []
+    for bl in bloecke:
+        d = bl[2] * k
+        if bl[0] == "halt":
+            if bl[1][0] == "FREEZE":
+                zeilen.append(f"{t:.1f}–{t + d:.1f} s: hold the follow-through pose steadily (a freeze frame with speed "
+                              "lines is added in post-production)")
+                nach.append(f"freeze {t:.1f}–{t + d:.1f} s with radial speed lines (post-production)")
+            else:
+                zeilen.append(f"{t:.1f}–{t + d:.1f} s: hold — {bl[1][0]} (alive)")
+        else:
+            seq = []
+            for p in bl[1]:
+                if not seq or seq[-1] != p:
+                    seq.append(p)
+            einmal = list(dict.fromkeys(seq))
+            text = " → ".join(einmal) + (" (repeating cycle)" if len(einmal) < len(seq) else "")
+            zeilen.append(f"{t:.1f}–{t + d:.1f} s: " + text)
+        t += d
+    return zeilen, nach
+
+
+def _zyklus_satz(p):
+    m = ZYKLUS.match(p)
+    wer, art, wohin = m.group(1), m.group(2), m.group(3)
+    return (f"CYCLE {wer} {'runs' if art == 'running' else 'walks'} {wohin} in a steady "
+            f"{'run' if art == 'running' else 'walk'} cycle, {'~3' if art == 'running' else '~2'} steps/s, "
+            "feet planted on each contact, no sliding")
+
+
+def _figur_zeilen(f, dauer):
+    poses = [e.get("pose", "") for e in f["folge"] if "pose" in e]
+    if any(ZYKLUS.match(p) for p in poses) and not all(ZYKLUS.match(p) for p in poses):
+        neu = []
+        for e in f["folge"]:
+            e = dict(e)
+            if "pose" in e and ZYKLUS.match(e["pose"]):
+                e["pose"] = _zyklus_satz(e["pose"])
+            neu.append(e)
+        z, nb = _phasen(neu, dauer)
+        return [x.replace("hold — CYCLE ", "").replace("CYCLE ", "").replace(" (alive)", "") if "CYCLE" in x else x
+                for x in z], nb
+    m = ZYKLUS.match(poses[0]) if poses else None
+    if m and all(ZYKLUS.match(p) for p in poses):
+        wer, art, wohin = m.group(1), m.group(2), m.group(3)
+        tempo = "~3 steps/s" if art == "running" else "~2 steps/s"
+        return [f"0.0–{dauer:.1f} s: {wer} {'runs' if art == 'running' else 'walks'} {wohin} in a steady "
+                f"{'run' if art == 'running' else 'walk'} cycle, {tempo}, feet planted on each contact, no sliding"], []
+    return _phasen(f["folge"], dauer)
+
+
+def _effekt_zeile(e, dauer):
+    zust = []
+    t = 0
+    for x in e["folge"]:
+        p = x.get("pose")
+        if p and not p.startswith("no ") and "at rest" not in p and p not in [z[1] for z in zust] and not WEG.search(p):
+            zust.append((t / 24, p))
+        t += x["halten"]
+    if not zust:
+        return ""
+    if len(zust) > 4:
+        return f"{e['name']}: from {zust[0][0]:.1f} s " + "; ".join(z[1] for z in zust[:2]) + " … (continuous)"
+    return f"{e['name']}: " + "; ".join(f"{z[0]:.1f} s {z[1]}" for z in zust)
+
+
+def _kurz(f, nr):
+    n = int(re.sub(r"[^0-9]", "", nr))
+    t = KURZ[f["name"]]
+    if "flashback" not in f["fest"]:
+        if f["name"] == "cali":
+            t += "; " + Z.beeren(n)
+        if f["name"] == "max":
+            t += "; " + Z.bueschel(n)
+        if f["name"] == "toni":
+            t += "; " + Z.brille(n)
+        if f["name"] == "broekk":
+            t += "; " + Z.schuerze(n)
+    else:
+        t += "; flashback, younger, washed-out colours"
+    if "dub rule" in f["fest"]:
+        t += "; mouth closed or hidden, never moving"
+    return t
+
+
+def bewegung_v2(nr, dauer, d, push):
+    figuren = d["figuren"]
+    kopf = (f"{STIL} Animate the attached first frame for {dauer} seconds, on twos. Keep: " +
+            " | ".join(_kurz(f, nr) for f in figuren) + ". " + VERBOTE + " Camera " +
+            ("moves as in the first-frame setting (slow push-in/pan)" if push else "locked") +
+            ". '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame.")
+    teile = []
+    nachbearbeitung = []
+    zeitachse = []
+    for f in figuren:
+        z, nb = _figur_zeilen(f, dauer)
+        zeitachse.append({"figur": f["name"], "phasen": z})
+        teile.append(f"{f['name'].capitalize()}: " + " ; ".join(z))
+        nachbearbeitung += [x for x in nb if x not in nachbearbeitung]
+    eff = [x for x in (_effekt_zeile(e, dauer) for e in d.get("effekte", [])) if x]
+    if any(re.search("speed", e["name"], re.I) for e in d.get("effekte", [])):
+        nachbearbeitung.append("speed lines added in post-production")
+        eff = [x for x in eff if not re.search("speed", x, re.I)]
+    prompt = kopf + " Action: " + " || ".join(teile) + ("" if not eff else " || Effects: " + " ; ".join(eff)) + "."
+    return {"prompt": prompt, "zeichen": len(prompt), "phasen": zeitachse, "effekte": eff,
+            "nachbearbeitung": nachbearbeitung}
+
+
 def verdichte(nr, dauer, d):
     figuren = d["figuren"]
     push = bool(re.search(r"push|zoom|pan|tilt|parallax|camera", d["hintergrund"]["beschreibung"], re.I))
@@ -99,19 +279,10 @@ def verdichte(nr, dauer, d):
         "anhaenge": [f"referenzen/figuren/{f['sheet']}" for f in figuren] + [d["hintergrund"]["referenz"]],
         "abnahme_vor_animation": True,
     }
-    beats = []
-    for f in figuren:
-        beats.append({"figur": f["name"], "takte": _beats(_takte(f["folge"]))})
-    eff = [{"name": e["name"], "takte": _beats(_takte(e["folge"]))} for e in d.get("effekte", [])]
-    bewegung = (f"{STIL} Animate the attached first frame for {dauer} seconds. Keep every character exactly as in the "
-                "first frame and on the model sheet; no new characters; no cuts; camera " +
-                ("as described in the setting" if push else "locked") + ". Timeline: " +
-                " | ".join(f"{b['figur'].capitalize()}: " + "; ".join(b["takte"]) for b in beats) +
-                ("" if not eff else " | Effects: " + "; ".join(f"{e['name']}: " + "; ".join(e["takte"]) for e in eff)) +
-                ". Berry bunches never have a fuse or sparks.")
+    bew = bewegung_v2(nr, dauer, d, push)
     aktion = any(AKTION.search(e.get("pose", "")) for f in figuren for e in f["folge"])
     return {"nr": nr, "dauer_s": dauer, "prioritaet": 1 if aktion else 2,
-            "schluesselbild": schluessel, "bewegung": {"prompt": bewegung, "zeitachse": beats, "effekte": eff},
+            "schluesselbild": schluessel, "bewegung": bew,
             "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
             "pruefung": _pruefung(nr, figuren) if figuren else
             ["reine Kulisse/Effekt: Stil wie die Kulisse, kein Flackern, Nebenbewegung ≤ 1,5 s Standbild"],
@@ -138,6 +309,19 @@ def main():
         for p, nr, dauer, fig in zeilen:
             fh.write(f"| {p} | {nr} | {dauer} s | {fig} |\n")
     print("geschrieben", len(zeilen), "– Prio 1:", sum(1 for z in zeilen if z[0] == 1))
+    lang = []
+    kurz = []
+    for n in os.listdir(AUS):
+        if n.endswith(".json"):
+            v = json.load(open(os.path.join(AUS, n)))
+            lang.append((v["bewegung"]["zeichen"], n))
+            for ph in v["bewegung"]["phasen"]:
+                for z in ph["phasen"]:
+                    a, b = [float(x) for x in z.split(" s:")[0].split("–")]
+                    if b - a < 0.45 and "hold" not in z:
+                        kurz.append((n, round(b - a, 2), z[:60]))
+    print("max Zeichen", max(lang), "über 2500:", sorted(x for x in lang if x[0] > 2500))
+    print("Aktionsphasen < 0,5 s:", len(kurz), kurz[:8])
 
 
 if __name__ == "__main__":

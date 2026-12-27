@@ -11,28 +11,23 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Cali: 0.0–0.2 s: Cali from behind, robe edge stirs; 0.2–1.0 s: Cali from behind at the trunk, facing the group, arms at his sides (alive: subtle breathing, blinks / hair and cloth in the wind); 1.0–1.2 s: Cali raises his left arm and points left (toward the trunk); 1.2–1.5 s: Cali pointing left, arm straight; 1.5–1.8 s: Cali lowers the left arm; 1.8–2.0 s: Cali points to the centre-right (the cauldron) with his right arm; 2.0–2.2 s: Cali pointing centre-right, arm straight; 2.2–2.5 s: Cali lowers the right arm; 2.5–2.8 s: Cali points down-right (behind the roots); 2.8–3.0 s: Cali pointing down-right, arm straight; 3.0–3.8 s: Cali from behind, arms at his sides again (alive: subtle breathing, blinks / hair and cloth in the wind); 3.8–4.1 s: Cali from behind, robe stirs; 4.1–6.0 s: Cali from behind, arms at his sides again (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds, on twos. Keep: Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar; exactly 7 berries in his berry pouch (a berry in his hand is extra); mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Cali: 0.0–0.5 s: Cali from behind, robe edge stirs ; 0.5–1.2 s: hold — Cali from behind at the trunk, facing the group, arms at his sides (alive) ; 1.2–3.2 s: Cali raises his left arm and points left (toward the trunk) → Cali pointing left, arm straight → Cali lowers the left arm → Cali points to the centre-right (the cauldron) with his right arm → Cali pointing centre-right, arm straight → Cali lowers the right arm → Cali points down-right (behind the roots) → Cali pointing down-right, arm straight ; 3.2–3.9 s: hold — Cali from behind, arms at his sides again (alive) ; 3.9–4.4 s: Cali from behind, robe stirs ; 4.4–6.0 s: hold — Cali from behind, arms at his sides again (alive).",
+  "zeichen": 1553,
+  "phasen": [
    {
     "figur": "cali",
-    "takte": [
-     "0.0–0.2 s: Cali from behind, robe edge stirs",
-     "0.2–1.0 s: Cali from behind at the trunk, facing the group, arms at his sides (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "1.0–1.2 s: Cali raises his left arm and points left (toward the trunk)",
-     "1.2–1.5 s: Cali pointing left, arm straight",
-     "1.5–1.8 s: Cali lowers the left arm",
-     "1.8–2.0 s: Cali points to the centre-right (the cauldron) with his right arm",
-     "2.0–2.2 s: Cali pointing centre-right, arm straight",
-     "2.2–2.5 s: Cali lowers the right arm",
-     "2.5–2.8 s: Cali points down-right (behind the roots)",
-     "2.8–3.0 s: Cali pointing down-right, arm straight",
-     "3.0–3.8 s: Cali from behind, arms at his sides again (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "3.8–4.1 s: Cali from behind, robe stirs",
-     "4.1–6.0 s: Cali from behind, arms at his sides again (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–0.5 s: Cali from behind, robe edge stirs",
+     "0.5–1.2 s: hold — Cali from behind at the trunk, facing the group, arms at his sides (alive)",
+     "1.2–3.2 s: Cali raises his left arm and points left (toward the trunk) → Cali pointing left, arm straight → Cali lowers the left arm → Cali points to the centre-right (the cauldron) with his right arm → Cali pointing centre-right, arm straight → Cali lowers the right arm → Cali points down-right (behind the roots) → Cali pointing down-right, arm straight",
+     "3.2–3.9 s: hold — Cali from behind, arms at his sides again (alive)",
+     "3.9–4.4 s: Cali from behind, robe stirs",
+     "4.4–6.0 s: hold — Cali from behind, arms at his sides again (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

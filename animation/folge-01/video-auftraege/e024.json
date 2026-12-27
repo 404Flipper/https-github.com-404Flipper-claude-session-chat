@@ -10,24 +10,13 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline:  | Effects: Stock und Linie: 0.0–0.2 s: stick tip touches the ground at the right; 0.2–0.4 s: a stick tip draws the third arrow in the dust, line grown to 10% (from the right to behind the tree); 0.4–0.5 s: a stick tip draws the third arrow in the dust, line grown to 25% (from the right to behind the tree); 0.5–0.6 s: a stick tip draws the third arrow in the dust, line grown to 40% (from the right to behind the tree); 0.6–0.8 s: a stick tip draws the third arrow in the dust, line grown to 55% (from the right to behind the tree); 0.8–0.9 s: a stick tip draws the third arrow in the dust, line grown to 70% (from the right to behind the tree); 0.9–1.0 s: a stick tip draws the third arrow in the dust, line grown to 85% (from the right to behind the tree); 1.0–1.1 s: a stick tip draws the third arrow in the dust, line grown to 100% (from the right to behind the tree); 1.1–4.0 s: stick lifts off, line complete. Berry bunches never have a fuse or sparks.",
-  "zeitachse": [],
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds, on twos. Keep: . Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action:  || Effects: Stock und Linie: from 0.0 s stick tip touches the ground at the right; a stick tip draws the third arrow in the dust, line grown to 10% (from the right to behind the tree) … (continuous).",
+  "zeichen": 875,
+  "phasen": [],
   "effekte": [
-   {
-    "name": "Stock und Linie",
-    "takte": [
-     "0.0–0.2 s: stick tip touches the ground at the right",
-     "0.2–0.4 s: a stick tip draws the third arrow in the dust, line grown to 10% (from the right to behind the tree)",
-     "0.4–0.5 s: a stick tip draws the third arrow in the dust, line grown to 25% (from the right to behind the tree)",
-     "0.5–0.6 s: a stick tip draws the third arrow in the dust, line grown to 40% (from the right to behind the tree)",
-     "0.6–0.8 s: a stick tip draws the third arrow in the dust, line grown to 55% (from the right to behind the tree)",
-     "0.8–0.9 s: a stick tip draws the third arrow in the dust, line grown to 70% (from the right to behind the tree)",
-     "0.9–1.0 s: a stick tip draws the third arrow in the dust, line grown to 85% (from the right to behind the tree)",
-     "1.0–1.1 s: a stick tip draws the third arrow in the dust, line grown to 100% (from the right to behind the tree)",
-     "1.1–4.0 s: stick lifts off, line complete"
-    ]
-   }
-  ]
+   "Stock und Linie: from 0.0 s stick tip touches the ground at the right; a stick tip draws the third arrow in the dust, line grown to 10% (from the right to behind the tree) … (continuous)"
+  ],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

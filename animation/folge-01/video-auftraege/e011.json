@@ -11,31 +11,22 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera as described in the setting. Timeline: Broekk: 0.0–2.0 s: Brökk kneeling on his right knee in three-quarter view facing right, both hands resting on the rim of the black cauldron on his left, a row of rowan berries lined up on a flat stone in front of him, head tilted down looking at the row (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: Brökk as before, right index finger reaches out to the last berry of the row, elbow bent ~90°; 2.1–2.2 s: Brökk as before, finger touches the last berry, pushes it 1 cm to straighten the row; 2.2–2.4 s: Brökk as before, finger lifts off the berry, hand 2 cm above it; 2.4–2.5 s: Brökk sits back slightly onto his heel, both hands back on the cauldron rim, chest up, satisfied; 2.5–6.0 s: Brökk sitting back onto his heel, hands on the cauldron rim, satisfied, eyes on the berry row (alive: subtle breathing, blinks / hair and cloth in the wind) | Effects: rollende Beere: 0.0–0.1 s: one rowan berry from the row rolls 1 cm to the right, small glint; 0.1–0.2 s: berry rolled 2 cm, glint moves; 0.2–0.4 s: berry rolled 3 cm, stops; 0.4–6.0 s: berry at rest, no glint. Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds, on twos. Keep: Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, black cauldron of berries; apron clean; mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera moves as in the first-frame setting (slow push-in/pan). '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Broekk: 0.0–1.7 s: hold — Brökk kneeling on his right knee in three-quarter view facing right, both hands resting on the rim of the black cauldron on his left, a row of rowan berries lined up on a flat stone in front of him, head tilted down looking at the row (alive) ; 1.7–3.0 s: Brökk as before, right index finger reaches out to the last berry of the row, elbow bent ~90° → Brökk as before, finger touches the last berry, pushes it 1 cm to straighten the row → Brökk as before, finger lifts off the berry, hand 2 cm above it → Brökk sits back slightly onto his heel, both hands back on the cauldron rim, chest up, satisfied ; 3.0–6.0 s: hold — Brökk sitting back onto his heel, hands on the cauldron rim, satisfied, eyes on the berry row (alive) || Effects: rollende Beere: 0.0 s one rowan berry from the row rolls 1 cm to the right, small glint; 0.1 s berry rolled 2 cm, glint moves; 0.2 s berry rolled 3 cm, stops.",
+  "zeichen": 1794,
+  "phasen": [
    {
     "figur": "broekk",
-    "takte": [
-     "0.0–2.0 s: Brökk kneeling on his right knee in three-quarter view facing right, both hands resting on the rim of the black cauldron on his left, a row of rowan berries lined up on a flat stone in front of him, head tilted down looking at the row (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "2.0–2.1 s: Brökk as before, right index finger reaches out to the last berry of the row, elbow bent ~90°",
-     "2.1–2.2 s: Brökk as before, finger touches the last berry, pushes it 1 cm to straighten the row",
-     "2.2–2.4 s: Brökk as before, finger lifts off the berry, hand 2 cm above it",
-     "2.4–2.5 s: Brökk sits back slightly onto his heel, both hands back on the cauldron rim, chest up, satisfied",
-     "2.5–6.0 s: Brökk sitting back onto his heel, hands on the cauldron rim, satisfied, eyes on the berry row (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.7 s: hold — Brökk kneeling on his right knee in three-quarter view facing right, both hands resting on the rim of the black cauldron on his left, a row of rowan berries lined up on a flat stone in front of him, head tilted down looking at the row (alive)",
+     "1.7–3.0 s: Brökk as before, right index finger reaches out to the last berry of the row, elbow bent ~90° → Brökk as before, finger touches the last berry, pushes it 1 cm to straighten the row → Brökk as before, finger lifts off the berry, hand 2 cm above it → Brökk sits back slightly onto his heel, both hands back on the cauldron rim, chest up, satisfied",
+     "3.0–6.0 s: hold — Brökk sitting back onto his heel, hands on the cauldron rim, satisfied, eyes on the berry row (alive)"
     ]
    }
   ],
   "effekte": [
-   {
-    "name": "rollende Beere",
-    "takte": [
-     "0.0–0.1 s: one rowan berry from the row rolls 1 cm to the right, small glint",
-     "0.1–0.2 s: berry rolled 2 cm, glint moves",
-     "0.2–0.4 s: berry rolled 3 cm, stops",
-     "0.4–6.0 s: berry at rest, no glint"
-    ]
-   }
-  ]
+   "rollende Beere: 0.0 s one rowan berry from the row rolls 1 cm to the right, small glint; 0.1 s berry rolled 2 cm, glint moves; 0.2 s berry rolled 3 cm, stops"
+  ],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

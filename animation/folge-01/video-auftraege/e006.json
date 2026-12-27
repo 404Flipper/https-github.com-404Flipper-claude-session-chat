@@ -11,23 +11,23 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera as described in the setting. Timeline: Cali: 0.0–0.4 s: close-up of Cali's open left hand, palm up, holding one rowan berry between thumb and fingers, grey robe sleeve at the wrist; 0.4–0.7 s: Cali's hand, fingers relax 1 px, sleeve edge stirs; 0.7–2.0 s: close-up of Cali's open left hand, palm up, holding one rowan berry between thumb and fingers, grey robe sleeve at the wrist (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: Cali's fingers close 10° around the berry; 2.1–2.2 s: fingers close further, berry half hidden; 2.2–3.1 s: Cali's hand loosely closed around the berry, thumb on top (alive: subtle breathing, blinks / hair and cloth in the wind); 3.1–3.3 s: Cali's closed hand, slight tremble 1 px; 3.3–5.0 s: Cali's hand loosely closed around the berry, thumb on top (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar; exactly 7 berries in his berry pouch (a berry in his hand is extra). Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera moves as in the first-frame setting (slow push-in/pan). '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Cali: 0.0–0.7 s: close-up of Cali's open left hand, palm up, holding one rowan berry between thumb and fingers, grey robe sleeve at the wrist → Cali's hand, fingers relax 1 px, sleeve edge stirs ; 0.7–1.8 s: hold — close-up of Cali's open left hand, palm up, holding one rowan berry between thumb and fingers, grey robe sleeve at the wrist (alive) ; 1.8–2.3 s: Cali's fingers close 10° around the berry → fingers close further, berry half hidden ; 2.3–3.1 s: hold — Cali's hand loosely closed around the berry, thumb on top (alive) ; 3.1–3.6 s: Cali's closed hand, slight tremble 1 px ; 3.6–5.0 s: hold — Cali's hand loosely closed around the berry, thumb on top (alive).",
+  "zeichen": 1547,
+  "phasen": [
    {
     "figur": "cali",
-    "takte": [
-     "0.0–0.4 s: close-up of Cali's open left hand, palm up, holding one rowan berry between thumb and fingers, grey robe sleeve at the wrist",
-     "0.4–0.7 s: Cali's hand, fingers relax 1 px, sleeve edge stirs",
-     "0.7–2.0 s: close-up of Cali's open left hand, palm up, holding one rowan berry between thumb and fingers, grey robe sleeve at the wrist (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "2.0–2.1 s: Cali's fingers close 10° around the berry",
-     "2.1–2.2 s: fingers close further, berry half hidden",
-     "2.2–3.1 s: Cali's hand loosely closed around the berry, thumb on top (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "3.1–3.3 s: Cali's closed hand, slight tremble 1 px",
-     "3.3–5.0 s: Cali's hand loosely closed around the berry, thumb on top (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–0.7 s: close-up of Cali's open left hand, palm up, holding one rowan berry between thumb and fingers, grey robe sleeve at the wrist → Cali's hand, fingers relax 1 px, sleeve edge stirs",
+     "0.7–1.8 s: hold — close-up of Cali's open left hand, palm up, holding one rowan berry between thumb and fingers, grey robe sleeve at the wrist (alive)",
+     "1.8–2.3 s: Cali's fingers close 10° around the berry → fingers close further, berry half hidden",
+     "2.3–3.1 s: hold — Cali's hand loosely closed around the berry, thumb on top (alive)",
+     "3.1–3.6 s: Cali's closed hand, slight tremble 1 px",
+     "3.6–5.0 s: hold — Cali's hand loosely closed around the berry, thumb on top (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

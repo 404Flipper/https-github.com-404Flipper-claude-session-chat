@@ -11,21 +11,21 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Cali: 0.0–0.2 s: Cali from behind, hood edge stirs; 0.2–1.0 s: Cali from behind-left, hooded, looking ahead (alive: subtle breathing, blinks / hair and cloth in the wind); 1.0–1.1 s: Cali turns his head 15° to the right; 1.1–1.2 s: Cali head 30° right, hood edge shows his cheek; 1.2–1.4 s: Cali head 45° right, cheek and nose tip visible, mouth in hood shadow; 1.4–4.0 s: Cali head turned 45° right, mouth hidden in the hood shadow, determined (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds, on twos. Keep: Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar; exactly 7 berries in his berry pouch (a berry in his hand is extra); mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Cali: 0.0–0.5 s: Cali from behind, hood edge stirs ; 0.5–1.2 s: hold — Cali from behind-left, hooded, looking ahead (alive) ; 1.2–1.9 s: Cali turns his head 15° to the right → Cali head 30° right, hood edge shows his cheek → Cali head 45° right, cheek and nose tip visible, mouth in hood shadow ; 1.9–4.0 s: hold — Cali head turned 45° right, mouth hidden in the hood shadow, determined (alive).",
+  "zeichen": 1261,
+  "phasen": [
    {
     "figur": "cali",
-    "takte": [
-     "0.0–0.2 s: Cali from behind, hood edge stirs",
-     "0.2–1.0 s: Cali from behind-left, hooded, looking ahead (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "1.0–1.1 s: Cali turns his head 15° to the right",
-     "1.1–1.2 s: Cali head 30° right, hood edge shows his cheek",
-     "1.2–1.4 s: Cali head 45° right, cheek and nose tip visible, mouth in hood shadow",
-     "1.4–4.0 s: Cali head turned 45° right, mouth hidden in the hood shadow, determined (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–0.5 s: Cali from behind, hood edge stirs",
+     "0.5–1.2 s: hold — Cali from behind-left, hooded, looking ahead (alive)",
+     "1.2–1.9 s: Cali turns his head 15° to the right → Cali head 30° right, hood edge shows his cheek → Cali head 45° right, cheek and nose tip visible, mouth in hood shadow",
+     "1.9–4.0 s: hold — Cali head turned 45° right, mouth hidden in the hood shadow, determined (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

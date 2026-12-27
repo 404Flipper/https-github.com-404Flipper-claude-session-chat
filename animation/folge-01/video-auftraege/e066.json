@@ -11,20 +11,19 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Pip: 0.0–0.4 s: Pip in profile facing right, looking ahead; 0.4–0.5 s: Pip lowers his gaze 10°, the bottles in his backpack shift (clink); 0.5–0.6 s: Pip lowers his gaze 20°, the bottles in his backpack shift (clink); 0.6–0.8 s: Pip lowers his gaze 30°, the bottles in his backpack shift (clink); 0.8–4.0 s: Pip head lowered 30°, sad (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds, on twos. Keep: Pip: smallest boy, brown curls, barefoot, green shirt, big leather backpack, orange potion. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Pip: 0.0–1.0 s: Pip in profile facing right, looking ahead → Pip lowers his gaze 10°, the bottles in his backpack shift (clink) → Pip lowers his gaze 20°, the bottles in his backpack shift (clink) → Pip lowers his gaze 30°, the bottles in his backpack shift (clink) ; 1.0–4.0 s: hold — Pip head lowered 30°, sad (alive).",
+  "zeichen": 1085,
+  "phasen": [
    {
     "figur": "pip",
-    "takte": [
-     "0.0–0.4 s: Pip in profile facing right, looking ahead",
-     "0.4–0.5 s: Pip lowers his gaze 10°, the bottles in his backpack shift (clink)",
-     "0.5–0.6 s: Pip lowers his gaze 20°, the bottles in his backpack shift (clink)",
-     "0.6–0.8 s: Pip lowers his gaze 30°, the bottles in his backpack shift (clink)",
-     "0.8–4.0 s: Pip head lowered 30°, sad (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.0 s: Pip in profile facing right, looking ahead → Pip lowers his gaze 10°, the bottles in his backpack shift (clink) → Pip lowers his gaze 20°, the bottles in his backpack shift (clink) → Pip lowers his gaze 30°, the bottles in his backpack shift (clink)",
+     "1.0–4.0 s: hold — Pip head lowered 30°, sad (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

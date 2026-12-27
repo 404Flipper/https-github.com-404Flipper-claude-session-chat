@@ -11,24 +11,20 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Selin: 0.0–0.5 s: Selin three-quarter facing left, scarf to the nose, eyes calm; 0.5–0.6 s: Selin Selin nods: head down 10°; 0.6–0.8 s: Selin head down 20°; 0.8–0.9 s: Selin head back up 10°; 0.9–1.0 s: Selin head level; 1.0–1.1 s: Selin's orange eyes flare with light; 1.1–1.2 s: Selin's eyes glow brightest; 1.2–1.4 s: Selin's eyes glow fading; 1.4–4.0 s: Selin three-quarter facing left, eyes normal orange (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds, on twos. Keep: Selin: dark elf girl, lilac skin, white hair, orange eyes, black hoodie with scarf over the mouth. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Selin: 0.0–0.5 s: hold — Selin three-quarter facing left, scarf to the nose, eyes calm (alive) ; 0.5–2.2 s: Selin Selin nods: head down 10° → Selin head down 20° → Selin head back up 10° → Selin head level → Selin's orange eyes flare with light → Selin's eyes glow brightest → Selin's eyes glow fading ; 2.2–4.0 s: hold — Selin three-quarter facing left, eyes normal orange (alive).",
+  "zeichen": 1154,
+  "phasen": [
    {
     "figur": "selin",
-    "takte": [
-     "0.0–0.5 s: Selin three-quarter facing left, scarf to the nose, eyes calm",
-     "0.5–0.6 s: Selin Selin nods: head down 10°",
-     "0.6–0.8 s: Selin head down 20°",
-     "0.8–0.9 s: Selin head back up 10°",
-     "0.9–1.0 s: Selin head level",
-     "1.0–1.1 s: Selin's orange eyes flare with light",
-     "1.1–1.2 s: Selin's eyes glow brightest",
-     "1.2–1.4 s: Selin's eyes glow fading",
-     "1.4–4.0 s: Selin three-quarter facing left, eyes normal orange (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–0.5 s: hold — Selin three-quarter facing left, scarf to the nose, eyes calm (alive)",
+     "0.5–2.2 s: Selin Selin nods: head down 10° → Selin head down 20° → Selin head back up 10° → Selin head level → Selin's orange eyes flare with light → Selin's eyes glow brightest → Selin's eyes glow fading",
+     "2.2–4.0 s: hold — Selin three-quarter facing left, eyes normal orange (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

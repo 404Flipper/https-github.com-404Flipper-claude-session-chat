@@ -11,22 +11,20 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Toni: 0.0–1.5 s: Toni kneeling in profile facing right, both hands holding down a bent springy rod (a snare trap) on the ground, grinning with closed lips (alive: subtle breathing, blinks / hair and cloth in the wind); 1.5–1.6 s: Toni presses the rod 2 cm lower, shoulders hunch, ears perk up, lips closed; 1.6–1.8 s: Toni holds the rod low, shoulders shake with a giggle (up 2 px), lips closed; 1.8–1.9 s: Toni holds the rod low, shoulders down again (giggle), lips closed; 1.9–2.0 s: Toni holds the rod low, shoulders up 2 px (giggle), lips closed; 2.0–2.1 s: Toni holds the rod low, shoulders down, ears twitch, lips closed; 2.1–5.0 s: Toni kneeling in profile facing right, holding the bent rod down, big closed-mouth grin, ears perked (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown clothes; goggles clean, blue-green glass; mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Toni: 0.0–1.4 s: hold — Toni kneeling in profile facing right, both hands holding down a bent springy rod (a snare trap) on the ground, grinning with closed lips (alive) ; 1.4–2.5 s: Toni presses the rod 2 cm lower, shoulders hunch, ears perk up, lips closed → Toni holds the rod low, shoulders shake with a giggle (up 2 px), lips closed → Toni holds the rod low, shoulders down again (giggle), lips closed → Toni holds the rod low, shoulders up 2 px (giggle), lips closed → Toni holds the rod low, shoulders down, ears twitch, lips closed ; 2.5–5.0 s: hold — Toni kneeling in profile facing right, holding the bent rod down, big closed-mouth grin, ears perked (alive).",
+  "zeichen": 1512,
+  "phasen": [
    {
     "figur": "toni",
-    "takte": [
-     "0.0–1.5 s: Toni kneeling in profile facing right, both hands holding down a bent springy rod (a snare trap) on the ground, grinning with closed lips (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "1.5–1.6 s: Toni presses the rod 2 cm lower, shoulders hunch, ears perk up, lips closed",
-     "1.6–1.8 s: Toni holds the rod low, shoulders shake with a giggle (up 2 px), lips closed",
-     "1.8–1.9 s: Toni holds the rod low, shoulders down again (giggle), lips closed",
-     "1.9–2.0 s: Toni holds the rod low, shoulders up 2 px (giggle), lips closed",
-     "2.0–2.1 s: Toni holds the rod low, shoulders down, ears twitch, lips closed",
-     "2.1–5.0 s: Toni kneeling in profile facing right, holding the bent rod down, big closed-mouth grin, ears perked (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.4 s: hold — Toni kneeling in profile facing right, both hands holding down a bent springy rod (a snare trap) on the ground, grinning with closed lips (alive)",
+     "1.4–2.5 s: Toni presses the rod 2 cm lower, shoulders hunch, ears perk up, lips closed → Toni holds the rod low, shoulders shake with a giggle (up 2 px), lips closed → Toni holds the rod low, shoulders down again (giggle), lips closed → Toni holds the rod low, shoulders up 2 px (giggle), lips closed → Toni holds the rod low, shoulders down, ears twitch, lips closed",
+     "2.5–5.0 s: hold — Toni kneeling in profile facing right, holding the bent rod down, big closed-mouth grin, ears perked (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

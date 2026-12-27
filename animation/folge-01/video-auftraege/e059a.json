@@ -11,93 +11,20 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 3 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Toni: 0.0–0.1 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back; 0.1–0.2 s: Toni surfing, left arm higher, body tilting right; 0.2–0.2 s: Toni surfing, arms level, crouching deeper; 0.2–0.3 s: Toni surfing, right arm higher, body tilting left; 0.3–0.4 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back; 0.4–0.5 s: Toni surfing, left arm higher, body tilting right; 0.5–0.6 s: Toni surfing, arms level, crouching deeper; 0.6–0.7 s: Toni surfing, right arm higher, body tilting left; 0.7–0.8 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back; 0.8–0.8 s: Toni surfing, left arm higher, body tilting right; 0.8–0.9 s: Toni surfing, arms level, crouching deeper; 0.9–1.0 s: Toni surfing, right arm higher, body tilting left; 1.0–1.1 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back; 1.1–1.2 s: Toni surfing, left arm higher, body tilting right; 1.2–1.2 s: Toni surfing, arms level, crouching deeper; 1.2–1.3 s: Toni surfing, right arm higher, body tilting left; 1.3–1.4 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back; 1.4–1.5 s: Toni surfing, left arm higher, body tilting right; 1.5–1.6 s: Toni surfing, arms level, crouching deeper; 1.6–1.7 s: Toni surfing, right arm higher, body tilting left; 1.7–1.8 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back; 1.8–1.8 s: Toni surfing, left arm higher, body tilting right; 1.8–1.9 s: Toni surfing, arms level, crouching deeper; 1.9–2.0 s: Toni surfing, right arm higher, body tilting left; 2.0–2.1 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back; 2.1–2.2 s: Toni surfing, left arm higher, body tilting right; 2.2–2.2 s: Toni surfing, arms level, crouching deeper; 2.2–2.3 s: Toni surfing, right arm higher, body tilting left; 2.3–2.4 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back; 2.4–2.5 s: Toni surfing, left arm higher, body tilting right; 2.5–2.6 s: Toni surfing, arms level, crouching deeper; 2.6–2.7 s: Toni surfing, right arm higher, body tilting left; 2.7–2.8 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back; 2.8–2.8 s: Toni surfing, left arm higher, body tilting right; 2.8–2.9 s: Toni surfing, arms level, crouching deeper; 2.9–3.0 s: Toni surfing, right arm higher, body tilting left | Effects: Geröll: 0.0–0.1 s: pebbles sliding, set A; 0.1–0.2 s: set B; 0.2–0.2 s: set C; 0.2–0.3 s: pebbles sliding, set A; 0.3–0.4 s: set B; 0.4–0.5 s: set C; 0.5–0.6 s: pebbles sliding, set A; 0.6–0.7 s: set B; 0.7–0.8 s: set C; 0.8–0.8 s: pebbles sliding, set A; 0.8–0.9 s: set B; 0.9–1.0 s: set C; 1.0–1.1 s: pebbles sliding, set A; 1.1–1.2 s: set B; 1.2–1.2 s: set C; 1.2–1.3 s: pebbles sliding, set A; 1.3–1.4 s: set B; 1.4–1.5 s: set C; 1.5–1.6 s: pebbles sliding, set A; 1.6–1.7 s: set B; 1.7–1.8 s: set C; 1.8–1.8 s: pebbles sliding, set A; 1.8–1.9 s: set B; 1.9–2.0 s: set C; 2.0–2.1 s: pebbles sliding, set A; 2.1–2.2 s: set B; 2.2–2.2 s: set C; 2.2–2.3 s: pebbles sliding, set A; 2.3–2.4 s: set B; 2.4–2.5 s: set C; 2.5–2.6 s: pebbles sliding, set A; 2.6–2.7 s: set B; 2.7–2.8 s: set C; 2.8–2.8 s: pebbles sliding, set A; 2.8–2.9 s: set B; 2.9–3.0 s: set C. Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 3 seconds, on twos. Keep: Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown clothes; goggles clean, blue-green glass. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Toni: 0.0–3.0 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back → Toni surfing, left arm higher, body tilting right → Toni surfing, arms level, crouching deeper → Toni surfing, right arm higher, body tilting left (repeating cycle) || Effects: Geröll: 0.0 s pebbles sliding, set A; 0.1 s set B; 0.2 s set C.",
+  "zeichen": 1159,
+  "phasen": [
    {
     "figur": "toni",
-    "takte": [
-     "0.0–0.1 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
-     "0.1–0.2 s: Toni surfing, left arm higher, body tilting right",
-     "0.2–0.2 s: Toni surfing, arms level, crouching deeper",
-     "0.2–0.3 s: Toni surfing, right arm higher, body tilting left",
-     "0.3–0.4 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
-     "0.4–0.5 s: Toni surfing, left arm higher, body tilting right",
-     "0.5–0.6 s: Toni surfing, arms level, crouching deeper",
-     "0.6–0.7 s: Toni surfing, right arm higher, body tilting left",
-     "0.7–0.8 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
-     "0.8–0.8 s: Toni surfing, left arm higher, body tilting right",
-     "0.8–0.9 s: Toni surfing, arms level, crouching deeper",
-     "0.9–1.0 s: Toni surfing, right arm higher, body tilting left",
-     "1.0–1.1 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
-     "1.1–1.2 s: Toni surfing, left arm higher, body tilting right",
-     "1.2–1.2 s: Toni surfing, arms level, crouching deeper",
-     "1.2–1.3 s: Toni surfing, right arm higher, body tilting left",
-     "1.3–1.4 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
-     "1.4–1.5 s: Toni surfing, left arm higher, body tilting right",
-     "1.5–1.6 s: Toni surfing, arms level, crouching deeper",
-     "1.6–1.7 s: Toni surfing, right arm higher, body tilting left",
-     "1.7–1.8 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
-     "1.8–1.8 s: Toni surfing, left arm higher, body tilting right",
-     "1.8–1.9 s: Toni surfing, arms level, crouching deeper",
-     "1.9–2.0 s: Toni surfing, right arm higher, body tilting left",
-     "2.0–2.1 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
-     "2.1–2.2 s: Toni surfing, left arm higher, body tilting right",
-     "2.2–2.2 s: Toni surfing, arms level, crouching deeper",
-     "2.2–2.3 s: Toni surfing, right arm higher, body tilting left",
-     "2.3–2.4 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
-     "2.4–2.5 s: Toni surfing, left arm higher, body tilting right",
-     "2.5–2.6 s: Toni surfing, arms level, crouching deeper",
-     "2.6–2.7 s: Toni surfing, right arm higher, body tilting left",
-     "2.7–2.8 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
-     "2.8–2.8 s: Toni surfing, left arm higher, body tilting right",
-     "2.8–2.9 s: Toni surfing, arms level, crouching deeper",
-     "2.9–3.0 s: Toni surfing, right arm higher, body tilting left"
+    "phasen": [
+     "0.0–3.0 s: Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back → Toni surfing, left arm higher, body tilting right → Toni surfing, arms level, crouching deeper → Toni surfing, right arm higher, body tilting left (repeating cycle)"
     ]
    }
   ],
   "effekte": [
-   {
-    "name": "Geröll",
-    "takte": [
-     "0.0–0.1 s: pebbles sliding, set A",
-     "0.1–0.2 s: set B",
-     "0.2–0.2 s: set C",
-     "0.2–0.3 s: pebbles sliding, set A",
-     "0.3–0.4 s: set B",
-     "0.4–0.5 s: set C",
-     "0.5–0.6 s: pebbles sliding, set A",
-     "0.6–0.7 s: set B",
-     "0.7–0.8 s: set C",
-     "0.8–0.8 s: pebbles sliding, set A",
-     "0.8–0.9 s: set B",
-     "0.9–1.0 s: set C",
-     "1.0–1.1 s: pebbles sliding, set A",
-     "1.1–1.2 s: set B",
-     "1.2–1.2 s: set C",
-     "1.2–1.3 s: pebbles sliding, set A",
-     "1.3–1.4 s: set B",
-     "1.4–1.5 s: set C",
-     "1.5–1.6 s: pebbles sliding, set A",
-     "1.6–1.7 s: set B",
-     "1.7–1.8 s: set C",
-     "1.8–1.8 s: pebbles sliding, set A",
-     "1.8–1.9 s: set B",
-     "1.9–2.0 s: set C",
-     "2.0–2.1 s: pebbles sliding, set A",
-     "2.1–2.2 s: set B",
-     "2.2–2.2 s: set C",
-     "2.2–2.3 s: pebbles sliding, set A",
-     "2.3–2.4 s: set B",
-     "2.4–2.5 s: set C",
-     "2.5–2.6 s: pebbles sliding, set A",
-     "2.6–2.7 s: set B",
-     "2.7–2.8 s: set C",
-     "2.8–2.8 s: pebbles sliding, set A",
-     "2.8–2.9 s: set B",
-     "2.9–3.0 s: set C"
-    ]
-   }
-  ]
+   "Geröll: 0.0 s pebbles sliding, set A; 0.1 s set B; 0.2 s set C"
+  ],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

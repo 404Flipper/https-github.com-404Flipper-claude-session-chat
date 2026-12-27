@@ -11,20 +11,22 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera as described in the setting. Timeline: Cali: 0.0–1.2 s: close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive: subtle breathing, blinks / hair and cloth in the wind); 1.2–1.8 s: Cali's hand, fingers relax 1 px; 1.8–3.0 s: close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive: subtle breathing, blinks / hair and cloth in the wind); 3.0–3.5 s: Cali's hand, fingers relax 1 px; 3.5–5.0 s: close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar; exactly 7 berries in his berry pouch (a berry in his hand is extra). Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera moves as in the first-frame setting (slow push-in/pan). '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Cali: 0.0–1.2 s: hold — close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive) ; 1.2–1.8 s: hold — Cali's hand, fingers relax 1 px (alive) ; 1.8–3.0 s: hold — close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive) ; 3.0–3.5 s: hold — Cali's hand, fingers relax 1 px (alive) ; 3.5–5.0 s: hold — close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive).",
+  "zeichen": 1405,
+  "phasen": [
    {
     "figur": "cali",
-    "takte": [
-     "0.0–1.2 s: close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "1.2–1.8 s: Cali's hand, fingers relax 1 px",
-     "1.8–3.0 s: close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "3.0–3.5 s: Cali's hand, fingers relax 1 px",
-     "3.5–5.0 s: close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.2 s: hold — close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive)",
+     "1.2–1.8 s: hold — Cali's hand, fingers relax 1 px (alive)",
+     "1.8–3.0 s: hold — close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive)",
+     "3.0–3.5 s: hold — Cali's hand, fingers relax 1 px (alive)",
+     "3.5–5.0 s: hold — close-up of Cali's open hand with one rowan berry, the berry pouch at his hip behind it shows more berries (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

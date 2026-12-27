@@ -11,20 +11,22 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Max: 0.0–1.2 s: Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk (alive: subtle breathing, blinks / hair and cloth in the wind); 1.2–1.8 s: Max from behind, quiff and vest edge stir in the wind; 1.8–3.0 s: Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk (alive: subtle breathing, blinks / hair and cloth in the wind); 3.0–3.5 s: Max from behind, quiff and vest edge stir in the wind; 3.5–5.0 s: Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse); exactly 5 berry bunches on his belt (a bunch in his hand is extra). Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Max: 0.0–1.2 s: hold — Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk (alive) ; 1.2–1.8 s: hold — Max from behind, quiff and vest edge stir in the wind (alive) ; 1.8–3.0 s: hold — Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk (alive) ; 3.0–3.5 s: hold — Max from behind, quiff and vest edge stir in the wind (alive) ; 3.5–5.0 s: hold — Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk (alive).",
+  "zeichen": 1387,
+  "phasen": [
    {
     "figur": "max",
-    "takte": [
-     "0.0–1.2 s: Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "1.2–1.8 s: Max from behind, quiff and vest edge stir in the wind",
-     "1.8–3.0 s: Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "3.0–3.5 s: Max from behind, quiff and vest edge stir in the wind",
-     "3.5–5.0 s: Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.2 s: hold — Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk (alive)",
+     "1.2–1.8 s: hold — Max from behind, quiff and vest edge stir in the wind (alive)",
+     "1.8–3.0 s: hold — Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk (alive)",
+     "3.0–3.5 s: hold — Max from behind, quiff and vest edge stir in the wind (alive)",
+     "3.5–5.0 s: hold — Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

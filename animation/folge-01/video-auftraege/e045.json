@@ -11,22 +11,20 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Fenja: 0.0–1.0 s: Fenja in profile facing right, standing at the trunk among the roots, ears pricked, eyes narrowed, mouth closed (alive: subtle breathing, blinks / hair and cloth in the wind); 1.0–1.1 s: Fenja as before, Fenja's left ear twitches back 20°, mouth closed; 1.1–1.2 s: Fenja as before, both ears snap forward, mouth closed; 1.2–1.4 s: Fenja as before, right ear twitches back 20°, mouth closed; 1.4–1.5 s: Fenja as before, ears forward again, mouth closed; 1.5–1.6 s: Fenja as before, both ears flick up 5°, mouth closed; 1.6–5.0 s: Fenja in profile facing right, ears forward, head tilted 5° down, puzzled, mouth closed (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Fenja: fox girl, fox ears and tail, red braids, light green shirt, brown vest; mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Fenja: 0.0–0.9 s: hold — Fenja in profile facing right, standing at the trunk among the roots, ears pricked, eyes narrowed, mouth closed (alive) ; 0.9–2.2 s: Fenja as before, Fenja's left ear twitches back 20°, mouth closed → Fenja as before, both ears snap forward, mouth closed → Fenja as before, right ear twitches back 20°, mouth closed → Fenja as before, ears forward again, mouth closed → Fenja as before, both ears flick up 5°, mouth closed ; 2.2–5.0 s: hold — Fenja in profile facing right, ears forward, head tilted 5° down, puzzled, mouth closed (alive).",
+  "zeichen": 1354,
+  "phasen": [
    {
     "figur": "fenja",
-    "takte": [
-     "0.0–1.0 s: Fenja in profile facing right, standing at the trunk among the roots, ears pricked, eyes narrowed, mouth closed (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "1.0–1.1 s: Fenja as before, Fenja's left ear twitches back 20°, mouth closed",
-     "1.1–1.2 s: Fenja as before, both ears snap forward, mouth closed",
-     "1.2–1.4 s: Fenja as before, right ear twitches back 20°, mouth closed",
-     "1.4–1.5 s: Fenja as before, ears forward again, mouth closed",
-     "1.5–1.6 s: Fenja as before, both ears flick up 5°, mouth closed",
-     "1.6–5.0 s: Fenja in profile facing right, ears forward, head tilted 5° down, puzzled, mouth closed (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–0.9 s: hold — Fenja in profile facing right, standing at the trunk among the roots, ears pricked, eyes narrowed, mouth closed (alive)",
+     "0.9–2.2 s: Fenja as before, Fenja's left ear twitches back 20°, mouth closed → Fenja as before, both ears snap forward, mouth closed → Fenja as before, right ear twitches back 20°, mouth closed → Fenja as before, ears forward again, mouth closed → Fenja as before, both ears flick up 5°, mouth closed",
+     "2.2–5.0 s: hold — Fenja in profile facing right, ears forward, head tilted 5° down, puzzled, mouth closed (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

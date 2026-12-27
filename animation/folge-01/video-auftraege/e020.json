@@ -11,19 +11,20 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Grimm: 0.0–2.0 s: Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: Grimm's left bear ear twitches; 2.1–2.2 s: Grimm's ear back upright; 2.2–5.0 s: Grimm behind the shield, eyes calm (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Grimm: big bear boy, bear ears and fur, round wooden shield with iron rim; mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Grimm: 0.0–1.9 s: hold — Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim (alive) ; 1.9–2.4 s: Grimm's left bear ear twitches → Grimm's ear back upright ; 2.4–5.0 s: hold — Grimm behind the shield, eyes calm (alive).",
+  "zeichen": 1054,
+  "phasen": [
    {
     "figur": "grimm",
-    "takte": [
-     "0.0–2.0 s: Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "2.0–2.1 s: Grimm's left bear ear twitches",
-     "2.1–2.2 s: Grimm's ear back upright",
-     "2.2–5.0 s: Grimm behind the shield, eyes calm (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.9 s: hold — Grimm behind his big round wooden shield, only eyes, bear ears and top of head visible above the rim (alive)",
+     "1.9–2.4 s: Grimm's left bear ear twitches → Grimm's ear back upright",
+     "2.4–5.0 s: hold — Grimm behind the shield, eyes calm (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

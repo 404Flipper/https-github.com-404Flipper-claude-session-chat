@@ -11,48 +11,21 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 2 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Toni: 0.0–0.1 s: Toni crouches on a stone, antic; 0.1–0.2 s: Toni leaps left; 0.2–0.3 s: Toni mid-air over the water; 0.3–0.4 s: Toni lands on the next stone, knees bent; 0.4–0.5 s: Toni settles; 0.5–0.6 s: Toni crouches on a stone, antic; 0.6–0.7 s: Toni leaps left; 0.7–0.8 s: Toni mid-air over the water; 0.8–0.9 s: Toni lands on the next stone, knees bent; 0.9–1.0 s: Toni settles; 1.0–2.0 s: Toni crouched on a stone | Effects: Spritzer: 0.0–0.1 s: splash at the landing stone; 0.1–0.2 s: splash spreads; 0.2–0.2 s: splash falls; 0.2–0.5 s: no splash; 0.5–0.6 s: splash at the landing stone; 0.6–0.7 s: splash spreads; 0.7–0.8 s: splash falls; 0.8–1.0 s: no splash; 1.0–1.1 s: splash at the landing stone; 1.1–1.2 s: splash spreads; 1.2–1.2 s: splash falls; 1.2–1.5 s: no splash; 1.5–1.6 s: splash at the landing stone; 1.6–1.7 s: splash spreads; 1.7–1.8 s: splash falls; 1.8–2.0 s: no splash. Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 2 seconds, on twos. Keep: Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown clothes; goggles clean, blue-green glass. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Toni: 0.0–1.7 s: Toni crouches on a stone, antic → Toni leaps left → Toni mid-air over the water → Toni lands on the next stone, knees bent → Toni settles (repeating cycle) ; 1.7–2.0 s: hold — Toni crouched on a stone (alive) || Effects: Spritzer: 0.0 s splash at the landing stone; 0.1 s splash spreads; 0.2 s splash falls.",
+  "zeichen": 1129,
+  "phasen": [
    {
     "figur": "toni",
-    "takte": [
-     "0.0–0.1 s: Toni crouches on a stone, antic",
-     "0.1–0.2 s: Toni leaps left",
-     "0.2–0.3 s: Toni mid-air over the water",
-     "0.3–0.4 s: Toni lands on the next stone, knees bent",
-     "0.4–0.5 s: Toni settles",
-     "0.5–0.6 s: Toni crouches on a stone, antic",
-     "0.6–0.7 s: Toni leaps left",
-     "0.7–0.8 s: Toni mid-air over the water",
-     "0.8–0.9 s: Toni lands on the next stone, knees bent",
-     "0.9–1.0 s: Toni settles",
-     "1.0–2.0 s: Toni crouched on a stone"
+    "phasen": [
+     "0.0–1.7 s: Toni crouches on a stone, antic → Toni leaps left → Toni mid-air over the water → Toni lands on the next stone, knees bent → Toni settles (repeating cycle)",
+     "1.7–2.0 s: hold — Toni crouched on a stone (alive)"
     ]
    }
   ],
   "effekte": [
-   {
-    "name": "Spritzer",
-    "takte": [
-     "0.0–0.1 s: splash at the landing stone",
-     "0.1–0.2 s: splash spreads",
-     "0.2–0.2 s: splash falls",
-     "0.2–0.5 s: no splash",
-     "0.5–0.6 s: splash at the landing stone",
-     "0.6–0.7 s: splash spreads",
-     "0.7–0.8 s: splash falls",
-     "0.8–1.0 s: no splash",
-     "1.0–1.1 s: splash at the landing stone",
-     "1.1–1.2 s: splash spreads",
-     "1.2–1.2 s: splash falls",
-     "1.2–1.5 s: no splash",
-     "1.5–1.6 s: splash at the landing stone",
-     "1.6–1.7 s: splash spreads",
-     "1.7–1.8 s: splash falls",
-     "1.8–2.0 s: no splash"
-    ]
-   }
-  ]
+   "Spritzer: 0.0 s splash at the landing stone; 0.1 s splash spreads; 0.2 s splash falls"
+  ],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

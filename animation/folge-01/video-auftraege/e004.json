@@ -14,72 +14,46 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Cali: 0.0–2.0 s: younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: younger cali turns the head 8° to the right toward the neighbour, hair lifts in the wind; 2.1–2.2 s: younger cali head turned 15° to the right, small smile with closed mouth; 2.2–5.0 s: younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind) | Max: 0.0–2.0 s: younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: younger max turns the head 8° to the left toward the neighbour, hair lifts in the wind; 2.1–2.2 s: younger max head turned 15° to the left, small smile with closed mouth; 2.2–5.0 s: younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind) | Fenja: 0.0–2.0 s: younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: younger fenja turns the head 8° to the right toward the neighbour, hair lifts in the wind; 2.1–2.2 s: younger fenja head turned 15° to the right, small smile with closed mouth; 2.2–5.0 s: younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind) | Grimm: 0.0–2.0 s: younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: younger grimm turns the head 8° to the left toward the neighbour, hair lifts in the wind; 2.1–2.2 s: younger grimm head turned 15° to the left, small smile with closed mouth; 2.2–5.0 s: younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind) | Effects: Wind: 0.0–0.2 s: leaves and grass lean left; 0.2–0.5 s: leaves and grass upright; 0.5–0.8 s: leaves and grass lean left; 0.8–1.0 s: leaves and grass upright; 1.0–1.2 s: leaves and grass lean left; 1.2–1.5 s: leaves and grass upright; 1.5–1.8 s: leaves and grass lean left; 1.8–2.0 s: leaves and grass upright; 2.0–2.2 s: leaves and grass lean left; 2.2–2.5 s: leaves and grass upright; 2.5–2.8 s: leaves and grass lean left; 2.8–3.0 s: leaves and grass upright; 3.0–3.2 s: leaves and grass lean left; 3.2–3.5 s: leaves and grass upright; 3.5–3.8 s: leaves and grass lean left; 3.8–4.0 s: leaves and grass upright; 4.0–4.2 s: leaves and grass lean left; 4.2–4.5 s: leaves and grass upright; 4.5–4.8 s: leaves and grass lean left; 4.8–5.0 s: leaves and grass upright. Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar; flashback, younger, washed-out colours | Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse); flashback, younger, washed-out colours | Fenja: fox girl, fox ears and tail, red braids, light green shirt, brown vest; flashback, younger, washed-out colours | Grimm: big bear boy, bear ears and fur, round wooden shield with iron rim; flashback, younger, washed-out colours. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Cali: 0.0–1.8 s: hold — younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive) ; 1.8–2.5 s: younger cali turns the head 8° to the right toward the neighbour, hair lifts in the wind → younger cali head turned 15° to the right, small smile with closed mouth ; 2.5–5.0 s: hold — younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind (alive) || Max: 0.0–1.8 s: hold — younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive) ; 1.8–2.5 s: younger max turns the head 8° to the left toward the neighbour, hair lifts in the wind → younger max head turned 15° to the left, small smile with closed mouth ; 2.5–5.0 s: hold — younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind (alive) || Fenja: 0.0–1.8 s: hold — younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive) ; 1.8–2.5 s: younger fenja turns the head 8° to the right toward the neighbour, hair lifts in the wind → younger fenja head turned 15° to the right, small smile with closed mouth ; 2.5–5.0 s: hold — younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind (alive) || Grimm: 0.0–1.8 s: hold — younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive) ; 1.8–2.5 s: younger grimm turns the head 8° to the left toward the neighbour, hair lifts in the wind → younger grimm head turned 15° to the left, small smile with closed mouth ; 2.5–5.0 s: hold — younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind (alive) || Effects: Wind: 0.0 s leaves and grass lean left; 0.2 s leaves and grass upright.",
+  "zeichen": 2994,
+  "phasen": [
    {
     "figur": "cali",
-    "takte": [
-     "0.0–2.0 s: younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "2.0–2.1 s: younger cali turns the head 8° to the right toward the neighbour, hair lifts in the wind",
-     "2.1–2.2 s: younger cali head turned 15° to the right, small smile with closed mouth",
-     "2.2–5.0 s: younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.8 s: hold — younger cali standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive)",
+     "1.8–2.5 s: younger cali turns the head 8° to the right toward the neighbour, hair lifts in the wind → younger cali head turned 15° to the right, small smile with closed mouth",
+     "2.5–5.0 s: hold — younger cali head turned 15° to the right, smiling with closed mouth, hair moving in the wind (alive)"
     ]
    },
    {
     "figur": "max",
-    "takte": [
-     "0.0–2.0 s: younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "2.0–2.1 s: younger max turns the head 8° to the left toward the neighbour, hair lifts in the wind",
-     "2.1–2.2 s: younger max head turned 15° to the left, small smile with closed mouth",
-     "2.2–5.0 s: younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.8 s: hold — younger max standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive)",
+     "1.8–2.5 s: younger max turns the head 8° to the left toward the neighbour, hair lifts in the wind → younger max head turned 15° to the left, small smile with closed mouth",
+     "2.5–5.0 s: hold — younger max head turned 15° to the left, smiling with closed mouth, hair moving in the wind (alive)"
     ]
    },
    {
     "figur": "fenja",
-    "takte": [
-     "0.0–2.0 s: younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "2.0–2.1 s: younger fenja turns the head 8° to the right toward the neighbour, hair lifts in the wind",
-     "2.1–2.2 s: younger fenja head turned 15° to the right, small smile with closed mouth",
-     "2.2–5.0 s: younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.8 s: hold — younger fenja standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive)",
+     "1.8–2.5 s: younger fenja turns the head 8° to the right toward the neighbour, hair lifts in the wind → younger fenja head turned 15° to the right, small smile with closed mouth",
+     "2.5–5.0 s: hold — younger fenja head turned 15° to the right, smiling with closed mouth, hair moving in the wind (alive)"
     ]
    },
    {
     "figur": "grimm",
-    "takte": [
-     "0.0–2.0 s: younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "2.0–2.1 s: younger grimm turns the head 8° to the left toward the neighbour, hair lifts in the wind",
-     "2.1–2.2 s: younger grimm head turned 15° to the left, small smile with closed mouth",
-     "2.2–5.0 s: younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.8 s: hold — younger grimm standing in a row under the tree, one united army, calm, hair and clothes in the wind (alive)",
+     "1.8–2.5 s: younger grimm turns the head 8° to the left toward the neighbour, hair lifts in the wind → younger grimm head turned 15° to the left, small smile with closed mouth",
+     "2.5–5.0 s: hold — younger grimm head turned 15° to the left, smiling with closed mouth, hair moving in the wind (alive)"
     ]
    }
   ],
   "effekte": [
-   {
-    "name": "Wind",
-    "takte": [
-     "0.0–0.2 s: leaves and grass lean left",
-     "0.2–0.5 s: leaves and grass upright",
-     "0.5–0.8 s: leaves and grass lean left",
-     "0.8–1.0 s: leaves and grass upright",
-     "1.0–1.2 s: leaves and grass lean left",
-     "1.2–1.5 s: leaves and grass upright",
-     "1.5–1.8 s: leaves and grass lean left",
-     "1.8–2.0 s: leaves and grass upright",
-     "2.0–2.2 s: leaves and grass lean left",
-     "2.2–2.5 s: leaves and grass upright",
-     "2.5–2.8 s: leaves and grass lean left",
-     "2.8–3.0 s: leaves and grass upright",
-     "3.0–3.2 s: leaves and grass lean left",
-     "3.2–3.5 s: leaves and grass upright",
-     "3.5–3.8 s: leaves and grass lean left",
-     "3.8–4.0 s: leaves and grass upright",
-     "4.0–4.2 s: leaves and grass lean left",
-     "4.2–4.5 s: leaves and grass upright",
-     "4.5–4.8 s: leaves and grass lean left",
-     "4.8–5.0 s: leaves and grass upright"
-    ]
-   }
-  ]
+   "Wind: 0.0 s leaves and grass lean left; 0.2 s leaves and grass upright"
+  ],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

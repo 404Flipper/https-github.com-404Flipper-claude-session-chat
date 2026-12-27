@@ -11,39 +11,21 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Cali: 0.0–0.4 s: Cali in profile facing right, standing, berry in his near (left) hand at hip, eyes on the target, robe hanging; 0.4–0.5 s: Cali wind-up 1: weight shifts to the back foot, throwing arm swings back to 45° below shoulder; 0.5–0.7 s: Cali wind-up 2: arm back at shoulder height, torso twisted away 20°, front foot lifts; 0.7–1.0 s: Cali wind-up 3: arm fully back and up, elbow at 100°, berry behind his head, front knee raised; 1.0–1.2 s: Cali antic hold: same as wind-up 3, eyes narrow, hood edge flutters (slow motion); 1.2–1.4 s: Cali throw 1: front foot plants forward, hips rotate toward the target, arm starts forward; 1.4–1.5 s: Cali throw 2: torso square to the target, elbow leads at head height; 1.5–1.7 s: Cali release: arm extended forward, berry leaving the fingers, robe flaring; 1.7–1.8 s: Cali smear: throwing arm as a blurred arc ahead, speed lines; 1.8–2.0 s: Cali follow-through 1: arm swings down across his body, back foot rises; 2.0–2.1 s: Cali follow-through 2: arm low across the body, back toe on the ground, torso bent forward 20°; 2.1–2.4 s: Cali recover: straightening, throwing arm hanging, eyes follow the berry; 2.4–6.0 s: Cali in profile facing right, upright after the throw, eyes following the berry to the right (alive: subtle breathing, blinks / hair and cloth in the wind) | Effects: Beerenleuchten: 0.0–1.5 s: no effect; 1.5–1.7 s: small orange glow at the berry on release; 1.7–1.8 s: glowing streak starting to the right; 1.8–2.0 s: streak leaving frame right; 2.0–6.0 s: no effect. Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds, on twos. Keep: Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar; exactly 6 berries in his berry pouch (a berry in his hand is extra). Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Cali: 0.0–2.9 s: Cali in profile facing right, standing, berry in his near (left) hand at hip, eyes on the target, robe hanging → Cali wind-up 1: weight shifts to the back foot, throwing arm swings back to 45° below shoulder → Cali wind-up 2: arm back at shoulder height, torso twisted away 20°, front foot lifts → Cali wind-up 3: arm fully back and up, elbow at 100°, berry behind his head, front knee raised → Cali antic hold: same as wind-up 3, eyes narrow, hood edge flutters (slow motion) → Cali throw 1: front foot plants forward, hips rotate toward the target, arm starts forward → Cali throw 2: torso square to the target, elbow leads at head height → Cali release: arm extended forward, berry leaving the fingers, robe flaring → Cali follow-through 1: arm swings down across his body, back foot rises → Cali follow-through 2: arm low across the body, back toe on the ground, torso bent forward 20° → Cali recover: straightening, throwing arm hanging, eyes follow the berry ; 2.9–6.0 s: hold — Cali in profile facing right, upright after the throw, eyes following the berry to the right (alive) || Effects: Beerenleuchten: 1.5 s small orange glow at the berry on release; 1.7 s glowing streak starting to the right; 1.8 s streak leaving frame right.",
+  "zeichen": 2085,
+  "phasen": [
    {
     "figur": "cali",
-    "takte": [
-     "0.0–0.4 s: Cali in profile facing right, standing, berry in his near (left) hand at hip, eyes on the target, robe hanging",
-     "0.4–0.5 s: Cali wind-up 1: weight shifts to the back foot, throwing arm swings back to 45° below shoulder",
-     "0.5–0.7 s: Cali wind-up 2: arm back at shoulder height, torso twisted away 20°, front foot lifts",
-     "0.7–1.0 s: Cali wind-up 3: arm fully back and up, elbow at 100°, berry behind his head, front knee raised",
-     "1.0–1.2 s: Cali antic hold: same as wind-up 3, eyes narrow, hood edge flutters (slow motion)",
-     "1.2–1.4 s: Cali throw 1: front foot plants forward, hips rotate toward the target, arm starts forward",
-     "1.4–1.5 s: Cali throw 2: torso square to the target, elbow leads at head height",
-     "1.5–1.7 s: Cali release: arm extended forward, berry leaving the fingers, robe flaring",
-     "1.7–1.8 s: Cali smear: throwing arm as a blurred arc ahead, speed lines",
-     "1.8–2.0 s: Cali follow-through 1: arm swings down across his body, back foot rises",
-     "2.0–2.1 s: Cali follow-through 2: arm low across the body, back toe on the ground, torso bent forward 20°",
-     "2.1–2.4 s: Cali recover: straightening, throwing arm hanging, eyes follow the berry",
-     "2.4–6.0 s: Cali in profile facing right, upright after the throw, eyes following the berry to the right (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–2.9 s: Cali in profile facing right, standing, berry in his near (left) hand at hip, eyes on the target, robe hanging → Cali wind-up 1: weight shifts to the back foot, throwing arm swings back to 45° below shoulder → Cali wind-up 2: arm back at shoulder height, torso twisted away 20°, front foot lifts → Cali wind-up 3: arm fully back and up, elbow at 100°, berry behind his head, front knee raised → Cali antic hold: same as wind-up 3, eyes narrow, hood edge flutters (slow motion) → Cali throw 1: front foot plants forward, hips rotate toward the target, arm starts forward → Cali throw 2: torso square to the target, elbow leads at head height → Cali release: arm extended forward, berry leaving the fingers, robe flaring → Cali follow-through 1: arm swings down across his body, back foot rises → Cali follow-through 2: arm low across the body, back toe on the ground, torso bent forward 20° → Cali recover: straightening, throwing arm hanging, eyes follow the berry",
+     "2.9–6.0 s: hold — Cali in profile facing right, upright after the throw, eyes following the berry to the right (alive)"
     ]
    }
   ],
   "effekte": [
-   {
-    "name": "Beerenleuchten",
-    "takte": [
-     "0.0–1.5 s: no effect",
-     "1.5–1.7 s: small orange glow at the berry on release",
-     "1.7–1.8 s: glowing streak starting to the right",
-     "1.8–2.0 s: streak leaving frame right",
-     "2.0–6.0 s: no effect"
-    ]
-   }
-  ]
+   "Beerenleuchten: 1.5 s small orange glow at the berry on release; 1.7 s glowing streak starting to the right; 1.8 s streak leaving frame right"
+  ],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

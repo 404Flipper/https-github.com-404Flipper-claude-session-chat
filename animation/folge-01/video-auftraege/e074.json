@@ -11,27 +11,19 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Max: 0.0–0.4 s: Max in three-quarter view from the front, facing left, berry bunch in his right hand at hip, closed-mouth grin; 0.4–0.5 s: Max wind-up 1: weight shifts to the back foot, right arm swings back to 45°, grin; 0.5–0.6 s: Max wind-up 2: arm back at shoulder height, torso twisted away 25°; 0.6–0.8 s: Max wind-up 3: arm fully back, elbow 100°, bunch behind his head, front knee raised; 0.8–0.9 s: Max antic hold: as wind-up 3, eyes narrowed, grin; 0.9–1.0 s: Max throw: front foot plants, hips rotate left, elbow leads at head height; the raised arm covers his mouth; 1.0–1.0 s: Max release: arm extended forward-left, bunch (NO fuse) leaving the fingers; 1.0–1.1 s: Max smear: throwing arm as a blurred arc, speed lines; 1.1–1.2 s: Max follow-through 1: arm swings down across his body, back foot rises; 1.2–1.4 s: Max follow-through 2: arm low across the body, torso bent forward 20°; 1.4–1.5 s: Max recovers upright, arms at his sides, closed-mouth grin; 1.5–5.0 s: Max in three-quarter view facing left, upright after the throw, closed-mouth grin (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse); exactly 4 berry bunches on his belt (a bunch in his hand is extra); mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Max: 0.0–2.7 s: Max in three-quarter view from the front, facing left, berry bunch in his right hand at hip, closed-mouth grin → Max wind-up 1: weight shifts to the back foot, right arm swings back to 45°, grin → Max wind-up 2: arm back at shoulder height, torso twisted away 25° → Max wind-up 3: arm fully back, elbow 100°, bunch behind his head, front knee raised → Max antic hold: as wind-up 3, eyes narrowed, grin → Max throw: front foot plants, hips rotate left, elbow leads at head height; the raised arm covers his mouth → Max release: arm extended forward-left, bunch (NO fuse) leaving the fingers → Max follow-through 1: arm swings down across his body, back foot rises → Max follow-through 2: arm low across the body, torso bent forward 20° → Max recovers upright, arms at his sides, closed-mouth grin ; 2.7–5.0 s: hold — Max in three-quarter view facing left, upright after the throw, closed-mouth grin (alive).",
+  "zeichen": 1808,
+  "phasen": [
    {
     "figur": "max",
-    "takte": [
-     "0.0–0.4 s: Max in three-quarter view from the front, facing left, berry bunch in his right hand at hip, closed-mouth grin",
-     "0.4–0.5 s: Max wind-up 1: weight shifts to the back foot, right arm swings back to 45°, grin",
-     "0.5–0.6 s: Max wind-up 2: arm back at shoulder height, torso twisted away 25°",
-     "0.6–0.8 s: Max wind-up 3: arm fully back, elbow 100°, bunch behind his head, front knee raised",
-     "0.8–0.9 s: Max antic hold: as wind-up 3, eyes narrowed, grin",
-     "0.9–1.0 s: Max throw: front foot plants, hips rotate left, elbow leads at head height; the raised arm covers his mouth",
-     "1.0–1.0 s: Max release: arm extended forward-left, bunch (NO fuse) leaving the fingers",
-     "1.0–1.1 s: Max smear: throwing arm as a blurred arc, speed lines",
-     "1.1–1.2 s: Max follow-through 1: arm swings down across his body, back foot rises",
-     "1.2–1.4 s: Max follow-through 2: arm low across the body, torso bent forward 20°",
-     "1.4–1.5 s: Max recovers upright, arms at his sides, closed-mouth grin",
-     "1.5–5.0 s: Max in three-quarter view facing left, upright after the throw, closed-mouth grin (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–2.7 s: Max in three-quarter view from the front, facing left, berry bunch in his right hand at hip, closed-mouth grin → Max wind-up 1: weight shifts to the back foot, right arm swings back to 45°, grin → Max wind-up 2: arm back at shoulder height, torso twisted away 25° → Max wind-up 3: arm fully back, elbow 100°, bunch behind his head, front knee raised → Max antic hold: as wind-up 3, eyes narrowed, grin → Max throw: front foot plants, hips rotate left, elbow leads at head height; the raised arm covers his mouth → Max release: arm extended forward-left, bunch (NO fuse) leaving the fingers → Max follow-through 1: arm swings down across his body, back foot rises → Max follow-through 2: arm low across the body, torso bent forward 20° → Max recovers upright, arms at his sides, closed-mouth grin",
+     "2.7–5.0 s: hold — Max in three-quarter view facing left, upright after the throw, closed-mouth grin (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

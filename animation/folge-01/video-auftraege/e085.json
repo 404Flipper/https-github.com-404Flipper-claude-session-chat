@@ -11,23 +11,24 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera as described in the setting. Timeline: Selin: 0.0–1.2 s: Selin hidden in the crown, eyes closed, only a dark shape among leaves (alive: subtle breathing, blinks / hair and cloth in the wind); 1.2–1.5 s: Selin hidden in the crown, leaves around her stir in the wind; 1.5–2.3 s: Selin hidden in the crown, eyes closed, only a dark shape among leaves (alive: subtle breathing, blinks / hair and cloth in the wind); 2.3–2.8 s: Selin hidden in the crown, leaves around her stir in the wind; 2.8–4.0 s: Selin hidden in the crown, eyes closed, only a dark shape among leaves (alive: subtle breathing, blinks / hair and cloth in the wind); 4.0–4.1 s: Selin's eyes half open; 4.1–4.2 s: Selin's orange eyes fully open; 4.2–6.0 s: Selin's orange eyes open in the leaves (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds, on twos. Keep: Selin: dark elf girl, lilac skin, white hair, orange eyes, black hoodie with scarf over the mouth. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera moves as in the first-frame setting (slow push-in/pan). '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Selin: 0.0–1.1 s: hold — Selin hidden in the crown, eyes closed, only a dark shape among leaves (alive) ; 1.1–1.6 s: Selin hidden in the crown, leaves around her stir in the wind ; 1.6–2.4 s: hold — Selin hidden in the crown, eyes closed, only a dark shape among leaves (alive) ; 2.4–2.9 s: hold — Selin hidden in the crown, leaves around her stir in the wind (alive) ; 2.9–4.0 s: hold — Selin hidden in the crown, eyes closed, only a dark shape among leaves (alive) ; 4.0–4.5 s: Selin's eyes half open → Selin's orange eyes fully open ; 4.5–6.0 s: hold — Selin's orange eyes open in the leaves (alive).",
+  "zeichen": 1423,
+  "phasen": [
    {
     "figur": "selin",
-    "takte": [
-     "0.0–1.2 s: Selin hidden in the crown, eyes closed, only a dark shape among leaves (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "1.2–1.5 s: Selin hidden in the crown, leaves around her stir in the wind",
-     "1.5–2.3 s: Selin hidden in the crown, eyes closed, only a dark shape among leaves (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "2.3–2.8 s: Selin hidden in the crown, leaves around her stir in the wind",
-     "2.8–4.0 s: Selin hidden in the crown, eyes closed, only a dark shape among leaves (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "4.0–4.1 s: Selin's eyes half open",
-     "4.1–4.2 s: Selin's orange eyes fully open",
-     "4.2–6.0 s: Selin's orange eyes open in the leaves (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.1 s: hold — Selin hidden in the crown, eyes closed, only a dark shape among leaves (alive)",
+     "1.1–1.6 s: Selin hidden in the crown, leaves around her stir in the wind",
+     "1.6–2.4 s: hold — Selin hidden in the crown, eyes closed, only a dark shape among leaves (alive)",
+     "2.4–2.9 s: hold — Selin hidden in the crown, leaves around her stir in the wind (alive)",
+     "2.9–4.0 s: hold — Selin hidden in the crown, eyes closed, only a dark shape among leaves (alive)",
+     "4.0–4.5 s: Selin's eyes half open → Selin's orange eyes fully open",
+     "4.5–6.0 s: hold — Selin's orange eyes open in the leaves (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

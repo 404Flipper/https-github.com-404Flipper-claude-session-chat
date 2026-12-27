@@ -11,22 +11,19 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Grimm: 0.0–0.4 s: Grimm kneels beside sitting Toni, arms reaching; 0.4–0.5 s: Grimm grips Toni under the arms; 0.5–0.6 s: Grimm lifts Toni, standing up halfway; 0.6–0.8 s: Grimm swings Toni onto his left shoulder; 0.8–0.9 s: Toni belly-down on Grimm's shoulder, Grimm's arm around Toni's thighs; 0.9–1.0 s: Grimm stands upright with Toni on his shoulder; 1.0–5.0 s: Grimm standing with Toni over his left shoulder, arm around Toni's thighs, mouth hidden behind Toni's legs (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Grimm: big bear boy, bear ears and fur, round wooden shield with iron rim; mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Grimm: 0.0–2.0 s: Grimm kneels beside sitting Toni, arms reaching → Grimm grips Toni under the arms → Grimm lifts Toni, standing up halfway → Grimm swings Toni onto his left shoulder → Toni belly-down on Grimm's shoulder, Grimm's arm around Toni's thighs → Grimm stands upright with Toni on his shoulder ; 2.0–5.0 s: hold — Grimm standing with Toni over his left shoulder, arm around Toni's thighs, mouth hidden behind Toni's legs (alive).",
+  "zeichen": 1225,
+  "phasen": [
    {
     "figur": "grimm",
-    "takte": [
-     "0.0–0.4 s: Grimm kneels beside sitting Toni, arms reaching",
-     "0.4–0.5 s: Grimm grips Toni under the arms",
-     "0.5–0.6 s: Grimm lifts Toni, standing up halfway",
-     "0.6–0.8 s: Grimm swings Toni onto his left shoulder",
-     "0.8–0.9 s: Toni belly-down on Grimm's shoulder, Grimm's arm around Toni's thighs",
-     "0.9–1.0 s: Grimm stands upright with Toni on his shoulder",
-     "1.0–5.0 s: Grimm standing with Toni over his left shoulder, arm around Toni's thighs, mouth hidden behind Toni's legs (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–2.0 s: Grimm kneels beside sitting Toni, arms reaching → Grimm grips Toni under the arms → Grimm lifts Toni, standing up halfway → Grimm swings Toni onto his left shoulder → Toni belly-down on Grimm's shoulder, Grimm's arm around Toni's thighs → Grimm stands upright with Toni on his shoulder",
+     "2.0–5.0 s: hold — Grimm standing with Toni over his left shoulder, arm around Toni's thighs, mouth hidden behind Toni's legs (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

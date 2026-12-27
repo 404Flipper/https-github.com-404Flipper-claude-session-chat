@@ -12,27 +12,26 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Cali: 0.0–6.0 s: Cali seen over the shoulder from behind-left in the foreground left: hooded head and left shoulder (alive: subtle breathing, blinks / hair and cloth in the wind) | Fenja: 0.0–2.0 s: Fenja in the mid-ground right, standing in three-quarter view, looking to the right off-screen, arm relaxed (alive: subtle breathing, blinks / hair and cloth in the wind); 2.0–2.1 s: Fenja turns her head 15° further to the right, ears follow; 2.1–2.2 s: Fenja head turned fully right in profile, ears pricked, eyes narrowed; 2.2–2.4 s: Fenja lifts her right arm and points right, elbow bent ~120°, mouth hidden behind her raised shoulder; 2.4–2.5 s: Fenja pointing right, arm straight; 2.5–6.0 s: Fenja in profile facing right, pointing right with a straight arm, mouth hidden behind her shoulder (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds, on twos. Keep: Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar; exactly 7 berries in his berry pouch (a berry in his hand is extra) | Fenja: fox girl, fox ears and tail, red braids, light green shirt, brown vest; mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Cali: 0.0–6.0 s: hold — Cali seen over the shoulder from behind-left in the foreground left: hooded head and left shoulder (alive) || Fenja: 0.0–1.8 s: hold — Fenja in the mid-ground right, standing in three-quarter view, looking to the right off-screen, arm relaxed (alive) ; 1.8–2.9 s: Fenja turns her head 15° further to the right, ears follow → Fenja head turned fully right in profile, ears pricked, eyes narrowed → Fenja lifts her right arm and points right, elbow bent ~120°, mouth hidden behind her raised shoulder → Fenja pointing right, arm straight ; 2.9–6.0 s: hold — Fenja in profile facing right, pointing right with a straight arm, mouth hidden behind her shoulder (alive).",
+  "zeichen": 1634,
+  "phasen": [
    {
     "figur": "cali",
-    "takte": [
-     "0.0–6.0 s: Cali seen over the shoulder from behind-left in the foreground left: hooded head and left shoulder (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–6.0 s: hold — Cali seen over the shoulder from behind-left in the foreground left: hooded head and left shoulder (alive)"
     ]
    },
    {
     "figur": "fenja",
-    "takte": [
-     "0.0–2.0 s: Fenja in the mid-ground right, standing in three-quarter view, looking to the right off-screen, arm relaxed (alive: subtle breathing, blinks / hair and cloth in the wind)",
-     "2.0–2.1 s: Fenja turns her head 15° further to the right, ears follow",
-     "2.1–2.2 s: Fenja head turned fully right in profile, ears pricked, eyes narrowed",
-     "2.2–2.4 s: Fenja lifts her right arm and points right, elbow bent ~120°, mouth hidden behind her raised shoulder",
-     "2.4–2.5 s: Fenja pointing right, arm straight",
-     "2.5–6.0 s: Fenja in profile facing right, pointing right with a straight arm, mouth hidden behind her shoulder (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.8 s: hold — Fenja in the mid-ground right, standing in three-quarter view, looking to the right off-screen, arm relaxed (alive)",
+     "1.8–2.9 s: Fenja turns her head 15° further to the right, ears follow → Fenja head turned fully right in profile, ears pricked, eyes narrowed → Fenja lifts her right arm and points right, elbow bent ~120°, mouth hidden behind her raised shoulder → Fenja pointing right, arm straight",
+     "2.9–6.0 s: hold — Fenja in profile facing right, pointing right with a straight arm, mouth hidden behind her shoulder (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

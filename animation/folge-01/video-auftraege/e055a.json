@@ -10,24 +10,13 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 3 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera as described in the setting. Timeline:  | Effects: Druckwelle: 0.0–0.1 s: ring shockwave radius 10%, grass flattened inside; 0.1–0.2 s: ring shockwave radius 20%, grass flattened inside; 0.2–0.2 s: ring shockwave radius 30%, grass flattened inside; 0.2–0.3 s: ring shockwave radius 40%, grass flattened inside; 0.3–0.4 s: ring shockwave radius 50%, grass flattened inside; 0.4–0.5 s: ring shockwave radius 60%, grass flattened inside; 0.5–0.6 s: ring shockwave radius 70%, grass flattened inside; 0.6–0.7 s: ring shockwave radius 80%, grass flattened inside; 0.7–3.0 s: grass flattened, ring gone. Berry bunches never have a fuse or sparks.",
-  "zeitachse": [],
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 3 seconds, on twos. Keep: . Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera moves as in the first-frame setting (slow push-in/pan). '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action:  || Effects: Druckwelle: from 0.0 s ring shockwave radius 10%, grass flattened inside; ring shockwave radius 20%, grass flattened inside … (continuous).",
+  "zeichen": 875,
+  "phasen": [],
   "effekte": [
-   {
-    "name": "Druckwelle",
-    "takte": [
-     "0.0–0.1 s: ring shockwave radius 10%, grass flattened inside",
-     "0.1–0.2 s: ring shockwave radius 20%, grass flattened inside",
-     "0.2–0.2 s: ring shockwave radius 30%, grass flattened inside",
-     "0.2–0.3 s: ring shockwave radius 40%, grass flattened inside",
-     "0.3–0.4 s: ring shockwave radius 50%, grass flattened inside",
-     "0.4–0.5 s: ring shockwave radius 60%, grass flattened inside",
-     "0.5–0.6 s: ring shockwave radius 70%, grass flattened inside",
-     "0.6–0.7 s: ring shockwave radius 80%, grass flattened inside",
-     "0.7–3.0 s: grass flattened, ring gone"
-    ]
-   }
-  ]
+   "Druckwelle: from 0.0 s ring shockwave radius 10%, grass flattened inside; ring shockwave radius 20%, grass flattened inside … (continuous)"
+  ],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

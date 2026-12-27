@@ -11,20 +11,19 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 2 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Cali: 0.0–0.1 s: extreme close-up, Cali's eyes look left; 0.1–0.2 s: extreme close-up, eyes moving to centre; 0.2–0.4 s: extreme close-up, eyes moving right; 0.4–0.5 s: extreme close-up, eyes far right, following; 0.5–2.0 s: extreme close-up, eyes far right. Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 2 seconds, on twos. Keep: Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar; exactly 6 berries in his berry pouch (a berry in his hand is extra). Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Cali: 0.0–1.0 s: extreme close-up, Cali's eyes look left → extreme close-up, eyes moving to centre → extreme close-up, eyes moving right → extreme close-up, eyes far right, following ; 1.0–2.0 s: hold — extreme close-up, eyes far right (alive).",
+  "zeichen": 1072,
+  "phasen": [
    {
     "figur": "cali",
-    "takte": [
-     "0.0–0.1 s: extreme close-up, Cali's eyes look left",
-     "0.1–0.2 s: extreme close-up, eyes moving to centre",
-     "0.2–0.4 s: extreme close-up, eyes moving right",
-     "0.4–0.5 s: extreme close-up, eyes far right, following",
-     "0.5–2.0 s: extreme close-up, eyes far right"
+    "phasen": [
+     "0.0–1.0 s: extreme close-up, Cali's eyes look left → extreme close-up, eyes moving to centre → extreme close-up, eyes moving right → extreme close-up, eyes far right, following",
+     "1.0–2.0 s: hold — extreme close-up, eyes far right (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

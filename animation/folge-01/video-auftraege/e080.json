@@ -11,16 +11,18 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Broekk: 0.0–4.0 s: Brökk standing beside the cauldron with arms crossed, mouth hidden by his beard, stern look (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 4 seconds, on twos. Keep: Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, black cauldron of berries; apron with orange berry splashes (since shot 55). Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Broekk: 0.0–4.0 s: hold — Brökk standing beside the cauldron with arms crossed, mouth hidden by his beard, stern look (alive).",
+  "zeichen": 951,
+  "phasen": [
    {
     "figur": "broekk",
-    "takte": [
-     "0.0–4.0 s: Brökk standing beside the cauldron with arms crossed, mouth hidden by his beard, stern look (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–4.0 s: hold — Brökk standing beside the cauldron with arms crossed, mouth hidden by his beard, stern look (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

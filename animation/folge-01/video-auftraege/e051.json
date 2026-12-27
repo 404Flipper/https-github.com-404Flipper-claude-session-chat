@@ -11,19 +11,19 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Max: 0.0–0.4 s: only the shield visible, Max hidden behind it; 0.4–0.5 s: Max peeks out from behind the shield edge: top of head and one eye; 0.5–0.6 s: Max peeks further: both eyes, nose; mouth hidden behind the shield rim; 0.6–5.0 s: Max peeking over Grimm's shield, eyes and war paint visible, mouth hidden behind the rim (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra); mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Max: 0.0–0.7 s: only the shield visible, Max hidden behind it → Max peeks out from behind the shield edge: top of head and one eye → Max peeks further: both eyes, nose; mouth hidden behind the shield rim ; 0.7–5.0 s: hold — Max peeking over Grimm's shield, eyes and war paint visible, mouth hidden behind the rim (alive).",
+  "zeichen": 1207,
+  "phasen": [
    {
     "figur": "max",
-    "takte": [
-     "0.0–0.4 s: only the shield visible, Max hidden behind it",
-     "0.4–0.5 s: Max peeks out from behind the shield edge: top of head and one eye",
-     "0.5–0.6 s: Max peeks further: both eyes, nose; mouth hidden behind the shield rim",
-     "0.6–5.0 s: Max peeking over Grimm's shield, eyes and war paint visible, mouth hidden behind the rim (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–0.7 s: only the shield visible, Max hidden behind it → Max peeks out from behind the shield edge: top of head and one eye → Max peeks further: both eyes, nose; mouth hidden behind the shield rim",
+     "0.7–5.0 s: hold — Max peeking over Grimm's shield, eyes and war paint visible, mouth hidden behind the rim (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

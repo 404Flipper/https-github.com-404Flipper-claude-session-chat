@@ -14,34 +14,36 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Cali: 0.0–5.0 s: Cali standing calmly at the trunk (alive: subtle breathing, blinks / hair and cloth in the wind) | Fenja: 0.0–5.0 s: Fenja standing calmly at the trunk (alive: subtle breathing, blinks / hair and cloth in the wind) | Broekk: 0.0–5.0 s: Broekk standing calmly at the trunk (alive: subtle breathing, blinks / hair and cloth in the wind) | Pip: 0.0–5.0 s: Pip standing calmly at the trunk (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar; exactly 5 berries in his berry pouch (a berry in his hand is extra) | Fenja: fox girl, fox ears and tail, red braids, light green shirt, brown vest | Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, black cauldron of berries; apron with orange berry splashes (since shot 55) | Pip: smallest boy, brown curls, barefoot, green shirt, big leather backpack, orange potion. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Cali: 0.0–5.0 s: hold — Cali standing calmly at the trunk (alive) || Fenja: 0.0–5.0 s: hold — Fenja standing calmly at the trunk (alive) || Broekk: 0.0–5.0 s: hold — Broekk standing calmly at the trunk (alive) || Pip: 0.0–5.0 s: hold — Pip standing calmly at the trunk (alive).",
+  "zeichen": 1431,
+  "phasen": [
    {
     "figur": "cali",
-    "takte": [
-     "0.0–5.0 s: Cali standing calmly at the trunk (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–5.0 s: hold — Cali standing calmly at the trunk (alive)"
     ]
    },
    {
     "figur": "fenja",
-    "takte": [
-     "0.0–5.0 s: Fenja standing calmly at the trunk (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–5.0 s: hold — Fenja standing calmly at the trunk (alive)"
     ]
    },
    {
     "figur": "broekk",
-    "takte": [
-     "0.0–5.0 s: Broekk standing calmly at the trunk (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–5.0 s: hold — Broekk standing calmly at the trunk (alive)"
     ]
    },
    {
     "figur": "pip",
-    "takte": [
-     "0.0–5.0 s: Pip standing calmly at the trunk (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–5.0 s: hold — Pip standing calmly at the trunk (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [

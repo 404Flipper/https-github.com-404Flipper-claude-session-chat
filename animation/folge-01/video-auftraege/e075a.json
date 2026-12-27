@@ -11,22 +11,19 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 3 seconds. Keep every character exactly as in the first frame and on the model sheet; no new characters; no cuts; camera locked. Timeline: Cali: 0.0–0.2 s: Cali lifted off his feet by the blast, body horizontal; 0.2–0.3 s: Cali in the air, robe flaring; 0.3–0.5 s: Cali hits the ground, shoulder first; 0.5–0.6 s: Cali rolls over his back; 0.6–0.8 s: Cali rolls to a crouch; 0.8–1.0 s: Cali comes up on one knee; 1.0–3.0 s: Cali on one knee, head up, breathing hard (alive: subtle breathing, blinks / hair and cloth in the wind). Berry bunches never have a fuse or sparks.",
-  "zeitachse": [
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 3 seconds, on twos. Keep: Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar; exactly 5 berries in his berry pouch (a berry in his hand is extra). Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Cali: 0.0–1.3 s: Cali lifted off his feet by the blast, body horizontal → Cali in the air, robe flaring → Cali hits the ground, shoulder first → Cali rolls over his back → Cali rolls to a crouch → Cali comes up on one knee ; 1.3–3.0 s: hold — Cali on one knee, head up, breathing hard (alive).",
+  "zeichen": 1121,
+  "phasen": [
    {
     "figur": "cali",
-    "takte": [
-     "0.0–0.2 s: Cali lifted off his feet by the blast, body horizontal",
-     "0.2–0.3 s: Cali in the air, robe flaring",
-     "0.3–0.5 s: Cali hits the ground, shoulder first",
-     "0.5–0.6 s: Cali rolls over his back",
-     "0.6–0.8 s: Cali rolls to a crouch",
-     "0.8–1.0 s: Cali comes up on one knee",
-     "1.0–3.0 s: Cali on one knee, head up, breathing hard (alive: subtle breathing, blinks / hair and cloth in the wind)"
+    "phasen": [
+     "0.0–1.3 s: Cali lifted off his feet by the blast, body horizontal → Cali in the air, robe flaring → Cali hits the ground, shoulder first → Cali rolls over his back → Cali rolls to a crouch → Cali comes up on one knee",
+     "1.3–3.0 s: hold — Cali on one knee, head up, breathing hard (alive)"
     ]
    }
   ],
-  "effekte": []
+  "effekte": [],
+  "nachbearbeitung": []
  },
  "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [
