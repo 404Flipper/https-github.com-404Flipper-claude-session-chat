@@ -30,3 +30,17 @@
 
 ## Hinweis
 Edits von Gemini zeichnen Nebenfiguren neu (076 Toni, 044 Grimm). Nach jedem Edit muss **jede Figur** im Bild erneut gegen ihr Sheet geprüft werden, nicht nur die bearbeitete.
+
+---
+
+## Abgaben 84fd17f, 27.12.2026
+
+| Was | Befund | Urteil |
+|---|---|---|
+| Clip 035 (5,0 s) | Grimm, Max, Toni und Selin ziehen nach links, die Kamera fährt mit. Reihenfolge, Kostüme und Selins Schal vor dem Mund sind konstant. Max' sichtbare Büschel bleiben durchgehend gleich (Profil). | **FREIGEGEBEN** |
+| Clip 037 (5,0 s) | Pip rennt barfuß nach rechts, Rucksack mit orangen Fläschchen, Gesicht stabil. Rechts kommt beim Mitziehen Wasser im Graben ins Bild. Das widerspricht dem Drehbuch nicht (in 044a ist der Graben ein Bach). | **FREIGEGEBEN** |
+| Clip 050a (2,0 s) | Grimm stemmt sich hinter den Schild und rutscht mit Erdbrocken zurück; das trägt. **Aber was den Schild trifft, ist eine graue KLINGE** (Schwert oder Speer, Bild 6–9). Im Beerenkrieg wird nur mit Beeren geworfen. Beleg: `bilder/clip050a-klinge.jpg`. | **zurück** |
+| Schlüsselbild 044b | Toni hüpft von Stein zu Stein nach links. Klares blaugraues Wasser, passt zu 044a. Rundes Gesicht, Mund zu, keine Requisiten. Nur Toni im Bild; das entspricht dem Auftrag („Toni hüpft von Stein zu Stein“). | **FREIGEGEBEN** |
+
+050a neu erzeugen mit: „a single orange rowan berry hits the shield and bursts into orange juice splashes; NO weapons, no blades, no swords, no spears, no arrows“.
+Alternative ohne neue Erzeugung: die Klinge in Bild 6–9 wegretuschieren und den Blitz mit orangem Spritzer stehen lassen (4 Bilder).
