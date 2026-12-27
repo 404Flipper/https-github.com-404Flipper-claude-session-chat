@@ -61,3 +61,20 @@ Beide Einstellungen lassen sich ohne weitere Kosten retten. Dafür werden sie ge
    - Aus dem Ergebnis **nur den Augenbereich** mit weicher Maske in das Original-Bild 29 einsetzen (und in 28, das identisch ist). Den Rest des Edits verwerfen.
    - So gibt es keinen Sprung bei 27→28 außer der Irisfarbe selbst.
    - Die braunen Augen in Bild 24–27 sind 4 Bilder (0,17 s) lang und in Bewegung. Das ist vertretbar.
+
+---
+
+## Nachprüfung 2 (Commit 82856fb), 27.12.2026
+
+| Clip | Ergebnis |
+|---|---|
+| 074 `e074_zweier_4s.mp4` | 96 Bilder = 4,00 s, längste Halte 1,25 s. **FREIGEGEBEN.** |
+| 075a `e075a_zweier_2_67s.mp4` | 64 Bilder = 2,67 s, längste Halte genau 1,5 s. Bild 0–27 unverändert (mittlere Abweichung 0,4). Der Sprung 27→28 (17,2) war schon im Original und ist ein normaler Zweier-Wechsel. **FREIGEGEBEN.** |
+
+Iris in 075a:
+- Im Video gemessen RGB (100,100,98) bzw. (93,93,90): neutrales Grau.
+- Neben der warmen Haut wirkt das in der Vergrößerung leicht bläulich. In Originalgröße ist die Iris etwa 20 px groß und liest sich grau, wie im Sheet.
+- Die von Hand gesetzten Ellipsen sind in 1080p nicht als Kante zu sehen.
+- Dass die Koordination den Gemini-Edit verworfen hat, statt ihn mit Formsprung einzusetzen, war richtig.
+
+Beide Clips können eingebaut werden, sobald Sir über die Kürzungen in Block 07 entschieden hat (74 um 1,0 s, 75a um 0,33 s).
