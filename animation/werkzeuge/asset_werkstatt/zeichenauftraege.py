@@ -703,8 +703,7 @@ def posten(n, pose, frames):
 @einst("068", 5)
 def _068(nr=68):
     m = Folge()
-    ruhe(m, "Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk", F(5),
-         augen=False, wind="Max from behind, quiff and vest edge stir in the wind")
+    ruhe(m, "Max from behind, watching them leave, shoulders sunk", F(5), augen=False, wind="Max, quiff stirs")
     return {"hintergrund": hg(HG["HG8"], f"meadow by the ditch, {licht(nr)}; Max from behind in the foreground"),
             "figuren": [fig("max", nr, "from behind", m),
                         fig("grimm", nr, "small in the distance, profile facing right, walking away", grimm_traegt(F(5))),

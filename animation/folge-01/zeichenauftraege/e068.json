@@ -14,13 +14,13 @@
    "folge": [
     {
      "id": "00",
-     "pose": "Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk",
+     "pose": "Max from behind, watching them leave, shoulders sunk",
      "seite": null,
      "halten": 10
     },
     {
      "id": "01",
-     "pose": "Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "Max from behind, watching them leave, shoulders sunk — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
@@ -32,7 +32,7 @@
     },
     {
      "id": "03",
-     "pose": "Max from behind, quiff and vest edge stir in the wind",
+     "pose": "Max, quiff stirs",
      "seite": null,
      "halten": 6
     },
