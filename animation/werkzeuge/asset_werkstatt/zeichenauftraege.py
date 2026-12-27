@@ -24,8 +24,8 @@ MAX_HALT = 36
 SHEET = {"cali": "cali.png", "max": "max.png", "toni": "toni.jpg", "pip": "pip.jpg", "broekk": "broekk.jpg",
          "fenja": "fenja.jpg", "grimm": "grimm.png", "selin": "selin.jpg"}
 BASIS = {
-    "cali": "elf boy, 10, grey hooded robe over a cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; "
-            "throws berries by hand",
+    "cali": "elf boy, 10, GREY eyes (never brown), smooth cheeks with no marks or hatching, grey hooded robe over a "
+            "cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand",
     "max": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, "
            "rowan-berry bunches hanging on his belt (bunches have NO visible fuse)",
     "toni": "green-skinned goblin boy, 8, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, "
@@ -44,7 +44,7 @@ STUMM = "mouth closed and identical in every drawing (dub rule: no visible lip m
 # Kernfarben aus den Model Sheets (gemessen: k-Means/Median über die Sheet-Flächen; Beeren nach Vorgabe #E8682A).
 BEERE = "#E8682A"
 FARBEN = {
-    "cali": f"hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, "
+    "cali": f"eyes grey #64645E, hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, "
             f"trousers #51453B, boots #72503D, berries orange {BEERE}",
     "max": f"skin olive green #A6A072, hair dark brown #523D31, war paint orange #A46A3E, vest brown #705543, "
            f"shirt #8A7A62, trousers #7A6A53, boots #644B3B, berry bunches orange {BEERE}",
@@ -442,7 +442,7 @@ def _045(nr=45):
 @einst("048", 6)
 def _048(nr=48):
     c = Folge()
-    c.z("Cali in profile facing right, standing, berry in his near (left) hand at hip, eyes on the target, robe hanging", 9, "links")
+    c.z("Cali in profile facing right, standing, berry in his far (left) hand, trailing behind the body at hip height, eyes on the target, robe hanging", 9, "links")
     c.z("Cali wind-up 1: weight shifts to the back foot, throwing arm swings back to 45° below shoulder", 4, "links")
     c.z("Cali wind-up 2: arm back at shoulder height, torso twisted away 20°, front foot lifts", 4, "links")
     c.z("Cali wind-up 3: arm fully back and up, elbow at 100°, berry behind his head, front knee raised", 6, "links")
@@ -470,7 +470,7 @@ def _061(nr=61):
     c = Folge()
     c.z("Cali standing three-quarter from behind, facing left, looking over his shoulder to the right toward the slope", 9)
     c.z("Cali turns: hips rotate toward the right, head already facing right", 3)
-    c.z("Cali turned to profile facing right, berry in his near (left) hand", 3, "links")
+    c.z("Cali turned to profile facing right, berry in his far (left) hand, trailing behind the body", 3, "links")
     c.z("Cali wind-up: arm back at shoulder height, torso twisted away", 2, "links")
     c.z("Cali wind-up: arm fully back, elbow at 100°, front knee up", 2, "links")
     c.z("Cali throw: front foot plants, hips rotate, elbow leads", 2)
