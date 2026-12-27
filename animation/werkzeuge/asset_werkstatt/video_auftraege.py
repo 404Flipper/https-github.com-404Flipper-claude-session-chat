@@ -89,18 +89,19 @@ def ANZEIGE(n):
 
 
 KURZ = {
-    "cali": "Cali: elf boy, grey eyes, smooth unmarked cheeks, separate flat cap with a brim under the grey hood (not one pointed hat), grey hooded robe, dark blue tunic, dark brown trousers (#51453B), brown boots, berry pouch; no slingshot, no scar",
-    "max": "Max: young orc, tusks, orange war paint, hair quiff, brown vest, grey-brown trousers (#7A6A53), boots, berry bunches on the belt (never a fuse)",
-    "toni": "Toni: green goblin boy, round face, small button nose, big round eyes, big ears, brass goggles on the forehead, rope coil, patched brown tunic, brown shorts (#826852), brown boots",
-    "pip": "Pip: smallest boy, brown curls, pointed ears, barefoot, green shirt, brown shorts (#5D4439), big leather backpack, orange potion",
-    "broekk": "Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, dark brown trousers (#3D322B), boots, black cauldron of berries",
-    "fenja": "Fenja: fox girl with a human freckled face (no snout), fox ears and tail, small pointed ear at the temple, red braids, light green shirt, brown vest, brown trousers (#825846), brown boots",
-    "grimm": "Grimm: human boy with a smooth young human face and a human nose; two round brown bear ears grow from the top of his head in his shaggy brown hair; NO hood, NO bear head, no bear eyes, no snout; brown fur on shoulders, arms and body; brown tunic, dark brown trousers (#56463F), boots, round wooden shield with iron rim",
-    "selin": "Selin: dark elf girl, lilac skin, white hair, orange eyes, black hoodie with scarf over the mouth, dark grey trousers (#424649), black boots",
+    "cali": "Cali: elf boy, grey eyes, smooth unmarked cheeks, separate flat cap with a brim under the grey hood (not one pointed hat), grey hooded robe with long sleeves to the wrists, dark blue tunic, dark brown trousers (#51453B), brown boots, berry pouch; no slingshot, no scar",
+    "max": "Max: young orc, tusks, orange war paint, hair quiff, brown vest over a short-sleeved shirt, bare green forearms with wrist bands, grey-brown trousers (#7A6A53), boots, berry bunches on the belt (never a fuse)",
+    "toni": "Toni: green goblin boy, round face, small button nose, big round eyes, big ears, brass goggles on the forehead, rope coil, patched short-sleeved brown tunic, bare green forearms, brown shorts (#826852), brown boots",
+    "pip": "Pip: smallest boy, brown curls, pointed ears, barefoot, green shirt with sleeves rolled to the forearms, brown shorts (#5D4439), big leather backpack, orange potion",
+    "broekk": "Brökk: stocky dwarf boy, red hair and beard, mustard shirt with sleeves rolled to the elbows, bare forearms, leather apron, dark brown trousers (#3D322B), boots, black cauldron of berries",
+    "fenja": "Fenja: fox girl with a human freckled face (no snout), fox ears and tail, small pointed ear at the temple, red braids, long-sleeved light green shirt, brown vest, brown trousers (#825846), brown boots",
+    "grimm": "Grimm: human boy with a smooth young human face and a human nose; two round brown bear ears grow from the top of his head in his shaggy brown hair; NO hood, NO bear head, no bear eyes, no snout; brown fur on shoulders, arms and body; short-sleeved brown tunic, furry bare arms, dark brown trousers (#56463F), boots, round wooden shield with iron rim",
+    "selin": "Selin: dark elf girl, lilac skin, white hair, orange eyes, long-sleeved black hoodie with scarf over the mouth, dark grey trousers (#424649), black boots",
 }
 VERBOTE = ("Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, "
            "no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never "
-           "have a fuse or sparks. What hits is always an orange rowan berry / berry bunch that bursts into orange juice. NO "
+           "have a fuse or sparks. What flies or hits is always a single small ORANGE rowan berry (#E8682A, cherry-sized, no stem, no leaf; "
+           "never an apple, never red) or Max's bunch of such berries, bursting into orange juice. NO "
            "weapons, no blades, no swords, no spears, no arrows, no metal objects flying. Exactly ONE of each character, "
            "never duplicated. ANATOMY LOCK: exactly two arms and two legs per character at all times, never a third or "
            "duplicated limb. Sleeves stay as in the first frame.")
