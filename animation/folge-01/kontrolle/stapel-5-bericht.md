@@ -1,0 +1,32 @@
+# Prüfbericht Abgaben 7a1a76b und 6c72655 (Clips 056, 062, 028 v2; Schlüsselbilder 076, 077, 059, 059a, 061, 067, 075, 044, 048)
+
+27.12.2026. Belege: `bilder/clip056-ablauf-b5.jpg`, `clip062-ablauf-b5.jpg`, `clip028-ablauf-b5.jpg`, `stapel5-uebersicht-0..2.jpg`, `stapel5-details.jpg`.
+
+## Clips
+
+| Clip | Befund | Urteil |
+|---|---|---|
+| 056 Fenja aus dem Rauch | Absprung, Flug, Landung geduckt, Arm vor dem Mund. Kostüm konstant. **Mund im Sprung offen und lachend (ca. 0,6–1,0 s)**, gegen die Synchro-Regel. Die geduckte Landung trägt („Daneben!“ als Off-Text). | **zurück**: neu erzeugen mit „mouth closed throughout, lips pressed together“ |
+| 062 Toni wird getroffen | Antritt, Treffer auf die Brille, Spritzer, Sturz, Sitzen, Arm vor dem Mund. Rundes Gesicht, Brille ab dem Treffer verschmiert. **Mund beim Aufprall weit offen („Waaah!“) und am Ende wieder geöffnet.** Der Untertitel ist Off-Text, der Mund darf sich nicht bewegen. | **zurück**: neu erzeugen mit „on impact eyes squeeze shut, mouth stays closed; afterwards forearm stays in front of his mouth“ |
+| 028 v2 Fenja | Hose braun, Beutel da. Sprung und Landung auf dem Findling sind gut. Danach **steigt sie vor den Stein ins Gras**, das Drehbuch will sie auf dem Stein (Anschluss 029). | **zurück, mit Ausweg** (siehe unten) |
+
+**028, mein Vorschlag:**
+1. Bevorzugt: neu erzeugen mit **Endbild**. Das Endbild zeigt Fenja aufrecht **auf** dem Findling, im Profil nach rechts, Hand am Mund. Es wird aus dem letzten Bild von v2 (Kostüm stimmt) per Edit auf den Stein gesetzt, und ich nehme es vorher ab.
+2. Notlösung ohne neue Erzeugung: v2 bis zur geduckten Landung auf dem Stein (ca. 2,3 s) verwenden, dann höchstens 1,5 s halten. Das ergibt 28 mit 3,8 s statt 5 s; die Kürzung müsste Sir genehmigen.
+
+## Schlüsselbilder
+
+| Nr | Befund | Urteil |
+|---|---|---|
+| 059 | Toni rennt nach links, rundes Gesicht, Knopfnase, Brille sauber. Einige kleine Streubeeren im Gras, auf dem Schlachtfeld vertretbar. | **FREIGEGEBEN** |
+| 059a | Toni surft nach links, rundes Gesicht, Mund zu | **FREIGEGEBEN** |
+| 048 | Cali steht im Profil unter der Alten Eberesche, Kapuze über der Kappe, Beere in der hinteren Hand, ΔE 0. **Beutel: 4 sichtbare Beeren, Soll 6.** | **frei**, sobald Sirs Entscheidung zur Zählregel vorliegt (Halbnah: lokal einsetzen) |
+| 077 | Rot korrigiert, ΔE 7,5. Einige Wegflecken sind noch rötlich. | **frei mit Auflage**: ein ROI-Durchgang auf Büschel und Wegflecken, Ziel ΔE ≤ 6 |
+| 044 | Alle drei gehen jetzt nach links, Orange ΔE 1,0. **Grimm hat einen Bart** (im Sheet ein glattes Jungengesicht). Max hat 4 Büschel und eins in der Hand. | **frei mit Auflage**: Bart per Edit nur am Gesicht entfernen; Büschel nach Sirs Entscheidung |
+| 076 | Max ohne Handbüschel, das ist korrekt. **Die getragene Figur ist nicht Toni**: Haut hautfarben statt blassgrün, braunes Haar statt schwarz, keine Spitzohren, keine Brille. Den Edit hat Gemini dafür genutzt, Toni neu zu erfinden. | **zurück**: Toni nach toni.jpg (blassgrüne Haut, schwarzes Haar, Spitzohren, Brille auf der Stirn, verschmiert) |
+| 061 | Haltung stimmt (dreiviertel von hinten, Blick über die Schulter). **Haar GRAU, Kapuze UNTEN, keine Kappe**, dazu Speedlines trotz Verbot. | **zurück** |
+| 067 | Toni ist da, Grimm hält ihn. **Grimm hat eine Bärenschnauze** (Sheet: Menschengesicht). **Toni hat wieder eine lange spitze Nase.** | **zurück** |
+| 075 | Cali aufrecht, Kapuze über getrennter Kappe, das ist richtig. Aber **eine Beere fliegt schon aus der ausgestreckten Hand, und der Mund ist offen.** Das ist nicht der Moment vor der Aktion. | **zurück** |
+
+## Hinweis
+Edits von Gemini zeichnen Nebenfiguren neu (076 Toni, 044 Grimm). Nach jedem Edit muss **jede Figur** im Bild erneut gegen ihr Sheet geprüft werden, nicht nur die bearbeitete.
