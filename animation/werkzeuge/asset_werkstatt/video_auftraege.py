@@ -95,7 +95,7 @@ KURZ = {
     "pip": "Pip: smallest boy, brown curls, pointed ears, barefoot, green shirt, brown shorts (#5D4439), big leather backpack, orange potion",
     "broekk": "Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, dark brown trousers (#3D322B), boots, black cauldron of berries",
     "fenja": "Fenja: fox girl with a human freckled face (no snout), fox ears and tail, small pointed ear at the temple, red braids, light green shirt, brown vest, brown trousers (#825846), brown boots",
-    "grimm": "Grimm: big boy with a smooth young human face (no beard, no snout) in a bear-skin hood with ears and fur, brown tunic, dark brown trousers (#56463F), boots, round wooden shield with iron rim",
+    "grimm": "Grimm: big boy with a smooth young human face (no beard, no snout) in a bear-skin hood (plain brown fur with two small round bear ears, NO bear face, no bear eyes, no snout on the hood), fur, brown tunic, dark brown trousers (#56463F), boots, round wooden shield with iron rim",
     "selin": "Selin: dark elf girl, lilac skin, white hair, orange eyes, black hoodie with scarf over the mouth, dark grey trousers (#424649), black boots",
 }
 VERBOTE = ("Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, "
@@ -292,7 +292,7 @@ def bewegung_v2(nr, dauer, d, push):
 GESICHT = {
     "fenja": "human face with freckles (no animal snout, no muzzle), fox ears on top of the head plus the small pointed "
              "human ear at the temple as on the sheet, shirt sleeves always covering the shoulders",
-    "grimm": "smooth young human face, NO beard, NO animal snout (only the bear-skin hood has ears)",
+    "grimm": "smooth young human face, NO beard, NO animal snout; hood is plain brown fur with two small round bear ears, NO bear face, no bear eyes, no snout on the hood",
     "toni": "ROUND face, SMALL button nose, big round eyes",
     "cali": "grey HOOD UP with a small cap under it, GREY eyes, smooth cheeks",
     "broekk": "human face (no animal snout)",

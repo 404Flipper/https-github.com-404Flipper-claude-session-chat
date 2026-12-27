@@ -35,7 +35,7 @@ BASIS = {
     "broekk": "stocky dwarf boy, 9, red hair and beard, mustard-yellow shirt, leather apron, black cauldron full of "
               "rowan berries (42)",
     "fenja": "fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch",
-    "grimm": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim",
+    "grimm": "bear boy, 10, tallest, smooth young human face (no beard, no snout), bear-skin hood is plain brown fur with two small round bear ears, NO bear face, no bear eyes, no snout on the hood, fur, claws, good-natured, big round wooden shield with iron rim",
     "selin": "dark elf girl, 11, lilac skin, white hair, orange-amber eyes, pointed ears, black hoodie with a scarf up "
              "to the nose (mouth always hidden)",
 }
