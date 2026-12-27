@@ -1189,13 +1189,23 @@ def _051(nr=51):
     m.z("Max peeks further: both eyes, nose; mouth hidden behind the shield rim", 3)
     ruhe(m, MAX_LUGEN, F(5) - 15, bib="max_schild_lugen" + kont("max", nr))
     return {"hintergrund": hg(HG["HG8"], f"meadow by the ditch, {licht(nr)}"),
-            "figuren": [fig("max", nr, "front, peeking from behind the shield", m, spricht=True)], "effekte": []}
+            "figuren": [fig("grimm", nr, "front, crouched behind his shield", grimm_schild(F(5))),
+                        fig("max", nr, "front, peeking from behind the shield", m, spricht=True)], "effekte": []}
+
+
+def grimm_schild(frames):
+    g = Folge()
+    ruhe(g, "Grimm crouched behind his big round wooden shield held in front, bear ears and eyes above the rim, Max "
+            "beside him behind the shield edge", frames, bib="grimm_schild_hockend")
+    return g
 
 
 @einst("052", 4)
 def _052(nr=52):
-    return standard_ruhe(nr, 4, "max", "front, peeking from behind the shield", MAX_LUGEN, "HG8",
-                         "meadow by the ditch", bib="max_schild_lugen")
+    d = standard_ruhe(nr, 4, "max", "front, peeking from behind the shield", MAX_LUGEN, "HG8",
+                      "meadow by the ditch", bib="max_schild_lugen")
+    d["figuren"].insert(0, fig("grimm", nr, "front, crouched behind his shield", grimm_schild(F(4))))
+    return d
 
 
 @einst("054", 5)

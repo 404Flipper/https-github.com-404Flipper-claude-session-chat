@@ -7,6 +7,108 @@
  },
  "figuren": [
   {
+   "name": "grimm",
+   "sheet": "grimm.png",
+   "ansicht": "front, crouched behind his shield",
+   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; core colours (keep exact, no drift): fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C with iron rim #6A5C56",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Grimm crouched behind his big round wooden shield held in front, bear ears and eyes above the rim, Max beside him behind the shield edge",
+     "bib": "grimm_schild_hockend",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "01",
+     "pose": "Grimm crouched behind his big round wooden shield held in front, bear ears and eyes above the rim, Max beside him behind the shield edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "bib": "grimm_schild_hockend_atem",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "02",
+     "wie": "00",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "03",
+     "pose": "Grimm crouched behind his big round wooden shield held in front, bear ears and eyes above the rim, Max beside him behind the shield edge — blink: eyelids half closed",
+     "bib": "grimm_schild_hockend_blinzeln_halb",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "04",
+     "pose": "Grimm crouched behind his big round wooden shield held in front, bear ears and eyes above the rim, Max beside him behind the shield edge — blink: eyes closed",
+     "bib": "grimm_schild_hockend_blinzeln_zu",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "wie": "03",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "06",
+     "wie": "01",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "wie": "00",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "08",
+     "wie": "03",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "09",
+     "wie": "04",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "10",
+     "wie": "03",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "11",
+     "wie": "01",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "12",
+     "wie": "00",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "13",
+     "wie": "01",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "14",
+     "wie": "00",
+     "seite": null,
+     "halten": 2
+    }
+   ]
+  },
+  {
    "name": "max",
    "sheet": "max.png",
    "ansicht": "front, peeking from behind the shield",

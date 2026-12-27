@@ -71,8 +71,8 @@ Reihenfolge: Priorität 1 = Würfe, Sprünge, Läufe, Gehen (Aktion); Priorität
 | 2 | 047 | 4 s | cali |
 | 2 | 049 | 5 s | – |
 | 2 | 050 | 4 s | grimm |
-| 2 | 051 | 5 s | max |
-| 2 | 052 | 4 s | max |
+| 2 | 051 | 5 s | grimm, max |
+| 2 | 052 | 4 s | grimm, max |
 | 2 | 054 | 5 s | – |
 | 2 | 055 | 5 s | – |
 | 2 | 055a | 3 s | – |
