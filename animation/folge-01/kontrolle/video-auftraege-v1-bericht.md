@@ -44,3 +44,33 @@ In Ordnung:
 - Freeze-Frames in der Nachbearbeitung, nicht im Modell.
 
 Die Schlüsselbilder können ab sofort erzeugt und zur Abnahme geschickt werden. Die Nacharbeit betrifft nur den Animationsschritt.
+
+---
+
+## Nachprüfung v2 (Commit 89249a5), 27.12.2026
+
+### Ergebnis: FREIGEGEBEN mit zwei kleinen Auflagen
+
+Alle 94 Aufträge automatisch geprüft:
+
+| Punkt | Ergebnis |
+|---|---|
+| Schlüsselbild-Teile | unverändert gegen v1 |
+| Aktionsphasen < 0,5 s | keine. 006, 025, 050 und 083 liegen bei 0,4999 s; das ist eine Gleitkomma-Rundung, die Phasen dauern 0,5 s. |
+| Takte mit Dauer 0 | keine |
+| Posen dichter als 0,2 s je Pose | keine |
+| Phasen lückenlos bis Einstellungsende | ja, außer 063 und 082 (siehe Auflage 1) |
+| Prompt-Länge | höchstens 2 500 Zeichen; Ausnahme 004 mit 2 994 Zeichen (4 Figuren), akzeptiert |
+| Verbot Zündschnur | in allen Prompts mit Beeren vorhanden |
+| Zyklen | einzeilig, „no sliding“ |
+| Beispiele | 067 Heben 0–2,0 s, 061 Drehung und Wurf 0–1,7 s: Das trägt. |
+
+## Auflagen
+
+1. **063 und 082: leere Aktionszeile** („Action: Toni: .“, `phasen` leer).
+   - In den Zeichenaufträgen stehen Wiederholungs-Posen mit `pose: null` (halten 10). Daran verschluckt sich der Generator.
+   - Beide sind ruhige Einstellungen (Toni sitzt, atmet, blinzelt). Gewünscht ist je eine Phase „0.0–5.0 s: hold — … (alive)“.
+   - Den Generator bitte so ändern, dass `pose: null` als Wiederholung der vorigen Pose gilt.
+2. **061: Speedlines nicht im Prompt erwähnen.**
+   - Der Satz „(a freeze frame with speed lines is added in post-production)“ verleitet das Modell dazu, Speedlines selbst zu zeichnen.
+   - Im Prompt reicht „hold the follow-through pose steadily“. Der Rest steht schon in `nachbearbeitung`.
