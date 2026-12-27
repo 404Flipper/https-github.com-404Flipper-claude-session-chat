@@ -674,6 +674,33 @@ def _effekte(bild, liste, p, nr, stufe, dauer, fps):
             effekte_kampf.anwenden(bild, e, nr, stufe, dauer, fps)
 
 
+class _ClipLeser:
+    """Liest Bilder eines fertigen Clips (z. B. Bild-zu-Video) bildgenau, skaliert auf die Szenengröße.
+    Fortlaufendes Lesen über eine Pipe; bei Sprüngen (Vorschau) wird neu geöffnet."""
+    def __init__(self, pfad, W, H, fps):
+        self.pfad, self.W, self.H, self.fps = pfad, W, H, fps
+        self.proc, self.pos, self.letztes = None, 0, None
+
+    def _oeffnen(self, ab):
+        if self.proc:
+            self.proc.kill()
+        self.proc = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{ab / self.fps:.6f}", "-i", self.pfad,
+                                      "-vf", f"scale={self.W}:{self.H}:flags=lanczos,fps={self.fps}", "-f", "rawvideo",
+                                      "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.pos = ab
+
+    def bild(self, nr):
+        if self.proc is None or nr < self.pos or nr > self.pos + 48:
+            self._oeffnen(nr)
+        n = self.W * self.H * 3
+        while self.pos <= nr:
+            roh = self.proc.stdout.read(n)
+            if len(roh) < n:  # Clip zu Ende: letztes Bild halten
+                break
+            self.letztes = np.frombuffer(roh, np.uint8).reshape(self.H, self.W, 3); self.pos += 1
+        return self.letztes
+
+
 def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
     basis = os.path.dirname(os.path.abspath(spez_pfad))
     with open(spez_pfad, encoding="utf8") as f:
@@ -736,11 +763,14 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
         vorschau = set(nummern)
         ff.stdin.close(); ff.wait()
         ff = None
+    clip = _ClipLeser(pfad(s["clip"]), W, H, fps) if s.get("clip") else None  # fertiger Clip als Bild (Bild-zu-Video)
     for nr in nummern:
         p = nr / max(1, gesamt - 1)
         t_zeichnung = (nr // stufe) * stufe / fps  # Folie wechselt nur alle `stufe` Bilder
         bild = np.zeros((H, W, 3), np.float32)
         objekte = [(e.get("tiefe", 0.5), "ebene", (e, b, box)) for e, b, box in ebenen]
+        if clip is not None:  # Clip-Einstellung: das Bild kommt fertig aus dem Clip; Untertitel, Effekte, Blende wie gewohnt
+            bild = clip.bild(nr).astype(np.float32); objekte = []
         objekte += [(f.s.get("tiefe", 0.7), "figur", f) for f in figs]
         objekte.sort(key=lambda o: o[0])
         hinter_fertig = False
@@ -849,6 +879,8 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
             km = stil.bildstand(np.dstack([korn_maske * 255] * 3).astype(np.uint8), bnr, nach.get("wackeln", 0.8))[..., :1].astype(np.float32) / 255
             mit_korn = (mit_korn * (1 - km) + ohne * km).astype(np.uint8)
         rgb = mit_korn
+        if clip is not None:  # freigegebener Clip bleibt unverändert (keine Vignette, kein Farbstich, kein Bildstand/Korn)
+            rgb = np.clip(bild, 0, 255).astype(np.uint8)
         blende = s.get("blende", {})
         tq = (nr // stufe) * stufe / fps
         f = max(1 - tq / blende["ein"] if blende.get("ein") else 0, (tq - (dauer - blende["aus"])) / blende["aus"] if blende.get("aus") else 0)

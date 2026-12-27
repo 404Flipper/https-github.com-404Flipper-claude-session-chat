@@ -81,14 +81,14 @@
    "atmo": "wind",
    "geraeusche": [
     {
-     "art": "wusch",
-     "zeit": 1.45
+     "art": "zuendschnur",
+     "zeit": 0.9,
+     "dauer": 0.7,
+     "staerke": 0.7
     },
     {
-     "art": "zuendschnur",
-     "zeit": 0.75,
-     "dauer": 0.8,
-     "staerke": 0.7
+     "art": "wusch",
+     "zeit": 1.6
     }
    ],
    "akkord": [
@@ -124,12 +124,22 @@
    "geraeusche": [
     {
      "art": "wusch",
-     "zeit": 0.1
+     "zeit": 0.0
+    },
+    {
+     "art": "explosion",
+     "zeit": 0.08,
+     "staerke": 0.6
     },
     {
      "art": "aufprall",
-     "zeit": 1.6,
+     "zeit": 0.6,
      "staerke": 0.6
+    },
+    {
+     "art": "aufprall",
+     "zeit": 1.0,
+     "staerke": 0.3
     }
    ],
    "akkord": [
