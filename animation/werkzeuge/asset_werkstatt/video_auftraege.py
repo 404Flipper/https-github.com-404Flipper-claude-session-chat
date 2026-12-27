@@ -89,14 +89,14 @@ def ANZEIGE(n):
 
 
 KURZ = {
-    "cali": "Cali: elf boy, grey eyes, smooth unmarked cheeks, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar",
-    "max": "Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse)",
-    "toni": "Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown clothes",
-    "pip": "Pip: smallest boy, brown curls, pointed ears, barefoot, green shirt, big leather backpack, orange potion",
-    "broekk": "Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, black cauldron of berries",
-    "fenja": "Fenja: fox girl with a human freckled face (no snout), fox ears and tail, small pointed ear at the temple, red braids, light green shirt, brown vest",
-    "grimm": "Grimm: big bear boy with a human face (no snout), bear ears and fur, round wooden shield with iron rim",
-    "selin": "Selin: dark elf girl, lilac skin, white hair, orange eyes, black hoodie with scarf over the mouth",
+    "cali": "Cali: elf boy, grey eyes, smooth unmarked cheeks, grey hooded robe, dark blue tunic, dark brown trousers (#51453B), brown boots, berry pouch; no slingshot, no scar",
+    "max": "Max: young orc, tusks, orange war paint, hair quiff, brown vest, grey-brown trousers (#7A6A53), boots, berry bunches on the belt (never a fuse)",
+    "toni": "Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown tunic, brown shorts (#826852), brown boots",
+    "pip": "Pip: smallest boy, brown curls, pointed ears, barefoot, green shirt, brown shorts (#5D4439), big leather backpack, orange potion",
+    "broekk": "Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, dark brown trousers (#3D322B), boots, black cauldron of berries",
+    "fenja": "Fenja: fox girl with a human freckled face (no snout), fox ears and tail, small pointed ear at the temple, red braids, light green shirt, brown vest, brown trousers (#825846), brown boots",
+    "grimm": "Grimm: big bear boy with a human face (no snout), bear ears and fur, brown tunic, dark brown trousers (#56463F), boots, round wooden shield with iron rim",
+    "selin": "Selin: dark elf girl, lilac skin, white hair, orange eyes, black hoodie with scarf over the mouth, dark grey trousers (#424649), black boots",
 }
 VERBOTE = ("Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, "
            "no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never "
@@ -308,7 +308,8 @@ def verdichte(nr, dauer, d):
         "prompt": (f"{STIL} Single still frame, 1920×1080, 16:9. Setting: {d['hintergrund']['beschreibung']}; match "
                    "the attached background painting. " + " ".join(erste) +
                    (" Leave extra ground below the feet for a slow camera push-in." if push else "") +
-                   " Every berry, bunch and potion is orange #E8682A."),
+                   " Every berry, bunch and potion is orange #E8682A. No props that are not named here (no bottles, "
+                   "no loose berries, no extra bunches)."),
         "anhaenge": [f"referenzen/figuren/{f['sheet']}" for f in figuren] + [d["hintergrund"]["referenz"]],
         "abnahme_vor_animation": True,
     }
