@@ -81,3 +81,37 @@ Alternative ohne neue Erzeugung: die Klinge in Bild 6–9 wegretuschieren und de
 | Werkstatt d1f7f5b | Alle 94 Aufträge haben „Exactly ONE …“, Requisiten- und Waffenverbot. Längster Prompt 068 mit 3 032 Zeichen, akzeptiert. | **FREIGEGEBEN** |
 
 050a v3 bitte mit „Grimm stays in profile facing left the whole time; his hood is plain brown fur with two small round bear ears, NO bear face, no bear eyes, no snout on the hood“.
+
+---
+
+## Abgaben 0d7455e, 27.12.2026, und KORREKTUR zu Grimm
+
+### Grimm: Sheet gegen Clips (wichtig)
+
+Beim Prüfen von 067 habe ich das Sheet `grimm.png` noch einmal direkt neben die Clips gelegt (`bilder/grimm-sheet-gegen-035.jpg`). Ergebnis:
+- **Grimm trägt im Sheet KEINE Kapuze.** Die runden Bärenohren wachsen aus seinem Kopf, im zotteligen braunen Haar. Das Gesicht ist ein glattes Jungengesicht mit Menschennase. Fell trägt er nur am Körper, an Schultern und Armen.
+- Die Clips zeigen dagegen eine **Bärenkopf-Kapuze mit Augen und Schnauze** (044, 076, 067; Belege `bilder/grimm-baerenkopf-076-044.jpg`, `grimm-baerenkopf-067.jpg`) oder, in 035, eine **schwarze Bärennase** im Profil.
+- Die Werkstattzeile „hood is plain brown fur with two small round bear ears“ habe ich selbst bestätigt und angestoßen. **Das war falsch: Es gibt keine Kapuze.**
+
+**Korrektur meiner früheren Urteile:**
+- Clip 035 (freigegeben in 9a8d313) ist wegen Grimms Bärennase **nicht freigegeben**.
+- Die Schlüsselbilder 044, 076 und 067 (freigegeben in 094be9e) zeigen die Kapuze schon und sind für Grimm **nicht freigegeben**.
+
+Richtige Beschreibung für die Werkstatt: „Grimm: human boy with a smooth young human face and human nose; two round brown bear ears grow from the top of his head in his shaggy brown hair; NO hood, NO bear head, no snout; brown fur on shoulders, arms and body.“
+
+### Clips
+
+| Clip | Befund | Urteil |
+|---|---|---|
+| 028 v3 (5,0 s) | Mit Start- und Endbild: Sprung aus dem Farn, Landung **auf** dem Findling, dort stehen, Hand am Mund. Hose braun, Beutel, Zöpfe, Schwanz konstant. | **FREIGEGEBEN** |
+| 061 (6,0 s) | Cali dreht sich, holt aus, wirft nach rechts, hält den Nachschwung und richtet sich auf. Kapuze über der Kappe. Hinweis: Das fliegende Wurfobjekt (Bild 36) sieht eher nach einem kleinen Büschel mit Stiel aus als nach einer Einzelbeere. Es ist nur 1–2 Bilder zu sehen, keine Auflage. | **FREIGEGEBEN** |
+| 044 (6,0 s) | Gang nach links, Toni und Max sind konstant. **Grimm trägt die Bärenkopf-Kapuze.** | **zurück** (Grimm) |
+| 076 (6,0 s) | Grimm trägt Toni über der Schulter, Max geht. Toni stimmt. **Grimm trägt die Bärenkopf-Kapuze.** | **zurück** (Grimm) |
+| 067 (5,0 s) | **Bärenkopf-Kapuze mit Schnauze und Zähnen.** Dazu trägt Grimm Toni **unter dem Arm** statt über der Schulter, was nicht an 076 anschließt. | **zurück** |
+
+### Schlüsselbilder
+
+| Nr | Befund | Urteil |
+|---|---|---|
+| 077 | Gürtelbeeren #E96725, ΔE 2,2 | **FREIGEGEBEN** |
+| 075 | Mund jetzt zu. **Der Strich auf der rechten Wange ist noch da** (`bilder/kb075-v4-gesicht.png`); er ist keine Gesichtskontur, sondern ein Wangenstrich. Das Sheet `cali.png` zeigt an dieser Stelle die Narbe, die laut Serienregel entfernt wird. | **frei mit Auflage**: Strich lokal wegretuschieren (Hautton aus der Umgebung), kein Gemini-Edit |
