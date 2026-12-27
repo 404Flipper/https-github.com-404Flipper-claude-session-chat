@@ -1,0 +1,16 @@
+2026-12-27T19:31 keybild key_a gemini-3-pro-image ~0.14 EUR
+2026-12-27T19:33 video clip_a gemini-omni-1.2-flash 6s 720p, 34752 Videotokens, Schaetzung <=2.50 EUR
+2026-12-27T20:05 3 Schluesselbilder 028 074 075a gemini-3-pro-image je ~0.14 = ~0.42 EUR
+2026-12-27T20:06 Schluesselbild 028 v2 ~0.14 EUR
+2026-12-27T20:06 Schluesselbild 028 v3 ~0.14 EUR
+2026-12-27T20:08 Schluesselbild 074 v2 ~0.14 EUR
+2026-12-27T20:08 Edit 074 ~0.14 EUR
+2026-12-27T20:11 Edit 075a Beutel ~0.14 EUR
+2026-12-27T20:12 Edit 075a Beutel v2 ~0.14 EUR
+2026-12-27T20:13 Schluesselbild 028 v4 ~0.14 EUR
+2026-12-27T20:13 Edit 028 Stein+Farn ~0.14 EUR
+2026-12-27T20:16 Videos 074 (5s) und 075a (3s) gemini-omni-1.2-flash, Schaetzung je <=2.50 EUR
+2026-12-27T20:17 Video 074 v2 (5s) Neuerzeugung, Schaetzung <=2.10 EUR
+2026-12-27T20:25 Edit 075a Bild 29 Iris ~0.14 EUR
+2026-12-27T21:22 Edit 028 Kopf/Blick ~0.14 EUR
+2026-12-27T21:22 Schluesselbild 048 gemini-3.1-flash-image ~0.07 EUR
