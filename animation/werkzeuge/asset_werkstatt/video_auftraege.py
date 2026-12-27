@@ -95,12 +95,14 @@ KURZ = {
     "pip": "Pip: smallest boy, brown curls, pointed ears, barefoot, green shirt, brown shorts (#5D4439), big leather backpack, orange potion",
     "broekk": "Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, dark brown trousers (#3D322B), boots, black cauldron of berries",
     "fenja": "Fenja: fox girl with a human freckled face (no snout), fox ears and tail, small pointed ear at the temple, red braids, light green shirt, brown vest, brown trousers (#825846), brown boots",
-    "grimm": "Grimm: big bear boy with a human face (no snout), bear ears and fur, brown tunic, dark brown trousers (#56463F), boots, round wooden shield with iron rim",
+    "grimm": "Grimm: big boy with a smooth young human face (no beard, no snout) in a bear-skin hood with ears and fur, brown tunic, dark brown trousers (#56463F), boots, round wooden shield with iron rim",
     "selin": "Selin: dark elf girl, lilac skin, white hair, orange eyes, black hoodie with scarf over the mouth, dark grey trousers (#424649), black boots",
 }
 VERBOTE = ("Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, "
            "no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never "
-           "have a fuse or sparks. Only berries are thrown: NO weapons, no blades, no swords, no spears, no arrows.")
+           "have a fuse or sparks. What hits is always an orange rowan berry / berry bunch that bursts into orange juice. NO "
+           "weapons, no blades, no swords, no spears, no arrows, no metal objects flying. Exactly ONE of each character, "
+           "never duplicated.")
 ZYKLUS = re.compile(r"^(.*?) (walking|running) (.*?), (contact|down|passing|up|push-off|flight)", re.I)
 MIN = [(re.compile(r"wind-up|antic|crouch|pulls .* back|draws her arm back|reaching|grips|notices", re.I), 0.3),
        (re.compile(r"throw|release|leaps|jolts|hit:|recoil|dives|snaps", re.I), 0.2),
@@ -290,7 +292,9 @@ def bewegung_v2(nr, dauer, d, push):
 GESICHT = {
     "fenja": "human face with freckles (no animal snout, no muzzle), fox ears on top of the head plus the small pointed "
              "human ear at the temple as on the sheet, shirt sleeves always covering the shoulders",
-    "grimm": "human face (no bear snout, no muzzle), bear ears on top of the head",
+    "grimm": "smooth young human face, NO beard, NO animal snout (only the bear-skin hood has ears)",
+    "toni": "ROUND face, SMALL button nose, big round eyes",
+    "cali": "grey HOOD UP with a small cap under it, GREY eyes, smooth cheeks",
     "broekk": "human face (no animal snout)",
     "pip": "human face (no animal snout)",
 }
@@ -311,8 +315,9 @@ def verdichte(nr, dauer, d):
                    (" Leave extra ground below the feet for a slow camera push-in." if push else "") +
                    (" Show the moment BEFORE the action: calm starting pose, no motion yet, no speed lines." if aktion
                     else "") +
-                   " No weapons of any kind (no blades, swords, spears, arrows); only berries are thrown." +
-                   " Every berry, bunch and potion is orange #E8682A. No props that are not named here (no bottles, "
+                   " No weapons of any kind (no blades, swords, spears, arrows); only berries are thrown."
+                   " Exactly ONE of each character, never duplicated." +
+                   " Every berry, bunch and potion is orange #E8682A. Draw NO props not named in this prompt (no bottles, "
                    "no loose berries, no extra bunches)."),
         "anhaenge": [f"referenzen/figuren/{f['sheet']}" for f in figuren] + [d["hintergrund"]["referenz"]],
         "abnahme_vor_animation": True,

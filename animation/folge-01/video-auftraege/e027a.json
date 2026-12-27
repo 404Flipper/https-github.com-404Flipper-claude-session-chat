@@ -3,15 +3,15 @@
  "dauer_s": 2,
  "prioritaet": 2,
  "schluesselbild": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: the Donnerfelsen ridge in a storm sky, a banner on a pole; match the attached background painting.  No weapons of any kind (no blades, swords, spears, arrows); only berries are thrown. Every berry, bunch and potion is orange #E8682A. No props that are not named here (no bottles, no loose berries, no extra bunches).",
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Single still frame, 1920×1080, 16:9. Setting: the Donnerfelsen ridge in a storm sky, a banner on a pole; match the attached background painting.  No weapons of any kind (no blades, swords, spears, arrows); only berries are thrown. Exactly ONE of each character, never duplicated. Every berry, bunch and potion is orange #E8682A. Draw NO props not named in this prompt (no bottles, no loose berries, no extra bunches).",
   "anhaenge": [
    "kulissen-ebenen/donnerfelsen_00_himmel.png"
   ],
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 2 seconds, on twos. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Only berries are thrown: NO weapons, no blades, no swords, no spears, no arrows. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Effects: from 0.0 s lightning bolt A flashes over the ridge, banner snaps right; bolt A fades, banner swings left … (continuous).",
-  "zeichen": 869,
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 2 seconds, on twos. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. What hits is always an orange rowan berry / berry bunch that bursts into orange juice. NO weapons, no blades, no swords, no spears, no arrows, no metal objects flying. Exactly ONE of each character, never duplicated. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Effects: from 0.0 s lightning bolt A flashes over the ridge, banner snaps right; bolt A fades, banner swings left … (continuous).",
+  "zeichen": 1005,
   "phasen": [],
   "effekte": [
    "from 0.0 s lightning bolt A flashes over the ridge, banner snaps right; bolt A fades, banner swings left … (continuous)"
