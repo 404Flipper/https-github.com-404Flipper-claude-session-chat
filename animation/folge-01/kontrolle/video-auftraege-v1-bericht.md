@@ -74,3 +74,23 @@ Alle 94 Aufträge automatisch geprüft:
 2. **061: Speedlines nicht im Prompt erwähnen.**
    - Der Satz „(a freeze frame with speed lines is added in post-production)“ verleitet das Modell dazu, Speedlines selbst zu zeichnen.
    - Im Prompt reicht „hold the follow-through pose steadily“. Der Rest steht schon in `nachbearbeitung`.
+
+---
+
+## Nachprüfung v2.1 (Commit e54eda0), 27.12.2026
+
+### Ergebnis: FREIGEGEBEN, alle 94 Aufträge
+
+| Punkt | Ergebnis |
+|---|---|
+| Leere Aktion oder „Keep: .“ | keine mehr |
+| 063 und 082 | je „0.0–5.0 s: hold — … (alive)“ |
+| 061 | kein Speedline-Satz mehr im Prompt; das Freeze steht nur in `nachbearbeitung` |
+| Aktionsphasen unter 0,5 s | keine |
+| Zündschnur-Verbot | in allen Prompts mit Beeren |
+| Prompt-Länge | höchstens 2 500 Zeichen; 004 mit 2 994 ist akzeptiert |
+| Einstellungen ohne Figur | Sie beschreiben jetzt Effekte oder Umgebungsbewegung (054 Drehung und Zoom, 010 Wind und Wolken). |
+
+Ursache der leeren Aktionszeilen war der Smear-Filter, der „smeared“ (verschmierte Brille) mitnahm. Das ist behoben.
+
+Hinweis, keine Auflage: Effektzeilen beginnen mit dem deutschen Etikett (054: „Büschel rotiert:“). Das Modell kommt damit zurecht. Sauberer wäre ein englisches Etikett oder gar keins.
