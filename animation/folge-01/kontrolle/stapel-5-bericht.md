@@ -115,3 +115,21 @@ Richtige Beschreibung für die Werkstatt: „Grimm: human boy with a smooth youn
 |---|---|---|
 | 077 | Gürtelbeeren #E96725, ΔE 2,2 | **FREIGEGEBEN** |
 | 075 | Mund jetzt zu. **Der Strich auf der rechten Wange ist noch da** (`bilder/kb075-v4-gesicht.png`); er ist keine Gesichtskontur, sondern ein Wangenstrich. Das Sheet `cali.png` zeigt an dieser Stelle die Narbe, die laut Serienregel entfernt wird. | **frei mit Auflage**: Strich lokal wegretuschieren (Hautton aus der Umgebung), kein Gemini-Edit |
+
+---
+
+## Sirs Befund zu 062 und Abgaben c7d4558, 27.12.2026
+
+### Eigener Fehler: 062 v2
+Sir hat selbst einen doppelten Arm gesehen. In v2 steckt der Arm vor dem Mund in einem langen braunen Ärmel, obwohl Tonis Kittel kurze Ärmel hat. Das liest sich als zusätzlicher Arm. Ich habe v2 freigegeben und das übersehen, weil ich auf den Mund geachtet habe statt auf die Gliedmaßen. **Die Freigabe von 062 v2 ist zurückgezogen.**
+
+**Neuer Prüfpunkt ab sofort, bei jedem Clip in jedem 4. Bild:** Arme und Beine je Figur zählen, Ärmellänge gegen das Sheet, Hände (Fingerzahl, wo groß genug).
+
+### Clips c7d4558
+
+| Clip | Befund | Urteil |
+|---|---|---|
+| 062 v3 (5,0 s) | Armzahl in jedem 4. Bild gezählt (`bilder/clip062-v3-arme.jpg`): Im Lauf und Fall immer zwei Arme. Im Sitzen ein grüner, kurzärmeliger Unterarm vor dem Mund; der andere Arm liegt verdeckt hinter dem Körper. Nie drei. Mund ab dem Treffer verdeckt, Augen zugekniffen. **Aber:** Das Geschoss ist **rot und himbeerartig** (Bild 16–20), keine orange Vogelbeere. | **frei mit Auflage**: Geschoss in den 2–3 Flugbildern lokal auf #E8682A färben |
+| 050a v3 (2,0 s) | Grimm bleibt im Profil, Ohren am Kopf, Menschengesicht, kein Bärengesicht. Zwei Arme, zwei Beine. **Aber das Geschoss ist ein roter APFEL mit Stiel und Blatt** (Bild 4–11, `bilder/clip050a-v3-apfel.jpg`). | **frei mit Auflage**: Apfel in Bild 4–11 lokal durch eine kleine orange Beere ersetzen (Kirschgröße, ohne Stiel); der orange Spritzer bleibt. Sonst neu erzeugen mit „a small orange rowan berry the size of a cherry, NO apple“. |
+
+Für die Werkstatt: Die Geschossbeschreibung muss Farbe und Größe nennen: „a single small ORANGE rowan berry (#E8682A, cherry-sized, no stem, no leaf; never an apple, never red)“.
