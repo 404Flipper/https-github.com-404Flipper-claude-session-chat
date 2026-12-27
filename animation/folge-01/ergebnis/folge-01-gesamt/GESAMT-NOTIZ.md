@@ -1,4 +1,24 @@
-# Beerenkrieg – Folge 1, Gesamtfassung (v10: Bild = v8, Ton ohne Satzlücken, Prolog mit Filmmusik Runde 8)
+# Beerenkrieg – Folge 1, Gesamtfassung (v11: drei Bild-zu-Video-Clips, Folge 7:18,7)
+
+**v11 (27.12.)**
+- **Anordnung von Sir (27.12.):** Die Bild-zu-Video-Fassungen werden eingebaut.
+  - **53:** Pilot v2 (cce9f12), 6,0 s, Länge unverändert.
+  - **74:** 82856fb, 4,00 s statt 5.
+  - **75a:** 82856fb, 2,67 s statt 3.
+  - Alle drei sind von der Kontrolle freigegeben, laufen bildgenau und unverändert (Werkstatt-Option `clip`) und sind in der Gesamtfassung geprüft: Jedes geprüfte Bild entspricht dem Clip-Bild, nicht dem Nachbarbild.
+- **Fassungen:** Prolog v11 (Ton Runde 8) · B01 v5 · B02 v5 · B03 v4 · B04 v3 · B05 v7 · B06 v7 · B07 v5 · B08 v5.
+- **Neue Bildzählung:** Gesamt **10 528 Bilder = 438,67 s** (vorher 10 560). Teil 1 hat 5088 Bilder (unverändert, 0–212 s), Teil 2 hat **5440**, 720p hat 10 528.
+- **Ton:**
+  - Keine Satzlücken. Treffer auf Wurf (53: 3,1 s, 74: 1,6 s) und Explosion/Aufprall (75a) liegen auf dem Bild.
+  - Untertitel in 74 bleibt 1,8 s stehen.
+  - Bett durchgehend über die Schnitte.
+- **Messung:**
+  - Master −16,0 LUFS / −1,4 dBFS.
+  - Teil 1 −16,1 / −1,5 dBTP; Teil 2 −16,3 / −1,8.
+  - 720p −16,5 / **−1,3 dBTP**: nur die 720p-Spur um −0,3 dB, wie von der Kontrolle angeregt.
+- Größen: Teil 1 48,4 MB, Teil 2 48,0 MB, 720p 48,2 MB.
+
+## v10
 
 **v10 (26.12., abends) – nur Ton**
 - **Prolog:** Die freigegebene Filmmusik der Musikabteilung, Runde 8 ohne Satzlücken (c78d8a0, Freigabe 7feebab), ist **unverändert** übernommen. Kein Höhenabsenker, kein Ausgleich, kein Limiter darüber. Die Spur ist genau 27,0 s lang; der Vergleich mit der Musikspur zeigt eine maximale Abweichung von 1,5·10⁻⁵, also identisch. Eine Kopie liegt in `ergebnis/v7-musik-8/`.
