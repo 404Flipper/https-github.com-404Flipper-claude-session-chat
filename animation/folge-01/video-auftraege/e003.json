@@ -10,11 +10,11 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds, on twos. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera moves as in the first-frame setting (slow push-in/pan). '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Effects: Wolken und Wind: 0.0 s clouds drift, grass leans left; 0.5 s grass upright.",
-  "zeichen": 791,
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 6 seconds, on twos. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera moves as in the first-frame setting (slow push-in/pan). '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Effects: 0.0 s clouds drift, grass leans left; 0.5 s grass upright.",
+  "zeichen": 774,
   "phasen": [],
   "effekte": [
-   "Wolken und Wind: 0.0 s clouds drift, grass leans left; 0.5 s grass upright"
+   "0.0 s clouds drift, grass leans left; 0.5 s grass upright"
   ],
   "nachbearbeitung": []
  },

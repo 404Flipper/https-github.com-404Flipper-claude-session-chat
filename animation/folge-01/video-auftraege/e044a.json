@@ -13,8 +13,8 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 3 seconds, on twos. Keep: Grimm: big bear boy with a human face (no snout), bear ears and fur, round wooden shield with iron rim | Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra) | Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown clothes; goggles clean, blue-green glass. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Grimm: 0.0–3.0 s: Grimm wading through rushing water with his round shield held in front, splitting the water walks to the left in a steady walk cycle, ~2 steps/s, feet planted on each contact, no sliding || Max: 0.0–3.0 s: hold — Max from behind standing on a stepping stone, waiting (alive) || Toni: 0.0–3.0 s: hold — Toni on a stepping stone, crouched, waiting, ears up (alive) || Effects: Gischt: 0.0 s spray around Grimm's shield, set A; 0.1 s set B; 0.2 s set C.",
-  "zeichen": 1554,
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 3 seconds, on twos. Keep: Grimm: big bear boy with a human face (no snout), bear ears and fur, round wooden shield with iron rim | Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra) | Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown clothes; goggles clean, blue-green glass. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Grimm: 0.0–3.0 s: Grimm wading through rushing water with his round shield held in front, splitting the water walks to the left in a steady walk cycle, ~2 steps/s, feet planted on each contact, no sliding || Max: 0.0–3.0 s: hold — Max from behind standing on a stepping stone, waiting (alive) || Toni: 0.0–3.0 s: hold — Toni on a stepping stone, crouched, waiting, ears up (alive) || Effects: 0.0 s spray around Grimm's shield, set A; 0.1 s set B; 0.2 s set C.",
+  "zeichen": 1546,
   "phasen": [
    {
     "figur": "grimm",
@@ -36,7 +36,7 @@
    }
   ],
   "effekte": [
-   "Gischt: 0.0 s spray around Grimm's shield, set A; 0.1 s set B; 0.2 s set C"
+   "0.0 s spray around Grimm's shield, set A; 0.1 s set B; 0.2 s set C"
   ],
   "nachbearbeitung": []
  },

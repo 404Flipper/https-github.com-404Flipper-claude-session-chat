@@ -226,12 +226,12 @@ def _effekt_zeile(e, dauer):
         if vs:
             dx = vs[-1].split("verschieben:")[1].split(",")[0]
             bew.append(f"moves across the frame ({'right' if not dx.startswith('-') else 'left'}ward), steady speed")
-        return f"{e['name']}: {zust[0][1]}; it " + ", ".join(bew)
+        return f"{zust[0][1]}; it " + ", ".join(bew)
     if not zust:
         return ""
     if len(zust) > 4:
-        return f"{e['name']}: from {zust[0][0]:.1f} s " + "; ".join(z[1] for z in zust[:2]) + " … (continuous)"
-    return f"{e['name']}: " + "; ".join(f"{z[0]:.1f} s {z[1]}" for z in zust)
+        return f"from {zust[0][0]:.1f} s " + "; ".join(z[1] for z in zust[:2]) + " … (continuous)"
+    return "; ".join(f"{z[0]:.1f} s {z[1]}" for z in zust)
 
 
 def _kurz(f, nr):

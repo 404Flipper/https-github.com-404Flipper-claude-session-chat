@@ -11,8 +11,8 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 2 seconds, on twos. Keep: Grimm: big bear boy with a human face (no snout), bear ears and fur, round wooden shield with iron rim. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Grimm: 0.0–1.1 s: Grimm braced behind the shield → Grimm slides back, feet dragging → Grimm slides further, two furrows in the ground → Grimm stops, knees bent → Grimm settles ; 1.1–2.0 s: hold — Grimm braced, furrows in front of his feet (alive) || Effects: Erdbrocken: 0.0 s clods fly from the furrows; 0.1 s clods fall.",
-  "zeichen": 1099,
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 2 seconds, on twos. Keep: Grimm: big bear boy with a human face (no snout), bear ears and fur, round wooden shield with iron rim. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Grimm: 0.0–1.1 s: Grimm braced behind the shield → Grimm slides back, feet dragging → Grimm slides further, two furrows in the ground → Grimm stops, knees bent → Grimm settles ; 1.1–2.0 s: hold — Grimm braced, furrows in front of his feet (alive) || Effects: 0.0 s clods fly from the furrows; 0.1 s clods fall.",
+  "zeichen": 1087,
   "phasen": [
    {
     "figur": "grimm",
@@ -23,7 +23,7 @@
    }
   ],
   "effekte": [
-   "Erdbrocken: 0.0 s clods fly from the furrows; 0.1 s clods fall"
+   "0.0 s clods fly from the furrows; 0.1 s clods fall"
   ],
   "nachbearbeitung": []
  },

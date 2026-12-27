@@ -10,11 +10,11 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 3 seconds, on twos. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera moves as in the first-frame setting (slow push-in/pan). '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Effects: Druckwelle: from 0.0 s ring shockwave radius 10%, grass flattened inside; ring shockwave radius 20%, grass flattened inside … (continuous).",
-  "zeichen": 855,
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 3 seconds, on twos. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera moves as in the first-frame setting (slow push-in/pan). '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Effects: from 0.0 s ring shockwave radius 10%, grass flattened inside; ring shockwave radius 20%, grass flattened inside … (continuous).",
+  "zeichen": 843,
   "phasen": [],
   "effekte": [
-   "Druckwelle: from 0.0 s ring shockwave radius 10%, grass flattened inside; ring shockwave radius 20%, grass flattened inside … (continuous)"
+   "from 0.0 s ring shockwave radius 10%, grass flattened inside; ring shockwave radius 20%, grass flattened inside … (continuous)"
   ],
   "nachbearbeitung": []
  },

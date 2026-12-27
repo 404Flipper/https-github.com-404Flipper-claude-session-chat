@@ -12,8 +12,8 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse); flashback, younger, washed-out colours | Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar; flashback, younger, washed-out colours. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Max: 0.0–1.9 s: hold — younger Max from behind, standing beside younger Cali, shoulders touching, hair in the wind (alive) ; 1.9–2.4 s: younger Max turns his head 10° to the right toward Cali → younger Max head turned 20° toward Cali, tusk tip visible ; 2.4–5.0 s: hold — younger Max from behind, head turned 20° toward Cali (alive) || Cali: 0.0–2.1 s: hold — younger Cali from behind beside Max, hood edge in the wind (alive) ; 2.1–2.6 s: younger Cali turns his head 10° to the left toward Max → younger Cali head turned 20° toward Max, cheek visible ; 2.6–5.0 s: hold — younger Cali from behind, head turned 20° toward Max (alive) || Effects: Wind: 0.0 s grass leans left; 0.2 s grass upright.",
-  "zeichen": 1642,
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse); flashback, younger, washed-out colours | Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar; flashback, younger, washed-out colours. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Max: 0.0–1.9 s: hold — younger Max from behind, standing beside younger Cali, shoulders touching, hair in the wind (alive) ; 1.9–2.4 s: younger Max turns his head 10° to the right toward Cali → younger Max head turned 20° toward Cali, tusk tip visible ; 2.4–5.0 s: hold — younger Max from behind, head turned 20° toward Cali (alive) || Cali: 0.0–2.1 s: hold — younger Cali from behind beside Max, hood edge in the wind (alive) ; 2.1–2.6 s: younger Cali turns his head 10° to the left toward Max → younger Cali head turned 20° toward Max, cheek visible ; 2.6–5.0 s: hold — younger Cali from behind, head turned 20° toward Max (alive) || Effects: 0.0 s grass leans left; 0.2 s grass upright.",
+  "zeichen": 1636,
   "phasen": [
    {
     "figur": "max",
@@ -33,7 +33,7 @@
    }
   ],
   "effekte": [
-   "Wind: 0.0 s grass leans left; 0.2 s grass upright"
+   "0.0 s grass leans left; 0.2 s grass upright"
   ],
   "nachbearbeitung": []
  },

@@ -12,8 +12,8 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra) | Selin: dark elf girl, lilac skin, white hair, orange eyes, black hoodie with scarf over the mouth. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Max: 0.0–1.1 s: Max from behind standing next to Selin, upright → Max leans 10° toward Selin (to the right), shoulders drop → Max leans 20°, head lowering toward her ear → Max leans 30°, head beside Selin's ear, hand raised to shield his mouth ; 1.1–1.8 s: hold — Max leaning 30° to Selin's ear, hand shielding his mouth (whispering, mouth not visible) (alive) ; 1.8–2.3 s: Max leaning, quiff stirs ; 2.3–3.7 s: hold — Max leaning 30° to Selin's ear, hand shielding his mouth (whispering, mouth not visible) (alive) ; 3.7–4.2 s: Max straightens to 15° lean → Max upright, quiff stirs ; 4.2–5.0 s: hold — Max upright again from behind (alive) || Selin: 0.0–5.0 s: hold — Selin in profile facing left, listening, scarf to the nose, eyes to the side (alive) || Effects: Wind: 0.0 s grass blades bend left; 0.2 s grass blades straighten.",
-  "zeichen": 1781,
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse); exactly 6 berry bunches on his belt (a bunch in his hand is extra) | Selin: dark elf girl, lilac skin, white hair, orange eyes, black hoodie with scarf over the mouth. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Max: 0.0–1.1 s: Max from behind standing next to Selin, upright → Max leans 10° toward Selin (to the right), shoulders drop → Max leans 20°, head lowering toward her ear → Max leans 30°, head beside Selin's ear, hand raised to shield his mouth ; 1.1–1.8 s: hold — Max leaning 30° to Selin's ear, hand shielding his mouth (whispering, mouth not visible) (alive) ; 1.8–2.3 s: Max leaning, quiff stirs ; 2.3–3.7 s: hold — Max leaning 30° to Selin's ear, hand shielding his mouth (whispering, mouth not visible) (alive) ; 3.7–4.2 s: Max straightens to 15° lean → Max upright, quiff stirs ; 4.2–5.0 s: hold — Max upright again from behind (alive) || Selin: 0.0–5.0 s: hold — Selin in profile facing left, listening, scarf to the nose, eyes to the side (alive) || Effects: 0.0 s grass blades bend left; 0.2 s grass blades straighten.",
+  "zeichen": 1775,
   "phasen": [
    {
     "figur": "max",
@@ -34,7 +34,7 @@
    }
   ],
   "effekte": [
-   "Wind: 0.0 s grass blades bend left; 0.2 s grass blades straighten"
+   "0.0 s grass blades bend left; 0.2 s grass blades straighten"
   ],
   "nachbearbeitung": []
  },
