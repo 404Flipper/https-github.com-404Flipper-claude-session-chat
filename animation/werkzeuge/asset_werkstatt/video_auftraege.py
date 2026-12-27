@@ -103,7 +103,7 @@ MIN = [(re.compile(r"wind-up|antic|crouch|pulls .* back|draws her arm back|reach
        (re.compile(r"lifts|lift |swings Toni|stands upright|rising|pushes up|lowering|cauldron", re.I), 0.4),
        (re.compile(r"follow-through|settle|overshoot|recover|lets go|straighten|bounces|lands|landing", re.I), 0.3),
        (re.compile(r"turn|head|nod|ears?|eyes|pupil|lids|brows|lowers|tilts", re.I), 0.25)]
-WEG = re.compile(r"smear|freeze|speed-line|speed lines shift", re.I)
+WEG = re.compile(r"\bsmear\b(?!ed)|freeze|speed-line|speed lines shift", re.I)  # nicht „goggles smeared“
 
 
 def _min(pose):
@@ -161,8 +161,7 @@ def _phasen(folge, dauer):
         d = bl[2] * k
         if bl[0] == "halt":
             if bl[1][0] == "FREEZE":
-                zeilen.append(f"{t:.1f}–{t + d:.1f} s: hold the follow-through pose steadily (a freeze frame with speed "
-                              "lines is added in post-production)")
+                zeilen.append(f"{t:.1f}–{t + d:.1f} s: hold the follow-through pose steadily")
                 nach.append(f"freeze {t:.1f}–{t + d:.1f} s with radial speed lines (post-production)")
             else:
                 zeilen.append(f"{t:.1f}–{t + d:.1f} s: hold — {bl[1][0]} (alive)")
@@ -215,6 +214,19 @@ def _effekt_zeile(e, dauer):
         if p and not p.startswith("no ") and "at rest" not in p and p not in [z[1] for z in zust] and not WEG.search(p):
             zust.append((t / 24, p))
         t += x["halten"]
+    trans = [x["transform"] for x in e["folge"] if "transform" in x]
+    if trans and zust:
+        bew = []
+        if any("drehen" in x for x in trans):
+            bew.append("spins steadily (about one turn every 0.7 s)")
+        sk = [float(m) for x in trans for m in re.findall(r"skalieren:([0-9.]+)", x)]
+        if sk:
+            bew.append(f"grows from 1x to about {max(sk):.1f}x as it flies toward the camera")
+        vs = [x for x in trans if "verschieben" in x]
+        if vs:
+            dx = vs[-1].split("verschieben:")[1].split(",")[0]
+            bew.append(f"moves across the frame ({'right' if not dx.startswith('-') else 'left'}ward), steady speed")
+        return f"{e['name']}: {zust[0][1]}; it " + ", ".join(bew)
     if not zust:
         return ""
     if len(zust) > 4:
@@ -243,8 +255,8 @@ def _kurz(f, nr):
 
 def bewegung_v2(nr, dauer, d, push):
     figuren = d["figuren"]
-    kopf = (f"{STIL} Animate the attached first frame for {dauer} seconds, on twos. Keep: " +
-            " | ".join(_kurz(f, nr) for f in figuren) + ". " + VERBOTE + " Camera " +
+    kopf = (f"{STIL} Animate the attached first frame for {dauer} seconds, on twos. " +
+            ("Keep: " + " | ".join(_kurz(f, nr) for f in figuren) + ". " if figuren else "") + VERBOTE + " Camera " +
             ("moves as in the first-frame setting (slow push-in/pan)" if push else "locked") +
             ". '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame.")
     teile = []
@@ -259,7 +271,14 @@ def bewegung_v2(nr, dauer, d, push):
     if any(re.search("speed", e["name"], re.I) for e in d.get("effekte", [])):
         nachbearbeitung.append("speed lines added in post-production")
         eff = [x for x in eff if not re.search("speed", x, re.I)]
-    prompt = kopf + " Action: " + " || ".join(teile) + ("" if not eff else " || Effects: " + " ; ".join(eff)) + "."
+    stuecke = []
+    if teile:
+        stuecke.append("Action: " + " || ".join(teile))
+    if eff:
+        stuecke.append("Effects: " + " ; ".join(eff))
+    if not stuecke:
+        stuecke.append("Ambient motion only: wind in leaves and grass, drifting clouds, light flicker; no frozen frame")
+    prompt = kopf + " " + " || ".join(stuecke) + "."
     return {"prompt": prompt, "zeichen": len(prompt), "phasen": zeitachse, "effekte": eff,
             "nachbearbeitung": nachbearbeitung}
 
@@ -322,6 +341,9 @@ def main():
                         kurz.append((n, round(b - a, 2), z[:60]))
     print("max Zeichen", max(lang), "über 2500:", sorted(x for x in lang if x[0] > 2500))
     print("Aktionsphasen < 0,5 s:", len(kurz), kurz[:8])
+    leer = [n for n in os.listdir(AUS) if n.endswith(".json") and
+            re.search(r"Action: \.|Action: \|\||Keep: \.", json.load(open(os.path.join(AUS, n)))["bewegung"]["prompt"])]
+    print("leere Aktionen:", leer)
 
 
 if __name__ == "__main__":

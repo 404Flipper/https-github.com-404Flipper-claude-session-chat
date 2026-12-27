@@ -11,12 +11,14 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown clothes; goggles smeared with orange berry juice (since shot 62); mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Toni: .",
-  "zeichen": 874,
+  "prompt": "1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark. Animate the attached first frame for 5 seconds, on twos. Keep: Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown clothes; goggles smeared with orange berry juice (since shot 62); mouth closed or hidden, never moving. Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never have a fuse or sparks. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Toni: 0.0–5.0 s: hold — Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) (alive).",
+  "zeichen": 992,
   "phasen": [
    {
     "figur": "toni",
-    "phasen": []
+    "phasen": [
+     "0.0–5.0 s: hold — Toni sitting against a drum barrel, goggles smeared orange, chin on his knees (mouth hidden) (alive)"
+    ]
    }
   ],
   "effekte": [],
