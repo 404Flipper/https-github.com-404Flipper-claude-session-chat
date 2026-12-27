@@ -35,7 +35,7 @@ BASIS = {
     "broekk": "stocky dwarf boy, 9, red hair and beard, mustard-yellow shirt, leather apron, black cauldron full of "
               "rowan berries (42)",
     "fenja": "fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch",
-    "grimm": "bear boy, 10, tallest, smooth young human face (no beard, no snout), bear-skin hood is plain brown fur with two small round bear ears, NO bear face, no bear eyes, no snout on the hood, fur, claws, good-natured, big round wooden shield with iron rim",
+    "grimm": "human boy with a smooth young human face and a human nose; two round brown bear ears grow from the top of his head in his shaggy brown hair; NO hood, NO bear head, no bear eyes, no snout; brown fur on shoulders, arms and body; 10, tallest, claws, good-natured, big round wooden shield with iron rim",
     "selin": "dark elf girl, 11, lilac skin, white hair, orange-amber eyes, pointed ears, black hoodie with a scarf up "
              "to the nose (mouth always hidden)",
 }
@@ -844,7 +844,7 @@ def _004(nr=4):
         ruhe(f, f"younger {n} standing in the row, calm", F(2))
         f.z(f"younger {n} turns head 8° {zu}", 3)
         f.z(f"younger {n} head 15° {zu}, closed smile", 3)
-        ruhe(f, f"younger {n} head 15° {zu} toward the neighbour, closed smile", F(5) - F(2) - 6)
+        ruhe(f, f"younger {n} head 15° {zu}, closed smile", F(5) - F(2) - 6)
         figs.append(fig(n, nr, a, f, "flashback, washed-out colours"))
     return {"hintergrund": hg(HG["HG3"], "flashback: the Old Rowan, one army beneath it, washed-out warm colours, wind"),
             "figuren": figs,

@@ -74,25 +74,25 @@
     },
     {
      "id": "10",
-     "pose": "younger cali head 15° right toward the neighbour, closed smile",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
     {
      "id": "11",
-     "pose": "younger cali head 15° right toward the neighbour, closed smile — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger cali head 15° right, closed smile — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "pose": "younger cali head 15° right toward the neighbour, closed smile — blink: eyelids half closed",
+     "pose": "younger cali head 15° right, closed smile — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "pose": "younger cali head 15° right toward the neighbour, closed smile — blink: eyes closed",
+     "pose": "younger cali head 15° right, closed smile — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
@@ -104,7 +104,7 @@
     },
     {
      "id": "15",
-     "wie": "10",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
@@ -116,7 +116,7 @@
     },
     {
      "id": "17",
-     "wie": "10",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
@@ -196,25 +196,25 @@
     },
     {
      "id": "10",
-     "pose": "younger max head 15° left toward the neighbour, closed smile",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
     {
      "id": "11",
-     "pose": "younger max head 15° left toward the neighbour, closed smile — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger max head 15° left, closed smile — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "pose": "younger max head 15° left toward the neighbour, closed smile — blink: eyelids half closed",
+     "pose": "younger max head 15° left, closed smile — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "pose": "younger max head 15° left toward the neighbour, closed smile — blink: eyes closed",
+     "pose": "younger max head 15° left, closed smile — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
@@ -226,7 +226,7 @@
     },
     {
      "id": "15",
-     "wie": "10",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
@@ -238,7 +238,7 @@
     },
     {
      "id": "17",
-     "wie": "10",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
@@ -318,25 +318,25 @@
     },
     {
      "id": "10",
-     "pose": "younger fenja head 15° right toward the neighbour, closed smile",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
     {
      "id": "11",
-     "pose": "younger fenja head 15° right toward the neighbour, closed smile — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger fenja head 15° right, closed smile — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "pose": "younger fenja head 15° right toward the neighbour, closed smile — blink: eyelids half closed",
+     "pose": "younger fenja head 15° right, closed smile — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "pose": "younger fenja head 15° right toward the neighbour, closed smile — blink: eyes closed",
+     "pose": "younger fenja head 15° right, closed smile — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
@@ -348,7 +348,7 @@
     },
     {
      "id": "15",
-     "wie": "10",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
@@ -360,7 +360,7 @@
     },
     {
      "id": "17",
-     "wie": "10",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
@@ -376,7 +376,7 @@
    "name": "grimm",
    "sheet": "grimm.png",
    "ansicht": "front",
-   "fest": "bear boy, 10, tallest, smooth young human face (no beard, no snout), bear-skin hood is plain brown fur with two small round bear ears, NO bear face, no bear eyes, no snout on the hood, fur, claws, good-natured, big round wooden shield with iron rim; core colours (keep exact, no drift): fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C with iron rim #6A5C56; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback, washed-out colours",
+   "fest": "human boy with a smooth young human face and a human nose; two round brown bear ears grow from the top of his head in his shaggy brown hair; NO hood, NO bear head, no bear eyes, no snout; brown fur on shoulders, arms and body; 10, tallest, claws, good-natured, big round wooden shield with iron rim; core colours (keep exact, no drift): fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C with iron rim #6A5C56; flashback last summer: battle continuity (berry/bunch counts, smears, splashes) does not apply; flashback, washed-out colours",
    "folge": [
     {
      "id": "00",
@@ -440,25 +440,25 @@
     },
     {
      "id": "10",
-     "pose": "younger grimm head 15° left toward the neighbour, closed smile",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
     {
      "id": "11",
-     "pose": "younger grimm head 15° left toward the neighbour, closed smile — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "younger grimm head 15° left, closed smile — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "12",
-     "pose": "younger grimm head 15° left toward the neighbour, closed smile — blink: eyelids half closed",
+     "pose": "younger grimm head 15° left, closed smile — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "pose": "younger grimm head 15° left toward the neighbour, closed smile — blink: eyes closed",
+     "pose": "younger grimm head 15° left, closed smile — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
@@ -470,7 +470,7 @@
     },
     {
      "id": "15",
-     "wie": "10",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
@@ -482,7 +482,7 @@
     },
     {
      "id": "17",
-     "wie": "10",
+     "wie": "09",
      "seite": null,
      "halten": 10
     },
