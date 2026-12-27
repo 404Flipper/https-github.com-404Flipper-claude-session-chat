@@ -106,56 +106,56 @@
    "folge": [
     {
      "id": "00",
-     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: right heel touches ground in front, left leg straight behind, arms opposite (Toni on his left shoulder)",
      "bib": "grimm_traegt_toni_gehen_rechts_0",
      "seite": null,
      "halten": 3
     },
     {
      "id": "01",
-     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on right leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on right leg, knee bent ~20°, body lowest (Toni on his left shoulder)",
      "bib": "grimm_traegt_toni_gehen_rechts_1",
      "seite": null,
      "halten": 3
     },
     {
      "id": "02",
-     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: left leg swings past the standing right leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: left leg swings past the standing right leg, body rising (Toni on his left shoulder)",
      "bib": "grimm_traegt_toni_gehen_rechts_2",
      "seite": null,
      "halten": 3
     },
     {
      "id": "03",
-     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the right foot, left leg reaching forward, body highest (Toni on his left shoulder)",
      "bib": "grimm_traegt_toni_gehen_rechts_3",
      "seite": null,
      "halten": 3
     },
     {
      "id": "04",
-     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, contact: left heel touches ground in front, right leg straight behind, arms opposite (Toni on his left shoulder)",
      "bib": "grimm_traegt_toni_gehen_rechts_4",
      "seite": null,
      "halten": 3
     },
     {
      "id": "05",
-     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on left leg, knee bent ~20°, body lowest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, down: weight on left leg, knee bent ~20°, body lowest (Toni on his left shoulder)",
      "bib": "grimm_traegt_toni_gehen_rechts_5",
      "seite": null,
      "halten": 3
     },
     {
      "id": "06",
-     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: right leg swings past the standing left leg, body rising (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, passing: right leg swings past the standing left leg, body rising (Toni on his left shoulder)",
      "bib": "grimm_traegt_toni_gehen_rechts_6",
      "seite": null,
      "halten": 3
     },
     {
      "id": "07",
-     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)",
+     "pose": "Grimm in profile with Toni over his shoulder walking to the right, up: on the ball of the left foot, right leg reaching forward, body highest (Toni on his left shoulder)",
      "bib": "grimm_traegt_toni_gehen_rechts_7",
      "seite": null,
      "halten": 3

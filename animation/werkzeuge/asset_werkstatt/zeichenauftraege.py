@@ -714,7 +714,7 @@ def _068(nr=68):
 def grimm_traegt(frames):
     g = Folge()
     zyklus(g, gehen("Grimm in profile with Toni over his shoulder", "to the right",
-                    "(Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)"), frames, 3,
+                    "(Toni on his left shoulder)"), frames, 3,
            bib="grimm_traegt_toni_gehen_rechts")
     return g
 
@@ -764,7 +764,7 @@ def _076(nr=76):
     zyklus(m, gehen("Max from behind-right", "to the right away from camera"), F(6), 3, bib="max_gehen_rechts_hinten" + kont("max", nr))
     g = Folge()
     zyklus(g, gehen("Grimm in profile with Toni over his shoulder", "to the right",
-                    "(Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)"), F(6), 3,
+                    "(Toni on his left shoulder)"), F(6), 3,
            bib="grimm_traegt_toni_gehen_rechts")
     return {"hintergrund": hg(HG["HG8"], f"meadow by the ditch, {licht(nr)}; medium-wide, camera static, the group walks "
                                         "out to the right; feet must stay planted on the ground line"),
@@ -780,7 +780,7 @@ def _077(nr=77):
     zyklus(m, gehen("Max from behind-right", "to the right away from camera"), F(5), 3, bib="max_gehen_rechts_hinten" + kont("max", nr))
     g = Folge()
     zyklus(g, gehen("Grimm in profile with Toni over his shoulder", "to the right",
-                    "(Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)"), F(5), 3,
+                    "(Toni on his left shoulder)"), F(5), 3,
            bib="grimm_traegt_toni_gehen_rechts")
     return {"hintergrund": hg(HG["HG7"], f"high wide shot of the no-man's-land, {licht(nr)}; the three are small and "
                                         "get smaller (scale in compositing)"),
