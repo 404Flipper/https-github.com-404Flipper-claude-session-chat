@@ -38,3 +38,20 @@ Grundlage: `animation/QUALITAETSSTANDARD-v2.md` (Branch `claude/charming-darwin-
 | G4 | Farbsäume | Kantenpixel (2 px um die Alphakante) auf Magentaanteil (R und B hoch, G niedrig) prüfen, 4-fach auf Blau und Gold | sichtbarer Magenta- oder Pinksaum |
 
 Termin: Fortlaufende Prüfung jeder Lieferung, Urteil direkt ans Studio (Kopie an die Koordination). Endabnahme der Gesamtfassung ab 11:30 Berliner Zeit.
+
+## Bild-zu-Video (Entscheidung Sir 27.12.: Verfahren nach Pilot e053 ausweiten)
+
+Für jede Einstellung, die mit Bild-zu-Video entsteht, prüft die Kontrolle:
+
+1. **Schlüsselbild vor der Animation abnehmen:**
+   - Sheet-Treue.
+   - Hexfarben, ΔE ≤ 6; das Beeren-Orange schon im Schlüsselbild korrigieren.
+   - Büschelzahl.
+   - Keine Zündschnur.
+   - Luft unter den Füßen, wenn ein Push-in geplant ist.
+2. **Abgabe auf Zweiern** (Standard). Eine flüssige 24-fps-Fassung nur auf ausdrückliche Anordnung.
+3. **Geisterbilder:** 4-fache Vergrößerung an Überlappungen (Büschelpaare, Hände vor dem Körper, Haare vor dem Hintergrund). Gehaltene Zweier-Bilder dürfen kein Überblendbild sein; sonst ein sauberes Nachbarbild halten.
+4. **Seitentreue und Zählung über den ganzen Clip:** Wurf- und Haltearm, Büschel, Kostümteile. Die Gemini-Prüfer-Zählung wird von Hand nachgezählt.
+5. **Füße:** kein Gleiten in den Stehphasen.
+6. **Kamera:** Push-in gleichmäßig; die Figur skaliert mit dem Hintergrund (G3).
+7. **Farbkorrektur:** nur maskiert. Hintergrund unverändert, kein Farbsaum.
