@@ -191,8 +191,7 @@ def _zyklus_satz(p):
     m = ZYKLUS.match(p)
     wer, art, wohin = m.group(1), m.group(2), m.group(3)
     return (f"CYCLE {wer} {'runs' if art == 'running' else 'walks'} {wohin} in a steady "
-            f"{'run' if art == 'running' else 'walk'} cycle, {'~3' if art == 'running' else '~2'} steps/s, "
-            "feet planted on each contact, no sliding")
+            f"{'run' if art == 'running' else 'walk'} cycle, {'~3' if art == 'running' else '~2'} steps/s")
 
 
 def _figur_zeilen(f, dauer):
@@ -212,7 +211,7 @@ def _figur_zeilen(f, dauer):
         wer, art, wohin = m.group(1), m.group(2), m.group(3)
         tempo = "~3 steps/s" if art == "running" else "~2 steps/s"
         return [f"0.0–{dauer:.1f} s: {wer} {'runs' if art == 'running' else 'walks'} {wohin} in a steady "
-                f"{'run' if art == 'running' else 'walk'} cycle, {tempo}, feet planted on each contact, no sliding"], []
+                f"{'run' if art == 'running' else 'walk'} cycle, {tempo}"], []
     return _phasen(f["folge"], dauer)
 
 
@@ -263,10 +262,24 @@ def _kurz(f, nr):
     return t
 
 
+def _kurz_n(f, nr, n):
+    """Bei 3+ Figuren Hexwerte weglassen (stehen im Schlüsselbild), damit der Prompt ≤ 3000 Zeichen bleibt."""
+    t = _kurz(f, nr)
+    if n >= 3:
+        t = re.sub(r" \(#[0-9A-Fa-f]{6}\)", "", t)
+    if n >= 4:  # nur Kernmerkmale: Gesicht, Ohren, Kapuze, Ärmel, Verbote, Kontinuität
+        teile = re.split(r", |; ", t)
+        wichtig = re.compile(r"sleeve|forearm|face|nose|ears|hood|cap|eyes|NO |no |exactly|goggles|apron|flashback|"
+                             r"mouth|vest|tunic|robe|shirt|backpack|shield|tail|braids", re.I)
+        t = teile[0] + ", " + ", ".join(x for x in teile[1:] if wichtig.search(x))
+    return t
+
+
 def bewegung_v2(nr, dauer, d, push):
     figuren = d["figuren"]
     kopf = (f"{STIL} Animate the attached first frame for {dauer} seconds, on twos. " +
-            ("Keep: " + " | ".join(_kurz(f, nr) for f in figuren) + ". " if figuren else "") + VERBOTE + " Camera " +
+            ("Keep: " + " | ".join(_kurz_n(f, nr, len(figuren)) for f in figuren) + ". " if figuren else "") +
+            VERBOTE + " Camera " +
             ("moves as in the first-frame setting (slow push-in/pan)" if push else "locked") +
             ". '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame.")
     teile = []
