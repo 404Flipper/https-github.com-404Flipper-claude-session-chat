@@ -24,14 +24,12 @@ Reihenfolge: Priorität 1 = Würfe, Sprünge, Läufe, Gehen (Aktion); Priorität
 | 1 | 059a | 3 s | toni |
 | 1 | 061 | 6 s | cali |
 | 1 | 062 | 5 s | toni |
-| 1 | 063 | 5 s | toni |
 | 1 | 067 | 5 s | grimm |
 | 1 | 074 | 5 s | max |
 | 1 | 075 | 4 s | cali |
 | 1 | 075a | 3 s | cali |
 | 1 | 076 | 6 s | max, grimm |
 | 1 | 077 | 5 s | max, grimm |
-| 1 | 082 | 5 s | toni |
 | 2 | 001 | 6 s | – |
 | 2 | 002 | 5 s | – |
 | 2 | 003 | 6 s | – |
@@ -83,6 +81,7 @@ Reihenfolge: Priorität 1 = Würfe, Sprünge, Läufe, Gehen (Aktion); Priorität
 | 2 | 060 | 4 s | fenja |
 | 2 | 060a | 2 s | cali |
 | 2 | 061a | 2 s | – |
+| 2 | 063 | 5 s | toni |
 | 2 | 064 | 5 s | pip |
 | 2 | 065 | 5 s | broekk |
 | 2 | 066 | 4 s | pip |
@@ -96,6 +95,7 @@ Reihenfolge: Priorität 1 = Würfe, Sprünge, Läufe, Gehen (Aktion); Priorität
 | 2 | 079 | 5 s | cali |
 | 2 | 080 | 4 s | broekk |
 | 2 | 081 | 5 s | pip |
+| 2 | 082 | 5 s | toni |
 | 2 | 083 | 6 s | max |
 | 2 | 084 | 5 s | cali, fenja, broekk, pip |
 | 2 | 085 | 6 s | selin |

@@ -20,7 +20,7 @@ STIL = ("1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink ou
         "with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast "
         "shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark.")
 NEBEN = re.compile(r" — (breathing in|blink|hair and cloth|.*stir|.*lift 2 px|.*flutters)")
-AKTION = re.compile(r"throw|wind-up|release|leap|jump|lands|landing|running|dives|smear|hit:|falling|rolls|"
+AKTION = re.compile(r"throw|wind-up|release|leap|jump|lands|landing|running|dives|smear:|hit:|falling|rolls|"
                     r"surfing|hops|slides|swings Toni|walking", re.I)
 
 
