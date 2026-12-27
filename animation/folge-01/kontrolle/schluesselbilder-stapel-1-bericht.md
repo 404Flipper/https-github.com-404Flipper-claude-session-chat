@@ -116,3 +116,30 @@ Abhilfe (billig): Per Edit nur Kopf und Blick ändern, nicht das ganze Bild neu 
 ### Budget
 - Verbraucht sind etwa 4,18 € von 10 €. Zwei Clips zu je höchstens 2,50 € bringen den Stand auf etwa 9,20 €.
 - Ein Clip für 028 passt danach nicht mehr in Sirs Grenze. Den 028-Edit (ca. 0,14 €) kann man vorziehen; die Animation braucht dann Sirs Entscheidung über das Budget.
+
+---
+
+## Stapel 2 (Commit 82c3d53), 27.12.2026
+
+| Nr | Urteil |
+|---|---|
+| 028 Fenja (Edit) | **FREIGEGEBEN**. Animation, sobald Sir Budget freigibt |
+| 048 Cali, Zeitlupenwurf | **NICHT FREIGEGEBEN** |
+
+### 028
+- Kopf dreiviertel nach rechts, Augen auf den Findling, lauernd.
+- Menschengesicht mit Sommersprossen, Fuchsohren mit weißem Innenfell, das kleine spitze Ohr. Mund und Schultern vom Farn verdeckt.
+- Birken, Farn und Findling unverändert, der Bogen zum Stein ist frei. Damit sind alle Punkte aus v1 und v2 erledigt.
+
+### 048
+Abweichungen (`bilder/kb048-beutel-auge.png`):
+1. **Pose:** Cali steht nicht, sondern geht mitten im Schritt, dreiviertel von vorn. Soll war Profil nach rechts, stehend. Für einen Zeitlupenwurf von 6 s braucht der Start eine ruhige Standpose; aus dem Schritt heraus erfindet das Modell Gehbewegung.
+2. **Augen dunkelbraun bis schwarz** statt grau. Sir hat graue Augen entschieden, und der Fehler wiederholt sich (siehe 075a). Bitte „grey eyes“ in den Cali-Prompt des Generators aufnehmen; bisher fehlt es dort.
+3. **Beutel: etwa 5 Beeren** sichtbar, Soll 6.
+4. **Striche auf der Wange** (drei Schraffen). Das ist wahrscheinlich Rötungsschraffur, liest sich aber in Bewegung leicht als Narbe. Die Regel „NO scar“ verlangt eine glatte Wange.
+5. **Orange nicht korrigiert**; das hat die Koordination selbst angegeben.
+6. **Lose Beeren im Gras:** Die Kulisse `vogelbeerbaum-nah_01_land` hat einzelne kleine Beeren am Boden, das ist also grundsätzlich in Ordnung. Hier sind es aber etwa 60, und sie sind so groß wie die Wurfbeere in Calis Hand. Das erschwert das Lesen, welche Beere fliegt, und ein Videomodell lässt solche Streuobjekte gern wandern. **Auflage:** Dichte und Größe wie in der Kulisse, also wenige kleine Beeren, und keine vor Calis Füßen.
+
+Schärfe: Die Hochskalierung von 1376×768 ist an den Konturen etwas weich, aber ohne Treppen. Für einen Clip trägt das.
+
+Hinweis an die Werkstatt (Prompt-Geometrie): „profile facing right, berry in his near (left) hand“ ist widersprüchlich. Wer nach rechts schaut, zeigt der Kamera seine rechte Seite; die nahe Hand ist also die rechte. Gemeint ist laut Zeichenauftrag die hintere Hand (Seite „links“ im Bild). Bitte „far (left) hand, trailing behind the body“ schreiben, sonst wechselt das Modell die Hand.
