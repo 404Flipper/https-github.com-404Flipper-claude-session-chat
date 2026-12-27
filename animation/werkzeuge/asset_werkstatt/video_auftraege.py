@@ -90,8 +90,8 @@ KURZ = {
     "toni": "Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown clothes",
     "pip": "Pip: smallest boy, brown curls, barefoot, green shirt, big leather backpack, orange potion",
     "broekk": "Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, black cauldron of berries",
-    "fenja": "Fenja: fox girl, fox ears and tail, red braids, light green shirt, brown vest",
-    "grimm": "Grimm: big bear boy, bear ears and fur, round wooden shield with iron rim",
+    "fenja": "Fenja: fox girl with a human freckled face (no snout), fox ears and tail, small pointed ear at the temple, red braids, light green shirt, brown vest",
+    "grimm": "Grimm: big bear boy with a human face (no snout), bear ears and fur, round wooden shield with iron rim",
     "selin": "Selin: dark elf girl, lilac skin, white hair, orange eyes, black hoodie with scarf over the mouth",
 }
 VERBOTE = ("Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, "
@@ -283,13 +283,23 @@ def bewegung_v2(nr, dauer, d, push):
             "nachbearbeitung": nachbearbeitung}
 
 
+GESICHT = {
+    "fenja": "human face with freckles (no animal snout, no muzzle), fox ears on top of the head plus the small pointed "
+             "human ear at the temple as on the sheet, shirt sleeves always covering the shoulders",
+    "grimm": "human face (no bear snout, no muzzle), bear ears on top of the head",
+    "broekk": "human face (no animal snout)",
+    "pip": "human face (no animal snout)",
+}
+
+
 def verdichte(nr, dauer, d):
     figuren = d["figuren"]
     push = bool(re.search(r"push|zoom|pan|tilt|parallax|camera", d["hintergrund"]["beschreibung"], re.I))
     erste = []
     for f in figuren:
         p0 = f["folge"][0].get("pose", "")
-        erste.append(f"{f['name'].capitalize()} ({f['ansicht']}): {NEBEN.split(p0)[0]}. Fixed design: {f['fest']}.")
+        g = f" Face: {GESICHT[f['name']]}." if f["name"] in GESICHT else ""
+        erste.append(f"{f['name'].capitalize()} ({f['ansicht']}): {NEBEN.split(p0)[0]}. Fixed design: {f['fest']}.{g}")
     schluessel = {
         "prompt": (f"{STIL} Single still frame, 1920×1080, 16:9. Setting: {d['hintergrund']['beschreibung']}; match "
                    "the attached background painting. " + " ".join(erste) +
