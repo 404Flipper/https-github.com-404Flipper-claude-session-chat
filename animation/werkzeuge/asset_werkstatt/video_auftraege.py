@@ -100,7 +100,7 @@ KURZ = {
 }
 VERBOTE = ("Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, "
            "no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never "
-           "have a fuse or sparks.")
+           "have a fuse or sparks. Only berries are thrown: NO weapons, no blades, no swords, no spears, no arrows.")
 ZYKLUS = re.compile(r"^(.*?) (walking|running) (.*?), (contact|down|passing|up|push-off|flight)", re.I)
 MIN = [(re.compile(r"wind-up|antic|crouch|pulls .* back|draws her arm back|reaching|grips|notices", re.I), 0.3),
        (re.compile(r"throw|release|leaps|jolts|hit:|recoil|dives|snaps", re.I), 0.2),
@@ -311,6 +311,7 @@ def verdichte(nr, dauer, d):
                    (" Leave extra ground below the feet for a slow camera push-in." if push else "") +
                    (" Show the moment BEFORE the action: calm starting pose, no motion yet, no speed lines." if aktion
                     else "") +
+                   " No weapons of any kind (no blades, swords, spears, arrows); only berries are thrown." +
                    " Every berry, bunch and potion is orange #E8682A. No props that are not named here (no bottles, "
                    "no loose berries, no extra bunches)."),
         "anhaenge": [f"referenzen/figuren/{f['sheet']}" for f in figuren] + [d["hintergrund"]["referenz"]],
