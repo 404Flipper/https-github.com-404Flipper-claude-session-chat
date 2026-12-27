@@ -20,7 +20,7 @@ Mängel (Belege `bilder/clip075a-gesicht.jpg`, `bilder/clip075a-zweite-beere.jpg
 - Bilder 0–29 verwenden (0–1,25 s: Flug, Aufprall, Abrollen, auf dem Knie angekommen; Kappe da, eine Beere, Mund zu).
 - Danach Bild 29 höchstens **1,5 s** halten (Standbild-Grenze).
 - Ergibt **2,75 s**. Einstellung 75a dafür um 0,25 s kürzen; das macht das Studio im Schnitt.
-- Augen in Bild 0–29 lokal auf Grau (#847F79-Familie wie im Sheet) einfärben, nur Iris, mit weicher Maske.
+- Augen in Bild 0–29 lokal auf das Grau aus dem Sheet (cali.png) einfärben, nur Iris, mit weicher Maske.
 - Der Rauch steht in der Halte ebenfalls still. Das ist bei 1,5 s vertretbar.
 
 ## 074 Max, Wurf (`clips/e074_roh_v1_FEHLER_nachgreifen.mp4`, 5 s): Teil 0–2,75 s verwendbar
