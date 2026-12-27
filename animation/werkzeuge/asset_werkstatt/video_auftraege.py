@@ -102,7 +102,8 @@ VERBOTE = ("Do not change costumes, colours, proportions or the number of berrie
            "no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never "
            "have a fuse or sparks. What hits is always an orange rowan berry / berry bunch that bursts into orange juice. NO "
            "weapons, no blades, no swords, no spears, no arrows, no metal objects flying. Exactly ONE of each character, "
-           "never duplicated.")
+           "never duplicated. ANATOMY LOCK: exactly two arms and two legs per character at all times, never a third or "
+           "duplicated limb. Sleeves stay as in the first frame.")
 ZYKLUS = re.compile(r"^(.*?) (walking|running) (.*?), (contact|down|passing|up|push-off|flight)", re.I)
 MIN = [(re.compile(r"wind-up|antic|crouch|pulls .* back|draws her arm back|reaching|grips|notices", re.I), 0.3),
        (re.compile(r"throw|release|leaps|jolts|hit:|recoil|dives|snaps", re.I), 0.2),
