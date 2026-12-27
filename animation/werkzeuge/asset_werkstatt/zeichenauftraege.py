@@ -684,7 +684,20 @@ def _041(nr=41):
     ruhe(c, "Cali from behind, arms at his sides again", F(6) - F(1) - 48, augen=False, wind="Cali from behind, robe stirs")
     return {"hintergrund": hg(HG["HG6"], f"roots and trunk of the Old Rowan, {licht(nr)}; Cali from behind in the "
                                         "foreground, the others small in the background"),
-            "figuren": [fig("cali", nr, "from behind", c, spricht=True)], "effekte": []}
+            "figuren": [fig("cali", nr, "from behind", c, spricht=True)] + [
+                fig(n, nr, "small in the background, " + a, posten(n, p, F(6)))
+                for n, a, p in [("fenja", "three-quarter view", "Fenja standing small at the left side of the trunk, "
+                                 "listening"),
+                                ("broekk", "three-quarter view", "Brökk standing small beside his cauldron between the "
+                                 "roots, listening"),
+                                ("pip", "three-quarter view", "Pip standing small by the roots with his backpack, "
+                                 "listening")]], "effekte": []}
+
+
+def posten(n, pose, frames):
+    f = Folge()
+    ruhe(f, pose, frames)
+    return f
 
 
 @einst("068", 5)
@@ -693,7 +706,18 @@ def _068(nr=68):
     ruhe(m, "Max from behind, standing, watching Grimm carry Toni away to the right, shoulders slightly sunk", F(5),
          augen=False, wind="Max from behind, quiff and vest edge stir in the wind")
     return {"hintergrund": hg(HG["HG8"], f"meadow by the ditch, {licht(nr)}; Max from behind in the foreground"),
-            "figuren": [fig("max", nr, "from behind", m)], "effekte": []}
+            "figuren": [fig("max", nr, "from behind", m),
+                        fig("grimm", nr, "small in the distance, profile facing right, walking away", grimm_traegt(F(5))),
+                        fig("toni", nr, "small in the distance, carried over Grimm's shoulder", toni_getragen(F(5)))],
+            "effekte": []}
+
+
+def grimm_traegt(frames):
+    g = Folge()
+    zyklus(g, gehen("Grimm in profile with Toni over his shoulder", "to the right",
+                    "(Toni hangs belly-down over Grimm's left shoulder, Grimm's arm around Toni's thighs)"), frames, 3,
+           bib="grimm_traegt_toni_gehen_rechts")
+    return g
 
 
 @einst("070", 4)
