@@ -220,3 +220,24 @@ Anfrage der Koordination. Maßstab ist Sirs Regel „keine Satzlücken“.
 Hinweis, keine Auflage:
 - Die 720p-Fassung hat nur 0,1 dB Abstand zur True-Peak-Grenze. Ursache ist die Donnerspitze im AAC-Kodierer.
 - Wird die 720p-Fassung neu kodiert, sollte sie erneut gemessen werden. Wer Luft möchte, kann dafür −0,3 dB nur auf die 720p-Spur legen.
+
+---
+
+## Gesamtfassung v11 (Commit e431e58), 27.12.2026
+
+### Ergebnis: FREIGEGEBEN
+
+| Punkt | Gemessen | Urteil |
+|---|---|---|
+| Bildzählung | Teil 1 5088, Teil 2 5440, 720p 10 528 Bilder (= 438,67 s, −32 gegen v10) | ok |
+| Teil 1 | Video-MD5 identisch mit v10 (53 liegt in Teil 2) | ok |
+| 53 Pilot v2 | 720p Bild 6288–6431 = Clip Bild 0–143, keine Abweichung > 5 (Graustufen 48×27) | ok |
+| 74 | Bild 8928–9023 = Clip 0–95, ohne Abweichung | ok |
+| 75 | unverändert, um 24 Bilder vorgezogen (max. Abw. 0,4) | ok |
+| 75a | Bild 9120–9183 = Clip 0–63, ohne Abweichung | ok |
+| Rest der Folge | vor 53 sowie zwischen 53 und 74 unverändert; nach 75a unverändert, um 32 Bilder vorgezogen (max. 0,4) | ok |
+| Lautheit / TP | Teil 1 −16,1 / −1,5; Teil 2 −16,3 / −1,8; 720p −16,5 / −1,3 | ok |
+| Treffer | 53 Wurf: Anstieg bei 264,86 s. 74 Wurf: Freigabe der Hand bei Clip-Bild 40–42 (≈ 373,7 s), Wusch steigt ab 373,64 s, Spitze 373,88 s. 75a Explosion: +7,3 dB genau auf dem Schnitt 380,04 s. | ok |
+| Schnitte | 262,0 / 268,0 / 372,0 / 376,0 / 382,67 s ohne Sprung > 3 dB; 380,0 s +5,9 dB ist der Explosionstreffer, gewollt | ok |
+| Satzlücken | keine; kleinstes 0,4-s-Mittel in 370–385 s bei −23,5 dB, Bett durchgehend | ok |
+| Untertitel 74 | „Dann eben nicht.“ eingebrannt, sichtbar bei 374,5 s | ok |
