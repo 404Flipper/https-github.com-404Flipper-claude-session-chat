@@ -88,7 +88,7 @@ KURZ = {
     "cali": "Cali: elf boy, grey hooded robe, dark blue tunic, berry pouch; no slingshot, no scar",
     "max": "Max: young orc, tusks, orange war paint, hair quiff, brown vest, berry bunches on the belt (never a fuse)",
     "toni": "Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown clothes",
-    "pip": "Pip: smallest boy, brown curls, barefoot, green shirt, big leather backpack, orange potion",
+    "pip": "Pip: smallest boy, brown curls, pointed ears, barefoot, green shirt, big leather backpack, orange potion",
     "broekk": "Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, black cauldron of berries",
     "fenja": "Fenja: fox girl with a human freckled face (no snout), fox ears and tail, small pointed ear at the temple, red braids, light green shirt, brown vest",
     "grimm": "Grimm: big bear boy with a human face (no snout), bear ears and fur, round wooden shield with iron rim",
