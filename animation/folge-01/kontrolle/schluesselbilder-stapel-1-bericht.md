@@ -73,3 +73,46 @@ Sir hat 10 € gesetzt, verbraucht sind ca. 3,62 €. **Zuerst 074 und 075a anim
 - 075a schließt die bisherige Zwischenlösung (die Rolle fehlte).
 
 Für 028 zuerst nur das neue Schlüsselbild erzeugen (ca. 0,14 €) und abnehmen lassen.
+
+---
+
+## Nachprüfung Stapel 1, v2 (Commit 3bf190e), 27.12.2026
+
+| Nr | Urteil |
+|---|---|
+| 074 Max | **FREIGEGEBEN**, darf animiert werden |
+| 075a Cali | **FREIGEGEBEN mit Auflage** (Kasten weichzeichnen, lokal und kostenlos), danach animieren |
+| 028 Fenja | **NOCH NICHT**: Gesicht und Kostüm jetzt richtig, aber die Blickrichtung stimmt nicht |
+
+### 074
+- Die Hose wurde nur im Beinbereich geändert. Kein einziges Beerenpixel und kein Hautpixel ist verändert.
+- Das Gesamtbild ist sonst identisch mit v1.
+
+### 075a
+- **Beutel: 5 Beeren**, die fünfte liegt hinten rechts und passt in Kontur und Glanzlicht (8-fach geprüft).
+  - An ihrem rechten Rand sitzen zwei, drei Pixel Einsetzkante. In 1080p ist das unsichtbar, keine Auflage.
+- Beeren, Tunika und Haut: Die Werte der Koordination habe ich nachvollzogen. Die Hand bleibt ohne Speedline-Fehler, die vordere Hand ist unverändert sauber.
+- **Auflage: Kasten um die Handbeere.**
+  - Hinter der Handbeere steht im Speedline-Hintergrund ein hartkantiges Rechteck: linke Kante bei x = 1439, Unterkante bei y ≈ 336.
+  - Innen fehlt der Blauanteil, (235,106,47) statt (244,111,75) außen. Das ergibt eine sichtbare Stufe von etwa ΔE 10. Beleg: `bilder/kb075a-v2-kasten.png`, 3-fach.
+  - Der Kasten stammt schon aus der **ersten** Orangekorrektur (v1). In Stapel 1 habe ich ihn übersehen; das geht auf meine Rechnung.
+  - Abhilfe: Hintergrund im Kasten auf die v0-Pixel zurücksetzen und nur Hand und Beere korrigieren, oder die ROI-Kante weich auslaufen lassen (≥ 20 px). Im Clip würde der Kasten 6 s lang stehen.
+
+### 028
+In Ordnung:
+- Menschengesicht mit Sommersprossen.
+- Fuchsohren mit weißem Innenfell und das kleine spitze Ohr an der Schläfe, wie im Sheet.
+- Mund vom Farn verdeckt, Schultern verdeckt.
+- Der Stein ist ein natürlicher Findling, der Bogen zum Stein bleibt frei.
+
+Abweichung: **Frontaler Blick in die Kamera mit weit aufgerissenen Augen.**
+- Das Drehbuch will Fenja lauernd, mit Blick nach rechts auf den Stein. Gleich danach springt sie nach rechts.
+- Frontal liest sich die Einstellung als „Fenja ertappt, schaut den Zuschauer an“.
+- Das Videomodell müsste den Kopf in der 0,8-s-Halte drehen. Genau bei Kopfdrehungen entstehen Gesichtsmorphing und Geisterbilder.
+- **Kein Startbild.**
+
+Abhilfe (billig): Per Edit nur Kopf und Blick ändern, nicht das ganze Bild neu erzeugen: „head turned three-quarter to the right, eyes looking right toward the stone, calm focused expression“. Ohren, Farn und Stein bleiben. Zur Not genügt schon der Blick nach rechts bei frontalem Kopf.
+
+### Budget
+- Verbraucht sind etwa 4,18 € von 10 €. Zwei Clips zu je höchstens 2,50 € bringen den Stand auf etwa 9,20 €.
+- Ein Clip für 028 passt danach nicht mehr in Sirs Grenze. Den 028-Edit (ca. 0,14 €) kann man vorziehen; die Animation braucht dann Sirs Entscheidung über das Budget.
