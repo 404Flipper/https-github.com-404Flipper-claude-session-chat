@@ -89,9 +89,9 @@ def ANZEIGE(n):
 
 
 KURZ = {
-    "cali": "Cali: elf boy, grey eyes, smooth unmarked cheeks, grey hooded robe, dark blue tunic, dark brown trousers (#51453B), brown boots, berry pouch; no slingshot, no scar",
+    "cali": "Cali: elf boy, grey eyes, smooth unmarked cheeks, separate flat cap with a brim under the grey hood (not one pointed hat), grey hooded robe, dark blue tunic, dark brown trousers (#51453B), brown boots, berry pouch; no slingshot, no scar",
     "max": "Max: young orc, tusks, orange war paint, hair quiff, brown vest, grey-brown trousers (#7A6A53), boots, berry bunches on the belt (never a fuse)",
-    "toni": "Toni: green goblin boy, big ears, brass goggles on the forehead, rope coil, patched brown tunic, brown shorts (#826852), brown boots",
+    "toni": "Toni: green goblin boy, round face, small button nose, big round eyes, big ears, brass goggles on the forehead, rope coil, patched brown tunic, brown shorts (#826852), brown boots",
     "pip": "Pip: smallest boy, brown curls, pointed ears, barefoot, green shirt, brown shorts (#5D4439), big leather backpack, orange potion",
     "broekk": "Brökk: stocky dwarf boy, red hair and beard, mustard shirt, leather apron, dark brown trousers (#3D322B), boots, black cauldron of berries",
     "fenja": "Fenja: fox girl with a human freckled face (no snout), fox ears and tail, small pointed ear at the temple, red braids, light green shirt, brown vest, brown trousers (#825846), brown boots",
@@ -299,6 +299,7 @@ GESICHT = {
 def verdichte(nr, dauer, d):
     figuren = d["figuren"]
     push = bool(re.search(r"push|zoom|pan|tilt|parallax|camera", d["hintergrund"]["beschreibung"], re.I))
+    aktion = any(AKTION.search(e.get("pose", "")) for f in figuren for e in f["folge"])
     erste = []
     for f in figuren:
         p0 = f["folge"][0].get("pose", "")
@@ -308,6 +309,8 @@ def verdichte(nr, dauer, d):
         "prompt": (f"{STIL} Single still frame, 1920×1080, 16:9. Setting: {d['hintergrund']['beschreibung']}; match "
                    "the attached background painting. " + " ".join(erste) +
                    (" Leave extra ground below the feet for a slow camera push-in." if push else "") +
+                   (" Show the moment BEFORE the action: calm starting pose, no motion yet, no speed lines." if aktion
+                    else "") +
                    " Every berry, bunch and potion is orange #E8682A. No props that are not named here (no bottles, "
                    "no loose berries, no extra bunches)."),
         "anhaenge": [f"referenzen/figuren/{f['sheet']}" for f in figuren] + [d["hintergrund"]["referenz"]],

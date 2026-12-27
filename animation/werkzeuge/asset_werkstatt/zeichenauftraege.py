@@ -24,11 +24,11 @@ MAX_HALT = 36
 SHEET = {"cali": "cali.png", "max": "max.png", "toni": "toni.jpg", "pip": "pip.jpg", "broekk": "broekk.jpg",
          "fenja": "fenja.jpg", "grimm": "grimm.png", "selin": "selin.jpg"}
 BASIS = {
-    "cali": "elf boy, 10, GREY eyes (never brown), smooth cheeks with no marks or hatching, grey hooded robe over a "
-            "cap, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand",
+    "cali": "elf boy, 10, GREY eyes (never brown), smooth cheeks with no marks or hatching, separate flat cap with a "
+            "brim UNDER the grey hood (never merged into one pointed hat), grey hooded robe, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand",
     "max": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, "
            "rowan-berry bunches hanging on his belt (bunches have NO visible fuse)",
-    "toni": "green-skinned goblin boy, 8, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, "
+    "toni": "green-skinned goblin boy, 8, round face, small button nose, big round eyes as on the model sheet, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, "
             "patched brown tunic and shorts, tool pouches, brown boots",
     "pip": "smallest, 7, brown curls, pointed ears, barefoot with hairy feet, green shirt, brown shorts, big leather "
            "backpack with coloured bottles; his healing potions are ORANGE",
@@ -745,7 +745,8 @@ def _076(nr=76):
            bib="grimm_traegt_toni_gehen_rechts")
     return {"hintergrund": hg(HG["HG8"], f"meadow by the ditch, {licht(nr)}; medium-wide, camera static, the group walks "
                                         "out to the right; feet must stay planted on the ground line"),
-            "figuren": [fig("max", nr, "from behind-right, walking", m, spricht=True),
+            "figuren": [fig("toni", nr, "carried belly-down over Grimm's left shoulder", toni_getragen(F(6))),
+                        fig("max", nr, "from behind-right, walking", m, spricht=True),
                         fig("grimm", nr, "profile facing right, walking", g, "round shield on his back"),
                         ], "effekte": []}
 
@@ -760,8 +761,17 @@ def _077(nr=77):
            bib="grimm_traegt_toni_gehen_rechts")
     return {"hintergrund": hg(HG["HG7"], f"high wide shot of the no-man's-land, {licht(nr)}; the three are small and "
                                         "get smaller (scale in compositing)"),
-            "figuren": [fig("max", nr, "from behind, small", m), fig("grimm", nr, "from behind, small", g)],
+            "figuren": [fig("max", nr, "from behind, small", m), fig("grimm", nr, "from behind, small", g),
+                        fig("toni", nr, "carried over Grimm's shoulder, small", toni_getragen(F(5)))],
             "effekte": []}
+
+
+def toni_getragen(frames):
+    f = Folge()
+    ruhe(f, "Toni lying belly-down over Grimm's left shoulder, head and arms hanging limp down Grimm's back, legs in "
+            "front held by Grimm's arm, goggles smeared, bobbing with Grimm's steps", frames, augen=False,
+         wind="Toni over Grimm's shoulder, arms swing slightly with the step", bib="toni_getragen")
+    return f
 
 
 def standard_ruhe(nr, dauer, name, ansicht, pose, hgk, beschr, spricht=False, augen=True, extra="", bib=None):
@@ -1336,8 +1346,19 @@ def _067(nr=67):
         g.z(p, h)
     ruhe(g, "Grimm standing with Toni over his left shoulder, arm around Toni's thighs, mouth hidden behind Toni's legs",
          F(5) - 24)
+    t = Folge()
+    for p, h in [("Toni sitting on the ground, legs splayed, goggles smeared orange, head lowered, dazed", 9),
+                 ("Toni sitting, lifted slightly by Grimm's hands under his arms", 3),
+                 ("Toni lifted off the ground, legs dangling", 3),
+                 ("Toni swung through the air onto Grimm's left shoulder, body horizontal", 3),
+                 ("Toni lying belly-down over Grimm's shoulder, head and arms hanging down Grimm's back", 3),
+                 ("Toni hanging over Grimm's shoulder, legs in front held by Grimm's arm", 3)]:
+        t.z(p, h)
+    ruhe(t, "Toni lying belly-down over Grimm's left shoulder, head and arms hanging limp down Grimm's back, goggles "
+            "smeared, mouth hidden", F(5) - 24)
     return {"hintergrund": hg(HG["HG8"], f"meadow by the ditch, {licht(nr)}"),
-            "figuren": [fig("grimm", nr, "three-quarter facing right", g, "Toni's goggles smeared", spricht=True)],
+            "figuren": [fig("grimm", nr, "three-quarter facing right", g, spricht=True),
+                        fig("toni", nr, "sitting, then carried over Grimm's shoulder", t)],
             "effekte": []}
 
 

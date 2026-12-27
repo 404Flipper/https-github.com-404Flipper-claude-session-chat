@@ -10,7 +10,7 @@
    "name": "grimm",
    "sheet": "grimm.png",
    "ansicht": "three-quarter facing right",
-   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; core colours (keep exact, no drift): fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C with iron rim #6A5C56; mouth closed and identical in every drawing (dub rule: no visible lip movement); Toni's goggles smeared",
+   "fest": "bear boy, 10, tallest, bear ears and fur, claws, good-natured, big round wooden shield with iron rim; core colours (keep exact, no drift): fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C with iron rim #6A5C56; mouth closed and identical in every drawing (dub rule: no visible lip movement)",
    "folge": [
     {
      "id": "00",
@@ -75,6 +75,140 @@
     {
      "id": "10",
      "pose": "Grimm standing with Toni over his left shoulder, arm around Toni's thighs, mouth hidden behind Toni's legs — blink: eyes closed",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "11",
+     "wie": "09",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "12",
+     "wie": "07",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "13",
+     "wie": "06",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "14",
+     "wie": "09",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "15",
+     "wie": "10",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "16",
+     "wie": "09",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "17",
+     "wie": "07",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "18",
+     "wie": "06",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "19",
+     "wie": "07",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "20",
+     "wie": "06",
+     "seite": null,
+     "halten": 2
+    }
+   ]
+  },
+  {
+   "name": "toni",
+   "sheet": "toni.jpg",
+   "ansicht": "sitting, then carried over Grimm's shoulder",
+   "fest": "green-skinned goblin boy, 8, round face, small button nose, big round eyes as on the model sheet, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, patched brown tunic and shorts, tool pouches, brown boots; core colours (keep exact, no drift): skin pale green #BDC0A2, hair black #212221, goggles brass #906F46 with lens #425457, tunic brown #93755B, shorts #826852, patches grey #66665E, boots #826852; goggles smeared with orange berry juice (since shot 62)",
+   "folge": [
+    {
+     "id": "00",
+     "pose": "Toni sitting on the ground, legs splayed, goggles smeared orange, head lowered, dazed",
+     "seite": null,
+     "halten": 9
+    },
+    {
+     "id": "01",
+     "pose": "Toni sitting, lifted slightly by Grimm's hands under his arms",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "02",
+     "pose": "Toni lifted off the ground, legs dangling",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "03",
+     "pose": "Toni swung through the air onto Grimm's left shoulder, body horizontal",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "04",
+     "pose": "Toni lying belly-down over Grimm's shoulder, head and arms hanging down Grimm's back",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "05",
+     "pose": "Toni hanging over Grimm's shoulder, legs in front held by Grimm's arm",
+     "seite": null,
+     "halten": 3
+    },
+    {
+     "id": "06",
+     "pose": "Toni lying belly-down over Grimm's left shoulder, head and arms hanging limp down Grimm's back, goggles smeared, mouth hidden",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "07",
+     "pose": "Toni lying belly-down over Grimm's left shoulder, head and arms hanging limp down Grimm's back, goggles smeared, mouth hidden — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "08",
+     "wie": "06",
+     "seite": null,
+     "halten": 10
+    },
+    {
+     "id": "09",
+     "pose": "Toni lying belly-down over Grimm's left shoulder, head and arms hanging limp down Grimm's back, goggles smeared, mouth hidden — blink: eyelids half closed",
+     "seite": null,
+     "halten": 2
+    },
+    {
+     "id": "10",
+     "pose": "Toni lying belly-down over Grimm's left shoulder, head and arms hanging limp down Grimm's back, goggles smeared, mouth hidden — blink: eyes closed",
      "seite": null,
      "halten": 3
     },

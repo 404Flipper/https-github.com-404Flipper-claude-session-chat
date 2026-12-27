@@ -24,12 +24,12 @@ Reihenfolge: Priorität 1 = Würfe, Sprünge, Läufe, Gehen (Aktion); Priorität
 | 1 | 059a | 3 s | toni |
 | 1 | 061 | 6 s | cali |
 | 1 | 062 | 5 s | toni |
-| 1 | 067 | 5 s | grimm |
+| 1 | 067 | 5 s | grimm, toni |
 | 1 | 074 | 5 s | max |
 | 1 | 075 | 4 s | cali |
 | 1 | 075a | 3 s | cali |
-| 1 | 076 | 6 s | max, grimm |
-| 1 | 077 | 5 s | max, grimm |
+| 1 | 076 | 6 s | toni, max, grimm |
+| 1 | 077 | 5 s | max, grimm, toni |
 | 2 | 001 | 6 s | – |
 | 2 | 002 | 5 s | – |
 | 2 | 003 | 6 s | – |
