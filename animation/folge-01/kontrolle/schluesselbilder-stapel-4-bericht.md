@@ -21,3 +21,27 @@ Freigegeben sind 056, 062, 076 (nach Auflage) und 077 (nach Auflage). Zurück ge
 2. **Zweite Figur fehlt** (067): Wenn eine Figur nur in der Pose einer anderen vorkommt (Toni in Grimms Satz), braucht sie einen eigenen Figurblock mit Sheet-Anhang.
 3. **Toni-Gesicht:** „round face, small button nose, big round eyes as on the model sheet“ in Tonis feste Beschreibung aufnehmen.
 4. **Kapuze und Kappe getrennt:** für Cali „separate flat cap with a brim UNDER the grey hood“.
+
+---
+
+## Abgaben e26ea9e, 27.12.2026
+
+| Was | Befund | Urteil |
+|---|---|---|
+| Clip 034 (5,0 s) | Brökk mit Kessel und Pip gehen nach rechts, die Kamera fährt mit. Kessel, Bart, Rucksack mit orangen Fläschchen und Barfuß bleiben konstant. Gesichter stabil, kein Morphing. Das Drehbuch lässt beide aus dem Bild gehen; durch die Mitfahrt bleiben sie im Bild. Das trägt als Laufeinstellung. | **FREIGEGEBEN** |
+| Clip 036 (4,0 s) | Fenja rennt durch das hohe Gras und geht am Ende in die Hocke zum Sprung. Zöpfe, Schwanz mit weißer Spitze, Hemd, Weste und braune Hose sind konstant. | **FREIGEGEBEN** |
+| 035 | Orange nur an Max' Büscheln und Selins Hand, der Hang ist unberührt | **FREIGEGEBEN** |
+| 037 | Tränke auf #E8682A | **FREIGEGEBEN** |
+| 050a | Flaschen und Beerenhaufen entfernt, Grimm und Schild unverändert | **FREIGEGEBEN** |
+
+Belege: `bilder/clip034-ablauf.jpg`, `bilder/clip036-ablauf.jpg`.
+
+### Büschelzahl (027, 038, 043, 044a)
+
+Befund der Koordination, von mir bestätigt:
+- Gemini setzt Zählvorgaben weder beim Erzeugen noch beim Edit verlässlich um.
+- Lokales Einsetzen hat dagegen funktioniert (5. Beere in 075a).
+
+Empfehlung (Entscheidung Sirs, weil sie einen Muss-Punkt des Qualitätsstandards betrifft):
+- **Nah und Halbnah** (Büschel deutlich lesbar, z. B. 012, 027, 044a, Calis Beutel in 038): Fehlende Büschel **lokal einsetzen** wie bei 075a. Im Clip prüfe ich danach, dass die Zahl konstant bleibt; kippt sie, wird nachgearbeitet.
+- **Totalen** (043, 077 und ähnliche, Büschel nur wenige Pixel groß): „Die Zahl bleibt im ganzen Clip gleich“ statt „genau 6“.
