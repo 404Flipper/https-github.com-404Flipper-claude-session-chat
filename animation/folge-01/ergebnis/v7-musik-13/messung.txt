@@ -1,0 +1,58 @@
+Pegel je Einstellung (RMS dBFS)
+            mix  music   wind nature     fx
+Einst.1   -23.0  -28.7  -40.4  -38.2  -36.3
+Einst.2   -21.9  -28.3  -41.4  -34.2  -35.1
+Einst.3   -21.2  -27.8  -28.8  -23.3  -29.6
+Einst.4   -21.5  -26.4  -31.4  -33.2  -30.9
+Einst.5   -18.5  -19.8  -33.6  -24.3  -22.0
+
+Musik gegen geplante Stimme je Off-Satz (Platzhalter assets/vo; Ziel Musik ≥ 10 dB darunter)
+c1 1.30–2.65 s  Stimme  -21.6  Musik  -35.5  Abstand 13.9 dB ok  (Atmo  -35.8, Fx   -∞ )
+m2 6.90–8.47 s  Stimme  -16.5  Musik  -28.6  Abstand 12.0 dB ok  (Atmo  -33.1, Fx   -∞ )
+c3 12.40–13.85 s  Stimme  -20.2  Musik  -27.4  Abstand 7.2 dB ZU KNAPP  (Atmo  -22.5, Fx  -73.2)
+c4 18.00–19.81 s  Stimme  -21.9  Musik  -27.5  Abstand 5.6 dB ZU KNAPP  (Atmo  -30.5, Fx  -62.6)
+m5 22.75–25.76 s  Stimme  -15.5  Musik  -25.2  Abstand 9.6 dB ZU KNAPP  (Atmo  -23.5, Fx  -31.8)
+
+Musik gegen Soundeffekt je Ereignis (RMS im Fenster; Fx − Musik > 0 heißt: Effekt liegt oben)
+Trommelschlag   3.75–4.25 s  Fx  -26.8  Musik  -27.9  Wind  -39.7  Fx−Musik   1.1 dB
+Glitzern 1      9.00–9.30 s  Fx  -29.7  Musik  -30.1  Wind  -43.2  Fx−Musik   0.4 dB
+Glitzern 2      9.50–9.80 s  Fx  -29.5  Musik  -27.3  Wind  -41.5  Fx−Musik  -2.2 dB
+Glitzern 3      10.25–10.55 s  Fx  -26.0  Musik  -26.2  Wind  -40.9  Fx−Musik   0.2 dB
+Banner-Böe 1    11.80–12.60 s  Fx  -30.1  Musik  -32.4  Wind  -27.1  Fx−Musik   2.2 dB
+Banner-Böe 2    14.10–14.90 s  Fx  -28.3  Musik  -31.8  Wind  -27.7  Fx−Musik   3.5 dB
+Banner-Böe 3    16.00–16.80 s  Fx  -23.2  Musik  -25.2  Wind  -27.1  Fx−Musik   2.0 dB
+Umhang-Böe 1    17.40–18.20 s  Fx  -26.4  Musik  -28.9  Wind  -28.8  Fx−Musik   2.6 dB
+Umhang-Böe 2    20.10–20.90 s  Fx  -27.2  Musik  -26.9  Wind  -29.5  Fx−Musik  -0.3 dB
+Donner 1        21.75–22.75 s  Fx  -20.4  Musik  -26.7  Wind  -34.2  Fx−Musik   6.3 dB
+Donner 2        25.95–26.95 s  Fx  -16.9  Musik  -14.2  Wind  -31.8  Fx−Musik  -2.7 dB
+
+Trefferpunkte (Treffer-Messspur; Ziel ±42 ms = ±1 Bild; Harfe/Spiccato über 1,5-kHz-Hochpass gemessen)
+1M1 Taiko/Chor auf Trommelschlag   soll 3.750  ist 3.650  -100 ms DANEBEN
+1M1 Harfe Schnitt Einst. 2         soll 6.050  ist 5.950  -100 ms DANEBEN
+1M2 Ostinato auf Schnitt Einst. 3  soll 11.000  ist 10.900  -100 ms DANEBEN
+1M2 Verdichtung (Bässe)            soll 15.500  ist 15.400  -100 ms DANEBEN
+1M3 Harfe Umhang-Böe 1             soll 17.200  ist 17.095  -105 ms DANEBEN
+1M3 Harfe Umhang-Böe 2             soll 19.900  ist 19.795  -105 ms DANEBEN
+1M4 Taiko/Braam auf Donner 1       soll 21.750  ist 21.645  -105 ms DANEBEN
+1M4 Orchesterschlag auf Donner 2   soll 25.950  ist 25.850  -100 ms DANEBEN
+
+Höhenband 3–9 kHz im Mix je Einstellung (Wind von links: Ziel L−R ≥ +2 dB; E5 innerhalb 3 dB von E4)
+Einst.1  Pegel  -39.8 dB  L−R   2.8 dB ok
+Einst.2  Pegel  -34.5 dB  L−R   1.7 dB ZU WENIG
+Einst.3  Pegel  -34.9 dB  L−R   3.1 dB ok
+Einst.4  Pegel  -32.6 dB  L−R   4.4 dB ok
+Einst.5  Pegel  -40.8 dB  L−R   5.5 dB ok
+Böen-Wanderung im Höhenband (L−R in 0,2-s-Schritten ab Böe):
+  11.60 s: 5.2 / 3.2 / 1.5 / 1.3 / 1.1 / 2.6
+  13.90 s: 6.0 / 3.0 / 1.2 / 0.3 / 0.1 / 1.7
+  15.80 s: 3.3 / 0.3 / -0.3 / 0.3 / -0.0 / 3.5
+  17.20 s: 5.7 / 4.7 / 2.9 / 3.1 / 3.5 / 4.6
+  19.90 s: 5.5 / 3.3 / 2.3 / 2.7 / 3.2 / 4.0
+
+Maxima 100-ms-RMS: Trommelschlag 3,6–4,2 s -17.0 · Donner 2 25,9–26,4 s -11.4 · ganzer Prolog -11.4 dB → Abstand 5.6 dB ok, Donner 2 ist der lauteste Moment
+
+Stärkster Musik-Einsatz um die Schnitte (Mix, −0,3…+0,1 s; Ziel: kein Anstieg ≥ 3 dB früher als 42 ms vor dem Schnitt)
+Schnitt 6.00 s: stärkster Einsatz 5.970 s (-30 ms, Anstieg 3.9 dB) ok
+Schnitt 11.00 s: stärkster Einsatz 10.970 s (-30 ms, Anstieg 1.7 dB) ok
+Schnitt 17.00 s: stärkster Einsatz 17.040 s (+40 ms, Anstieg 2.4 dB) ok
+Schnitt 22.00 s: stärkster Einsatz 21.960 s (-40 ms, Anstieg 4.0 dB) ok

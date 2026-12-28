@@ -15,7 +15,10 @@ const bus = () => new Bus(N);
 // KI=0 baut die Fassung mit Synth-Musik und Synth-Effekten (Runde 9); Standard ist die KI-Fassung (ElevenLabs).
 const KI = process.env.KI !== '0';
 const KI_MUSIK_GAIN = process.env.KI_MUSIK_GAIN ? +process.env.KI_MUSIK_GAIN : 1.0;
-const KI_E4 = process.env.KI_E4 ? +process.env.KI_E4 : 16, KI_E5 = process.env.KI_E5 ? +process.env.KI_E5 : 17; // Sprachband-Absenkung E4 / E5 (dB)
+const KI_ATMO = { baum: 3.0, niemandsland: 0.55, hain: 3.6, donnersippe: 0.5 }; // Pegel der Klangräume (Rohpegel −46 / −24 / −35 / −18 LUFS)
+// Lautstärke-Charakter je Szene (dB, statisch): Baum intim, Niemandsland neutral, Hain leicht, Donnersippe schwer
+const SZENEN_DB = { baum: -2, niemandsland: 0, hain: -1, donnersippe: 1.5 };
+const KI_E4 = process.env.KI_E4 ? +process.env.KI_E4 : 17.5, KI_E5 = process.env.KI_E5 ? +process.env.KI_E5 : 18.5; // Sprachband-Absenkung E4 / E5 (dB)
 const motive = bus(); // Leitmotive über der KI-Musik (eigene Spur zum Messen)
 const LM = { flöte: 0.15, streicher: 0.17, blech: 0.12 };
 const voice = bus(), music = bus(), wind = bus(), nature = bus(), fx = bus();
@@ -44,7 +47,7 @@ for (const v of vo) {
   const gustEnv = (t, g) => 0.6 * Math.exp(-(((t - g - 0.4) / 0.7) ** 2));
   const gust = (t) => allGusts.reduce((a, g) => a + gustEnv(t, g), 0);
   const gustPan = (t) => { let best = 0, p = -0.4; for (const g of allGusts) { const e = gustEnv(t, g); if (e > best) { best = e; p = -0.4 + 0.7 * Math.min(1, Math.max(0, (t - g) / 0.8)); } } return p; };
-  const GL = 1.0, GR = 0.708; // −3 dB rechts
+  const GL = KI ? 0.35 : 1.0, GR = KI ? 0.25 : 0.708; // −3 dB rechts; in der KI-Fassung tragen die Klangräume, der Synth-Wind −9 dB
   for (let i = 0; i < N; i++) {
     const t = i / SR;
     pl = 0.985 * pl + 0.12 * r(); pr = 0.985 * pr + 0.12 * r2(); pg = 0.985 * pg + 0.12 * r3();
@@ -62,6 +65,26 @@ for (const v of vo) {
     const nl = hl.hp(r4(), 3800, 0.7), nr = hr.hp(r(), 3800, 0.7);
     const h = 0.22 * Math.max(lv, 0.5 * inShot(t, [S.s1[0], S.s2[1]], 0.3)) * (0.5 + 0.5 * breathe), hg = 0.5 * lv * gu;
     wind.L[i] += nl * (h + hg * Math.cos(a) * 1.414); wind.R[i] += nr * (h * 0.3 + hg * Math.sin(a) * 1.414);
+  }
+}
+
+// ---------- Klangräume je Gesamtszene (KI-Atmo, ElevenLabs; Prompts in assets/ki/atmo-prompts.tsv) ----------
+// Wunsch von Sir (28.12.): Der Ton soll nicht eindimensional sein, sondern sich nach der Stimmung jeder Gesamtszene richten.
+// Baum (Einst. 1–2) nah und warm · Niemandsland (3) karg und hohl · Hain (4) hell und luftig · Donnersippe (5) dunkel und schwer.
+// Wind von links: rechter Kanal −2,5 dB. An den Schnitten 0,25 s überblendet.
+const SZENEN = [
+  { n: 'baum', t0: S.s1[0], t1: S.s2[1], g: KI_ATMO.baum, weite: 0.6 },
+  { n: 'niemandsland', t0: S.s3[0], t1: S.s3[1], g: KI_ATMO.niemandsland, weite: 1.0 },
+  { n: 'hain', t0: S.s4[0], t1: S.s4[1], g: KI_ATMO.hain, weite: 2.2 },
+  { n: 'donnersippe', t0: S.s5[0], t1: S.s5[1], g: KI_ATMO.donnersippe, weite: 1.7 },
+];
+if (KI) for (const z of SZENEN) {
+  const b = MIX.loadAudio(path.join(__dirname, 'assets', 'ki', `atmo-${z.n}.flac`)), len = b.n, X = 0.125;
+  for (let i = Math.max(0, Math.floor((z.t0 - X) * SR)); i < Math.min(N, Math.ceil((z.t1 + X) * SR)); i++) {
+    const t = i / SR, k = (i - Math.floor((z.t0 - X) * SR)) % len; // Schleife, falls die Szene länger ist als die Aufnahme
+    const w = smooth(z.t0 - X, z.t0 + X, t) * (1 - smooth(z.t1 - X, z.t1 + X, t)) * Math.min(1, t / 0.6);
+    const mi = (b.L[k] + b.R[k]) / 2, si = (b.L[k] - b.R[k]) / 2 * z.weite; // Weite je Szene: Baum eng und nah, Hain weit, Donnersippe breit
+    nature.L[i] += (mi + si) * z.g * w; nature.R[i] += (mi - si) * z.g * w * 0.75;
   }
 }
 
@@ -228,7 +251,7 @@ if (!KI) {
   // bei 600 Hz und 2 kHz). Bass (Taiko, Blech-Fundament) und Höhen bleiben voll. Werte aus der Probemischung mit den
   // Platzhalter-Stimmen (Ziel: Stimme ≥ 10 dB über der Musik im Band 300–3400 Hz). Auf Donner 2 öffnet sich das Band ganz.
   // Umsetzung: je Absenkungsstufe eine mit ffmpeg entzerrte Fassung, an den Abschnittsgrenzen übergeblendet.
-  const SPRACHBAND = [[S.s1[0], 0], [S.s2[0], -3], [S.s3[0], -4], [S.s4[0], -KI_E4], [ev.thunder[0], -KI_E5], [ev.thunder[1] - 0.05, 0]];
+  const SPRACHBAND = [[S.s1[0], 0], [S.s2[0], -3], [S.s3[0], -6], [S.s4[0], -KI_E4], [ev.thunder[0], -KI_E5], [ev.thunder[1] - 0.05, 0]];
   const sbAt = (t) => { let k = 0; while (k + 1 < SPRACHBAND.length && t >= SPRACHBAND[k + 1][0]) k++; const [t0, g0] = SPRACHBAND[k];
     if (k > 0) { const gp = SPRACHBAND[k - 1][1], len = k === SPRACHBAND.length - 1 ? 0.1 : Math.max(0.4, Math.abs(g0 - gp) / 6); if (t < t0 + len) return gp + (g0 - gp) * smooth(t0, t0 + len, t); }
     return g0; };
@@ -275,6 +298,12 @@ if (!KI) {
   if (!process.env.NOVERB && !KI) wet.mixInto(music, 0.6); // die KI-Musik bringt ihren Raum mit
 }
 
+// Luft vor Donner 2 auch in Klangraum und Wind (KI-Fassung): 0,3 s davor −8 dB, weiche Rampen
+if (KI) for (let i = Math.floor((ev.thunder[1] - 0.45) * SR); i < Math.min(N, Math.ceil((ev.thunder[1] + 0.15) * SR)); i++) {
+  const g = 10 ** (-8 * inShot(i / SR, [ev.thunder[1] - 0.3, ev.thunder[1] + 0.05], 0.06) / 20);
+  for (const b of [nature, wind]) { b.L[i] *= g; b.R[i] *= g; }
+}
+
 // ---------- Mischung ----------
 // Stimmen bleiben weg: Die Sprachaufnahmen stehen noch aus. Das Ducking hängt deshalb NICHT an der Stimmspur,
 // sondern an einer stillen Hüllkurve aus den geplanten Satzzeiten (score.js → musik.voFenster, aus vo[].at/dur).
@@ -288,7 +317,7 @@ if (SATZLUECKEN) MIX.duck([music], key, { depth: 0.7, attack: 0.06, release: 0.3
 if (SATZLUECKEN) MIX.duck([wind, nature, fx], key, { depth: 0.45, attack: 0.06, release: 0.4, threshold: 0.5 }); // Atmo wie bisher ≈ −5 dB
 // MIT_STIMME=1: Referenzmischung mit den Platzhalter-Stimmen aus assets/vo (nur zum Messen und Anhören der Lücken).
 const MIT_STIMME = !!process.env.MIT_STIMME;
-const GAIN = { voice: 1.0, music: 1.2, wind: 0.4, nature: 0.9, fx: 0.55 };
+const GAIN = { voice: 1.0, music: 1.2, wind: KI ? 0.3 : 0.4, nature: 0.9, fx: 0.55 };
 const out = path.join(__dirname, 'out');
 fs.mkdirSync(out, { recursive: true });
 const finish = (b) => {
@@ -340,7 +369,8 @@ const treffZeiten = [ev.drum, ...ev.thunder];
 function anheben(b, { maxDb = KI ? 3 : 6, ramp = 0.4 } = {}) { // KI-Fassung: höchstens ±3 dB, damit der Aufbau der Musik bleibt
   const lev = shotsS.map(([a, c]) => { let e = 0, k = 0; for (let i = Math.floor(Math.max(a, 0.7) * SR); i < Math.floor(Math.min(c, DURATION - 0.9) * SR); i++) { if (fenster(i / SR)) continue; e += (b.L[i] ** 2 + b.R[i] ** 2) / 2; k++; } return k ? 10 * Math.log10(e / k + 1e-12) : null; });
   const ok = lev.filter((x) => x !== null).sort((x, y) => x - y), med = ok[Math.floor(ok.length / 2)];
-  const gdb = lev.map((l) => (l === null ? 0 : Math.max(-maxDb, Math.min(maxDb, med - l))));
+  const szeneDb = ([a]) => (!KI ? 0 : a < S.s3[0] - 0.01 ? SZENEN_DB.baum : a < S.s4[0] - 0.01 ? SZENEN_DB.niemandsland : a < ev.thunder[0] - 0.5 ? SZENEN_DB.hain : SZENEN_DB.donnersippe);
+  const gdb = lev.map((l, k) => (l === null ? 0 : Math.max(-maxDb, Math.min(maxDb, med - l)) + szeneDb(shotsS[k])));
   anheben.info = shotsS.map(([a, c], k) => `${a.toFixed(1)}–${c.toFixed(1)} s ${gdb[k] >= 0 ? '+' : ''}${gdb[k].toFixed(1)}`).join(' · ');
   // Übergang endet genau an der Grenze (Schnitt bzw. kurz vor Trommel/Donner) und ist höchstens 3 dB/s steil
   const gAt = (t) => { let k = shotsS.findIndex(([a, c]) => t >= a && t < c); if (k < 0) k = shotsS.length - 1;
