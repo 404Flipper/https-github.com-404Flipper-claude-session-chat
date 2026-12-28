@@ -261,6 +261,10 @@ if (!KI) {
     const ruf = (t, okt, g, stab, oktaven = [[0, 1], [12, 0.5]]) => [[sc.m('D2'), 0, 0.28], [sc.m('F2'), 0.32, 0.7]].forEach(([n, d0, d]) => { for (const [o, k] of oktaven) { const b = I.brassNote(n + 12 * okt + o, d, { bright: 0.8, stab, seed: n + o }); mot.addStereo(b.L.map((v) => v * 0.85), b.R, t + d0, g * k); } });
     ruf(ev.thunder[0] + 0.5, 0, LM.blech * 1.3, false, [[0, 1]]); // nur tief: reicht in Max' Satz hinein       // Donnersippe-Ruf tief, nach dem Grollen, leicht rechts
     ruf(ev.thunder[1], 1, LM.blech * 3.2, true);         // auf Donner 2 eine Oktave höher, als Teil des Höhepunkts
+    // Luft vor den Treffern (Kontrolle Runde 12): Motive 0,3 s vor Trommel, Glitzern und Donner 1 um 12 dB leiser, weiche Rampen;
+    // Ende der Baum-Flöte (6,3–6,65 s) um 3 dB leiser; Wacht-Anfang während der Umhang-Böe 2 um 4 dB leiser.
+    const dips = [ev.drum, ...ev.glints, ev.thunder[0]].map((h) => [h - 0.3, h + 0.1, -12]).concat([[6.3, M.baumThema.at(-1)[1] + M.baumThema.at(-1)[2] + 0.1, -3], [ev.capeGusts[1] + 0.1, ev.capeGusts[1] + 1.0, -4]]);
+    for (let i = 0; i < N; i++) { const t = i / SR; let db = 0; for (const [a, b, d] of dips) db = Math.min(db, d * inShot(t, [a, b], 0.04)); if (db) { const g = 10 ** (db / 20); motive.L[i] *= g; motive.R[i] *= g; } }
     motive.mixInto(music, 1);
   }
 }

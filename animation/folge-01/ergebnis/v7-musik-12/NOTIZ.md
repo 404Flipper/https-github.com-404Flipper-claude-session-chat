@@ -1,4 +1,15 @@
-# Beerenkrieg F01 – Prolog · Runde 12: KI-Musik mit den Leitmotiven
+# Beerenkrieg F01 – Prolog · Runde 12: KI-Musik mit den Leitmotiven (nachgearbeitet)
+
+## Nacharbeit nach `kontrolle/v7-musik-8-bericht.md`, Abschnitt Runde 12
+- **Auflage 1 (Luft vor den Treffern):** Die Motive sind 0,3 s vor Trommel, Glitzern 1–3 und Donner 1 um 12 dB abgesenkt, mit weichen Rampen (−6 dB reichten nicht). Zusätzlich ist der Anfang des Wacht-Motivs während der Umhang-Böe 2 um 4 dB leiser.
+  Spitze gegen 0,3 s davor, R11 → R12 (`vor-den-treffern.txt`): Trommel 4,3 → 5,0 · Glitzern 5,8/3,2/5,6 → 5,6/5,1/6,0 · Banner 3 5,0 → 4,5 · Umhang 2 3,2 → 3,0 · Donner 1 5,1 → 5,0 · Donner 2 10,9 → 10,7 dB.
+- **Auflage 2:** Die Baum-Flöte ist bei 6,3–6,65 s um 3 dB abgesenkt. Die Wacht-Flöte bei 19,5–19,9 s: Dort ist die Motivspur gemessen still (−120 dB). Das Wacht-Motiv beginnt erst bei 19,91 s, nach Calis Satz (Ende 19,81 s). Es gibt nichts abzusenken.
+- **Auflage 3:** Der große Ruf setzt bereits genau bei 25,95 s ein (Donner 2), nach Max' letztem Wort (25,76 s). Zwischen 25,0 und 25,95 s ist die Motivspur still (−120 dB). In Max' Satz liegt von den Motiven nur der tiefe Ruf (D2/F2) mit −34,7 dB.
+- Vermutung zu 2 und 3: Die Messung über die Differenz R12 − R11 enthält auch die gesenkte Limiter-Grenze (−2,5 statt −1,5 dBTP), die die ganze Spur leicht verändert.
+- Neu gemessen: −16,2 LUFS, LRA 2,7, TP −2,2 dBTP; Stimme gegen Musik im Sprachband 18,4 / 10,7 / 10,5 / 10,5 / 10,4 dB.
+
+---
+
 
 **Auftrag von Sir (28.12.):** Leitmotive in die abgenommene KI-Musik (Runde 11) einbauen.
 **Grundlage:** Runde 11 (a495c22, von Sir abgenommen). Die KI-Musik selbst ist unverändert; die Leitmotive liegen als eigene Stimmen darüber.

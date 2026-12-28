@@ -1,0 +1,9 @@
+Spitze gegen 0,3 s davor (dB):  v7-musik-11.mp4  |  v7-musik-12.mp4
+Trommel       4.3      5.0
+Glitzern 1    5.8      5.6
+Glitzern 2    3.2      5.1
+Glitzern 3    5.6      6.0
+Banner 3      5.0      4.5
+Umhang 2      3.2      3.0
+Donner 1      5.1      5.0
+Donner 2     10.9     10.7
