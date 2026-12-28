@@ -19,8 +19,8 @@ AUS = os.path.join(Z.FOLGE, "video-auftraege")
 STIL = ("1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours "
         "with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast "
         "shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark.")
-STIL_KURZ = ("1990s Japanese TV anime cel animation: clean dark plum ink lines, flat cel colours with one hard "
-             "shadow tone, painted background, light from the upper left; strictly 2D, no CGI, no text.")
+STIL_KURZ = ("1990s TV anime cel animation: clean dark ink lines, flat cel colours, one hard shadow tone; strictly "
+             "2D, no CGI, no text.")
 NEBEN = re.compile(r" — (breathing in|blink|hair and cloth|.*stir|.*lift 2 px|.*flutters)")
 AKTION = re.compile(r"throw|wind-up|release|leap|jump|lands|landing|running|dives|smear:|hit:|falling|rolls|"
                     r"surfing|hops|slides|swings Toni|walking", re.I)
@@ -233,10 +233,10 @@ LOGIK = {  # Ortswechsel bei Sprüngen/Stürzen: Start- und Landepunkt (Logikpr�
                      "right of where he was hit",
     ("050a", "grimm"): "Grimm faces LEFT; the impact pushes him BACKWARDS to the RIGHT by one step, his feet dragging "
                        "two furrows in the ground (the only intended backward movement)",
-    ("048", "cali"): "Cali throws ONE berry with the same RIGHT arm (far arm) from wind-up to release; the berry never "
-                     "changes hands, no stem; his left hand stays empty",
-    ("061", "cali"): "Cali throws ONE berry with the same RIGHT arm (far arm) from wind-up to release; the berry never "
-                     "changes hands, no stem; his left hand stays empty",
+    ("048", "cali"): "ONE berry, thrown with the same RIGHT (far) arm throughout; it never changes hands, no stem; "
+                     "left hand empty",
+    ("061", "cali"): "ONE berry, thrown with the same RIGHT (far) arm throughout; it never changes hands, no stem; "
+                     "left hand empty",
     ("075", "cali"): "fireball on the LEFT; Cali dives to the RIGHT away from it, lands, rolls, comes up on one knee "
                      "right of centre",
     ("075a", "cali"): "blast from the LEFT throws him to the RIGHT; he lands, rolls and comes up on one knee right of "
@@ -399,6 +399,12 @@ ANSCHLUSS = {
 }
 
 
+# Nur bei durchgehender Handlung derselben Figur (Schnitt in der Bewegung) KANN das Startbild aus dem letzten Bild
+# der Vor-Einstellung entstehen (Sirs Vorgabe, 28.12.: „können, nicht müssen“). Alle übrigen Anschlüsse sind nur
+# Kontinuität (Richtung, Zustand, Requisiten) bei unabhängig animiertem Clip.
+STARTBILD_AUS_VORGAENGER = {"059a", "044b", "050a", "063", "079"}
+
+
 def verdichte(nr, dauer, d):
     figuren = d["figuren"]
     push = bool(re.search(r"push|zoom|pan|tilt|parallax|camera", d["hintergrund"]["beschreibung"], re.I))
@@ -416,16 +422,23 @@ def verdichte(nr, dauer, d):
                     else "") +
                    " No weapons of any kind (no blades, swords, spears, arrows); only berries are thrown."
                    " Exactly ONE of each character, never duplicated." +
-                   (f" CONTINUITY: this shot continues directly from shot {ANSCHLUSS[nr][0]} (use its last frame as "
-                    f"reference): same screen direction, character scale, side of the frame and light; "
-                    f"{ANSCHLUSS[nr][1]}." if nr in ANSCHLUSS else "") +
+                   ((f" CONTINUITY: this shot continues the action of shot {ANSCHLUSS[nr][0]} (its last frame may be "
+                     f"used as reference): same screen direction, character scale, side of the frame and light; "
+                     f"{ANSCHLUSS[nr][1]}." if nr in STARTBILD_AUS_VORGAENGER else
+                     f" CONTINUITY with shot {ANSCHLUSS[nr][0]} (independent shot, own framing): "
+                     f"{ANSCHLUSS[nr][1]}.") if nr in ANSCHLUSS else "") +
                    " Every object the action needs later (berry in hand, bark, shield, cauldron) is already visible "
                    "here." +
                    " Every berry, bunch and potion is orange #E8682A. Draw NO props not named in this prompt (no bottles, "
                    "no loose berries, no extra bunches)."),
         "anschluss": ({"vorher": f"e{ANSCHLUSS[nr][0]}", "regel": ANSCHLUSS[nr][1],
-                       "verfahren": "Startbild = letztes Bild des abgenommenen Clips der Vor-Einstellung (oder als "
-                                    "Referenz anhängen); gleiche Bildrichtung, Größe, Licht und Bildseite"}
+                       "art": "handlung" if nr in STARTBILD_AUS_VORGAENGER else "kontinuitaet",
+                       "verfahren": ("durchgehende Handlung: Startbild KANN aus dem letzten Bild des abgenommenen "
+                                     "Vor-Clips entstehen (optional, wenn es den Übergang verbessert); gleiche "
+                                     "Richtung, Größe, Licht, Bildseite"
+                                     if nr in STARTBILD_AUS_VORGAENGER else
+                                     "eigener, unabhängig animierter Clip mit anderem Bildausschnitt; nur Kontinuität "
+                                     "wahren: Bewegungsrichtung, Zustand (Spritzer, Brille, Zahlen) und Requisiten")}
                       if nr in ANSCHLUSS else None),
         "anhaenge": [f"referenzen/figuren/{f['sheet']}" for f in figuren] +
                     (["referenzen/figuren/grimm-seite.jpg"] if any(f["name"] == "grimm" for f in figuren) else []) +
