@@ -55,3 +55,5 @@ Video 075 Versuch 0 (4.0s) ~1.68 EUR
 034 Ebenen: 3 Edits ~0.42
 Video 062 Versuch 1 (5.0s) ~2.10 EUR
 034 Ebenen: 2 Gehzyklen je 5s ~4.20
+035/044 Kulissen leeren 2 Edits ~0.28
+075 Mund schließen 9 Edits ~1.26
