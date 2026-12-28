@@ -63,3 +63,14 @@ Bewertung:
 
 - Ohne Spuren-Stems lässt sich der Effekt nicht sauber von der gleichzeitigen Musik trennen. Die Tabelle misst Ankunft gegen Umgebung.
 - Die Sprachverständlichkeit wird gesondert geprüft, sobald Sprachaufnahmen vorliegen.
+
+---
+
+## Runde 9 (Commit e74eeda), 28.12.2026: FREIGEGEBEN
+
+- Bild: MD5 ee11aee6… identisch mit v7.
+- Lautheit −16,0 LUFS, LRA 4,5 LU, True Peak −1,4 dBTP.
+- Gegen R8 hat sich nur 9,50–9,75 s geändert, höchstens +1,1 dB im 50-ms-Mittel; die +2 dB stecken in der Effektspitze.
+- Glitzern 2 gegen die 0,3 s davor: 3,4 dB (R8 2,3). Er trägt jetzt.
+- Glitzern 3: 2,9 dB (R8 3,2). Er verliert leicht, weil der Ausklang von Glitzern 2 hineinfällt; das bleibt vertretbar.
+- Donner 2 unverändert (17,1).
