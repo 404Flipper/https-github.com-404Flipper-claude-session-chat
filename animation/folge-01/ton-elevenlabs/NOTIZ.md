@@ -92,3 +92,33 @@ Der Schlüssel steht nirgends im Code. In der Cloud hängt ihn der Proxy an (Net
 - Abschalten statt Löschen: `SATZLUECKEN=1 python3 mischen.py` schaltet die Absenkung wieder ein, z. B. für die Endmischung mit Stimmen.
 - Gemessen in der MP4: −16,3 LUFS, True Peak −3,9 dBTP. LRA 5,4 LU, vorher 15,9, weil die tiefen Lücken wegfallen.
 - Achtung für die Endmischung: Im Satzfenster liegt der Mix jetzt bis −10,5 dBFS (100 ms). Mit Stimmen wird das zu laut. Dann muss entweder `SATZLUECKEN=1` wieder an, oder die Stimmen kommen deutlich über das Bett.
+
+## Fassung 5: auf Gesamtfassung v12, Prolog Runde 12 (28.12.)
+Sirs Auftrag: „so, dass es Sinn ergibt“, also die neue Tonspur dort einsetzen, wo sie passt. Entscheidung und Gründe:
+- **Prolog (0–27 s): Runde 12 der Musikabteilung bleibt.** Sir hat sie als gültige Musik gewählt, und sie trägt die Leitmotive der Serie, auf die sich die ganze Folge bezieht. Sie wird verlustfrei aus `song.js` gerendert (Branch claude/beerenkrieg-musik, 5cf1bbb) und unverändert eingesetzt (`PROLOG_WAV`). Korrelation mit dem Prolog in v12: 0,94; der Rest ist die AAC-Kodierung.
+- **Block 1–8 (27–438,17 s): ElevenLabs** (Musik, Geräusche, Atmo). Vorher lief hier Synth-Ton aus der Werkstatt. So hat die ganze Folge eine einheitliche Klangwelt, auch der Prolog Runde 12 arbeitet mit ElevenLabs-Klängen.
+- **Auf v12 umgerechnet:** Einstellung 34 ist 4,5 s statt 5 s lang, 74 ist 4 s statt 5 s, und in Block 7 fehlen weitere 0,33 s. Die Folge dauert jetzt 438,17 s statt 440 s.
+  - `zeitleiste_v12.json` stammt aus den zeiten.json der v12-Blöcke.
+  - Jede Zeit aus `plan.py` wird über ihre Einstellung umgerechnet: gleiche Einstellung, gleicher Abstand zum Einstellungsbeginn.
+- **Neue Treffer in v12**, aus der GESAMT-NOTIZ des Studios und an den Weißblitzen im Bild nachgemessen:
+  - 055 Explosion: 272,9 s
+  - 061 Wurf: 309,25 s
+  - 075 Einschlag: 376,54 s
+  - 075a Explosion: 379,6 s, Aufprall 380,04 s
+  - Die Musik reißt vor 55 und 75 ab.
+  - Gegenprobe mit den Einsätzen der Studio-Tonspur v12 (Herz, Titel, Trommel, Ziiing, Schild, Zündschnur, Gong): alle auf 0 ms.
+- **Keine Satzlücken** (Standard laut Sir).
+- **Fassungen** in `ergebnis/folge-01-elevenlabs/`, Bild jeweils bitgleich mit v12:
+
+  | Datei | Länge | Lautheit | True Peak |
+  |---|---|---|---|
+  | `folge-01-v12-elevenlabs_720p.mp4` | 438,17 s | −16,3 LUFS | −2,4 dBTP |
+  | `…_teil1.mp4` (1080p, 0–212 s) | 212,0 s | −16,8 LUFS | −2,4 dBTP |
+  | `…_teil2.mp4` (1080p, 212–438,17 s) | 226,17 s | −15,9 LUFS | −4,3 dBTP |
+
+  Der Ton ist AAC mit 320 kbit/s. Die Spitze von −2,4 dBTP stammt aus dem Prolog Runde 12, der ohne Limiter unverändert bleibt.
+- **Übergang 27 s:** Auf den nahen Donner folgt das leise Cello von Block 1 (−14 → −26 dB). Das ist gewollt, beim Hören prüfen.
+- **Spracherkennung über die ganze Spur:** 0 Wörter.
+- Die frühere Vorschau auf Bild v8 (`folge-01-elevenlabs_720p.mp4`) ist entfernt, die v12-Fassungen ersetzen sie.
+
+Neu bauen: `PROLOG_WAV=<Prolog Runde 12>/out/music.wav python3 mischen.py`, dann die drei Videos mit `-c:v copy` belegen. `FASSUNG=v8` und ohne `PROLOG_WAV` ergibt die alte Fassung.
