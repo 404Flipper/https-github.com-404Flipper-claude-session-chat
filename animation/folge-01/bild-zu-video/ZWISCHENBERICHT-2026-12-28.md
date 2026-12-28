@@ -34,7 +34,7 @@
 - **035, 044:** Mehrfiguren-Gehszenen nach dem 034-Verfahren. Kulissen sind schon geleert (`ebenen/`). Gemini-Freistellung und Gänge fehlen noch.
 - **062:** Toni läuft nach links, Treffer, Sturz. Zwei Fehlversuche, zurückgestellt. Geplant ist das 034-Verfahren.
 - **077:** hohe Totale vom Rückzug. Noch nicht erzeugt.
-- **027, 038, 048:** Zahl ist ergänzt, das Animieren braucht Guthaben. **044a:** Entscheidung der Kontrolle steht aus.
+- **027, 038, 044a:** Schlüsselbilder nach der Zählregel freigegeben (044a von hinten: 4 Büschel am Gürtel und 1 in der Hand sichtbar, 2 verdeckt). **048:** Neufassung auf dem richtigen Grundbild liegt bei der Kontrolle. Das Animieren aller vier braucht Guthaben.
 - **043:** Schlüsselbild frei, noch nicht animiert.
 - **030, 052, 080:** Ihre Quellclips 018, 051 und 065 fehlen. Die Werkstatt hat umgeplant: Jedes Paar (018/030, 051/052, 065/080) wird ein einziger Clip, also drei Erzeugungen statt sechs, sobald Guthaben da ist.
 
