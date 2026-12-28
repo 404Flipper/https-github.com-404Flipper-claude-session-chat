@@ -74,3 +74,24 @@ Bewertung:
 - Glitzern 2 gegen die 0,3 s davor: 3,4 dB (R8 2,3). Er trägt jetzt.
 - Glitzern 3: 2,9 dB (R8 3,2). Er verliert leicht, weil der Ausklang von Glitzern 2 hineinfällt; das bleibt vertretbar.
 - Donner 2 unverändert (17,1).
+
+---
+
+## Runde 10 (Commit 6709974, ElevenLabs Musik und Effekte), 28.12.2026: FREIGEGEBEN mit Hinweisen; Klangurteil durch Sir
+
+Gemessen, nicht gehört.
+
+| Punkt | Befund |
+|---|---|
+| Bild | MD5 identisch mit v7 |
+| Lautheit / TP | −15,9 LUFS, LRA 2,8, TP **−1,0** (an der Grenze). Nach AAC 128k (720p-Weg) −1,2 dBTP: hält, aber ohne Reserve. **Empfehlung:** −0,3 dB auf den Master. |
+| Schnitte 6 / 11 / 17 / 21,75 s | Musik wechselt auf den Schnitten, ohne Sprung über 2 dB. 25,95 s: +11 dB auf Donner 2, gewollter Höhepunkt. |
+| Effekte (Spitze gegen 0,3 s davor) | Trommel 6,5 (R8 7,9), Glitzern 1/2/3: 4,2 / 6,3 / 6,4 (R8 5,1 / 2,3 / 3,2), Banner 1: 3,2 (0,8), **Donner 1: 4,7 (7,5)**, Donner 2: 12,9 (17,1). Die Glitzer und das Banner tragen jetzt besser. **Donner 1 ist schwächer**; Donner 2 trägt, aber zum großen Teil über den Musikschlag (Effekt allein −1,6 dB gegen die Musik). |
+| Stimme gegen Musik (Probe-Mischung) | Stimme als Differenz Probe minus Hauptspur, mit Pegelangleich. In Abschnitten ohne Stimme liegt der Rest bei −40 dB, die Trennung ist also sauber. Mit Stimme liegt sie breitbandig 3–10 dB über der Musik. Die Angabe der Musikabteilung im Sprachband (10,5–18,4 dB) ist plausibel. Die Musik verschluckt die Stimme nicht, und die Stimme drückt die Musik nicht weg. |
+| Pumpen | Die Sprachband-Absenkung ist statisch je Abschnitt; kein Regeln. |
+
+Hinweise:
+1. **Donner 1** etwa +3 dB, damit er wie in R8 trägt.
+2. **True Peak:** −0,3 dB Reserve.
+3. **Leitmotive:** Die KI-Musik spielt die Serienthemen nicht (Hinweis der Musikabteilung). Ob das für Sir in Ordnung ist, entscheidet er.
+4. Ob es nach „großem Fantasy-Anime“ klingt und zur Stimmung passt, kann nur Sir hören.
