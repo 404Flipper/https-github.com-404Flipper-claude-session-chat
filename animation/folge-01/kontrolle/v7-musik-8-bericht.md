@@ -138,3 +138,5 @@ Hinweise:
 - Effekte (Spitze gegen 0,3 s davor), R11 → R12: Trommel 6,5 → 6,6 · Glitzern 4,2/6,4/6,4 → 4,1/6,8/6,7 · Umhang 2 4,8 → 4,4 · Donner 1 6,5 → 6,1 · Donner 2 13,0 → 12,4. **Wieder auf dem Stand von R11.**
 - **Korrektur meiner Auflagen 2 und 3:** Ich habe dieselbe Stimmmessung an der R10-Probe ohne Motive wiederholt. Sie ergibt an denselben Stellen dieselben niedrigen Werte (6,5 s: 3,4; 25,5 s: −4,2). Die Fenster liegen an Satzenden und sind nur zum Teil mit Stimme gefüllt; das ist ein Artefakt meiner Methode und kein Motiv-Problem. Die Musikabteilung hatte recht. Mit Motiven bleibt der Abstand je Fenster innerhalb von 0,7 dB zu R10, nur 19,5 s liegt 1,5 dB tiefer. Das ist vertretbar.
 - Ob die Motive musikalisch tragen, entscheidet Sir.
+
+**Sir, 28.12.: „Leitmotive übernehmen“.** Gültige Prolog-Musik ist ab jetzt Runde 12 (7e9effd).
