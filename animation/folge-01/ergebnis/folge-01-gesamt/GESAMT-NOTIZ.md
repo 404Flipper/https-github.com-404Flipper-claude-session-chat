@@ -1,4 +1,23 @@
-# Beerenkrieg – Folge 1, Gesamtfassung (v11: drei Bild-zu-Video-Clips, Folge 7:18,7)
+# Beerenkrieg – Folge 1, Gesamtfassung (v12: 16 Dreier-Clips mit 90er-Filter, Leitmotive, Folge 7:18,2)
+
+**v12 (28.12.)**
+- **Bild-zu-Video:** alle 16 freien Dreier-Clips nach der Freigabeliste der Kontrolle (a382100): 028, 034, 036, 037, 044b, 050a, 053, 056, 059, 059a, 061, 067, 074, 075, 075a, 076. 062 bleibt Werkstatt.
+  - 90er-Filter `neunziger_mild` (2a840e3, von Sir abgenommen) einheitlich auf alle Clips, nach dem Umtakten und vor dem Ton. Taktgenaue Variante (`bild-zu-video/stil-90er/neunziger_mild_takttreu.py`): Sie rechnet zusätzlich bei jedem Zeichnungswechsel neu, so bleiben die Dreier-Halten exakt.
+  - Die Clips laufen bildgenau, nur mit Untertiteln darüber. Sicherungen der Werkstatt-Fassungen: `eNNN_vor_clip.json`.
+  - 034 ist 108 Bilder lang, die Einstellung deshalb 4,5 s statt 5 s.
+- **Impact-Frames (Wunsch Sir):** 050 nur Negativ und Weißblitz (Rot entfernt), 055, 062, 075 (1,0 s, Einschlag), 075a (0,5 s, Aufschlag). 055a ohne Impact.
+- **Ton:**
+  - Prolog = Filmmusik **Runde 12** (Leitmotive, 7e9effd), unverändert, ohne Limiter.
+  - Donner in 055a hervorgehoben: Bett und Musik −6 dB unter dem Treffer.
+  - Geräusche auf die neuen Clip-Treffer gelegt: 075 Explosion 1,0 s, 075a Explosion 0,1 s und Aufprall 0,5/0,85 s, 061 Wurf 1,75 s.
+  - Keine Satzlücken.
+- **Fassungen:** Prolog v11 (Ton R12) · B01 v5 · B02 v5 · B03 v5 · B04 v4 · B05 v8 · B06 v8 · B07 v6 · B08 v5.
+- **Bildzählung:** Gesamt **10 516 Bilder = 438,17 s**. Teil 1 5088 (0–212 s), Teil 2 5428, 720p 10 516. Alle Blöcke dekodiert = soll.
+- **Messung:** Master −16,1 LUFS / −2,2 dBTP. Teil 1 −16,1 / −2,2, Teil 2 −16,3 / −2,9, 720p −16,5 / −2,4 (Spur −0,3 dB).
+- Größen: teil1 48.4 MB · teil2 47.9 MB · 720p 48.1 MB.
+- Bekannter Bruch, kein Einbaufehler: Brökk trägt den Kessel ab 034 vor dem Bauch, in den Einzelbildern von 038 und 040 noch auf der Schulter.
+
+## v11
 
 **v11 (27.12.)**
 - **Anordnung von Sir (27.12.):** Die Bild-zu-Video-Fassungen werden eingebaut.
