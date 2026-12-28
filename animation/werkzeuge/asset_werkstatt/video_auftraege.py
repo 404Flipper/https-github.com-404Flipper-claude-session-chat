@@ -95,7 +95,7 @@ KURZ = {
     "pip": "Pip: smallest boy, brown curls, pointed ears, barefoot, green shirt with sleeves rolled to the forearms, brown shorts (#5D4439), big leather backpack, orange potion",
     "broekk": "Brökk: stocky dwarf boy, red hair and beard, mustard shirt with sleeves rolled to the elbows, bare forearms, leather apron, dark brown trousers (#3D322B), boots, black cauldron of berries",
     "fenja": "Fenja: fox girl with a human freckled face (no snout), fox ears and tail, small pointed ear at the temple, red braids, long-sleeved light green shirt, brown vest, brown trousers (#825846), brown boots",
-    "grimm": "Grimm: human boy with a smooth young human face and a human nose; two round brown bear ears grow from the top of his head in his shaggy brown hair; NO hood, NO bear head, no bear eyes, no snout; brown fur on shoulders, arms and body; short-sleeved brown tunic, furry bare arms, dark brown trousers (#56463F), boots, round wooden shield with iron rim",
+    "grimm": "Grimm: human boy with a smooth young human face and a human nose; two round brown bear ears grow from the top of his head in his shaggy brown hair; NO hood, NO bear head, no bear eyes, no snout; short ragged tunic; BOTH arms fully covered in thick brown bear fur down to clawed hands (never bare skin on the arms); stocky build, round soft face with rosy cheeks; rope belt; olive-green trousers; lace-up boots, round wooden shield with iron rim",
     "selin": "Selin: dark elf girl, lilac skin, white hair, orange eyes, long-sleeved black hoodie with scarf over the mouth, dark grey trousers (#424649), black boots",
 }
 VERBOTE = ("Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, "
@@ -336,7 +336,9 @@ def verdichte(nr, dauer, d):
                    " Exactly ONE of each character, never duplicated." +
                    " Every berry, bunch and potion is orange #E8682A. Draw NO props not named in this prompt (no bottles, "
                    "no loose berries, no extra bunches)."),
-        "anhaenge": [f"referenzen/figuren/{f['sheet']}" for f in figuren] + [d["hintergrund"]["referenz"]],
+        "anhaenge": [f"referenzen/figuren/{f['sheet']}" for f in figuren] +
+                    (["referenzen/figuren/grimm-seite.jpg"] if any(f["name"] == "grimm" for f in figuren) else []) +
+                    [d["hintergrund"]["referenz"]],
         "abnahme_vor_animation": True,
     }
     bew = bewegung_v2(nr, dauer, d, push)

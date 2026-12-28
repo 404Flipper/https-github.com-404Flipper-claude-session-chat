@@ -35,7 +35,7 @@ BASIS = {
     "broekk": "stocky dwarf boy, 9, red hair and beard, mustard-yellow shirt, leather apron, black cauldron full of "
               "rowan berries (42)",
     "fenja": "fox girl, 10, fox ears and bushy fox tail, red braids, freckles, light green shirt, brown vest, berry pouch",
-    "grimm": "human boy with a smooth young human face and a human nose; two round brown bear ears grow from the top of his head in his shaggy brown hair; NO hood, NO bear head, no bear eyes, no snout; brown fur on shoulders, arms and body; 10, tallest, claws, good-natured, big round wooden shield with iron rim",
+    "grimm": "human boy with a smooth young human face and a human nose; two round brown bear ears grow from the top of his head in his shaggy brown hair; NO hood, NO bear head, no bear eyes, no snout; short ragged tunic; BOTH arms fully covered in thick brown bear fur down to clawed hands (never bare skin on the arms); stocky build, round soft face with rosy cheeks; rope belt; olive-green trousers; lace-up boots; 10, tallest, claws, good-natured, big round wooden shield with iron rim",
     "selin": "dark elf girl, 11, lilac skin, white hair, orange-amber eyes, pointed ears, black hoodie with a scarf up "
              "to the nose (mouth always hidden)",
 }
@@ -56,7 +56,7 @@ FARBEN = {
               f"trousers #3D322B, cauldron black #3B3A35, berries orange {BEERE}",
     "fenja": f"hair, ears and tail red #9E4C37 (tail tip white), skin #F1D0BD, shirt light green #C7C29D, vest brown "
              f"#65463C, trousers #825846, berries orange {BEERE}",
-    "grimm": "fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers #56463F, shield wood #77513C "
+    "grimm": "fur brown #714C38 (dark #483028), skin #DDB396, tunic #835F48, trousers olive green, shield wood #77513C "
              "with iron rim #6A5C56",
     "selin": f"skin lilac #A898A4, hair white #DED7D3, eyes orange-amber #C89556, hoodie and scarf black #2E3234, "
              f"trousers #424649, berries orange {BEERE}",
