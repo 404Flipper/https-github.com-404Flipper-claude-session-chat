@@ -241,3 +241,17 @@ Hinweis, keine Auflage:
 | Schnitte | 262,0 / 268,0 / 372,0 / 376,0 / 382,67 s ohne Sprung > 3 dB; 380,0 s +5,9 dB ist der Explosionstreffer, gewollt | ok |
 | Satzlücken | keine; kleinstes 0,4-s-Mittel in 370–385 s bei −23,5 dB, Bett durchgehend | ok |
 | Untertitel 74 | „Dann eben nicht.“ eingebrannt, sichtbar bei 374,5 s | ok |
+
+---
+
+## Gesamtfassung v12 (Commit 5b67c0f), 28.12.2026: FREIGEGEBEN
+
+| Punkt | Gemessen | Urteil |
+|---|---|---|
+| Bildzählung | Teil 1 5088, Teil 2 5428, 720p 10 516 Bilder (438,17 s) | ok |
+| Lautheit / TP | Teil 1 −16,1 / −2,2; Teil 2 −16,3 / −2,9; 720p −16,5 / −2,4 | ok |
+| Prolog | Korrelation mit R12 (Leitmotive) 0,983 | ok |
+| 16 Dreier-Clips | Alle gefunden und bildgenau eingesetzt (Graustufen 48×27; Grundabstand 4–7 durch den 90er-Filter). Startzeiten: 028 136,0 · 034 163,0 · 036 172,5 · 037 176,5 · 044b 220,5 · 050a 250,5 · 053 261,5 · 056 280,5 · 059 294,5 · 059a 298,5 · 061 307,5 · 067 339,5 · 074 371,5 · 075 375,5 · 075a 379,5 · 076 382,17 s | ok |
+| Impact-Bilder | Ausreißer nur in 075 Bild 24–27 und 075a Bild 12–15: Negativ, Rot/Schwarz, Weißblitz, wie vom Studio gemeldet und von Sir für 050 angeordnet | ok |
+| Ton an den Clipgrenzen | Gegen v11 unverändert (163,0 s und 280,5 s geprüft) | ok |
+| Bekannt | Kesselbruch 038/040 (Einzelbilder), 062 noch Einzelbild-Fassung | Hinweis |
