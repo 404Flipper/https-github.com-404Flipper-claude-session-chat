@@ -106,3 +106,28 @@ Hinweise:
 - Offen bei Sir: Klangurteil und die fehlenden Leitmotive.
 
 **Sir, 28.12.:** „Musik gefällt mir, die Platzhalterstimmen hätten nicht sein gemusst.“ Damit ist die ElevenLabs-Musik (Runde 10/11) abgenommen, auch ohne die Serien-Leitmotive. Für Prüfvorlagen an Sir künftig keine Platzhalterstimmen mehr. Die Messung Stimme gegen Musik läuft weiter intern.
+
+## Runde 12 (Commit 7af5615, Leitmotive über der KI-Musik), 28.12.2026: NACHARBEIT an den Effekten
+
+- Bild MD5 = v7. −16,1 LUFS, LRA 2,7, TP −2,2 dBTP (nach AAC −2,0). In Ordnung.
+- Motive gegen R11, Pegel im Abschnitt: Baum-Flöte +1,5 dB im Median (Spitze +5,4), Antwort +1,6, Wacht +2,4 (Spitze +6,7), Ruf tief +0,1. Die Motive sitzen in ihren Abschnitten und enden vor Donner 1 bzw. gehen in Donner 2 auf. Ob sie musikalisch zur KI-Musik passen, entscheidet Sir.
+- **Effekte, Spitze gegen 0,3 s davor (R11 → R12):**
+
+  | Effekt | R11 | R12 |
+  |---|---|---|
+  | Trommel | 6,5 | 3,6 |
+  | Glitzern 1 | 4,2 | **2,1** |
+  | Glitzern 2 | 6,4 | 3,9 |
+  | Glitzern 3 | 6,4 | 4,3 |
+  | Banner 1 | 3,2 | 3,2 |
+  | Umhang 2 | 4,8 | 3,7 |
+  | Donner 1 | 6,5 | **3,0** |
+  | Donner 2 | 13,0 | 12,4 |
+
+  Die Motive füllen die Lücke vor jedem Effekt. Dadurch verliert jeder Treffer etwa 2–3,5 dB Abstand. Donner 1 fällt unter den Stand von R10, den Sir als zu schwach hätte hören sollen. Glitzern 1 geht unter.
+- **Stimme gegen Musik** (intern, Sprachband, 0,5-s-Fenster): Median 8,4 dB (R11 etwa 10). In den Fenstern an Satzenden mit Motiv (6,5 s, 19,5 s) nur 2–3 dB. Bei 25,5 s überdeckt der Ruf in Donner 2 das Satzende.
+
+**Auflagen:**
+1. Motive vor jedem Effekt 0,25 s absenken (−6 dB, weiche Rampe) bzw. den Ton dort enden lassen, damit Trommel (3,75), Glitzern (9,0/9,5/10,25) und Donner 1 (21,75) wieder in eine Lücke treffen.
+2. Wacht-Flöte bei 19,5–19,9 s und Baum-Flöte bei 6,3–6,65 s unter die Satzenden legen (−3 dB) oder kürzen.
+3. Den großen Ruf erst nach dem letzten Wort einsetzen lassen (nach 25,6 s).
