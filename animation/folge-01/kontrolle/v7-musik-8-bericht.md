@@ -104,3 +104,5 @@ Hinweise:
 - Donner 1, Spitze gegen 0,3 s davor: 6,5 dB (R10 4,7). Er trägt jetzt.
 - Donner 2 (13,0) und Glitzern 2 (6,4) sind unverändert.
 - Offen bei Sir: Klangurteil und die fehlenden Leitmotive.
+
+**Sir, 28.12.:** „Musik gefällt mir, die Platzhalterstimmen hätten nicht sein gemusst.“ Damit ist die ElevenLabs-Musik (Runde 10/11) abgenommen, auch ohne die Serien-Leitmotive. Für Prüfvorlagen an Sir künftig keine Platzhalterstimmen mehr. Die Messung Stimme gegen Musik läuft weiter intern.
