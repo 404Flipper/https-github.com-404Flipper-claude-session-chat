@@ -56,3 +56,19 @@ Zum Vorschlag der Koordination für schnelle Bewegungen: Mitzieher mit Hintergru
 | 076 v25 | Feste Kamera (Hintergrund 0). Max geht nach rechts aus dem Bild, das ist richtig. **Grimm bleibt die ganzen 6 s an derselben Bildstelle** (dunkler Schwerpunkt x = 214–217 von 480): Er **geht auf der Stelle**. Dazu schaut er nach LINKS, während der Abzug nach rechts geht. | **zurück**. Die Gemini-Logikprüfung hat das als „ja“ durchgelassen. |
 
 **Zur Gemini-Logikprüfung:** Sie hat bei 076 eine Figur, die auf der Stelle geht, nicht erkannt. Die Prüfung muss deshalb **je Figur** einzeln fragen und braucht zusätzlich eine Messung: Bildposition jeder Figur im ersten, mittleren und letzten Bild. Bei fester Kamera muss sich jede gehende Figur um mindestens 25 % der Bildbreite in Blickrichtung verschieben.
+
+## Sirs Regel „Cali wirft einzelne Beeren“ und Nachprüfung 061
+
+Neuer Prüfpunkt bei jedem Cali-Wurf: **genau eine Beere in der Wurfhand, kein Büschel, kein Stiel.**
+
+Nachprüfung von Clip 061 (freigegeben 6ced52a), jedes 2. Bild im Wurf (`bilder/clip061-handwechsel.jpg`):
+- Die Beere liegt beim Ausholen in der **hinteren** Hand über dem Kopf. Im Abwurfbild sitzt sie plötzlich in der **vorderen** ausgestreckten Hand, an einem **Stiel**. Sie springt also von Hand zu Hand, ohne Übergang.
+- Das fliegende Objekt ist 1–2 Bilder lang ein kleines Büschel mit Stiel. Das hatte ich nur als Hinweis vermerkt; nach Sirs Regel ist es ein Mangel.
+
+**Meine Freigabe von 061 ist zurückgezogen.** Neu erzeugen mit: „Cali throws with his RIGHT (rear) arm only: wind-up overhead with the single berry in the right hand, the same right arm swings forward and releases ONE single loose orange berry (no stem, no bunch); the left hand stays empty.“ Vorher muss die Logikprüfung „Requisiten wechseln nicht die Hand“ bestehen.
+
+Andere Cali-Einstellungen:
+- 075a: eine einzelne Beere, das stimmt.
+- 048 (Schlüsselbild): eine einzelne Beere in der hinteren Hand, das stimmt.
+
+Zu 059a (Hinweis der Werkstatt): Im freigegebenen 059a v2 ist Tonis Kopf nach links gewandt, und der Hintergrund zieht nach rechts oben ab. Er fährt also nach links unten. Das Urteil bleibt; die Brettspitze zeigt bergauf, wie beim Surfen üblich.
