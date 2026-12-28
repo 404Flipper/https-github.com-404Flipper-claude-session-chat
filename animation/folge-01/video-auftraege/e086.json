@@ -31,5 +31,6 @@
   "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
   "Füße haften am Boden, kein Gleiten"
  ],
- "quelle": "zeichenauftraege/e086.json"
+ "quelle": "zeichenauftraege/e086.json",
+ "wiederverwendung": {}
 }

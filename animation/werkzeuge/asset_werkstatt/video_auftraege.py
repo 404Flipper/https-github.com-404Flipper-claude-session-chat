@@ -485,3 +485,83 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------- Wiederverwendung (Sirs Vorgabe, 28.12.)
+def wiederverwendung():
+    """Aus den bib-Namen der Zeichenaufträge: welche Einstellungen dieselben Posen/Kulissen teilen.
+    clip      – alle Figuren und Kulisse gleich: fertigen Clip übernehmen (kürzen/schleifen/gespiegelt), nicht neu erzeugen
+    bild      – mindestens eine Figur in gleicher Pose: deren abgenommenes Schlüsselbild als Start/Referenz nehmen
+    kulisse   – gleiche Kulissenvorlage: die schon erzeugte Gemini-Kulisse dieser Einstellung als Hintergrund anhängen"""
+    za = os.path.join(Z.FOLGE, "zeichenauftraege")
+    info = {}
+    for n in sorted(os.listdir(za)):
+        if not n.endswith(".json"):
+            continue
+        d = json.load(open(os.path.join(za, n)))
+        bibs = []
+        for f in d["figuren"]:
+            b = [e["bib"] for e in f["folge"] if e.get("bib")]
+            bibs.append((f["name"], b[0] if b else None))
+        info[d["nr"]] = {"bibs": bibs, "hg": d["hintergrund"]["referenz"]}
+    reihen = sorted(info)
+    ergebnis = {}
+    for nr in reihen:
+        me = info[nr]
+        clip = bild = kulisse = None
+        for fr in reihen:
+            if fr >= nr:
+                break
+            o = info[fr]
+            if not clip and me["bibs"] and all(b for _, b in me["bibs"]) and sorted(me["bibs"]) == sorted(o["bibs"]) \
+                    and me["hg"] == o["hg"]:
+                clip = fr
+            gemeinsam = {b for _, b in me["bibs"] if b} & {b for _, b in o["bibs"] if b}
+            if not bild and gemeinsam:
+                bild = (fr, sorted(gemeinsam))
+            # Prolog (goldenes Licht) und Rückblenden (verwaschen) sind keine Kulissenquelle für die Handlung
+            andere_lichtwelt = ((fr <= "005" or fr == "072") != (nr <= "005" or nr == "072")) or fr == "010"
+            if not kulisse and me["hg"] == o["hg"] and not me["hg"].startswith("prozedural") and not andere_lichtwelt:
+                kulisse = fr
+        w = {}
+        if clip:
+            w["clip"] = {"von": f"e{clip}", "hinweis": "gleiche Posen und Kulisse: fertigen Clip übernehmen (kürzen, "
+                                                       "schleifen oder anderer Ausschnitt) statt neu zu erzeugen"}
+        elif bild:
+            w["schluesselbild"] = {"von": f"e{bild[0]}", "posen": bild[1],
+                                   "hinweis": "abgenommenes Schlüsselbild dieser Einstellung als Start/Referenz für "
+                                              "die gemeinsame Figur nehmen, nur Abweichendes neu"}
+        if kulisse:
+            w["kulisse"] = {"von": f"e{kulisse}", "hinweis": "schon erzeugte Kulisse dieser Einstellung als "
+                                                             "Hintergrund-Referenz anhängen (gleicher Ort, gleiches Licht)"}
+        ergebnis[nr] = w
+    return ergebnis
+
+
+def wiederverwendung_eintragen():
+    w = wiederverwendung()
+    zeilen = []
+    for nr, eintrag in w.items():
+        p = os.path.join(AUS, f"e{nr}.json")
+        if not os.path.exists(p):
+            continue
+        v = json.load(open(p))
+        v["wiederverwendung"] = eintrag
+        if "clip" in eintrag:
+            v["prioritaet"] = 3
+        json.dump(v, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if eintrag:
+            zeilen.append(f"| {nr} | " + " · ".join(f"{k}: {x['von']}" for k, x in eintrag.items()) + " |")
+    with open(os.path.join(AUS, "WIEDERVERWENDUNG.md"), "w", encoding="utf-8") as fh:
+        fh.write("# Wiederverwendung (Vorgabe von Sir, 28.12.)\n\nWas schon gezeichnet ist, wird wiederverwendet. "
+                 "clip = fertigen Clip übernehmen (kein neuer Clip, Priorität 3); schluesselbild = abgenommenes "
+                 "Schlüsselbild als Start/Referenz; kulisse = erzeugte Kulisse als Hintergrund-Referenz.\n\n"
+                 "| Nr | Wiederverwendung |\n|---|---|\n" + "\n".join(zeilen) + "\n")
+    n_clip = sum(1 for e in w.values() if "clip" in e)
+    n_bild = sum(1 for e in w.values() if "schluesselbild" in e)
+    n_kul = sum(1 for e in w.values() if "kulisse" in e)
+    print(f"Wiederverwendung: {n_clip} ganze Clips, {n_bild} Schlüsselbilder, {n_kul} Kulissen")
+
+
+if __name__ == "__main__":
+    wiederverwendung_eintragen()

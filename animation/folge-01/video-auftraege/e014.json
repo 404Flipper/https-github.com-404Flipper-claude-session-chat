@@ -36,5 +36,11 @@
   "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)",
   "Toni: goggles clean, blue-green glass"
  ],
- "quelle": "zeichenauftraege/e014.json"
+ "quelle": "zeichenauftraege/e014.json",
+ "wiederverwendung": {
+  "kulisse": {
+   "von": "e007",
+   "hinweis": "schon erzeugte Kulisse dieser Einstellung als Hintergrund-Referenz anhängen (gleicher Ort, gleiches Licht)"
+  }
+ }
 }

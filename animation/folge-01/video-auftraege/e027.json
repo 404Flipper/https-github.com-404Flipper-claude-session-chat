@@ -37,5 +37,11 @@
   "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen",
   "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)"
  ],
- "quelle": "zeichenauftraege/e027.json"
+ "quelle": "zeichenauftraege/e027.json",
+ "wiederverwendung": {
+  "kulisse": {
+   "von": "e007",
+   "hinweis": "schon erzeugte Kulisse dieser Einstellung als Hintergrund-Referenz anhängen (gleicher Ort, gleiches Licht)"
+  }
+ }
 }

@@ -55,5 +55,14 @@
   "Wurf: derselbe Wurfarm durchgehend (Seite laut 'seite'), lesbar als Ausholen – Pause – Wurf – Nachschwung",
   "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen"
  ],
- "quelle": "zeichenauftraege/e038.json"
+ "quelle": "zeichenauftraege/e038.json",
+ "wiederverwendung": {
+  "schluesselbild": {
+   "von": "e034",
+   "posen": [
+    "pip_gehen_rechts_0"
+   ],
+   "hinweis": "abgenommenes Schlüsselbild dieser Einstellung als Start/Referenz für die gemeinsame Figur nehmen, nur Abweichendes neu"
+  }
+ }
 }

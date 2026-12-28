@@ -34,5 +34,11 @@
   "Füße haften am Boden, kein Gleiten",
   "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)"
  ],
- "quelle": "zeichenauftraege/e031.json"
+ "quelle": "zeichenauftraege/e031.json",
+ "wiederverwendung": {
+  "kulisse": {
+   "von": "e006",
+   "hinweis": "schon erzeugte Kulisse dieser Einstellung als Hintergrund-Referenz anhängen (gleicher Ort, gleiches Licht)"
+  }
+ }
 }

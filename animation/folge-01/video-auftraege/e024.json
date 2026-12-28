@@ -23,5 +23,11 @@
  "pruefung": [
   "reine Kulisse/Effekt: Stil wie die Kulisse, kein Flackern, Nebenbewegung ≤ 1,5 s Standbild"
  ],
- "quelle": "zeichenauftraege/e024.json"
+ "quelle": "zeichenauftraege/e024.json",
+ "wiederverwendung": {
+  "kulisse": {
+   "von": "e023",
+   "hinweis": "schon erzeugte Kulisse dieser Einstellung als Hintergrund-Referenz anhängen (gleicher Ort, gleiches Licht)"
+  }
+ }
 }

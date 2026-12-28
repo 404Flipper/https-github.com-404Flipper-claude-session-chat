@@ -53,5 +53,11 @@
   "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen",
   "Toni: goggles smeared with orange berry juice (since shot 62)"
  ],
- "quelle": "zeichenauftraege/e068.json"
+ "quelle": "zeichenauftraege/e068.json",
+ "wiederverwendung": {
+  "kulisse": {
+   "von": "e036",
+   "hinweis": "schon erzeugte Kulisse dieser Einstellung als Hintergrund-Referenz anhängen (gleicher Ort, gleiches Licht)"
+  }
+ }
 }

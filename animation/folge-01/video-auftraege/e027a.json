@@ -23,5 +23,6 @@
  "pruefung": [
   "reine Kulisse/Effekt: Stil wie die Kulisse, kein Flackern, Nebenbewegung ≤ 1,5 s Standbild"
  ],
- "quelle": "zeichenauftraege/e027a.json"
+ "quelle": "zeichenauftraege/e027a.json",
+ "wiederverwendung": {}
 }

@@ -40,5 +40,11 @@
   "Füße haften am Boden, kein Gleiten",
   "Toni: goggles clean, blue-green glass"
  ],
- "quelle": "zeichenauftraege/e044b.json"
+ "quelle": "zeichenauftraege/e044b.json",
+ "wiederverwendung": {
+  "kulisse": {
+   "von": "e044a",
+   "hinweis": "schon erzeugte Kulisse dieser Einstellung als Hintergrund-Referenz anhängen (gleicher Ort, gleiches Licht)"
+  }
+ }
 }

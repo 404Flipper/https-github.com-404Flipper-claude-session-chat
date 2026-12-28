@@ -37,5 +37,11 @@
   "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)",
   "Toni: goggles smeared with orange berry juice (since shot 62)"
  ],
- "quelle": "zeichenauftraege/e063.json"
+ "quelle": "zeichenauftraege/e063.json",
+ "wiederverwendung": {
+  "kulisse": {
+   "von": "e036",
+   "hinweis": "schon erzeugte Kulisse dieser Einstellung als Hintergrund-Referenz anhängen (gleicher Ort, gleiches Licht)"
+  }
+ }
 }

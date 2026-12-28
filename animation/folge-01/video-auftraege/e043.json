@@ -60,5 +60,21 @@
   "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen",
   "Toni: goggles clean, blue-green glass"
  ],
- "quelle": "zeichenauftraege/e043.json"
+ "quelle": "zeichenauftraege/e043.json",
+ "wiederverwendung": {
+  "schluesselbild": {
+   "von": "e035",
+   "posen": [
+    "grimm_gehen_links_0",
+    "max_gehen_links_6bueschel_0",
+    "selin_gehen_links_0",
+    "toni_gehen_links_brille_sauber_0"
+   ],
+   "hinweis": "abgenommenes Schlüsselbild dieser Einstellung als Start/Referenz für die gemeinsame Figur nehmen, nur Abweichendes neu"
+  },
+  "kulisse": {
+   "von": "e036",
+   "hinweis": "schon erzeugte Kulisse dieser Einstellung als Hintergrund-Referenz anhängen (gleicher Ort, gleiches Licht)"
+  }
+ }
 }

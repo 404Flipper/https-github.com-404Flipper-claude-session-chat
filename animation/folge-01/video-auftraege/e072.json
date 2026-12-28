@@ -46,5 +46,11 @@
   "Wurf: derselbe Wurfarm durchgehend (Seite laut 'seite'), lesbar als Ausholen – Pause – Wurf – Nachschwung",
   "Hände vor dem Körper/an Requisiten 4-fach auf Geisterbilder und Fingerzahl prüfen"
  ],
- "quelle": "zeichenauftraege/e072.json"
+ "quelle": "zeichenauftraege/e072.json",
+ "wiederverwendung": {
+  "kulisse": {
+   "von": "e005",
+   "hinweis": "schon erzeugte Kulisse dieser Einstellung als Hintergrund-Referenz anhängen (gleicher Ort, gleiches Licht)"
+  }
+ }
 }
