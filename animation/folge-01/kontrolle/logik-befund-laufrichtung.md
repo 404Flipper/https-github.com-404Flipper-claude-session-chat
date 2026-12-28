@@ -72,3 +72,18 @@ Andere Cali-Einstellungen:
 - 048 (Schlüsselbild): eine einzelne Beere in der hinteren Hand, das stimmt.
 
 Zu 059a (Hinweis der Werkstatt): Im freigegebenen 059a v2 ist Tonis Kopf nach links gewandt, und der Hintergrund zieht nach rechts oben ab. Er fährt also nach links unten. Das Urteil bleibt; die Brettspitze zeigt bergauf, wie beim Surfen üblich.
+
+## Abgaben 0040c5c (Dreier, Ebenenverfahren), 28.12.2026
+
+| Clip | Befund | Urteil |
+|---|---|---|
+| 076 + Schlüsselbild v3 | Mitzieher, Hintergrund −84 bei Blick nach rechts (richtig). Grimm stämmig, Fellarme, Mähne mit Ohren, keine Kapuze, Toni bäuchlings über der Schulter. Max geht vor und verlässt das Bild rechts. Zwei Arme und zwei Beine je Figur. | **FREIGEGEBEN** |
+| 075 | Feuerball von links oben, Explosion links am Stamm, Cali hechtet nach rechts, rollt ab und kniet mit dem Arm über dem Kopf. Anschluss an 075a stimmt. Farbdrift 12,2 durch den Feuerschein, akzeptiert. **Mund in 4–5 Zeichnungen weit offen** (Schreck, ca. 0,7–1,5 s), Beleg `bilder/clip075-dreier-mund.png`. | **frei mit Auflage**: Mund in diesen Zeichnungen lokal schließen (eine Zeichnung mit geschlossenem Mund als Vorlage), nichts sonst verändern |
+| 061 | Rechter Arm wirft eine einzelne Beere ohne Stiel; die Beere wird vor der Brust sichtbar in die Wurfhand genommen. **Aber nach dem Abwurf hält die hintere Hand an der Hüfte eine ZWEITE Beere** (ab etwa 2 s bis zum Ende, Beleg `bilder/clip061-dreier-zweite-beere.png`). Sie entsteht aus dem Nichts. | **frei mit Auflage**: die Beere in der Hand lokal wegretuschieren (Handfläche leer), in allen Bildern nach dem Abwurf |
+| 034 (Ebenen) | Richtung, Ausgang rechts und Grünkante in Ordnung. **Aber die Füße gleiten.** Brökks hinterer Fuß wandert in jeder Zeichnung etwa 40 px weiter (Sohlenkante x: 622 → 663 → 737 → 824 → 904 → 985). Zwischendurch läuft er sogar **rückwärts** (985 → 952 → 933). Ein Standfuß bleibt nie stehen: Das gesetzte Tempo von 330 px/s passt nicht zur Schrittlänge des Zyklus. | **zurück** |
+
+**Ebenenverfahren, Korrektur für 034, 035, 044 und 062:**
+1. Im Grünzyklus die Standphase je Schritt bestimmen. Das ist das Bild, in dem ein Fuß den Boden berührt, bis er wieder abhebt.
+2. Während der Standphase die Ebene **genau so weit** verschieben, dass der Standfuß im Gesamtbild stillsteht. Das Tempo ergibt sich also aus dem Zyklus und wird nicht gesetzt.
+3. Wenn das zu langsam oder zu schnell für die Einstellung ist, den Zyklus im Prompt mit anderer Schrittlänge erzeugen, nicht das Schiebetempo ändern.
+4. Gegenprobe: Sohlenposition in der Standphase, höchstens ±2 % der Figurhöhe Bewegung.

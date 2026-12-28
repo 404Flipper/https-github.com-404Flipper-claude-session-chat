@@ -49,3 +49,9 @@ Diese Dateien ersetzen die Zweier-Fassungen der freigegebenen Clips:
 Kein Standbild über 1,5 s. Einzelbilder kommen nur als letztes Bild eines Clips vor.
 
 **062 v4:** Toni schaut und läuft jetzt nach links, das stimmt. Bei fester Kamera kommt er aber nur etwa 12 % der Bildbreite voran. Nach dem Sturz ist **der Mund weit offen und weint** (Synchro-Regel), bevor der Arm ihn verdeckt. Beleg `bilder/clip062-v4-mund.jpg`. Zurück; lokal retten lässt sich das nur, indem die Sitzphase bis zum verdeckten Arm durch die Halte des Armbilds ersetzt wird.
+
+## Neu (0040c5c)
+| 076 | dreier/e076_dreier.mp4 | frei, mit Schlüsselbild v3 |
+| 075 | dreier/e075_dreier.mp4 | frei nach Auflage (Mund lokal schließen) |
+| 061 | dreier/e061_dreier.mp4 | frei nach Auflage (zweite Beere in der hinteren Hand wegretuschieren) |
+| 034 | dreier/e034_dreier_ebenen.mp4 | zurück: Fußgleiten |
