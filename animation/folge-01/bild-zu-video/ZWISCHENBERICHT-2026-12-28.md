@@ -27,17 +27,17 @@
 **Nachtrag 06:10 UTC:** 034 ist FREIGEGEBEN. Die Schlüsselbilder 027, 038 und 048 sind lokal auf die geforderte Büschel- bzw. Beerenzahl gebracht (cd07303). 044a ist offen, weil von hinten kein Platz für sechs Büschel ist; die Entscheidung liegt bei der Kontrolle. 030, 052 und 080 lassen sich nicht schneiden, weil ihre Quellclips 018, 051 und 065 nie animiert wurden.
 
 **Bei der Kontrolle zur Nachprüfung** (zweite Nachbesserung, Commit 01d39d2):
-- **075:** Mund in 9 Zeichnungen lokal geschlossen.
-- **061:** zweite Beere aus der hinteren Hand entfernt.
+- **075:** Mund in 9 Zeichnungen lokal geschlossen, kurze gebogene Mundlinie, Bild 21 (Geisterbild) ersetzt.
+- **061:** zweite Beere entfernt, Faust mit Fingerlinien nachgezeichnet.
 
 
 ## Offen und ohne Guthaben nicht machbar
 - **035, 044:** Mehrfiguren-Gehszenen nach dem 034-Verfahren. Kulissen sind schon geleert (`ebenen/`). Gemini-Freistellung und Gänge fehlen noch.
 - **062:** Toni läuft nach links, Treffer, Sturz. Zwei Fehlversuche, zurückgestellt. Geplant ist das 034-Verfahren.
 - **077:** hohe Totale vom Rückzug. Noch nicht erzeugt.
-- **027, 038, 044a, 048:** Büschelzahl lokal ergänzen (Sirs Entscheidung, geht ohne Guthaben), danach animieren (braucht Guthaben).
+- **027, 038, 048:** Zahl ist ergänzt, das Animieren braucht Guthaben. **044a:** Entscheidung der Kontrolle steht aus.
 - **043:** Schlüsselbild frei, noch nicht animiert.
-- **030, 052, 080:** sollen aus vorhandenen Clips geschnitten werden (geht ohne Guthaben).
+- **030, 052, 080:** Ihre Quellclips 018, 051 und 065 fehlen, deshalb braucht es Guthaben.
 
 ## Neue Werkzeuge (in diesem Ordner)
 | Werkzeug | Zweck |
