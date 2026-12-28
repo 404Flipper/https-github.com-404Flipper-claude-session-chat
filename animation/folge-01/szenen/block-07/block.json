@@ -103,12 +103,17 @@
    "atmo": "hain",
    "geraeusche": [
     {
+     "art": "wusch",
+     "zeit": 0.5,
+     "staerke": 0.7
+    },
+    {
      "art": "explosion",
-     "zeit": 0.5
+     "zeit": 1.0
     },
     {
      "art": "rascheln",
-     "zeit": 0.9
+     "zeit": 1.4
     }
    ],
    "akkord": [
@@ -128,17 +133,17 @@
     },
     {
      "art": "explosion",
-     "zeit": 0.08,
+     "zeit": 0.1,
      "staerke": 0.6
     },
     {
      "art": "aufprall",
-     "zeit": 0.6,
+     "zeit": 0.5,
      "staerke": 0.6
     },
     {
      "art": "aufprall",
-     "zeit": 1.0,
+     "zeit": 0.85,
      "staerke": 0.3
     }
    ],
