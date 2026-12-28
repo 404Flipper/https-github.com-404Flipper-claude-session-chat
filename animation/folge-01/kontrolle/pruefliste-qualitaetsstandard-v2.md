@@ -115,3 +115,5 @@ Jeder Clip bringt `gemini_pruefung` mit fünf Werten mit: Logik, Bodenhaftung, m
 - **Nah und Halbnah** (Büschel bzw. Beeren deutlich lesbar, z. B. 012, 027, 044a, Calis Beutel in 038 und 048): Die genaue Zahl ist Pflicht. Fehlende Büschel werden **lokal im Schlüsselbild eingesetzt** (wie die 5. Beere in 075a), nicht per Gemini-Edit. Im Clip prüft die Kontrolle, dass die Zahl über alle Bilder konstant bleibt.
 - **Totalen** (Büschel nur wenige Pixel groß, z. B. 043, 077): Es gilt „**Zahl bleibt im ganzen Clip gleich**“ statt einer genauen Zahl.
 - Für beide gilt: Nichts taucht auf oder verschwindet ohne Handlung (Objektpermanenz).
+
+**Entscheidung Sir (28.12., über die Koordination):** Für die Gemini-Bewertung gilt die Schwelle „alle fünf Werte ≥ 4“ (Median aus 3 Läufen) als **Pflicht vor der Abgabe**. Die Übergangsregel „nur Hinweis“ ist aufgehoben. Ein Clip braucht beides: das Gemini-PASS und die Abnahme der Kontrolle. Die 16 bereits freigegebenen Clips werden nachbewertet; was unter 4 bleibt, kommt auf eine Nachbesserungsliste für Sir und bleibt bis zu seinem Wort in der Gesamtfassung.
