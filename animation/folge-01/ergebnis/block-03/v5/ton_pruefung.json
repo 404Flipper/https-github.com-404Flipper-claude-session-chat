@@ -1,0 +1,47 @@
+{
+ "lufs": -16.1,
+ "true_peak": -2.9,
+ "absenkung_min_db": -5.6,
+ "saetze": [
+  {
+   "satz": "Grimm vorn. Toni über den Hang.",
+   "start": 0.8,
+   "absenkung_db": -1.5
+  },
+  {
+   "satz": "Und Selin …",
+   "start": 6.4,
+   "absenkung_db": 16.6
+  },
+  {
+   "satz": "Donnersippe! Zum Baum!",
+   "start": 20.1,
+   "absenkung_db": 2.0
+  },
+  {
+   "satz": "Sie kommen!",
+   "start": 28.0,
+   "absenkung_db": 3.6
+  },
+  {
+   "satz": "Die Donnersippe. Zum Baum.",
+   "start": 31.7,
+   "absenkung_db": -0.4
+  },
+  {
+   "satz": "Dann sind wir zuerst da.",
+   "start": 37.8,
+   "absenkung_db": 0.1
+  },
+  {
+   "satz": "Gegen Max? Auf offenem Feld?",
+   "start": 42.6,
+   "absenkung_db": 0.3
+  },
+  {
+   "satz": "Gerade gegen Max.",
+   "start": 48.0,
+   "absenkung_db": -5.6
+  }
+ ]
+}

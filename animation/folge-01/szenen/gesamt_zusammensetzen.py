@@ -24,7 +24,7 @@ for name, mp4, bj in fassungen[1:]:
         t0 += sp["dauer"]
 ton.block_ton(einst, A+'bloecke.wav', {"lautheit": -16})
 # Prolog-Ton (v10, unter den Sätzen ≥ 6 dB geduckt) + Blockton ohne Lücke
-PROLOG_TON = F+'ergebnis/v7-musik-9/beerenkrieg-f01-prolog-v7-musik-9.mp4'  # Filmmusik Runde 9 (Musikabteilung e74eeda, freigegeben), unverändert, ohne Limiter
+PROLOG_TON = F+'ergebnis/v7-musik-11/beerenkrieg-f01-prolog-v7-musik-11.mp4'  # Filmmusik Runde 11 (Musikabteilung a495c22, von Sir abgenommen), unverändert, ohne Limiter
 subprocess.run(['ffmpeg','-v','error','-y','-i',PROLOG_TON,'-vn','-ar','48000','-ac','2','-af','apad=whole_dur=27,atrim=end=27',A+'prolog.wav'],check=True)  # AAC-Spur ist 26,987 s: auf 27,0 s auffüllen; Höhen −9 dB ab 2 kHz = Wind (Musik liegt unter 1,1 kHz)
 subprocess.run(['ffmpeg','-v','error','-y','-i',A+'prolog.wav','-i',A+'bloecke.wav','-filter_complex','[0:a][1:a]concat=n=2:v=0:a=1[a]','-map','[a]',A+'roh.wav'],check=True)
 prolog_saetze = []

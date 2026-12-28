@@ -1,0 +1,122 @@
+[
+ {
+  "nr": "023",
+  "start": 0.0,
+  "dauer": 6,
+  "saetze": [
+   {
+    "text": "Grimm vorn. Toni über den Hang.",
+    "start": 0.8,
+    "ende": 4.2
+   }
+  ]
+ },
+ {
+  "nr": "024",
+  "start": 6.0,
+  "dauer": 4,
+  "saetze": [
+   {
+    "text": "Und Selin …",
+    "start": 6.4,
+    "ende": 8.4
+   }
+  ]
+ },
+ {
+  "nr": "025",
+  "start": 10.0,
+  "dauer": 5,
+  "saetze": []
+ },
+ {
+  "nr": "026",
+  "start": 15.0,
+  "dauer": 4,
+  "saetze": []
+ },
+ {
+  "nr": "027",
+  "start": 19.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Donnersippe! Zum Baum!",
+    "start": 20.1,
+    "ende": 22.6
+   }
+  ]
+ },
+ {
+  "nr": "027a",
+  "start": 24.0,
+  "dauer": 2,
+  "saetze": []
+ },
+ {
+  "nr": "028",
+  "start": 26.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Sie kommen!",
+    "start": 28.0,
+    "ende": 29.6
+   }
+  ]
+ },
+ {
+  "nr": "029",
+  "start": 31.0,
+  "dauer": 6,
+  "saetze": [
+   {
+    "text": "Die Donnersippe. Zum Baum.",
+    "start": 31.7,
+    "ende": 34.9
+   }
+  ]
+ },
+ {
+  "nr": "030",
+  "start": 37.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Dann sind wir zuerst da.",
+    "start": 37.8,
+    "ende": 40.4
+   }
+  ]
+ },
+ {
+  "nr": "031",
+  "start": 42.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Gegen Max? Auf offenem Feld?",
+    "start": 42.6,
+    "ende": 45.6
+   }
+  ]
+ },
+ {
+  "nr": "032",
+  "start": 47.0,
+  "dauer": 4,
+  "saetze": [
+   {
+    "text": "Gerade gegen Max.",
+    "start": 48.0,
+    "ende": 50.3
+   }
+  ]
+ },
+ {
+  "nr": "033",
+  "start": 51.0,
+  "dauer": 2,
+  "saetze": []
+ }
+]
