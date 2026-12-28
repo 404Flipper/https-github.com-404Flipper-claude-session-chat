@@ -1,0 +1,131 @@
+{
+ "figuren": [
+  {
+   "name": "Grimm",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick- und Gehrichtung weisen durchgehend nach links (Frame 0-29)."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Charakter bewegt sich auf statischem Hintergrund nur auf der Stelle (Frame 0-29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Korrekte Anzahl an Gliedmaßen ohne Fehlbildungen (Frame 0-29)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Erscheinungsbild stimmt mit dem Model-Sheet überein (Frame 0-29)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine unpassenden Objekte oder Geschosse vorhanden (Frame 0-29)."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mundpartie bleibt unverändert geschlossen (Frame 0-29)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Laufrichtung nach links befolgt die räumliche Vorgabe (Frame 0-29)."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Traditioneller 2D-Animationsstil bleibt gewahrt (Frame 0-29)."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Schild bleibt konsistent im Bild (Frame 0-29)."
+    }
+   }
+  },
+  {
+   "name": "Max",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick und Laufbewegung sind konsistent nach links ausgerichtet (Frame 0-29)."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Marschiert auf der Stelle ohne echten Raumgewinn (Frame 0-29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Zwei Arme und zwei Beine durchgehend sichtbar (Frame 0-29)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Proportionen und Kleidung entsprechen der Vorlage (Frame 0-29)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Anzahl der Beerenbündel bleibt konstant (Frame 0-29)."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Keine Mundbewegungen erkennbar (Frame 0-29)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Bewegungsschema passt zur Szenenabfolge nach links (Frame 0-29)."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Animationsfluss entspricht 2D-Zeichentrick (Frame 0-29)."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Gürtelobjekte bleiben dauerhaft vorhanden (Frame 0-29)."
+    }
+   }
+  },
+  {
+   "name": "Toni",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Ausrichtung folgt durchgehend der Bewegungsrichtung nach links (Frame 0-29)."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Kein räumliches Vorankommen auf dem festen Hintergrund (Frame 0-29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Gliedmaßenanzahl zeigt keine Abweichungen (Frame 0-29)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Modelltreue bezüglich Kleidung und Brille gewahrt (Frame 0-29)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine Geschosse im Umlauf (Frame 0-29)."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt durchgehend unverändert (Frame 0-29)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Konform mit der geforderten Laufrichtung nach links (Frame 0-29)."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Zeigt typische Merkmale limitierter 2D-Animation (Frame 0-29)."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Ausrüstung bleibt vollständig erhalten (Frame 0-29)."
+    }
+   }
+  }
+ ],
+ "gesamt": "nein",
+ "clip": "e044_L0.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 10031
+}

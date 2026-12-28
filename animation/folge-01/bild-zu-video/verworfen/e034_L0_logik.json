@@ -1,0 +1,90 @@
+{
+ "figuren": [
+  {
+   "name": "Brökk",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick- und Bewegungsrichtung stimmen überein (Frames 0-26)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Schreitet kontinuierlich von links nach rechts durch das Bild."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Zwei Arme und Beine, Ärmel weichen nicht von der Vorlage ab."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Proportionen, Kleidung und Kessel entsprechen dem Modellblatt."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Kessel enthält durchgehend korrekte orangefarbene Beeren."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt durchgehend geschlossen."
+    },
+    "anschluss": {
+     "ok": "nein",
+     "grund": "Laufrichtung nach rechts verletzt die räumliche Grundregel für Angreifer."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Klassische 2D-Zeichnungsdynamik ohne KI-Verzerrungen."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Kessel bleibt durchgehend in den Händen erhalten."
+    }
+   }
+  },
+  {
+   "name": "Pip",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Ausrichtung und Laufbewegung erfolgen nach rechts."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Legt kontinuierlich Strecke über dem Hintergrund zurück."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Anatomie mit vier Gliedmaßen bleibt stabil."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Erscheinungsbild und Rucksack stimmen mit der Vorlage überein."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine fehlerhaften Geschosse oder Abweichungen sichtbar."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Keine Mundbewegungen erkennbar."
+    },
+    "anschluss": {
+     "ok": "nein",
+     "grund": "Bewegung nach rechts verstößt gegen die festgelegte Raumrichtung."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Handgezeichneter Charakter der Animation bleibt gewahrt."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Rucksack und Ausrüstung bleiben unverändert vorhanden."
+    }
+   }
+  }
+ ],
+ "gesamt": "nein",
+ "clip": "e034_L0.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 8127
+}

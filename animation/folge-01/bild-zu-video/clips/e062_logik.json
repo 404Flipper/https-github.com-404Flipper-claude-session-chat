@@ -1,0 +1,49 @@
+{
+ "figuren": [
+  {
+   "name": "Toni",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Faces left while running left; knockback pushes right logically (frames 0-12)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Progresses along the ground path before impact (frames 0-4)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Anatomy remains consistent with two arms and two legs (frames 0-29)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Matches model sheet costume, goggles, and green goblin proportions."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Single orange berry enters from left frame edge at frame 5."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mouth stays hidden behind arm or closed during action."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Matches spatial rule; runs left toward tree and hits knockback direction."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Traditional 2D timing with distinct key poses and squash/stretch."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Berry enters from off-screen; rope and pouches remain intact."
+    }
+   }
+  }
+ ],
+ "gesamt": "ja",
+ "clip": "e062_L1.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 5834
+}

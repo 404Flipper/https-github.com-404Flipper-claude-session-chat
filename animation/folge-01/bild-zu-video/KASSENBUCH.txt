@@ -38,3 +38,14 @@
 2026-12-28T00:18 Video 059a Mitzieher v2 ~1.25 EUR
 2026-12-28T00:26 6 Videos neu (034 035 036 076 067 044) ~13 EUR
 2026-12-28T00:31 3 Videos neu (034 035 044 Mitzieher/Abgang) ~7.5 EUR
+Video 062 Versuch 0 (5.0s) ~2.10 EUR
+Video 034 Versuch 0 (5.0s) ~2.10 EUR
+076 Schluesselbild nach rechts ~0.14
+Video 035 Versuch 0 (5.0s) ~2.10 EUR
+Video 044 Versuch 0 (6.0s) ~2.52 EUR
+Video 076 Versuch 0 (6.0s) ~2.52 EUR
+Video 035 Versuch 1 (5.0s) ~2.10 EUR
+Video 034 Versuch 1 (5.0s) ~2.10 EUR
+Video 062 Versuch 1 (5.0s) ~2.10 EUR
+Video 076 Versuch 1 (6.0s) ~2.52 EUR
+Video 044 Versuch 1 (6.0s) ~2.52 EUR

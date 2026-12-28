@@ -1,0 +1,131 @@
+{
+ "figuren": [
+  {
+   "name": "Grimm",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick und Gehrichtung sind in Frames 0–29 konsistent nach links gerichtet."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Grimm läuft auf Stelle; bei fixierter Kamera erfolgt kein Raumgewinn über den Boden (Frames 0–29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Stets zwei Arme und zwei Beine mit korrekter Fellbedeckung sichtbar."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Proportionen, Bärenohren und Kleidung entsprechen durchgehend dem Modellblatt."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine Geschosse oder unerlaubten Waffen vorhanden."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt in allen Frames geschlossen und unverändert."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Bewegungsrichtung nach links entspricht den räumlichen Vorgaben für Angreifer."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Typische 2D-Zeichentrick-Animation auf Zweiern ohne KI-Morphing."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Schild und Ausrüstung bleiben durchgehend stabil erhalten."
+    }
+   }
+  },
+  {
+   "name": "Max",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Körper- und Blickausrichtung zeigen durchgehend nach links."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Der Charakter läuft auf der Stelle ohne Vorwärtsbewegung im Bild (Frames 0–29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Anatomie mit zwei Armen und Beinen durchgehend korrekt."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Ork-Merkmale, Bemalung und Kleidung stimmen mit dem Model Sheet überein."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Beerenbündel am Gürtel bleiben in Anzahl und Form konstant."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Keine Mundbewegung oder Sprachanimation sichtbar."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Marschrichtung nach links passt zur Szenenlogik."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Traditioneller 2D-Animationsstil ohne Abweichungen."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Alle Gegenstände am Gürtel und in der Hand bleiben unverändert."
+    }
+   }
+  },
+  {
+   "name": "Toni",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick- und Laufrichtung sind synchron nach links orientiert."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Walkcycle erfolgt auf der Stelle ohne Positionsveränderung im Bildraum (Frames 0–29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Gliedmaßen und Ärmellängen bleiben unverändert."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Goblin-Erscheinung und Brille entsprechen der Vorgabe."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine unpassenden Projektile vorhanden."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mundpartie bleibt durchgehend ruhig."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Bewegung nach links hält die Achsenregeln ein."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Konsistente Handzeichnung ohne floatendes Morphing."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Tau und Taschen bleiben durchgehend vorhanden."
+    }
+   }
+  }
+ ],
+ "gesamt": "nein",
+ "clip": "e044_L1.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 10039
+}

@@ -1,0 +1,90 @@
+{
+ "figuren": [
+  {
+   "name": "Brökk",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick- und Laufrichtung sind durchgehend nach rechts gerichtet (F0-F23)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Wandert stetig nach rechts und verlässt das Bild (F0-F23)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Stets zwei Arme und Beine mit korrekten Ärmeln (F0-F23)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Proportionen, Kleidung und Kessel entsprechen dem Modellblatt (F0-F23)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Beeren im Kessel bleiben durchgehend orange (F0-F23)."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt geschlossen (F0-F23)."
+    },
+    "anschluss": {
+     "ok": "nein",
+     "grund": "Laufrichtung nach rechts verletzt die Raumregel für Angreifer (F0-F23)."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Traditioneller 2D-Walk-Cycle auf Zweiern (F0-F23)."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Kessel bleibt von Beginn an ohne Spontanerzeugung vorhanden (F0-F23)."
+    }
+   }
+  },
+  {
+   "name": "Pip",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick und Bewegung erfolgen nach rechts (F0-F29)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Durchquert das Bild kontinuierlich nach rechts (F0-F29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Jede Instanz besitzt zwei Arme und Beine (F0-F29)."
+    },
+    "figurentreue": {
+     "ok": "nein",
+     "grund": "Figur ist mehrfach gleichzeitig im Bild zu sehen (F0-F17)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Tränke am Rucksack bleiben unverändert (F0-F29)."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt unverändert geschlossen (F0-F29)."
+    },
+    "anschluss": {
+     "ok": "nein",
+     "grund": "Bewegung nach rechts widerspricht der Raumregel der Episode (F0-F29)."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Normale limited 2D-Animation (F0-F29)."
+    },
+    "objekt_permanenz": {
+     "ok": "nein",
+     "grund": "Doppelte Charakter-Instanz taucht ohne Ursprung im Bild auf (F0-F17)."
+    }
+   }
+  }
+ ],
+ "gesamt": "nein",
+ "clip": "e034_L1.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 8792
+}
