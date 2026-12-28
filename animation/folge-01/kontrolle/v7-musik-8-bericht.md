@@ -131,3 +131,10 @@ Hinweise:
 1. Motive vor jedem Effekt 0,25 s absenken (−6 dB, weiche Rampe) bzw. den Ton dort enden lassen, damit Trommel (3,75), Glitzern (9,0/9,5/10,25) und Donner 1 (21,75) wieder in eine Lücke treffen.
 2. Wacht-Flöte bei 19,5–19,9 s und Baum-Flöte bei 6,3–6,65 s unter die Satzenden legen (−3 dB) oder kürzen.
 3. Den großen Ruf erst nach dem letzten Wort einsetzen lassen (nach 25,6 s).
+
+## Runde 12 nachgearbeitet (Commit 7e9effd): FREIGEGEBEN
+
+- Bild MD5 = v7, −16,2 LUFS, TP −2,2.
+- Effekte (Spitze gegen 0,3 s davor), R11 → R12: Trommel 6,5 → 6,6 · Glitzern 4,2/6,4/6,4 → 4,1/6,8/6,7 · Umhang 2 4,8 → 4,4 · Donner 1 6,5 → 6,1 · Donner 2 13,0 → 12,4. **Wieder auf dem Stand von R11.**
+- **Korrektur meiner Auflagen 2 und 3:** Ich habe dieselbe Stimmmessung an der R10-Probe ohne Motive wiederholt. Sie ergibt an denselben Stellen dieselben niedrigen Werte (6,5 s: 3,4; 25,5 s: −4,2). Die Fenster liegen an Satzenden und sind nur zum Teil mit Stimme gefüllt; das ist ein Artefakt meiner Methode und kein Motiv-Problem. Die Musikabteilung hatte recht. Mit Motiven bleibt der Abstand je Fenster innerhalb von 0,7 dB zu R10, nur 19,5 s liegt 1,5 dB tiefer. Das ist vertretbar.
+- Ob die Motive musikalisch tragen, entscheidet Sir.
