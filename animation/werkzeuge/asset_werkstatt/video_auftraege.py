@@ -219,6 +219,25 @@ def _richtung(wer, art, wohin):
     return f"; locked camera: {name} moves across the frame {von} to {ziel}, never in place, never backwards{aus}"
 
 
+LOGIK = {  # Ortswechsel bei Sprüngen/Stürzen: Start- und Landepunkt (Logikprüfung der Kontrolle)
+    ("036", "fenja"): "camera tracks with Fenja: background scrolls to the LEFT while she runs and leaps to the RIGHT, "
+                      "feet pushing the ground backwards, never in place",
+    ("044b", "toni"): "locked camera: Toni hops from stone to stone moving LEFT across the frame, never in place, never "
+                      "backwards",
+    ("028", "fenja"): "locked camera: Fenja starts hidden in the ferns on the LEFT and lands on the flat stone right of "
+                      "centre (moves left to right through the air), never in place",
+    ("056", "fenja"): "Fenja starts in the smoke at the trunk and leaps up and to the RIGHT, landing clearly further "
+                      "right, never in place",
+    ("062", "toni"): "Toni runs LEFT, the hit knocks him BACKWARDS (to the right) and he lands sitting a little to the "
+                     "right of where he was hit",
+    ("050a", "grimm"): "Grimm faces LEFT; the impact pushes him BACKWARDS to the RIGHT by one step, his feet dragging "
+                       "two furrows in the ground (the only intended backward movement)",
+    ("075", "cali"): "Cali starts upright and dives sideways to the LEFT, landing clearly left of his start, then rolls",
+    ("075a", "cali"): "the blast lifts Cali and throws him to the LEFT; he lands, rolls further left and comes up on "
+                      "one knee",
+}
+
+
 def _figur_zeilen(f, dauer):
     poses = [e.get("pose", "") for e in f["folge"] if "pose" in e]
     if any(ZYKLUS.match(p) for p in poses) and not all(ZYKLUS.match(p) for p in poses):
@@ -315,6 +334,8 @@ def bewegung_v2(nr, dauer, d, push):
             CTX["gesagt"] = None
         CTX["nr"], CTX["beschr"] = nr, d["hintergrund"]["beschreibung"]
         z, nb = _figur_zeilen(f, dauer)
+        if (nr, f["name"]) in LOGIK:
+            z = z + ["logic: " + LOGIK[(nr, f["name"])]]
         zeitachse.append({"figur": f["name"], "phasen": z})
         teile.append(f"{ANZEIGE(f['name'])}: " + " ; ".join(z))
         nachbearbeitung += [x for x in nb if x not in nachbearbeitung]
@@ -407,6 +428,8 @@ def main():
             lang.append((v["bewegung"]["zeichen"], n))
             for ph in v["bewegung"]["phasen"]:
                 for z in ph["phasen"]:
+                    if z.startswith("logic: "):
+                        continue
                     a, b = [float(x) for x in z.split(" s:")[0].split("–")]
                     if b - a < 0.45 and "hold" not in z:
                         kurz.append((n, round(b - a, 2), z[:60]))
