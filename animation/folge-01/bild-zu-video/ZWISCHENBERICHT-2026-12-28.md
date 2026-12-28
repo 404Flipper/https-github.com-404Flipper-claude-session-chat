@@ -23,12 +23,11 @@
 | 075a | e075a_dreier.mp4 | |
 | 076 | e076_dreier.mp4 | Rückzug nach rechts, neues Schlüsselbild v3 |
 | 034 | e034_dreier_ebenen.mp4 | Figuren gehen selbst über Grün, Fußhaftung gemessen |
+| 061 | e061_dreier.mp4 | eine Beere, rechter Arm; Faust nachgezeichnet |
+| 075 | e075_dreier.mp4 | Mund lokal geschlossen |
 
 **Nachtrag 06:10 UTC:** 034 ist FREIGEGEBEN. Die Schlüsselbilder 027, 038 und 048 sind lokal auf die geforderte Büschel- bzw. Beerenzahl gebracht (cd07303). 044a ist offen, weil von hinten kein Platz für sechs Büschel ist; die Entscheidung liegt bei der Kontrolle. 030, 052 und 080 lassen sich nicht schneiden, weil ihre Quellclips 018, 051 und 065 nie animiert wurden.
 
-**Bei der Kontrolle zur Nachprüfung** (zweite Nachbesserung, Commit 01d39d2):
-- **075:** Mund in 9 Zeichnungen lokal geschlossen, kurze gebogene Mundlinie, Bild 21 (Geisterbild) ersetzt.
-- **061:** zweite Beere entfernt, Faust mit Fingerlinien nachgezeichnet.
 
 
 ## Offen und ohne Guthaben nicht machbar
@@ -37,7 +36,7 @@
 - **077:** hohe Totale vom Rückzug. Noch nicht erzeugt.
 - **027, 038, 048:** Zahl ist ergänzt, das Animieren braucht Guthaben. **044a:** Entscheidung der Kontrolle steht aus.
 - **043:** Schlüsselbild frei, noch nicht animiert.
-- **030, 052, 080:** Ihre Quellclips 018, 051 und 065 fehlen, deshalb braucht es Guthaben.
+- **030, 052, 080:** Ihre Quellclips 018, 051 und 065 fehlen. Die Werkstatt hat umgeplant: Jedes Paar (018/030, 051/052, 065/080) wird ein einziger Clip, also drei Erzeugungen statt sechs, sobald Guthaben da ist.
 
 ## Neue Werkzeuge (in diesem Ordner)
 | Werkzeug | Zweck |
