@@ -98,3 +98,14 @@ Die **räumliche Grundordnung** der Folge 1 gilt für jede Anschlussprüfung: Di
 - Gilt für alle neuen Clips und für die Neuabgabe der bereits freigegebenen (Taktung lokal aus dem Rohclip, ohne neue Erzeugung).
 
 **Präzisierung Sir (28.12., über die Werkstatt):** Den Vergleich „Endbild der Vor-Einstellung gegen Startbild“ (Bildposition, Bildseite) gibt es nur bei durchgehender Handlung (`anschluss.art = "handlung"`: 059a, 044b, 050a, 063, 079), und auch dort ist er optional. Bei allen anderen Anschlüssen (`"kontinuitaet"`, eigener Ausschnitt) werden nur Grundordnung (Richtung), Zustand und Requisiten geprüft, keine Bildposition.
+
+## Gemini-Videoprüfung „menschlich, nicht künstlich“ (Wunsch Sir, 28.12., über die Werkstatt)
+
+Jeder Clip bringt `gemini_pruefung` mit fünf Werten mit: Logik, Bodenhaftung, menschliches Timing, Model und Schönheit, jeweils 1–5. Abgabe nur, wenn alle Werte mindestens 4 erreichen.
+
+**Muss-Punkt der Kontrolle: Keine Figur gleitet oder rutscht über den Hintergrund.** Die Kontrolle prüft zusätzlich selbst:
+- Fuß im Bodenkontakt: Während ein Fuß aufsteht, wandert er gegenüber dem Boden höchstens um 2 % der Figurhöhe.
+- Schrittweite passt zum Weg: Weg je Zyklus gleich etwa zwei Schrittlängen.
+- Gewicht: Absenken beim Aufsetzen, Nachschwung von Haar, Kleidung und Schwanz.
+
+„Flüssig“ im Sinne Sirs heißt natürlich und gewichtig, nicht gleichmäßig weich interpoliert. Die Entscheidung „Dreier mit Halten“ bleibt bestehen.
