@@ -270,7 +270,7 @@ def _kurz_n(f, nr, n):
     if n >= 4:  # nur Kernmerkmale: Gesicht, Ohren, Kapuze, Ärmel, Verbote, Kontinuität
         teile = re.split(r", |; ", t)
         wichtig = re.compile(r"sleeve|forearm|face|nose|ears|hood|cap|eyes|NO |no |exactly|goggles|apron|flashback|"
-                             r"mouth|vest|tunic|robe|shirt|backpack|shield|tail|braids", re.I)
+                             r"mouth|vest|tunic|robe|shirt|backpack|shield|tail|braids|arms|fur|stocky|rope belt", re.I)
         t = teile[0] + ", " + ", ".join(x for x in teile[1:] if wichtig.search(x))
     return t
 
