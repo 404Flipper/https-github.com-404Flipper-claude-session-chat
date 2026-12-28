@@ -47,7 +47,7 @@
    "letztes Bild von e059"
   ],
   "prompt": "You are a strict 1990s TV-anime animation director. Watch this 3-second clip (shot 059a, characters: Toni). It must continue shot 059: Toni keeps running LEFT where the slope turns into scree; a loose piece of bark already lies on the scree ahead of him, he jumps onto it and surfs downhill to the LEFT. Score each 1–5 and name the exact second of every problem: (1) LOGIC: does the action make sense, does anything appear/vanish from nowhere, is the screen direction consistent, does the story beat read? (2) GROUNDING: do the characters stand/walk ON the ground with weight (feet contact, shadows, grass/dust reacting), or do they look like a flat cut-out sliding over a background? (3) HUMAN FEEL: does it look hand-animated (anticipation, follow-through, overlapping hair/cloth, slightly uneven timing) or artificial (floaty, too smooth, morphing, rubbery limbs)? (4) MODEL: faces, costumes, colours and counts match the attached model sheets, two arms/two legs, no duplicates, no weapons, only orange berries? (5) BEAUTY: is it pleasant to watch – clear silhouettes, readable poses, good composition? Answer as JSON: {logic, grounding, human_feel, model, beauty, problems:[{second, issue}], verdict: PASS|REDO}. PASS only if every score is ≥4.",
-  "regel": "Nur Clips mit verdict PASS (alle Werte ≥ 4) an die Kontrolle; REDO höchstens einmal neu erzeugen, dann zurückstellen und melden."
+  "regel": "Sirs Entscheidung (28.12.): Median aus drei Prüfläufen; nur PASS (alle fünf Werte ≥ 4) geht an die Kontrolle; REDO höchstens einmal neu erzeugen, dann zurückstellen und melden."
  },
  "quelle": "zeichenauftraege/e059a.json",
  "wiederverwendung": {}

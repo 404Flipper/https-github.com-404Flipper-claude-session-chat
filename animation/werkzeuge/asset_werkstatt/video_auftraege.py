@@ -440,8 +440,8 @@ def gemini_pruefung(nr, dauer, d):
                    "(5) BEAUTY: is it pleasant to watch – clear silhouettes, readable poses, good composition? "
                    "Answer as JSON: {logic, grounding, human_feel, model, beauty, problems:[{second, issue}], "
                    "verdict: PASS|REDO}. PASS only if every score is ≥4."),
-        "regel": "Nur Clips mit verdict PASS (alle Werte ≥ 4) an die Kontrolle; REDO höchstens einmal neu erzeugen, "
-                 "dann zurückstellen und melden.",
+        "regel": "Sirs Entscheidung (28.12.): Median aus drei Prüfläufen; nur PASS (alle fünf Werte ≥ 4) geht an die "
+                 "Kontrolle; REDO höchstens einmal neu erzeugen, dann zurückstellen und melden.",
     }
 
 
