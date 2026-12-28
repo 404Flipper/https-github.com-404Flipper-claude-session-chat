@@ -535,6 +535,18 @@ def wiederverwendung():
             w["kulisse"] = {"von": f"e{kulisse}", "hinweis": "schon erzeugte Kulisse dieser Einstellung als "
                                                              "Hintergrund-Referenz anhängen (gleicher Ort, gleiches Licht)"}
         ergebnis[nr] = w
+    # Nachprüfung der Kontrolle (28.12.)
+    ergebnis["077"].pop("clip", None)  # 77 ist hohe Totale, 76 Halbtotale: neu erzeugen, nur Kulisse übernehmen
+    if "clip" in ergebnis.get("052", {}):
+        ergebnis["052"]["clip"]["hinweis"] = ("Off-Satz über derselben Einstellung: einen ANDEREN Abschnitt von 051 "
+                                              "nehmen oder rückwärts laufen lassen, nie dieselben Bilder direkt hinter "
+                                              "dem Schnitt")
+    if "clip" in ergebnis.get("080", {}):
+        ergebnis["080"]["clip"]["hinweis"] += ("; Schürze mit Spritzern wie in 065; Brökk „mustert ihn“: im Schnitt "
+                                               "mit dem Gegenüber (Gegenschuss) einsetzen")
+    if "clip" in ergebnis.get("030", {}):
+        ergebnis["030"]["clip"]["hinweis"] += ("; geprüft: 018 und 030 haben dieselbe Kulisse HG2 (Hain der Wacht, "
+                                               "hain-der-wacht_00), kein Ortssprung")
     return ergebnis
 
 
@@ -549,6 +561,8 @@ def wiederverwendung_eintragen():
         v["wiederverwendung"] = eintrag
         if "clip" in eintrag:
             v["prioritaet"] = 3
+        elif v.get("prioritaet") == 3:
+            v["prioritaet"] = 1
         json.dump(v, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         if eintrag:
             zeilen.append(f"| {nr} | " + " · ".join(f"{k}: {x['von']}" for k, x in eintrag.items()) + " |")

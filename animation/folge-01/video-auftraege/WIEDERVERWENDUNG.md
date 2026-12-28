@@ -63,7 +63,7 @@ Was schon gezeichnet ist, wird wiederverwendet. clip = fertigen Clip übernehmen
 | 074 | kulisse: e036 |
 | 075 | kulisse: e039 |
 | 076 | schluesselbild: e068 · kulisse: e036 |
-| 077 | clip: e076 · kulisse: e036 |
+| 077 | kulisse: e036 |
 | 078 | kulisse: e039 |
 | 079 | schluesselbild: e078 · kulisse: e039 |
 | 080 | clip: e065 · kulisse: e039 |
