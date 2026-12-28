@@ -351,6 +351,8 @@ def bewegung_v2(nr, dauer, d, push):
         stuecke.append("Effects: " + " ; ".join(eff))
     if not stuecke:
         stuecke.append("Ambient motion only: wind in leaves and grass, drifting clouds, light flicker; no frozen frame")
+    if nr in ANSCHLUSS:
+        stuecke.append(f"Continuity with shot {ANSCHLUSS[nr][0]}: {ANSCHLUSS[nr][1]}")
     prompt = kopf + " " + " || ".join(stuecke) + "."
     return {"prompt": prompt, "zeichen": len(prompt), "phasen": zeitachse, "effekte": eff,
             "nachbearbeitung": nachbearbeitung}
@@ -364,6 +366,31 @@ GESICHT = {
     "cali": "grey HOOD UP with a small cap under it, GREY eyes, smooth cheeks",
     "broekk": "human face (no animal snout)",
     "pip": "human face (no animal snout)",
+}
+
+
+# Anschlüsse: Einstellungen, die eine Handlung direkt fortsetzen. Bildrichtung nach Drehbuch:
+# Wacht (Cali) wirft nach RECHTS; Donnersippe/Toni bewegt sich nach LINKS (zum Baum); 76/77 ziehen nach RECHTS ab.
+ANSCHLUSS = {
+    "044a": ("044", "Grimm, Max and Toni keep moving LEFT through the ditch"),
+    "044b": ("044a", "Toni keeps hopping LEFT"),
+    "049": ("048", "the berry flies to the RIGHT, as Cali threw it"),
+    "050": ("049", "the berry arrives from the LEFT and hits Grimm's shield; Grimm faces LEFT"),
+    "050a": ("050", "Grimm faces LEFT and is pushed back to the RIGHT"),
+    "054": ("053", "the bunch Max just threw flies away from him toward the tree"),
+    "055": ("054", "the bunch explodes at the trunk"),
+    "055a": ("055", "the same explosion seen from above"),
+    "059a": ("059", "Toni keeps running LEFT: the grassy slope turns into scree, he jumps onto a piece of bark and "
+                     "surfs downhill to the LEFT; same light, same scale, same side of the frame"),
+    "061a": ("061", "the berry flies to the RIGHT, as Cali threw it, toward Toni on the scree"),
+    "062": ("061a", "Toni runs LEFT (toward the tree), the berry comes in from the LEFT head-on and hits his goggles"),
+    "063": ("062", "Toni sits exactly where he fell, same slope, same light, goggles smeared"),
+    "068": ("067", "Grimm carries Toni away to the RIGHT, exactly as he picked him up"),
+    "075": ("074", "Max's bunch arrives from the RIGHT and explodes on the LEFT of Cali"),
+    "075a": ("075", "the blast from the LEFT throws Cali to the RIGHT"),
+    "076": ("068", "all three move RIGHT and exit right"),
+    "077": ("076", "the three keep walking RIGHT into the distance, smaller"),
+    "079": ("078", "Cali rises from the same kneeling spot, Fenja still beside him"),
 }
 
 
@@ -384,8 +411,15 @@ def verdichte(nr, dauer, d):
                     else "") +
                    " No weapons of any kind (no blades, swords, spears, arrows); only berries are thrown."
                    " Exactly ONE of each character, never duplicated." +
+                   (f" CONTINUITY: this shot continues directly from shot {ANSCHLUSS[nr][0]} (use its last frame as "
+                    f"reference): same screen direction, character scale, side of the frame and light; "
+                    f"{ANSCHLUSS[nr][1]}." if nr in ANSCHLUSS else "") +
                    " Every berry, bunch and potion is orange #E8682A. Draw NO props not named in this prompt (no bottles, "
                    "no loose berries, no extra bunches)."),
+        "anschluss": ({"vorher": f"e{ANSCHLUSS[nr][0]}", "regel": ANSCHLUSS[nr][1],
+                       "verfahren": "Startbild = letztes Bild des abgenommenen Clips der Vor-Einstellung (oder als "
+                                    "Referenz anhängen); gleiche Bildrichtung, Größe, Licht und Bildseite"}
+                      if nr in ANSCHLUSS else None),
         "anhaenge": [f"referenzen/figuren/{f['sheet']}" for f in figuren] +
                     (["referenzen/figuren/grimm-seite.jpg"] if any(f["name"] == "grimm" for f in figuren) else []) +
                     [d["hintergrund"]["referenz"]],
