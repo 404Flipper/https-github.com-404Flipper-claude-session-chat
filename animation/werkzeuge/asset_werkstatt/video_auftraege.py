@@ -91,7 +91,7 @@ def ANZEIGE(n):
 
 
 KURZ = {
-    "cali": "Cali: elf boy, grey eyes, smooth unmarked cheeks, separate flat cap with a brim under the grey hood (not one pointed hat), grey hooded robe with long sleeves to the wrists, dark blue tunic, dark brown trousers (#51453B), brown boots, berry pouch; no slingshot, no scar",
+    "cali": "Cali: elf boy, grey eyes, smooth unmarked cheeks, separate flat cap with a brim under the grey hood (not one pointed hat), grey hooded robe with long sleeves to the wrists, dark blue tunic, dark brown trousers (#51453B), brown boots, berry pouch of single loose berries; throws one single berry, never a bunch; no slingshot, no scar",
     "max": "Max: young orc, tusks, orange war paint, hair quiff, brown vest over a short-sleeved shirt, bare green forearms with wrist bands, grey-brown trousers (#7A6A53), boots, berry bunches on the belt (never a fuse)",
     "toni": "Toni: green goblin boy, round face, small button nose, big round eyes, big ears, brass goggles on the forehead, rope coil, patched short-sleeved brown tunic, bare green forearms, brown shorts (#826852), brown boots",
     "pip": "Pip: smallest boy, brown curls, pointed ears, barefoot, green shirt with sleeves rolled to the forearms, brown shorts (#5D4439), big leather backpack, orange potion",
@@ -105,7 +105,7 @@ VERBOTE = ("Never change costume, colours, proportions or berry/bunch counts. No
            "legs, never a third or duplicated limb; sleeves as in the first frame. OBJECT PERMANENCE: nothing appears or "
            "vanishes out of nowhere; everything is in the first frame, crosses the frame edge, or is picked up/put down "
            "on screen. Only small ORANGE rowan berries (#E8682A, cherry-sized, no stem; never an apple, never red) or "
-           "Max's bunches of them fly or hit, bursting into orange juice; bunches never have a fuse or sparks. NO "
+           "Max's bunches of them fly or hit (Cali throws ONE single berry at a time, never a bunch), bursting into orange juice; bunches never have a fuse or sparks. NO "
            "weapons: no blades, no swords, no spears, no arrows, no metal objects.")
 ZYKLUS = re.compile(r"^(.*?) (walking|running) (.*?), (contact|down|passing|up|push-off|flight)", re.I)
 MIN = [(re.compile(r"wind-up|antic|crouch|pulls .* back|draws her arm back|reaching|grips|notices", re.I), 0.3),

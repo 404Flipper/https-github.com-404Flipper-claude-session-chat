@@ -25,7 +25,7 @@ SHEET = {"cali": "cali.png", "max": "max.png", "toni": "toni.jpg", "pip": "pip.j
          "fenja": "fenja.jpg", "grimm": "grimm.png", "selin": "selin.jpg"}
 BASIS = {
     "cali": "elf boy, 10, GREY eyes (never brown), smooth cheeks with no marks or hatching, separate flat cap with a "
-            "brim UNDER the grey hood (never merged into one pointed hat), grey hooded robe, dark blue tunic, berry pouch on the belt; NO slingshot, NO scar; throws berries by hand",
+            "brim UNDER the grey hood (never merged into one pointed hat), grey hooded robe, dark blue tunic, berry pouch with single loose berries on the belt; NO slingshot, NO scar; throws ONE single berry by hand, never a bunch",
     "max": "young orc, 12, tusks, orange war paint across the eyes as on the sheet, hair quiff, vest, rope and pouch, "
            "rowan-berry bunches hanging on his belt (bunches have NO visible fuse)",
     "toni": "green-skinned goblin boy, 8, round face, small button nose, big round eyes as on the model sheet, big pointed ears, brass goggles on the forehead, rope coil over the shoulder, "
