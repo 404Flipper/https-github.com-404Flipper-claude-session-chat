@@ -40,3 +40,14 @@ Kriegsbemalung, Fenjas Haar und Felshang sind nicht erfasst worden. Die Helligke
 - **Büschelzahl bei Max:** In allen fünf Bildern mit Max (027, 035, 043, 044, 044a) liegt die Zahl unter 6. Gemini hält 6 nicht verlässlich.
   - Vorschlag: nach der Erzeugung immer per Edit nur am Gürtel ergänzen. Das ist billiger als neu zu würfeln.
 - **Erfundene Requisiten** (044b, 050a): Den Satz „no props that are not in the prompt (no bottles, no loose berries)“ bitte in den Generator aufnehmen.
+
+---
+
+## Zählregel lokal umgesetzt (cd07303), 28.12.2026
+
+| Nr | Befund | Urteil |
+|---|---|---|
+| 027 v2 | 6 Büschel am Gürtel: außen links hinter dem Handgelenk, 2 links, 2 rechts der Schnalle, außen rechts hinter dem Armband. Die Kopien fügen sich in Licht und Kontur ein. | **FREIGEGEBEN** |
+| 038 v2 | Calis Beutel zeigt 7 Beeren. Brökk trägt den Kessel schon **vor dem Bauch**, passend zu 034 neu. | **FREIGEGEBEN** |
+| 048 v2 | **Falsches Grundbild.** Freigegeben war die Fassung aus 6c72655 mit Cali stehend im Profil unter der Alten Eberesche mit Beeren in der Krone. Diese Datei zeigt Cali im **Ausfallschritt** vor einem Baum **ohne Beeren**, wie im verworfenen Stapel 3. Dazu bilden die 6 Beeren einen Ring um ein **schwarzes Loch**, das als Fehler liest (`bilder/kb038-048-beutel.png`). | **zurück**: die mittlere Beere aus dem richtigen Grundbild entfernen und die Lücke mit einer verschobenen Nachbarbeere schließen statt mit Beutelinnerem |
+| 044a | Max von hinten: 4 Büschel am Gürtel sichtbar, 1 in der Hand. | **Entscheidung der Kontrolle:** freigegeben. Die Gürtelbüschel hängen laut Sheet vorn und seitlich; von hinten sind 4 sichtbar, 2 vorne verdeckt. Bedingung: In 044 und 045, den Ansichten von vorn oder seitlich, müssen es 6 sein. |
