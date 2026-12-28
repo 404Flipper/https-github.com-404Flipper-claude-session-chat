@@ -140,3 +140,35 @@ Nach dem 062-Fehler habe ich jeden bisher freigegebenen Clip in jedem 6. Bild na
 - Überall sind es zwei Arme und zwei Beine je Figur.
 - Die Ärmel entsprechen dem Sheet: Fenja lang hellgrün, Pip lang grün, Brökk aufgekrempelt, Cali Robe, Max kurz mit Armbändern, Toni kurz.
 - Keine Freigabe muss deshalb zurückgezogen werden. Die bestehenden Rückgaben (035, 044, 067, 076 wegen Grimm) bleiben.
+
+---
+
+## Sirs Befund zu Grimm (067) und Abgaben 95cc02a, 28.12.2026
+
+### Grimm gegen das Konzept (`bilder/grimm-sheets.jpg`: grimm.png und grimm-seite.jpg)
+Sir hat erneut recht. Grimm ist im Konzept:
+- **stämmig**, mit rundem, weichem Gesicht und roten Wangen;
+- **Bärenohren am Kopf** im zotteligen Haar, das wie eine Mähne über Nacken und Schultern fällt;
+- **beide Arme bis zu den Krallenhänden in dichtem braunem Fell**;
+- kurzärmeliger, ausgefranster Kittel mit **Strickgürtel**, olivgrüne Hose, Schnürstiefel.
+
+Meine Korrektur vom 27.12. („keine Kapuze“) war richtig, aber unvollständig. Körperbau, Fellarme und Strickgürtel habe ich nicht geprüft. Deshalb sind in 035, 044, 067, 076 und 050a schlanke Jugendliche mit nackten Unterarmen durchgegangen; 067 hatte ich freigegeben.
+
+Die Werkstattzeile „short-sleeved tunic, furry bare arms“ ist missverständlich. Richtig ist: **„arms fully covered in thick brown bear fur down to clawed hands“**.
+
+### Schlüsselbilder mit neuem Grimm (`bilder/grimm-schluesselbilder-v2.jpg`)
+
+| Nr | Befund | Urteil |
+|---|---|---|
+| 035 v2 | Grimm stämmig, rundes Gesicht, rote Wangen, Fellarme, Strickgürtel, olivgrüne Hose. Er dreht den Kopf zur Gruppe zurück, während er nach links geht; das trägt. | **FREIGEGEBEN** |
+| 044 v2 | Grimm stimmt. **Alle drei gehen nach RECHTS.** 035 und 044a gehen nach links, und das Drehbuch („Grimm vorn“) passt beim Spiegeln weiter, weil Grimm dann vorn links geht. | **zurück: spiegeln**. Danach Max' Bemalung (beide Augen, symmetrisch) und Grimms Schildarm prüfen; ein Seitentausch ist beim Spiegeln einer Laufeinstellung zulässig, solange er im Clip konstant bleibt. |
+| 076 v2 | Grimm im Profil, trägt Toni bäuchlings über der Schulter, Schild auf dem Rücken. Max hat die Hände leer, Orange ΔE 1,5. | **FREIGEGEBEN** |
+| 067 v4 | Grimm kniet, stämmig, Fellarme mit Krallen, Strickgürtel. Toni mit rundem Gesicht, Mund zu. | **FREIGEGEBEN** |
+| 075 | Wangenstrich lokal entfernt, nur 256 Pixel geändert, Auge unberührt (`bilder/kb075-wange-vorher-nachher.png`) | **FREIGEGEBEN** |
+
+### Clips
+
+| Clip | Befund | Urteil |
+|---|---|---|
+| 062 v3 (Geschoss umgefärbt) | Das Geschoss ist jetzt orange. Es ist groß und klumpig, liest sich aber als Beerenbüschel, und die Werkstattregel erlaubt Max' Büschel. Es ist nur 0,25 s zu sehen. | **FREIGEGEBEN** |
+| 050a v4 | Die Beere ist klein und orange, der Spritzer orange. Grimm ist im Profil, Ohren am Kopf, Menschengesicht, Fellarme. Am Ball ist in 1–2 Bildern ein feiner Stielstrich zu sehen; in Bewegung fällt er nicht auf. | **FREIGEGEBEN** (Stiel-Retusche freiwillig) |
