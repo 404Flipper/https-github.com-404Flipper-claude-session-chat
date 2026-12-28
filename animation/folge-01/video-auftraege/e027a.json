@@ -11,15 +11,15 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime cel animation: clean dark plum ink lines, flat cel colours with one hard shadow tone, painted background, light from the upper left; strictly 2D, no CGI, no text. Animate the attached first frame for 2 seconds, on twos. Never change costume, colours, proportions or berry/bunch counts. No morphing, ghosting, sliding feet, cuts or text. Exactly ONE of each character, never duplicated. ANATOMY LOCK: always exactly two arms and two legs, never a third or duplicated limb; sleeves as in the first frame. OBJECT PERMANENCE: nothing appears or vanishes out of nowhere; everything is in the first frame, crosses the frame edge, or is picked up/put down on screen. Only small ORANGE rowan berries (#E8682A, cherry-sized, no stem; never an apple, never red) or Max's bunches of them fly or hit (Cali throws ONE single berry at a time, never a bunch), bursting into orange juice; bunches never have a fuse or sparks. NO weapons: no blades, no swords, no spears, no arrows, no metal objects. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Effects: from 0.0 s lightning bolt A flashes over the ridge, banner snaps right; bolt A fades, banner swings left … (continuous).",
-  "zeichen": 1233,
+  "prompt": "1990s Japanese TV anime cel animation: clean dark plum ink lines, flat cel colours with one hard shadow tone, painted background, light from the upper left; strictly 2D, no CGI, no text. Animate the attached first frame for 2 seconds, on threes (8 drawings/s), holding key poses. Never change costume, colours, proportions or berry/bunch counts. No morphing, ghosting, sliding feet, cuts or text. Exactly ONE of each character, never duplicated. ANATOMY LOCK: always exactly two arms and two legs, never a third or duplicated limb; sleeves as in the first frame. OBJECT PERMANENCE: nothing appears or vanishes out of nowhere; everything is in the first frame, crosses the frame edge, or is picked up/put down on screen. Only small ORANGE rowan berries (#E8682A, cherry-sized, no stem; never an apple, never red) or Max's bunches of them fly or hit (Cali throws ONE single berry at a time, never a bunch), bursting into orange juice; bunches never have a fuse or sparks. NO weapons: no blades, no swords, no spears, no arrows, no metal objects. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Effects: from 0.0 s lightning bolt A flashes over the ridge, banner snaps right; bolt A fades, banner swings left … (continuous).",
+  "zeichen": 1269,
   "phasen": [],
   "effekte": [
    "from 0.0 s lightning bolt A flashes over the ridge, banner snaps right; bolt A fades, banner swings left … (continuous)"
   ],
   "nachbearbeitung": []
  },
- "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "abgabe": "24 fps, on threes (8 drawings/s); hold key poses 3–6 frames (anticipation, take-off, apex, impact/landing, end pose); no still longer than 1.5 s; 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [
   "reine Kulisse/Effekt: Stil wie die Kulisse, kein Flackern, Nebenbewegung ≤ 1,5 s Standbild"
  ],

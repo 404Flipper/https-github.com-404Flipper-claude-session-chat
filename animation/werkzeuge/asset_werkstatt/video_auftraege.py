@@ -4,7 +4,7 @@ Verdichtet die Zeichenaufträge (zeichenauftraege.py → eNNN.json) je Einstellu
   1. einem Schlüsselbild-Auftrag (Bild 0, wird VOR der Animation abgenommen),
   2. einem Bewegungs-Prompt mit Zeitmarken (für das Videomodell),
   3. Prüfpunkten für die Kontrolle (Prüfliste „Bild-zu-Video“, a7e67c3).
-Regeln aus Pilot 053 und Kontrollbericht: Orange schon im Schlüsselbild auf #E8682A; Abgabe auf Zweiern;
+Regeln aus Pilot 053 und Kontrollbericht: Orange schon im Schlüsselbild auf #E8682A; Abgabe auf Dreiern mit Halten;
 bei Push-in Luft unter den Füßen; Überlappungen (Büschelpaare, Hände vor dem Körper) 4-fach auf Geisterbilder.
 Ausgabe: animation/folge-01/video-auftraege/eNNN.json und UEBERSICHT.md (Reihenfolge: Würfe, Sprünge, Läufe zuerst).
 Aufruf:  python3 animation/werkzeuge/asset_werkstatt/video_auftraege.py
@@ -66,8 +66,7 @@ def _beats(takte, fps=24):
 def _pruefung(nr, figuren):
     p = ["Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben "
          "laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
-         "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf "
-         "Zweiern", "Füße haften am Boden, kein Gleiten"]
+         "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Dreiern mit Halten", "Füße haften am Boden, kein Gleiten"]
     txt = " ".join(f["fest"] + " " + " ".join(e.get("pose", "") for e in f["folge"]) for f in figuren)
     if "max" in [f["name"] for f in figuren]:
         p.append(f"Max: {Z.bueschel(int(re.sub(r'[^0-9]', '', nr)))}; KEINE Zündschnur; Büschelpaare 4-fach auf "
@@ -328,7 +327,7 @@ def _kurz_n(f, nr, n):
 
 def bewegung_v2(nr, dauer, d, push):
     figuren = d["figuren"]
-    kopf = (f"{STIL_KURZ} Animate the attached first frame for {dauer} seconds, on twos. " +
+    kopf = (f"{STIL_KURZ} Animate the attached first frame for {dauer} seconds, on threes (8 drawings/s), holding key poses. " +
             ("Keep: " + " | ".join(_kurz_n(f, nr, len(figuren)) for f in figuren) + ". " if figuren else "") +
             VERBOTE + " Camera " +
             ("moves as in the first-frame setting (slow push-in/pan)" if push else "locked") +
@@ -437,7 +436,8 @@ def verdichte(nr, dauer, d):
     aktion = any(AKTION.search(e.get("pose", "")) for f in figuren for e in f["folge"])
     return {"nr": nr, "dauer_s": dauer, "prioritaet": 1 if aktion else 2,
             "schluesselbild": schluessel, "bewegung": bew,
-            "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+            "abgabe": "24 fps, on threes (8 drawings/s); hold key poses 3–6 frames (anticipation, take-off, apex, "
+                      "impact/landing, end pose); no still longer than 1.5 s; 1920×1080, Lichtangleich an Bild 0",
             "pruefung": _pruefung(nr, figuren) if figuren else
             ["reine Kulisse/Effekt: Stil wie die Kulisse, kein Flackern, Nebenbewegung ≤ 1,5 s Standbild"],
             "quelle": f"zeichenauftraege/e{nr}.json"}

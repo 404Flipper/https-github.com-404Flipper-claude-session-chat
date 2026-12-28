@@ -12,8 +12,8 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s Japanese TV anime cel animation: clean dark plum ink lines, flat cel colours with one hard shadow tone, painted background, light from the upper left; strictly 2D, no CGI, no text. Animate the attached first frame for 5 seconds, on twos. Keep: Cali: elf boy, grey eyes, smooth unmarked cheeks, separate flat cap with a brim under the grey hood (not one pointed hat), grey hooded robe with long sleeves to the wrists, dark blue tunic, dark brown trousers (#51453B), brown boots, berry pouch of single loose berries; throws one single berry, never a bunch; no slingshot, no scar; exactly 7 berries in his berry pouch (a berry in his hand is extra); mouth closed or hidden, never moving. Never change costume, colours, proportions or berry/bunch counts. No morphing, ghosting, sliding feet, cuts or text. Exactly ONE of each character, never duplicated. ANATOMY LOCK: always exactly two arms and two legs, never a third or duplicated limb; sleeves as in the first frame. OBJECT PERMANENCE: nothing appears or vanishes out of nowhere; everything is in the first frame, crosses the frame edge, or is picked up/put down on screen. Only small ORANGE rowan berries (#E8682A, cherry-sized, no stem; never an apple, never red) or Max's bunches of them fly or hit (Cali throws ONE single berry at a time, never a bunch), bursting into orange juice; bunches never have a fuse or sparks. NO weapons: no blades, no swords, no spears, no arrows, no metal objects. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Cali: 0.0–5.0 s: hold — Cali from the front, hood pulled low, the lower face (mouth) in deep hood shadow, eyes visible, determined (alive).",
-  "zeichen": 1698,
+  "prompt": "1990s Japanese TV anime cel animation: clean dark plum ink lines, flat cel colours with one hard shadow tone, painted background, light from the upper left; strictly 2D, no CGI, no text. Animate the attached first frame for 5 seconds, on threes (8 drawings/s), holding key poses. Keep: Cali: elf boy, grey eyes, smooth unmarked cheeks, separate flat cap with a brim under the grey hood (not one pointed hat), grey hooded robe with long sleeves to the wrists, dark blue tunic, dark brown trousers (#51453B), brown boots, berry pouch of single loose berries; throws one single berry, never a bunch; no slingshot, no scar; exactly 7 berries in his berry pouch (a berry in his hand is extra); mouth closed or hidden, never moving. Never change costume, colours, proportions or berry/bunch counts. No morphing, ghosting, sliding feet, cuts or text. Exactly ONE of each character, never duplicated. ANATOMY LOCK: always exactly two arms and two legs, never a third or duplicated limb; sleeves as in the first frame. OBJECT PERMANENCE: nothing appears or vanishes out of nowhere; everything is in the first frame, crosses the frame edge, or is picked up/put down on screen. Only small ORANGE rowan berries (#E8682A, cherry-sized, no stem; never an apple, never red) or Max's bunches of them fly or hit (Cali throws ONE single berry at a time, never a bunch), bursting into orange juice; bunches never have a fuse or sparks. NO weapons: no blades, no swords, no spears, no arrows, no metal objects. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Cali: 0.0–5.0 s: hold — Cali from the front, hood pulled low, the lower face (mouth) in deep hood shadow, eyes visible, determined (alive).",
+  "zeichen": 1734,
   "phasen": [
    {
     "figur": "cali",
@@ -25,10 +25,10 @@
   "effekte": [],
   "nachbearbeitung": []
  },
- "abgabe": "24 fps, auf Zweiern (jedes zweite Bild gehalten), 1920×1080, Lichtangleich an Bild 0",
+ "abgabe": "24 fps, on threes (8 drawings/s); hold key poses 3–6 frames (anticipation, take-off, apex, impact/landing, end pose); no still longer than 1.5 s; 1920×1080, Lichtangleich an Bild 0",
  "pruefung": [
   "Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
-  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Zweiern",
+  "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Dreiern mit Halten",
   "Füße haften am Boden, kein Gleiten",
   "Cali: exactly 7 berries in his berry pouch (a berry in his hand is extra); keine Schleuder, keine Narbe",
   "Wurf: derselbe Wurfarm durchgehend (Seite laut 'seite'), lesbar als Ausholen – Pause – Wurf – Nachschwung",
