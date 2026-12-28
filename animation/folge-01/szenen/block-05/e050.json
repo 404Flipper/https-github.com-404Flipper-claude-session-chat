@@ -86,8 +86,9 @@
    "zeit": 1.0,
    "x": 0.5,
    "y": 0.5,
-   "bilder": 2,
-   "blitz": 2
+   "bilder": 1,
+   "blitz": 2,
+   "rot": false
   }
  ],
  "nachbearbeitung": {

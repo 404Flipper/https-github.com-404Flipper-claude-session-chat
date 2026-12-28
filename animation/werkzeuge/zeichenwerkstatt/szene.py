@@ -928,7 +928,8 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
                 if 0 <= k < e.get("bilder", 2) + e.get("blitz", 2):
                     kk = k if k < e.get("bilder", 2) else 2 + (k - e.get("bilder", 2))
                     quelle = rgb if k >= e.get("bilder", 2) else np.clip(bild, 0, 255).astype(np.uint8)  # Schockbilder aus dem Bild vor Vignette/Korn
-                    rgb = _impact(quelle, min(kk, 1) if k < e.get("bilder", 2) else kk, e)
+                    stufe_k = (min(kk, 1) if e.get("rot", True) else 0) if k < e.get("bilder", 2) else kk  # "rot": false = ohne Rot/Schwarz-Bild
+                    rgb = _impact(quelle, stufe_k, e)
         blende = s.get("blende", {})
         tq = (nr // stufe) * stufe / fps
         f = max(1 - tq / blende["ein"] if blende.get("ein") else 0, (tq - (dauer - blende["aus"])) / blende["aus"] if blende.get("aus") else 0)

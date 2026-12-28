@@ -250,7 +250,15 @@
    "geraeusche": [
     {
      "art": "donner",
-     "zeit": 0.1
+     "zeit": 0.1,
+     "staerke": 1.5,
+     "hervorheben": true,
+     "hervorheben_dauer": 1.5
+    },
+    {
+     "art": "wusch",
+     "zeit": 0.1,
+     "staerke": 0.8
     }
    ],
    "akkord": [
