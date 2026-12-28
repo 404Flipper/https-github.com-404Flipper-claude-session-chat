@@ -579,8 +579,9 @@ def wiederverwendung():
                 kulisse = fr
         w = {}
         if clip:
-            w["clip"] = {"von": f"e{clip}", "hinweis": "gleiche Posen und Kulisse: fertigen Clip übernehmen (kürzen, "
-                                                       "schleifen oder anderer Ausschnitt) statt neu zu erzeugen"}
+            w["clip"] = {"von": f"e{clip}", "hinweis": "gleiche Posen und Kulisse: EIN Clip für beide Einstellungen – "
+                                                       "nur einmal erzeugen (welche zuerst dran ist, ist die Quelle), "
+                                                       "dann kürzen, schleifen oder anderen Ausschnitt nehmen"}
         elif bild:
             w["schluesselbild"] = {"von": f"e{bild[0]}", "posen": bild[1],
                                    "hinweis": "abgenommenes Schlüsselbild dieser Einstellung als Start/Referenz für "

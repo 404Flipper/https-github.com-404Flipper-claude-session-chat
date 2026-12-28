@@ -48,7 +48,7 @@
  "wiederverwendung": {
   "clip": {
    "von": "e018",
-   "hinweis": "gleiche Posen und Kulisse: fertigen Clip übernehmen (kürzen, schleifen oder anderer Ausschnitt) statt neu zu erzeugen; geprüft: 018 und 030 haben dieselbe Kulisse HG2 (Hain der Wacht, hain-der-wacht_00), kein Ortssprung"
+   "hinweis": "gleiche Posen und Kulisse: EIN Clip für beide Einstellungen – nur einmal erzeugen (welche zuerst dran ist, ist die Quelle), dann kürzen, schleifen oder anderen Ausschnitt nehmen; geprüft: 018 und 030 haben dieselbe Kulisse HG2 (Hain der Wacht, hain-der-wacht_00), kein Ortssprung"
   },
   "kulisse": {
    "von": "e006",
