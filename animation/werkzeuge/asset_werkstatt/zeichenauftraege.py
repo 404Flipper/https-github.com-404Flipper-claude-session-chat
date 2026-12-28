@@ -1296,10 +1296,12 @@ def _059(nr=59):
 @einst("059a", 3)
 def _059a(nr=59):
     t = Folge()
+    t.z("Toni running LEFT onto the scree, a loose piece of bark lying on the stones just ahead of him", 6)
+    t.z("Toni jumps onto the bark, both feet landing on it", 4)
     zyklus(t, ["Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
                "Toni surfing, left arm higher, body tilting right",
                "Toni surfing, arms level, crouching deeper",
-               "Toni surfing, right arm higher, body tilting left"], F(3), 2)
+               "Toni surfing, right arm higher, body tilting left"], F(3) - 10, 2)
     return {"hintergrund": hg(HG["HG23"], f"the slope as a scree field, {licht(nr)}"),
             "figuren": [fig("toni", nr, "profile facing left, surfing", t)],
             "effekte": [eff("Geröll", [("pebbles sliding, set A", 2), ("set B", 2), ("set C", 2)] * 12)]}

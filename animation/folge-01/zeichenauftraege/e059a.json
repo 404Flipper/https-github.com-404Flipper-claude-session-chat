@@ -14,37 +14,37 @@
    "folge": [
     {
      "id": "00",
+     "pose": "Toni running LEFT onto the scree, a loose piece of bark lying on the stones just ahead of him",
+     "seite": null,
+     "halten": 6
+    },
+    {
+     "id": "01",
+     "pose": "Toni jumps onto the bark, both feet landing on it",
+     "seite": null,
+     "halten": 4
+    },
+    {
+     "id": "02",
      "pose": "Toni surfing on a piece of bark down the scree, knees bent, arms out for balance, leaning back",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "01",
+     "id": "03",
      "pose": "Toni surfing, left arm higher, body tilting right",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "02",
+     "id": "04",
      "pose": "Toni surfing, arms level, crouching deeper",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "03",
-     "pose": "Toni surfing, right arm higher, body tilting left",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "04",
-     "wie": "00",
-     "seite": null,
-     "halten": 2
-    },
-    {
      "id": "05",
-     "wie": "01",
+     "pose": "Toni surfing, right arm higher, body tilting left",
      "seite": null,
      "halten": 2
     },
@@ -62,13 +62,13 @@
     },
     {
      "id": "08",
-     "wie": "00",
+     "wie": "04",
      "seite": null,
      "halten": 2
     },
     {
      "id": "09",
-     "wie": "01",
+     "wie": "05",
      "seite": null,
      "halten": 2
     },
@@ -86,13 +86,13 @@
     },
     {
      "id": "12",
-     "wie": "00",
+     "wie": "04",
      "seite": null,
      "halten": 2
     },
     {
      "id": "13",
-     "wie": "01",
+     "wie": "05",
      "seite": null,
      "halten": 2
     },
@@ -110,13 +110,13 @@
     },
     {
      "id": "16",
-     "wie": "00",
+     "wie": "04",
      "seite": null,
      "halten": 2
     },
     {
      "id": "17",
-     "wie": "01",
+     "wie": "05",
      "seite": null,
      "halten": 2
     },
@@ -134,13 +134,13 @@
     },
     {
      "id": "20",
-     "wie": "00",
+     "wie": "04",
      "seite": null,
      "halten": 2
     },
     {
      "id": "21",
-     "wie": "01",
+     "wie": "05",
      "seite": null,
      "halten": 2
     },
@@ -158,13 +158,13 @@
     },
     {
      "id": "24",
-     "wie": "00",
+     "wie": "04",
      "seite": null,
      "halten": 2
     },
     {
      "id": "25",
-     "wie": "01",
+     "wie": "05",
      "seite": null,
      "halten": 2
     },
@@ -182,13 +182,13 @@
     },
     {
      "id": "28",
-     "wie": "00",
+     "wie": "04",
      "seite": null,
      "halten": 2
     },
     {
      "id": "29",
-     "wie": "01",
+     "wie": "05",
      "seite": null,
      "halten": 2
     },
@@ -206,25 +206,7 @@
     },
     {
      "id": "32",
-     "wie": "00",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "33",
-     "wie": "01",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "34",
-     "wie": "02",
-     "seite": null,
-     "halten": 2
-    },
-    {
-     "id": "35",
-     "wie": "03",
+     "wie": "04",
      "seite": null,
      "halten": 2
     }

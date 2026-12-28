@@ -19,6 +19,8 @@ AUS = os.path.join(Z.FOLGE, "video-auftraege")
 STIL = ("1990s Japanese TV anime, hand-drawn 2D cel look, clean dark plum ink outlines (#2A1E28), flat cel colours "
         "with one hard shadow tone, warm hand-painted watercolour background, light from the upper left, cast "
         "shadows on the ground. Strictly 2D, no 3D/CGI, no text, no watermark.")
+STIL_KURZ = ("1990s Japanese TV anime cel animation: clean dark plum ink lines, flat cel colours with one hard "
+             "shadow tone, painted background, light from the upper left; strictly 2D, no CGI, no text.")
 NEBEN = re.compile(r" — (breathing in|blink|hair and cloth|.*stir|.*lift 2 px|.*flutters)")
 AKTION = re.compile(r"throw|wind-up|release|leap|jump|lands|landing|running|dives|smear:|hit:|falling|rolls|"
                     r"surfing|hops|slides|swings Toni|walking", re.I)
@@ -98,13 +100,13 @@ KURZ = {
     "grimm": "Grimm: human boy with a smooth young human face and a human nose; two round brown bear ears grow from the top of his head in his shaggy brown hair; NO hood, NO bear head, no bear eyes, no snout; short ragged tunic; BOTH arms fully covered in thick brown bear fur down to clawed hands (never bare skin on the arms); stocky build, round soft face with rosy cheeks; rope belt; olive-green trousers; lace-up boots, round wooden shield with iron rim",
     "selin": "Selin: dark elf girl, lilac skin, white hair, orange eyes, long-sleeved black hoodie with scarf over the mouth, dark grey trousers (#424649), black boots",
 }
-VERBOTE = ("Do not change costumes, colours, proportions or the number of berries/bunches; no morphing, no ghosting, "
-           "no extra limbs or fingers, no sliding feet, no new characters, no cuts, no text; berry bunches never "
-           "have a fuse or sparks. What flies or hits is always a single small ORANGE rowan berry (#E8682A, cherry-sized, no stem, no leaf; "
-           "never an apple, never red) or Max's bunch of such berries, bursting into orange juice. NO "
-           "weapons, no blades, no swords, no spears, no arrows, no metal objects flying. Exactly ONE of each character, "
-           "never duplicated. ANATOMY LOCK: exactly two arms and two legs per character at all times, never a third or "
-           "duplicated limb. Sleeves stay as in the first frame.")
+VERBOTE = ("Never change costume, colours, proportions or berry/bunch counts. No morphing, ghosting, sliding feet, "
+           "cuts or text. Exactly ONE of each character, never duplicated. ANATOMY LOCK: always exactly two arms and two "
+           "legs, never a third or duplicated limb; sleeves as in the first frame. OBJECT PERMANENCE: nothing appears or "
+           "vanishes out of nowhere; everything is in the first frame, crosses the frame edge, or is picked up/put down "
+           "on screen. Only small ORANGE rowan berries (#E8682A, cherry-sized, no stem; never an apple, never red) or "
+           "Max's bunches of them fly or hit, bursting into orange juice; bunches never have a fuse or sparks. NO "
+           "weapons: no blades, no swords, no spears, no arrows, no metal objects.")
 ZYKLUS = re.compile(r"^(.*?) (walking|running) (.*?), (contact|down|passing|up|push-off|flight)", re.I)
 MIN = [(re.compile(r"wind-up|antic|crouch|pulls .* back|draws her arm back|reaching|grips|notices", re.I), 0.3),
        (re.compile(r"throw|release|leaps|jolts|hit:|recoil|dives|snaps", re.I), 0.2),
@@ -322,7 +324,7 @@ def _kurz_n(f, nr, n):
 
 def bewegung_v2(nr, dauer, d, push):
     figuren = d["figuren"]
-    kopf = (f"{STIL} Animate the attached first frame for {dauer} seconds, on twos. " +
+    kopf = (f"{STIL_KURZ} Animate the attached first frame for {dauer} seconds, on twos. " +
             ("Keep: " + " | ".join(_kurz_n(f, nr, len(figuren)) for f in figuren) + ". " if figuren else "") +
             VERBOTE + " Camera " +
             ("moves as in the first-frame setting (slow push-in/pan)" if push else "locked") +
@@ -377,14 +379,14 @@ ANSCHLUSS = {
     "049": ("048", "the berry flies to the RIGHT, as Cali threw it"),
     "050": ("049", "the berry arrives from the LEFT and hits Grimm's shield; Grimm faces LEFT"),
     "050a": ("050", "Grimm faces LEFT and is pushed back to the RIGHT"),
-    "054": ("053", "the bunch Max just threw flies away from him toward the tree"),
+    "054": ("053", "the one bunch Max just threw flies toward the tree; it was in his hand before"),
     "055": ("054", "the bunch explodes at the trunk"),
     "055a": ("055", "the same explosion seen from above"),
-    "059a": ("059", "Toni keeps running LEFT: the grassy slope turns into scree, he jumps onto a piece of bark and "
-                     "surfs downhill to the LEFT; same light, same scale, same side of the frame"),
+    "059a": ("059", "Toni keeps running LEFT where the slope turns into scree; a loose piece of bark already lies "
+                     "on the scree ahead of him, he jumps onto it and surfs downhill to the LEFT"),
     "061a": ("061", "the berry flies to the RIGHT, as Cali threw it, toward Toni on the scree"),
     "062": ("061a", "Toni runs LEFT (toward the tree), the berry comes in from the LEFT head-on and hits his goggles"),
-    "063": ("062", "Toni sits exactly where he fell, same slope, same light, goggles smeared"),
+    "063": ("062", "Toni sits exactly where he fell, goggles smeared as by the hit"),
     "068": ("067", "Grimm carries Toni away to the RIGHT, exactly as he picked him up"),
     "075": ("074", "Max's bunch arrives from the RIGHT and explodes on the LEFT of Cali"),
     "075a": ("075", "the blast from the LEFT throws Cali to the RIGHT"),
@@ -414,6 +416,8 @@ def verdichte(nr, dauer, d):
                    (f" CONTINUITY: this shot continues directly from shot {ANSCHLUSS[nr][0]} (use its last frame as "
                     f"reference): same screen direction, character scale, side of the frame and light; "
                     f"{ANSCHLUSS[nr][1]}." if nr in ANSCHLUSS else "") +
+                   " Every object the action needs later (berry in hand, bark, shield, cauldron) is already visible "
+                   "here." +
                    " Every berry, bunch and potion is orange #E8682A. Draw NO props not named in this prompt (no bottles, "
                    "no loose berries, no extra bunches)."),
         "anschluss": ({"vorher": f"e{ANSCHLUSS[nr][0]}", "regel": ANSCHLUSS[nr][1],
