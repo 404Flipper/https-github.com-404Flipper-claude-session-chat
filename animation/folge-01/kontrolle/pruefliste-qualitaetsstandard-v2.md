@@ -73,3 +73,18 @@ Fragen an das Modell, je Figur:
 Zusätzlich misst die Kontrolle selbst:
 - die Hintergrundverschiebung gegen die Blickrichtung (Phasenkorrelation des Hintergrundstreifens);
 - die Zeichnungen pro Sekunde und die Haltebilder.
+
+## Anschlussprüfung (Anordnung Sir an die Werkstatt, 28.12.2026: saubere Anschlüsse, nichts entsteht aus dem Nichts oder verschwindet)
+
+Für jeden Clip vergleicht die Koordination (Gemini-Logikprüfung, Frage 7) und danach die Kontrolle:
+- das **letzte Bild der vorigen Einstellung** mit dem **ersten Bild** des Clips;
+- das **letzte Bild des Clips** mit dem ersten Bild der nächsten Einstellung.
+
+Zu vergleichen sind:
+1. **Bild- und Laufrichtung** jeder Figur. Die Achse wird nicht übersprungen: Wer nach links rennt, rennt auch in der nächsten Einstellung nach links, außer es ist eine sichtbare Wendung.
+2. **Bildseite**, auf der die Figur steht oder ankommt.
+3. **Größe** (Einstellungsgröße passt zum Schnitt).
+4. **Licht und Tageszeit.**
+5. **Requisiten und Zustand**: Beeren- und Büschelzahl, verschmierte Brille, Saft auf der Kleidung, Schild, Toni über der Schulter. Nichts taucht auf oder verschwindet ohne Handlung.
+
+Die **räumliche Grundordnung** der Folge 1 gilt für jede Anschlussprüfung: Die Wacht verteidigt die Alte Eberesche und wirft vom Baum **nach rechts** zum Hang; die Angreifer kommen vom Hang und laufen **nach links** zum Baum. Ausnahme ist der Abzug am Ende (076/077): Grimm und Max gehen nach rechts davon.

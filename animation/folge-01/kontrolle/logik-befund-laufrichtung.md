@@ -35,3 +35,14 @@ Vorschlag zur Abnahme durch Sir: 036 als Versuch **auf Dreiern** (8 Zeichnungen/
 **FREIGEGEBEN**, ersetzt v1. Beleg: `bilder/clip059a-v2-ablauf.jpg`.
 
 Zum Vorschlag der Koordination für schnelle Bewegungen: Mitzieher mit Hintergrundunschärfe passt für Rennen, Surfen und Flug (036, 037, 059, 062). Für Einstellungen, in denen das Drehbuch die Figur **aus dem Bild gehen** lässt (034, 076, 077), bleibt die feste Kamera.
+
+## Anschlussbefund der Werkstatt (`video-auftraege/anschluss_*_befund.png`), nachgeprüft
+
+| Anschluss | Befund | Urteil |
+|---|---|---|
+| 059 → 059a | Toni rennt nach links, dann surft er nach links abwärts. Wiese zu Geröll steht so im Drehbuch („Der Hang wird zur Geröllhalde“). | Anschluss **in Ordnung** |
+| 061 → 062 | Cali wirft vom Baum nach rechts zum Hang. **In 062 rennt Toni nach RECHTS**, also vom Baum weg. Er müsste nach links auf den Baum zu rennen, wie in 059 und 059a; auch der Auftrag sagt „profile facing left“. | **Achsensprung. Meine Freigabe von 062 v3 ist zurückgezogen.** Das ist bei v2 und v3 übersehen worden, wieder ein Fehler meinerseits. |
+| 067 → 076 | Im alten 067 trägt Grimm Toni unter dem Arm, in 076 über der Schulter. | Der alte 067 ist bereits zurückgegeben. Das neue Schlüsselbild 067 v4 muss mit Toni **über der Schulter** enden. |
+| 074 → 075a | verschiedene Figuren, Schnitt auf die Explosion | in Ordnung |
+
+062 neu: „Toni runs crouched to the LEFT toward the tree (camera tracks, background scrolls RIGHT); the berry comes from the LEFT and hits his goggles; he is thrown backwards to the RIGHT and lands sitting.“
