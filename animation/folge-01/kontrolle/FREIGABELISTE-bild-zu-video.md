@@ -52,6 +52,6 @@ Kein Standbild über 1,5 s. Einzelbilder kommen nur als letztes Bild eines Clips
 
 ## Neu (0040c5c)
 | 076 | dreier/e076_dreier.mp4 | frei, mit Schlüsselbild v3 |
-| 075 | dreier/e075_dreier.mp4 | frei nach Auflage (Mund lokal schließen) |
-| 061 | dreier/e061_dreier.mp4 | frei nach Auflage (zweite Beere in der hinteren Hand wegretuschieren) |
-| 034 | dreier/e034_dreier_ebenen.mp4 | zurück: Fußgleiten |
+| 075 | dreier/e075_dreier.mp4 | **frei** (01d39d2) |
+| 061 | dreier/e061_dreier.mp4 | **frei** (01d39d2) |
+| 034 | dreier/e034_dreier_ebenen.mp4 | **frei** (94fcba6, Fußhaftung gemessen; Brökk trägt ab hier vor dem Bauch) |

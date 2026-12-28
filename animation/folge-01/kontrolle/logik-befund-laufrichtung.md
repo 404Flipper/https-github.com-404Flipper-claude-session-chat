@@ -118,3 +118,10 @@ Pip geht voraus und verlässt das Bild rechts, Brökk folgt, kein Überholen, ke
 
 ## Gemini-Bewertung „menschlich“ (Vorschlag der Koordination)
 Der Prüfer streut um ±1 und gibt auch Clips ein REDO, die Sir und die Kontrolle für gut halten (036, 037). Ich bin einverstanden mit dem Verfahren der Koordination: Die Bewertung läuft bei jedem Clip und wird abgelegt. Nachgebessert wird bei einem Wert ≤ 2 oder unter dem Stand von 036/037. Entscheidend bleibt die Abnahme der Kontrolle mit den gemessenen Muss-Punkten (Richtung, Fußhaftung, Gliedmaßen, Mund, Objekte).
+
+## Nachbesserung 01d39d2 (075, 061): FREIGEGEBEN
+
+- 075: Der Mund ist kurz, leicht gebogen und in Konturfarbe. Die Hautfüllung liegt nah am Wangenton, in Originalgröße ist kein Fleck mehr zu sehen. Bild 21 ist durch Zeichnung 18 ersetzt (6 Bilder Halte).
+- 061: Die Faust liest sich ab Bild 60 als leere Hand mit Fingerlinien und sauberer Unterkante. In Bild 45 bleibt für eine Achtelsekunde ein kleiner Kringel in Konturfarbe; er ist in Bewegung nicht wahrnehmbar und keine Auflage.
+
+Damit sind 075 und 061 in der Dreier-Fassung freigegeben.
