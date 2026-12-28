@@ -1,0 +1,23 @@
+# Logik-Befund Laufrichtung und Vorankommen (Sirs Befund 28.12.2026)
+
+Sir: „Pip läuft rückwärts in die selbe Richtung wie Brökk, die Models bewegen sich nicht“ (Clip 034), „Fenja sieht wieder viel zu flüssig aus“.
+
+## Messung: Hintergrundverschiebung gegen Blickrichtung
+Hintergrundstreifen oben im Bild, Phasenkorrelation, jedes 2. Bild. Bei Blick nach rechts muss der Hintergrund nach links ziehen (dx < 0), bei Blick nach links nach rechts (dx > 0). Steht der Hintergrund, muss die Figur im Bild wandern.
+
+| Clip | Blick | Hintergrund gesamt | Befund |
+|---|---|---|---|
+| 034 Brökk und Pip | rechts | **+39** (zieht nach rechts), 20 von 59 Paaren ohne Bewegung | **rückwärts und ruckend**. Sir hat recht. |
+| 035 Die Vier | links | 0, steht ganz | Figuren bleiben am selben Bildort: **gehen auf der Stelle** |
+| 076 Grimm und Max | rechts | −3, steht fast | Figuren bleiben am Ort: **auf der Stelle** |
+| 044 (alter Clip) | rechts | **+25** | rückwärts (wird ohnehin neu erzeugt) |
+| 036 Fenja | rechts | −17, in 30 von 47 Paaren steht er | richtig herum, aber über weite Strecken **rennt sie auf der Stelle** |
+| 037 Pip | rechts | −171 | richtig |
+| 059 Toni | links | +86 | richtig |
+
+**Meine Freigaben von 034, 035, 036 und 076 sind zurückgezogen.** Ich habe die Laufrichtung nie gegen den Hintergrund gemessen, nur Figuren und Kostüme geprüft. Das war eine Lücke in meiner Prüfung.
+
+## „Zu flüssig“
+Fenja 036 und 056 laufen mit 12 Zeichnungen je Sekunde (Zweier), 028 v3 mit etwa 8. Auch auf Zweiern wirkt das KI-Material weich, weil jede Zeichnung gleichmäßig zwischen den Posen liegt und keine Schlüsselpose gehalten wird. Ein 90er-Anime spart dagegen: Er läuft auf Dreiern und hält Antizipation, Landung und Endpose sichtbar.
+
+Vorschlag zur Abnahme durch Sir: 036 als Versuch **auf Dreiern** (8 Zeichnungen/s), dazu **Schlüsselposen 3–6 Bilder halten** (Absprung, höchster Punkt, Landung). Beide Fassungen nebeneinander vorlegen.

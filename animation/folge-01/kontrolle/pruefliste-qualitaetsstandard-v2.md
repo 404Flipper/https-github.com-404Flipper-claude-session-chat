@@ -55,3 +55,21 @@ Für jede Einstellung, die mit Bild-zu-Video entsteht, prüft die Kontrolle:
 5. **Füße:** kein Gleiten in den Stehphasen.
 6. **Kamera:** Push-in gleichmäßig; die Figur skaliert mit dem Hintergrund (G3).
 7. **Farbkorrektur:** nur maskiert. Hintergrund unverändert, kein Farbsaum.
+
+## Logikprüfung mit Gemini-Bilderkennung (Anordnung Sir, 28.12.2026: „solche Logikfehler dürfen nicht passieren“)
+
+Diese Prüfung ist Pflicht für jeden Clip, **bevor** er an die Kontrolle geht. Die Koordination führt sie aus (API-Zugang), mit einem Bildmodell (Gemini, Video-Eingabe oder Kontaktbogen aus jedem 4. Bild). Ergebnis als JSON neben dem Clip: `eNNN_logik.json`. Bei einem einzigen „nein“ geht der Clip nicht an die Kontrolle.
+
+Fragen an das Modell, je Figur:
+1. **Laufrichtung:** In welche Richtung schaut die Figur, und in welche Richtung bewegt sie sich gegenüber dem Boden bzw. Hintergrund? Stimmen beide überein (kein Rückwärtslaufen)?
+2. **Vorankommen:** Kommt eine gehende oder rennende Figur gegenüber dem Boden voran, oder läuft sie auf der Stelle (Hintergrund steht, Figur bleibt am selben Bildort)?
+3. **Gliedmaßen:** genau zwei Arme, zwei Beine, zwei Ohren; keine zusätzliche Hand, kein Arm aus dem Körper; Ärmellänge wie im Sheet.
+4. **Figurentreue:** Gesicht, Kostüm, Farben und Requisiten gegen das angehängte Sheet; keine Kapuze, Schnauze oder Bärenkopf, wo das Sheet keine zeigt.
+5. **Gegenstände:** Was fliegt, ist eine kleine orange Vogelbeere oder Max' Büschel, kein Apfel, keine Waffe. Zahl der Büschel bzw. Beeren konstant.
+6. **Mund:** geschlossen oder verdeckt, keine Sprechbewegung.
+7. **Anschluss:** Laufrichtung und Position passen zur vorigen und nächsten Einstellung (Kontaktbogen der Nachbarn anhängen).
+8. **Bewegungscharakter:** Wirkt die Bewegung wie 90er-Cel-Animation mit gehaltenen Schlüsselposen, oder wie gleichmäßig weich interpoliert („zu flüssig“)?
+
+Zusätzlich misst die Kontrolle selbst:
+- die Hintergrundverschiebung gegen die Blickrichtung (Phasenkorrelation des Hintergrundstreifens);
+- die Zeichnungen pro Sekunde und die Haltebilder.
