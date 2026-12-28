@@ -362,14 +362,14 @@
    "folge": [
     {
      "id": "00",
-     "pose": "Toni lying belly-down over Grimm's left shoulder, head and arms hanging limp down Grimm's back, legs in front held by Grimm's arm, goggles smeared, bobbing with Grimm's steps",
+     "pose": "Toni belly-down over Grimm's left shoulder, head and arms hanging down his back, goggles smeared",
      "bib": "toni_getragen",
      "seite": null,
      "halten": 10
     },
     {
      "id": "01",
-     "pose": "Toni lying belly-down over Grimm's left shoulder, head and arms hanging limp down Grimm's back, legs in front held by Grimm's arm, goggles smeared, bobbing with Grimm's steps — breathing in: shoulders and chest rise about 2 px, otherwise identical",
+     "pose": "Toni belly-down over Grimm's left shoulder, head and arms hanging down his back, goggles smeared — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "bib": "toni_getragen_atem",
      "seite": null,
      "halten": 10

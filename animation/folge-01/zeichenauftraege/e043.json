@@ -118,39 +118,39 @@
     },
     {
      "id": "16",
-     "pose": "Grimm, small, stops: feet together",
+     "pose": "Grimm stops and stands at the meadow edge",
      "seite": null,
-     "halten": 3
+     "halten": 10
     },
     {
      "id": "17",
-     "pose": "Grimm, small in the distance, standing at the meadow edge",
+     "pose": "Grimm stops and stands at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "18",
-     "pose": "Grimm, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
-     "seite": null,
-     "halten": 10
-    },
-    {
-     "id": "19",
-     "pose": "Grimm, small in the distance, standing at the meadow edge — blink: eyelids half closed",
+     "pose": "Grimm stops and stands at the meadow edge — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "20",
-     "pose": "Grimm, small in the distance, standing at the meadow edge — blink: eyes closed",
+     "id": "19",
+     "pose": "Grimm stops and stands at the meadow edge — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "21",
-     "wie": "19",
+     "id": "20",
+     "wie": "18",
      "seite": null,
      "halten": 2
+    },
+    {
+     "id": "21",
+     "wie": "16",
+     "seite": null,
+     "halten": 10
     },
     {
      "id": "22",
@@ -160,7 +160,7 @@
     },
     {
      "id": "23",
-     "wie": "18",
+     "wie": "16",
      "seite": null,
      "halten": 10
     },
@@ -172,15 +172,9 @@
     },
     {
      "id": "25",
-     "wie": "18",
+     "wie": "16",
      "seite": null,
-     "halten": 10
-    },
-    {
-     "id": "26",
-     "wie": "17",
-     "seite": null,
-     "halten": 2
+     "halten": 5
     }
    ]
   },
@@ -296,39 +290,39 @@
     },
     {
      "id": "16",
-     "pose": "Max, small, stops: feet together",
+     "pose": "Max stops and stands at the meadow edge",
      "seite": null,
-     "halten": 3
+     "halten": 10
     },
     {
      "id": "17",
-     "pose": "Max, small in the distance, standing at the meadow edge",
+     "pose": "Max stops and stands at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "18",
-     "pose": "Max, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
-     "seite": null,
-     "halten": 10
-    },
-    {
-     "id": "19",
-     "pose": "Max, small in the distance, standing at the meadow edge — blink: eyelids half closed",
+     "pose": "Max stops and stands at the meadow edge — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "20",
-     "pose": "Max, small in the distance, standing at the meadow edge — blink: eyes closed",
+     "id": "19",
+     "pose": "Max stops and stands at the meadow edge — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "21",
-     "wie": "19",
+     "id": "20",
+     "wie": "18",
      "seite": null,
      "halten": 2
+    },
+    {
+     "id": "21",
+     "wie": "16",
+     "seite": null,
+     "halten": 10
     },
     {
      "id": "22",
@@ -338,7 +332,7 @@
     },
     {
      "id": "23",
-     "wie": "18",
+     "wie": "16",
      "seite": null,
      "halten": 10
     },
@@ -350,15 +344,9 @@
     },
     {
      "id": "25",
-     "wie": "18",
+     "wie": "16",
      "seite": null,
-     "halten": 10
-    },
-    {
-     "id": "26",
-     "wie": "17",
-     "seite": null,
-     "halten": 2
+     "halten": 5
     }
    ]
   },
@@ -474,39 +462,39 @@
     },
     {
      "id": "16",
-     "pose": "Toni, small, stops: feet together",
+     "pose": "Toni stops and stands at the meadow edge",
      "seite": null,
-     "halten": 3
+     "halten": 10
     },
     {
      "id": "17",
-     "pose": "Toni, small in the distance, standing at the meadow edge",
+     "pose": "Toni stops and stands at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "18",
-     "pose": "Toni, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
-     "seite": null,
-     "halten": 10
-    },
-    {
-     "id": "19",
-     "pose": "Toni, small in the distance, standing at the meadow edge — blink: eyelids half closed",
+     "pose": "Toni stops and stands at the meadow edge — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "20",
-     "pose": "Toni, small in the distance, standing at the meadow edge — blink: eyes closed",
+     "id": "19",
+     "pose": "Toni stops and stands at the meadow edge — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "21",
-     "wie": "19",
+     "id": "20",
+     "wie": "18",
      "seite": null,
      "halten": 2
+    },
+    {
+     "id": "21",
+     "wie": "16",
+     "seite": null,
+     "halten": 10
     },
     {
      "id": "22",
@@ -516,7 +504,7 @@
     },
     {
      "id": "23",
-     "wie": "18",
+     "wie": "16",
      "seite": null,
      "halten": 10
     },
@@ -528,15 +516,9 @@
     },
     {
      "id": "25",
-     "wie": "18",
+     "wie": "16",
      "seite": null,
-     "halten": 10
-    },
-    {
-     "id": "26",
-     "wie": "17",
-     "seite": null,
-     "halten": 2
+     "halten": 5
     }
    ]
   },
@@ -652,39 +634,39 @@
     },
     {
      "id": "16",
-     "pose": "Selin, small, stops: feet together",
+     "pose": "Selin stops and stands at the meadow edge",
      "seite": null,
-     "halten": 3
+     "halten": 10
     },
     {
      "id": "17",
-     "pose": "Selin, small in the distance, standing at the meadow edge",
+     "pose": "Selin stops and stands at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
      "seite": null,
      "halten": 10
     },
     {
      "id": "18",
-     "pose": "Selin, small in the distance, standing at the meadow edge — breathing in: shoulders and chest rise about 2 px, otherwise identical",
-     "seite": null,
-     "halten": 10
-    },
-    {
-     "id": "19",
-     "pose": "Selin, small in the distance, standing at the meadow edge — blink: eyelids half closed",
+     "pose": "Selin stops and stands at the meadow edge — blink: eyelids half closed",
      "seite": null,
      "halten": 2
     },
     {
-     "id": "20",
-     "pose": "Selin, small in the distance, standing at the meadow edge — blink: eyes closed",
+     "id": "19",
+     "pose": "Selin stops and stands at the meadow edge — blink: eyes closed",
      "seite": null,
      "halten": 3
     },
     {
-     "id": "21",
-     "wie": "19",
+     "id": "20",
+     "wie": "18",
      "seite": null,
      "halten": 2
+    },
+    {
+     "id": "21",
+     "wie": "16",
+     "seite": null,
+     "halten": 10
     },
     {
      "id": "22",
@@ -694,7 +676,7 @@
     },
     {
      "id": "23",
-     "wie": "18",
+     "wie": "16",
      "seite": null,
      "halten": 10
     },
@@ -706,15 +688,9 @@
     },
     {
      "id": "25",
-     "wie": "18",
+     "wie": "16",
      "seite": null,
-     "halten": 10
-    },
-    {
-     "id": "26",
-     "wie": "17",
-     "seite": null,
-     "halten": 2
+     "halten": 5
     }
    ]
   }

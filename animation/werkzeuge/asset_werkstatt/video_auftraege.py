@@ -191,7 +191,32 @@ def _zyklus_satz(p):
     m = ZYKLUS.match(p)
     wer, art, wohin = m.group(1), m.group(2), m.group(3)
     return (f"CYCLE {wer} {'runs' if art == 'running' else 'walks'} {wohin} in a steady "
-            f"{'run' if art == 'running' else 'walk'} cycle, {'~3' if art == 'running' else '~2'} steps/s")
+            f"{'run' if art == 'running' else 'walk'} cycle, {'~3' if art == 'running' else '~2'} steps/s" +
+            _richtung(wer, art, wohin))
+
+
+CTX = {"nr": "", "beschr": ""}
+AUS_DEM_BILD = {"034", "068", "076", "077"}
+
+
+def _richtung(wer, art, wohin):
+    """Logikzeile gegen Rückwärts- und Auf-der-Stelle-Laufen (Kontrolle, Logikprüfung)."""
+    ziel = "right" if "right" in wohin else ("left" if "left" in wohin else None)
+    if not ziel:
+        return ""
+    von = "left" if ziel == "right" else "right"
+    verb = "runs" if art == "running" else "walks"
+    mitfahrt = bool(re.search(r"\bpan|follow|track", CTX["beschr"], re.I)) and CTX["nr"] not in AUS_DEM_BILD
+    name = wer.split()[0]
+    schluessel = (ziel, mitfahrt)
+    if CTX.get("gesagt") == schluessel:
+        return "; same direction, moving forward over the ground"
+    CTX["gesagt"] = schluessel
+    if mitfahrt:
+        return (f"; camera tracks with {name}: background scrolls to the {von.upper()} while {name} faces and "
+                f"{verb} to the {ziel.upper()}, feet pushing the ground backwards")
+    aus = f", exits the frame on the {ziel}" if CTX["nr"] in AUS_DEM_BILD else ""
+    return f"; locked camera: {name} moves across the frame {von} to {ziel}, never in place, never backwards{aus}"
 
 
 def _figur_zeilen(f, dauer):
@@ -211,7 +236,7 @@ def _figur_zeilen(f, dauer):
         wer, art, wohin = m.group(1), m.group(2), m.group(3)
         tempo = "~3 steps/s" if art == "running" else "~2 steps/s"
         return [f"0.0–{dauer:.1f} s: {wer} {'runs' if art == 'running' else 'walks'} {wohin} in a steady "
-                f"{'run' if art == 'running' else 'walk'} cycle, {tempo}"], []
+                f"{'run' if art == 'running' else 'walk'} cycle, {tempo}" + _richtung(wer, art, wohin)], []
     return _phasen(f["folge"], dauer)
 
 
@@ -286,6 +311,9 @@ def bewegung_v2(nr, dauer, d, push):
     nachbearbeitung = []
     zeitachse = []
     for f in figuren:
+        if CTX["nr"] != nr:
+            CTX["gesagt"] = None
+        CTX["nr"], CTX["beschr"] = nr, d["hintergrund"]["beschreibung"]
         z, nb = _figur_zeilen(f, dauer)
         zeitachse.append({"figur": f["name"], "phasen": z})
         teile.append(f"{ANZEIGE(f['name'])}: " + " ; ".join(z))

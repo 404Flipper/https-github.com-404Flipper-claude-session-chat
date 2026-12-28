@@ -791,8 +791,8 @@ def _077(nr=77):
 
 def toni_getragen(frames):
     f = Folge()
-    ruhe(f, "Toni lying belly-down over Grimm's left shoulder, head and arms hanging limp down Grimm's back, legs in "
-            "front held by Grimm's arm, goggles smeared, bobbing with Grimm's steps", frames, augen=False,
+    ruhe(f, "Toni belly-down over Grimm's left shoulder, head and arms hanging down his back, goggles smeared", frames,
+         augen=False,
          wind="Toni over Grimm's shoulder, arms swing slightly with the step", bib="toni_getragen")
     return f
 
@@ -1100,8 +1100,7 @@ def _043(nr=43):
     for n in ["grimm", "max", "toni", "selin"]:
         f = Folge()
         zyklus(f, gehen(("Brökk" if n == "broekk" else n.capitalize()), "to the left, seen from behind-left" if n == "max" else "to the left"), F(2), 3, bib=f"{n}_gehen_links" + kont(n, nr))
-        f.z(f"{("Brökk" if n == "broekk" else n.capitalize())}, small, stops: feet together", 3)
-        ruhe(f, f"{("Brökk" if n == "broekk" else n.capitalize())}, small in the distance, standing at the meadow edge", F(5) - F(2) - 3)
+        ruhe(f, f"{n.capitalize()} stops and stands at the meadow edge", F(5) - F(2))
         figs.append(fig(n, nr, "small in the distance", f))
     return {"hintergrund": hg(HG["HG7"], f"high wide shot of the meadow, {licht(nr)}; the four (still FOUR) stop at the "
                                         "meadow edge"), "figuren": figs, "effekte": []}
