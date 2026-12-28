@@ -140,3 +140,11 @@ Hinweise:
 - Ob die Motive musikalisch tragen, entscheidet Sir.
 
 **Sir, 28.12.: „Leitmotive übernehmen“.** Gültige Prolog-Musik ist ab jetzt Runde 12 (7e9effd).
+
+## Runde 13 (Commit 5c52be4, Klangräume je Szene), 28.12.2026: FREIGEGEBEN
+
+- Bild MD5 = v7. −16,1 LUFS, LRA 3,6, TP −2,3. In Ordnung.
+- Effekte (Spitze gegen 0,3 s davor), R12 → R13: Trommel 6,6 → 7,3 · Glitzern 4,1/6,8/6,7 → 4,3/7,3/7,7 · Umhang 2 4,4 → 4,8 · Donner 1 6,1 → 6,4 · Donner 2 12,4 → 12,6. Die Klangräume verdecken nichts, alle Treffer sind leicht besser.
+- Schnitte (0,5 s davor / danach): 6 s −2,8 · 11 s +0,1 · 17 s +0,1 · 22 s +4,9 dB. Der Sprung bei 22 s ist Donner 1 auf dem Schnitt, gewollt und wie in R12.
+- Stimme gegen das ganze Bett im Sprachband, je Fenster gegen R12 gemessen: im Median 4,3 dB **besser**, kein Fenster schlechter (mindestens +1,7). Die vertiefte Sprachband-Absenkung wirkt.
+- Ob jeder Klangraum zur Szene passt (warm am Baum, hohl im Niemandsland, luftig im Hain, schwer bei der Donnersippe), entscheidet Sir beim Hören.
