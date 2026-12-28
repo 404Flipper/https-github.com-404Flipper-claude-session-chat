@@ -20,8 +20,8 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s TV anime cel animation: clean dark ink lines, flat cel colours, one hard shadow tone; strictly 2D, no CGI, no text. Animate the attached first frame for 6 seconds, on threes (8 drawings/s), holding key poses. Keep: Toni: green goblin boy, round face, small button nose, big round eyes, big ears, brass goggles on the forehead, rope coil, patched short-sleeved brown tunic, bare green forearms, brown shorts, brown boots; goggles smeared with orange berry juice (since shot 62) | Max: young orc, tusks, orange war paint, hair quiff, brown vest over a short-sleeved shirt, bare green forearms with wrist bands, grey-brown trousers, boots, berry bunches on the belt (never a fuse); exactly 4 berry bunches on his belt (a bunch in his hand is extra); mouth closed or hidden, never moving | Grimm: human boy with a smooth young human face and a human nose; two round brown bear ears grow from the top of his head in his shaggy brown hair; NO hood, NO bear head, no bear eyes, no snout; short ragged tunic; BOTH arms fully covered in thick brown bear fur down to clawed hands (never bare skin on the arms); stocky build, round soft face with rosy cheeks; rope belt; olive-green trousers; lace-up boots, round wooden shield with iron rim. Never change costume, colours, proportions or berry/bunch counts. No morphing, ghosting, sliding feet, cuts or text. Exactly ONE of each character, never duplicated. ANATOMY LOCK: always exactly two arms and two legs, never a third or duplicated limb; sleeves as in the first frame. OBJECT PERMANENCE: nothing appears or vanishes out of nowhere; everything is in the first frame, crosses the frame edge, or is picked up/put down on screen. Only small ORANGE rowan berries (#E8682A, cherry-sized, no stem; never an apple, never red) or Max's bunches of them fly or hit (Cali throws ONE single berry at a time, never a bunch), bursting into orange juice; bunches never have a fuse or sparks. NO weapons: no blades, no swords, no spears, no arrows, no metal objects. Camera moves as in the first-frame setting (slow push-in/pan). '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Toni: 0.0–3.7 s: hold — Toni belly-down over Grimm's left shoulder, head and arms hanging down his back, goggles smeared (alive) ; 3.7–4.2 s: Toni over Grimm's shoulder, arms swing slightly with the step ; 4.2–6.0 s: hold — Toni belly-down over Grimm's left shoulder, head and arms hanging down his back, goggles smeared (alive) || Max: 0.0–6.0 s: Max from behind-right walks to the right away from camera in a steady walk cycle, ~2 steps/s; locked camera: Max moves across the frame left to right, never in place, never backwards, exits the frame on the right || Grimm: 0.0–6.0 s: Grimm in profile with Toni over his shoulder walks to the right in a steady walk cycle, ~2 steps/s; same direction, moving forward over the ground || Continuity with shot 068: all three move RIGHT and exit right.",
-  "zeichen": 2948,
+  "prompt": "1990s TV anime cel animation: clean dark ink lines, flat cel colours, one hard shadow tone; strictly 2D, no CGI, no text. Animate the attached first frame for 6 seconds, on threes (8 drawings/s), holding key poses. Keep: Toni: green goblin boy, round face, small button nose, big round eyes, big ears, brass goggles on the forehead, patched short-sleeved brown tunic, bare green forearms, goggles smeared with orange berry juice (since shot 62) | Max: young orc, brown vest over a short-sleeved shirt, bare green forearms with wrist bands, exactly 4 berry bunches on his belt (a bunch in his hand is extra), mouth closed or hidden | Grimm: human boy with a smooth young human face and a human nose, two round brown bear ears grow from the top of his head in his shaggy brown hair, NO hood, NO bear head, no bear eyes, no snout, short ragged tunic, BOTH arms fully covered in thick brown bear fur down to clawed hands (never bare skin on the arms), stocky build, round soft face with rosy cheeks, rope belt, round wooden shield with iron rim. Never change costume, colours, proportions or berry/bunch counts. No morphing, ghosting, sliding feet, cuts or text. Exactly ONE of each character, never duplicated. ANATOMY LOCK: always exactly two arms and two legs, never a third or duplicated limb; sleeves as in the first frame. OBJECT PERMANENCE: nothing appears or vanishes from nowhere; things cross the frame edge or are picked up/put down on screen. Only small ORANGE rowan berries (#E8682A, cherry-sized, no stem; never an apple, never red) or Max's bunches of them fly or hit (Cali throws ONE single berry at a time, never a bunch), bursting into orange juice; bunches never have a fuse or sparks. NO weapons: no blades, no swords, no spears, no arrows, no metal. Camera moves as in the first-frame setting (slow push-in/pan). HAND-ANIMATED FEEL: weight, follow-through, overlapping hair/cloth, slightly uneven human timing; feet press the ground (grass bends, dust), contact shadows; never a cut-out gliding over a backdrop. '(alive)' = breathing, blinks, hair/cloth stir. Action: Toni: 0.0–3.7 s: hold — Toni belly-down over Grimm's left shoulder, head and arms hanging down his back, goggles smeared (alive) ; 3.7–4.2 s: Toni over Grimm's shoulder, arms swing slightly with the step ; 4.2–6.0 s: hold — Toni belly-down over Grimm's left shoulder, head and arms hanging down his back, goggles smeared (alive) || Max: 0.0–6.0 s: Max from behind-right walks to the right away from camera, steady walk cycle, ~2 steps/s; locked camera: Max moves across the frame left to right, never in place, never backwards, exits the frame on the right || Grimm: 0.0–6.0 s: Grimm in profile with Toni over his shoulder walks to the right, steady walk cycle, ~2 steps/s; same direction, moving forward over the ground || Continuity with shot 068: all three move RIGHT and exit right.",
+  "zeichen": 2871,
   "phasen": [
    {
     "figur": "toni",
@@ -34,13 +34,13 @@
    {
     "figur": "max",
     "phasen": [
-     "0.0–6.0 s: Max from behind-right walks to the right away from camera in a steady walk cycle, ~2 steps/s; locked camera: Max moves across the frame left to right, never in place, never backwards, exits the frame on the right"
+     "0.0–6.0 s: Max from behind-right walks to the right away from camera, steady walk cycle, ~2 steps/s; locked camera: Max moves across the frame left to right, never in place, never backwards, exits the frame on the right"
     ]
    },
    {
     "figur": "grimm",
     "phasen": [
-     "0.0–6.0 s: Grimm in profile with Toni over his shoulder walks to the right in a steady walk cycle, ~2 steps/s; same direction, moving forward over the ground"
+     "0.0–6.0 s: Grimm in profile with Toni over his shoulder walks to the right, steady walk cycle, ~2 steps/s; same direction, moving forward over the ground"
     ]
    }
   ],
@@ -57,6 +57,16 @@
   "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)",
   "Toni: goggles smeared with orange berry juice (since shot 62)"
  ],
+ "gemini_pruefung": {
+  "anhaenge": [
+   "Clip (Zweier/Dreier-Fassung)",
+   "Schlüsselbild",
+   "Model Sheets der Figuren",
+   "letztes Bild von e068"
+  ],
+  "prompt": "You are a strict 1990s TV-anime animation director. Watch this 6-second clip (shot 076, characters: Toni, Max, Grimm). It must continue shot 068: all three move RIGHT and exit right. Score each 1–5 and name the exact second of every problem: (1) LOGIC: does the action make sense, does anything appear/vanish from nowhere, is the screen direction consistent, does the story beat read? (2) GROUNDING: do the characters stand/walk ON the ground with weight (feet contact, shadows, grass/dust reacting), or do they look like a flat cut-out sliding over a background? (3) HUMAN FEEL: does it look hand-animated (anticipation, follow-through, overlapping hair/cloth, slightly uneven timing) or artificial (floaty, too smooth, morphing, rubbery limbs)? (4) MODEL: faces, costumes, colours and counts match the attached model sheets, two arms/two legs, no duplicates, no weapons, only orange berries? (5) BEAUTY: is it pleasant to watch – clear silhouettes, readable poses, good composition? Answer as JSON: {logic, grounding, human_feel, model, beauty, problems:[{second, issue}], verdict: PASS|REDO}. PASS only if every score is ≥4.",
+  "regel": "Nur Clips mit verdict PASS (alle Werte ≥ 4) an die Kontrolle; REDO höchstens einmal neu erzeugen, dann zurückstellen und melden."
+ },
  "quelle": "zeichenauftraege/e076.json",
  "wiederverwendung": {
   "schluesselbild": {

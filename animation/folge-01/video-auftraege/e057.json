@@ -12,8 +12,8 @@
   "abnahme_vor_animation": true
  },
  "bewegung": {
-  "prompt": "1990s TV anime cel animation: clean dark ink lines, flat cel colours, one hard shadow tone; strictly 2D, no CGI, no text. Animate the attached first frame for 5 seconds, on threes (8 drawings/s), holding key poses. Keep: Pip: smallest boy, brown curls, pointed ears, barefoot, green shirt with sleeves rolled to the forearms, brown shorts (#5D4439), big leather backpack, orange potion; mouth closed or hidden, never moving. Never change costume, colours, proportions or berry/bunch counts. No morphing, ghosting, sliding feet, cuts or text. Exactly ONE of each character, never duplicated. ANATOMY LOCK: always exactly two arms and two legs, never a third or duplicated limb; sleeves as in the first frame. OBJECT PERMANENCE: nothing appears or vanishes out of nowhere; everything is in the first frame, crosses the frame edge, or is picked up/put down on screen. Only small ORANGE rowan berries (#E8682A, cherry-sized, no stem; never an apple, never red) or Max's bunches of them fly or hit (Cali throws ONE single berry at a time, never a bunch), bursting into orange juice; bunches never have a fuse or sparks. NO weapons: no blades, no swords, no spears, no arrows, no metal objects. Camera locked. '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame. Action: Pip: 0.0–5.0 s: hold — Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head (alive).",
-  "zeichen": 1496,
+  "prompt": "1990s TV anime cel animation: clean dark ink lines, flat cel colours, one hard shadow tone; strictly 2D, no CGI, no text. Animate the attached first frame for 5 seconds, on threes (8 drawings/s), holding key poses. Keep: Pip: smallest boy, brown curls, pointed ears, barefoot, green shirt with sleeves rolled to the forearms, brown shorts (#5D4439), big leather backpack, orange potion; mouth closed or hidden, never moving. Never change costume, colours, proportions or berry/bunch counts. No morphing, ghosting, sliding feet, cuts or text. Exactly ONE of each character, never duplicated. ANATOMY LOCK: always exactly two arms and two legs, never a third or duplicated limb; sleeves as in the first frame. OBJECT PERMANENCE: nothing appears or vanishes from nowhere; things cross the frame edge or are picked up/put down on screen. Only small ORANGE rowan berries (#E8682A, cherry-sized, no stem; never an apple, never red) or Max's bunches of them fly or hit (Cali throws ONE single berry at a time, never a bunch), bursting into orange juice; bunches never have a fuse or sparks. NO weapons: no blades, no swords, no spears, no arrows, no metal. Camera locked. HAND-ANIMATED FEEL: weight, follow-through, overlapping hair/cloth, slightly uneven human timing; feet press the ground (grass bends, dust), contact shadows; never a cut-out gliding over a backdrop. '(alive)' = breathing, blinks, hair/cloth stir. Action: Pip: 0.0–5.0 s: hold — Pip lying flat on his belly, head to the right, face down (mouth hidden), backpack on top of him; belly, knees and cheek on one ground line; orange bottle next to his head (alive).",
+  "zeichen": 1623,
   "phasen": [
    {
     "figur": "pip",
@@ -32,6 +32,15 @@
   "Füße haften am Boden, kein Gleiten",
   "Synchro-Regel: Mund nie sichtbar in Bewegung (geschlossen und unverändert oder verdeckt)"
  ],
+ "gemini_pruefung": {
+  "anhaenge": [
+   "Clip (Zweier/Dreier-Fassung)",
+   "Schlüsselbild",
+   "Model Sheets der Figuren"
+  ],
+  "prompt": "You are a strict 1990s TV-anime animation director. Watch this 5-second clip (shot 057, characters: Pip). Score each 1–5 and name the exact second of every problem: (1) LOGIC: does the action make sense, does anything appear/vanish from nowhere, is the screen direction consistent, does the story beat read? (2) GROUNDING: do the characters stand/walk ON the ground with weight (feet contact, shadows, grass/dust reacting), or do they look like a flat cut-out sliding over a background? (3) HUMAN FEEL: does it look hand-animated (anticipation, follow-through, overlapping hair/cloth, slightly uneven timing) or artificial (floaty, too smooth, morphing, rubbery limbs)? (4) MODEL: faces, costumes, colours and counts match the attached model sheets, two arms/two legs, no duplicates, no weapons, only orange berries? (5) BEAUTY: is it pleasant to watch – clear silhouettes, readable poses, good composition? Answer as JSON: {logic, grounding, human_feel, model, beauty, problems:[{second, issue}], verdict: PASS|REDO}. PASS only if every score is ≥4.",
+  "regel": "Nur Clips mit verdict PASS (alle Werte ≥ 4) an die Kontrolle; REDO höchstens einmal neu erzeugen, dann zurückstellen und melden."
+ },
  "quelle": "zeichenauftraege/e057.json",
  "wiederverwendung": {
   "kulisse": {

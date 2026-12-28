@@ -1103,7 +1103,7 @@ def _043(nr=43):
     for n in ["grimm", "max", "toni", "selin"]:
         f = Folge()
         zyklus(f, gehen(("Brökk" if n == "broekk" else n.capitalize()), "to the left, seen from behind-left" if n == "max" else "to the left"), F(2), 3, bib=f"{n}_gehen_links" + kont(n, nr))
-        ruhe(f, f"{n.capitalize()} stops and stands at the meadow edge", F(5) - F(2))
+        ruhe(f, f"{n.capitalize()} stops at the meadow edge", F(5) - F(2))
         figs.append(fig(n, nr, "small in the distance", f))
     return {"hintergrund": hg(HG["HG7"], f"high wide shot of the meadow, {licht(nr)}; the four (still FOUR) stop at the "
                                         "meadow edge"), "figuren": figs, "effekte": []}

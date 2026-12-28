@@ -102,10 +102,9 @@ KURZ = {
 VERBOTE = ("Never change costume, colours, proportions or berry/bunch counts. No morphing, ghosting, sliding feet, "
            "cuts or text. Exactly ONE of each character, never duplicated. ANATOMY LOCK: always exactly two arms and two "
            "legs, never a third or duplicated limb; sleeves as in the first frame. OBJECT PERMANENCE: nothing appears or "
-           "vanishes out of nowhere; everything is in the first frame, crosses the frame edge, or is picked up/put down "
-           "on screen. Only small ORANGE rowan berries (#E8682A, cherry-sized, no stem; never an apple, never red) or "
+           "vanishes from nowhere; things cross the frame edge or are picked up/put down on screen. Only small ORANGE rowan berries (#E8682A, cherry-sized, no stem; never an apple, never red) or "
            "Max's bunches of them fly or hit (Cali throws ONE single berry at a time, never a bunch), bursting into orange juice; bunches never have a fuse or sparks. NO "
-           "weapons: no blades, no swords, no spears, no arrows, no metal objects.")
+           "weapons: no blades, no swords, no spears, no arrows, no metal.")
 ZYKLUS = re.compile(r"^(.*?) (walking|running) (.*?), (contact|down|passing|up|push-off|flight)", re.I)
 MIN = [(re.compile(r"wind-up|antic|crouch|pulls .* back|draws her arm back|reaching|grips|notices", re.I), 0.3),
        (re.compile(r"throw|release|leaps|jolts|hit:|recoil|dives|snaps", re.I), 0.2),
@@ -182,6 +181,10 @@ def _phasen(folge, dauer):
                 if not seq or seq[-1] != p:
                     seq.append(p)
             einmal = list(dict.fromkeys(seq))
+            if len(einmal) > 1:  # Figurname nur einmal nennen (kürzer, gleiche Bedeutung)
+                kopfwort = einmal[0].split(" ")[0]
+                einmal = [einmal[0]] + [x[len(kopfwort) + 1:] if x.startswith(kopfwort + " ") else x
+                                        for x in einmal[1:]]
             text = " → ".join(einmal) + (" (repeating cycle)" if len(einmal) < len(seq) else "")
             zeilen.append(f"{t:.1f}–{t + d:.1f} s: " + text)
         t += d
@@ -191,7 +194,7 @@ def _phasen(folge, dauer):
 def _zyklus_satz(p):
     m = ZYKLUS.match(p)
     wer, art, wohin = m.group(1), m.group(2), m.group(3)
-    return (f"CYCLE {wer} {'runs' if art == 'running' else 'walks'} {wohin} in a steady "
+    return (f"CYCLE {wer} {'runs' if art == 'running' else 'walks'} {wohin}, steady "
             f"{'run' if art == 'running' else 'walk'} cycle, {'~3' if art == 'running' else '~2'} steps/s" +
             _richtung(wer, art, wohin))
 
@@ -260,7 +263,7 @@ def _figur_zeilen(f, dauer):
     if m and all(ZYKLUS.match(p) for p in poses):
         wer, art, wohin = m.group(1), m.group(2), m.group(3)
         tempo = "~3 steps/s" if art == "running" else "~2 steps/s"
-        return [f"0.0–{dauer:.1f} s: {wer} {'runs' if art == 'running' else 'walks'} {wohin} in a steady "
+        return [f"0.0–{dauer:.1f} s: {wer} {'runs' if art == 'running' else 'walks'} {wohin}, steady "
                 f"{'run' if art == 'running' else 'walk'} cycle, {tempo}" + _richtung(wer, art, wohin)], []
     return _phasen(f["folge"], dauer)
 
@@ -315,9 +318,9 @@ def _kurz(f, nr):
 def _kurz_n(f, nr, n):
     """Bei 3+ Figuren Hexwerte weglassen (stehen im Schlüsselbild), damit der Prompt ≤ 3000 Zeichen bleibt."""
     t = _kurz(f, nr)
-    if n >= 3:
+    if n >= 2:
         t = re.sub(r" \(#[0-9A-Fa-f]{6}\)", "", t)
-    if n >= 4:  # nur Kernmerkmale: Gesicht, Ohren, Kapuze, Ärmel, Verbote, Kontinuität
+    if n >= 3:  # nur Kernmerkmale: Gesicht, Ohren, Kapuze, Ärmel, Verbote, Kontinuität
         teile = re.split(r", |; ", t)
         wichtig = re.compile(r"sleeve|forearm|face|nose|ears|hood|cap|eyes|NO |no |exactly|goggles|apron|flashback|"
                              r"mouth|vest|tunic|robe|shirt|backpack|shield|tail|braids|arms|fur|stocky|rope belt", re.I)
@@ -331,7 +334,9 @@ def bewegung_v2(nr, dauer, d, push):
             ("Keep: " + " | ".join(_kurz_n(f, nr, len(figuren)) for f in figuren) + ". " if figuren else "") +
             VERBOTE + " Camera " +
             ("moves as in the first-frame setting (slow push-in/pan)" if push else "locked") +
-            ". '(alive)' = subtle breathing, blinks, hair and cloth stir; never a frozen frame.")
+            ". HAND-ANIMATED FEEL: weight, follow-through, overlapping hair/cloth, slightly uneven human timing; feet "
+            "press the ground (grass bends, dust), contact shadows; never a cut-out gliding over a backdrop. "
+            "'(alive)' = breathing, blinks, hair/cloth stir.")
     teile = []
     nachbearbeitung = []
     zeitachse = []
@@ -405,6 +410,31 @@ ANSCHLUSS = {
 STARTBILD_AUS_VORGAENGER = {"059a", "044b", "050a", "063", "079"}
 
 
+def gemini_pruefung(nr, dauer, d):
+    """Prüfauftrag für Geminis Bild-/Videoerkennung, VOR der Abgabe an die Kontrolle (Sirs Vorgabe, 28.12.)."""
+    figs = ", ".join(ANZEIGE(f["name"]) for f in d["figuren"]) or "no characters"
+    an = (f" It must continue shot {ANSCHLUSS[nr][0]}: {ANSCHLUSS[nr][1]}." if nr in ANSCHLUSS else "")
+    return {
+        "anhaenge": ["Clip (Zweier/Dreier-Fassung)", "Schlüsselbild", "Model Sheets der Figuren"] +
+                    ([f"letztes Bild von e{ANSCHLUSS[nr][0]}"] if nr in ANSCHLUSS else []),
+        "prompt": (f"You are a strict 1990s TV-anime animation director. Watch this {dauer}-second clip (shot {nr}, "
+                   f"characters: {figs}).{an} Score each 1–5 and name the exact second of every problem: "
+                   "(1) LOGIC: does the action make sense, does anything appear/vanish from nowhere, is the screen "
+                   "direction consistent, does the story beat read? "
+                   "(2) GROUNDING: do the characters stand/walk ON the ground with weight (feet contact, shadows, "
+                   "grass/dust reacting), or do they look like a flat cut-out sliding over a background? "
+                   "(3) HUMAN FEEL: does it look hand-animated (anticipation, follow-through, overlapping hair/cloth, "
+                   "slightly uneven timing) or artificial (floaty, too smooth, morphing, rubbery limbs)? "
+                   "(4) MODEL: faces, costumes, colours and counts match the attached model sheets, two arms/two "
+                   "legs, no duplicates, no weapons, only orange berries? "
+                   "(5) BEAUTY: is it pleasant to watch – clear silhouettes, readable poses, good composition? "
+                   "Answer as JSON: {logic, grounding, human_feel, model, beauty, problems:[{second, issue}], "
+                   "verdict: PASS|REDO}. PASS only if every score is ≥4."),
+        "regel": "Nur Clips mit verdict PASS (alle Werte ≥ 4) an die Kontrolle; REDO höchstens einmal neu erzeugen, "
+                 "dann zurückstellen und melden.",
+    }
+
+
 def verdichte(nr, dauer, d):
     figuren = d["figuren"]
     push = bool(re.search(r"push|zoom|pan|tilt|parallax|camera", d["hintergrund"]["beschreibung"], re.I))
@@ -453,6 +483,7 @@ def verdichte(nr, dauer, d):
                       "impact/landing, end pose); no still longer than 1.5 s; 1920×1080, Lichtangleich an Bild 0",
             "pruefung": _pruefung(nr, figuren) if figuren else
             ["reine Kulisse/Effekt: Stil wie die Kulisse, kein Flackern, Nebenbewegung ≤ 1,5 s Standbild"],
+            "gemini_pruefung": gemini_pruefung(nr, dauer, d),
             "quelle": f"zeichenauftraege/e{nr}.json"}
 
 
