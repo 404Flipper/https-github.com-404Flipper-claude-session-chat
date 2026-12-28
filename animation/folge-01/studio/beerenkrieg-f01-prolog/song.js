@@ -16,6 +16,8 @@ const bus = () => new Bus(N);
 const KI = process.env.KI !== '0';
 const KI_MUSIK_GAIN = process.env.KI_MUSIK_GAIN ? +process.env.KI_MUSIK_GAIN : 1.0;
 const KI_E4 = process.env.KI_E4 ? +process.env.KI_E4 : 16, KI_E5 = process.env.KI_E5 ? +process.env.KI_E5 : 17; // Sprachband-Absenkung E4 / E5 (dB)
+const motive = bus(); // Leitmotive über der KI-Musik (eigene Spur zum Messen)
+const LM = { flöte: 0.15, streicher: 0.17, blech: 0.12 };
 const voice = bus(), music = bus(), wind = bus(), nature = bus(), fx = bus();
 const treffer = bus(); // nur zum Messen: die Träger der Trefferpunkte allein (wird nicht gemischt)
 
@@ -245,6 +247,22 @@ if (!KI) {
     music.L[i] += KI_MUSIK_GAIN * ((1 - u) * fassung[k].L[i] + u * fassung[k2].L[i]);
     music.R[i] += KI_MUSIK_GAIN * ((1 - u) * fassung[k].R[i] + u * fassung[k2].R[i]);
   }
+  // Leitmotive (LEITMOTIVE.md) über der KI-Musik, Wunsch von Sir (28.12.). Die KI-Musik steht in D-Dorisch (gemessen 94–97 %),
+  // die Motive passen ohne Reibung. Zeiten aus score.js (musik.*): alle Melodien liegen in den Lücken zwischen den Sätzen;
+  // der Donnersippe-Ruf unter Max' Satz liegt unter der Stimmlage (D2/F2, Grundton < 100 Hz).
+  if (process.env.LEITMOTIVE !== '0') {
+    const C = require('./engine/audio/cinematic');
+    const M = sc.musik, mot = motive;
+    const fl1 = C.flute(M.baumThema.map(([n, t, d]) => [n, t - M.baumThema[0][1], d]), { seed: 3 });
+    mot.addMono(fl1, M.baumThema[0][1], LM.flöte, 0); // der Alte Baum steht in der Mitte
+    for (const [n, t, d] of M.baumAntwort) for (const [o, g] of [[0, 1], [-12, 0.6]]) { const w = C.swell([n + o], d + 0.15, { peak: 0.15, bright: 0.9, seed: n + o }); mot.addStereo(w.L, w.R, t, LM.streicher * g); }
+    const fl2 = C.flute(M.wachtMotiv.map(([n, t, d]) => [n, t - M.wachtMotiv[0][1], d]), { bright: 0.7, seed: 6 });
+    mot.addMono(fl2, M.wachtMotiv[0][1], LM.flöte * 1.5, -0.25); // Wacht leicht links, vom Donner abgebrochen (wachtBis)
+    const ruf = (t, okt, g, stab, oktaven = [[0, 1], [12, 0.5]]) => [[sc.m('D2'), 0, 0.28], [sc.m('F2'), 0.32, 0.7]].forEach(([n, d0, d]) => { for (const [o, k] of oktaven) { const b = I.brassNote(n + 12 * okt + o, d, { bright: 0.8, stab, seed: n + o }); mot.addStereo(b.L.map((v) => v * 0.85), b.R, t + d0, g * k); } });
+    ruf(ev.thunder[0] + 0.5, 0, LM.blech * 1.3, false, [[0, 1]]); // nur tief: reicht in Max' Satz hinein       // Donnersippe-Ruf tief, nach dem Grollen, leicht rechts
+    ruf(ev.thunder[1], 1, LM.blech * 3.2, true);         // auf Donner 2 eine Oktave höher, als Teil des Höhepunkts
+    motive.mixInto(music, 1);
+  }
 }
 // Konzertsaal-Hall auf die Musik (vor dem Ducking, damit der Hall mit abtaucht)
 {
@@ -284,6 +302,7 @@ if (STEMS_DIR()) { // Stems mit derselben Verstärkung wie der Master (vor dem L
   for (const [k, b] of Object.entries({ voice, music, wind, nature, fx })) { const s = new Bus(N); for (let i = 0; i < N; i++) { s.L[i] = b.L[i] * GAIN[k] * g; s.R[i] = b.R[i] * GAIN[k] * g; } MIX.writeWav(path.join(out, `stem-${k}.wav`), s); }
 }
 if (STEMS_DIR()) MIX.writeWav(path.join(out, 'stem-treffer.wav'), treffer);
+if (STEMS_DIR()) { const s2 = new Bus(N); for (let i = 0; i < N; i++) { s2.L[i] = motive.L[i] * GAIN.music * MR.drive; s2.R[i] = motive.R[i] * GAIN.music * MR.drive; } MIX.writeWav(path.join(out, 'stem-motive.wav'), s2); }
 function STEMS_DIR() { return !!process.env.STEMS; }
 // Einheitliche Gesamtlautstärke (Wunsch des Nutzers): eine Lautheitsregelung reitet den Pegel der fertigen Mischung
 // so, dass die Kurzzeit-Lautheit über den ganzen Prolog gleich bleibt: keine Löcher in den Satzlücken, keine Sprünge
@@ -357,7 +376,7 @@ if (!MIT_STIMME) {
     else { anheben(mix); verdichten(mix); } // Runde 6
     finish(mix);
     // Ziel −16 LUFS im fertigen MP4. Das AAC-MP4 misst bei dieser Spur 0,5 LU leiser als die WAV (ffmpeg ebur128), daher −15,5.
-    const M2 = MIX.master(mix, 0.8, undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : (KI ? -16.0 : -15.5) }); // KI-Fassung −0,5 dB für True-Peak-Reserve (Kontrolle Runde 10)
+    const M2 = MIX.master(mix, 0.8, KI ? 0.75 : undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : (KI ? -15.8 : -15.5) }); // KI-Fassung: Limiter-Grenze −2,5 dBTP (dichtes Blech schwingt bei AAC über), −16 LUFS im MP4 für True-Peak-Reserve (Kontrolle Runde 10)
     M2LAST = M2;
     info = `, gemastert: ${M2.lufs.toFixed(1)} LUFS${anheben.info ? `; anheben: ${anheben.info}; verdichten: ${verdichten.info}` : ''}`;
     NAME = 'music.wav';
