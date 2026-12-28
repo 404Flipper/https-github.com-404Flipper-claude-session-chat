@@ -87,3 +87,14 @@ Zu 059a (Hinweis der Werkstatt): Im freigegebenen 059a v2 ist Tonis Kopf nach li
 2. Während der Standphase die Ebene **genau so weit** verschieben, dass der Standfuß im Gesamtbild stillsteht. Das Tempo ergibt sich also aus dem Zyklus und wird nicht gesetzt.
 3. Wenn das zu langsam oder zu schnell für die Einstellung ist, den Zyklus im Prompt mit anderer Schrittlänge erzeugen, nicht das Schiebetempo ändern.
 4. Gegenprobe: Sohlenposition in der Standphase, höchstens ±2 % der Figurhöhe Bewegung.
+
+## Nachprüfung 38fd994 (Auflagen 075 und 061)
+
+**075:** Die Münder sind in allen Zeichnungen 12–36 geschlossen. Ab Bild 41 sind die Zähne zusammengebissen; das ist wie in 050a eine Grimasse ohne Lippenbewegung und **akzeptiert**. Die Retusche ist aber sichtbar (`bilder/clip075-mundretusche.png`):
+- Die Mundlinie ist ein **lineal-gerader, harter Strich** in voller Breite. Sie sollte kurz sein, leicht nach unten gebogen und in der Strichstärke der übrigen Gesichtskonturen.
+- Um den Mund liegt ein **heller ovaler Fleck** (Bild 24): Der Hautton des Inpaintings ist heller als die Wange.
+- Bild 21: Das Gesicht ist doppelt und verwaschen (Augen, Kappe). Das ist ein Geisterbild aus dem Rohclip. Bitte diese Zeichnung durch das Halten der Nachbarzeichnung ersetzen.
+
+**061:** Die zweite Beere ist weg. Die Hand ist jetzt aber ein **verwaschener Klumpen ohne Finger**, mit einem dunklen Schmierfleck am unteren Rand, und sie steht 2,5 s ruhig im Bild (`bilder/clip061-hand-retusche.png`). Bitte zwei bis drei Fingerlinien in Konturfarbe setzen und die Unterkante scharf nachziehen. Vorlage ist die leere Hand aus Bild 18–21.
+
+Beide **frei nach dieser Nachbesserung**. Sie läuft lokal, ohne Neuerzeugung.
