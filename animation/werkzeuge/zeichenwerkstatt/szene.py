@@ -658,10 +658,10 @@ def _impact(rgb, k, e):
         a = max(0.0, 0.75 - 0.3 * (k - 2))
         return (rgb.astype(np.float32) * (1 - a) + 255 * a).astype(np.uint8)
     g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
-    g = cv2.GaussianBlur(g, (0, 0), 2.0)
+    g = cv2.GaussianBlur(g, (0, 0), e.get("glatt", 2.0))  # bei feinem Muster (Gras in der Totale) stärker glätten
     schwelle = float(np.percentile(g, e.get("schwelle", 55)))
     t = np.clip((g - schwelle) / 18.0 + 0.5, 0, 1)                      # harter, kantenweicher Zweiton
-    kanten = cv2.Canny(g.astype(np.uint8), 40, 110).astype(np.float32) / 255
+    kanten = cv2.Canny(g.astype(np.uint8), 40, 110).astype(np.float32) / 255 * (1.0 if e.get("kanten", True) else 0.0)
     kanten = cv2.dilate(kanten, np.ones((2, 2), np.uint8))
     cx, cy = int(e.get("x", 0.5) * W), int(e.get("y", 0.5) * H)
     strahl = np.zeros((H, W), np.float32)
@@ -672,6 +672,12 @@ def _impact(rgb, k, e):
         pts = np.array([[cx + np.cos(w - b) * r0, cy + np.sin(w - b) * r0], [cx + np.cos(w) * r1, cy + np.sin(w) * r1],
                         [cx + np.cos(w + b) * r0, cy + np.sin(w + b) * r0]], np.int32)
         cv2.fillConvexPoly(strahl, pts, 1.0)
+    if e.get("fokus"):  # Totale: nur die Umgebung des Treffers im Zweiton, außen ruhige Grundfläche
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        r = np.hypot(xx - cx, yy - cy) / (e["fokus"] * H)
+        nah = np.clip(1.6 - r, 0, 1)[...]
+        t = t * nah + (1.0 if k == 0 else 0.0) * (1 - nah)
+        kanten = kanten * nah
     if k == 0:  # Negativ: Dunkles und Konturen werden helle Tusche auf tiefem Violett, Strahlen hell
         hell, dunkel = np.array([250, 244, 228], np.float32), np.array([28, 14, 52], np.float32)
         m = np.maximum.reduce([1 - t, kanten, strahl * 0.85])

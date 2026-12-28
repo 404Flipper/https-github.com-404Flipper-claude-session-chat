@@ -191,7 +191,11 @@
    "x": 0.578,
    "y": 0.275,
    "bilder": 2,
-   "blitz": 2
+   "blitz": 2,
+   "glatt": 3,
+   "kanten": true,
+   "schwelle": 50,
+   "fokus": 0.2
   }
  ],
  "nachbearbeitung": {
