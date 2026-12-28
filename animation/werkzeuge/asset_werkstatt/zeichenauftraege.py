@@ -442,7 +442,7 @@ def _045(nr=45):
 @einst("048", 6)
 def _048(nr=48):
     c = Folge()
-    c.z("Cali in profile facing right, standing, berry in his far (left) hand, trailing behind the body at hip height, eyes on the target, robe hanging", 9, "links")
+    c.z("Cali in profile facing right, standing, ONE berry in his RIGHT hand (the far arm, trailing behind the body) at hip height, left hand empty, eyes on the target, robe hanging", 9, "links")
     c.z("Cali wind-up 1: weight shifts to the back foot, throwing arm swings back to 45° below shoulder", 4, "links")
     c.z("Cali wind-up 2: arm back at shoulder height, torso twisted away 20°, front foot lifts", 4, "links")
     c.z("Cali wind-up 3: arm fully back and up, elbow at 100°, berry behind his head, front knee raised", 6, "links")
@@ -459,7 +459,8 @@ def _048(nr=48):
     return {"hintergrund": hg(HG["HG6"], f"meadow edge by the roots of the Old Rowan, {licht(nr)}; full-body side view, "
                                         "slow motion; keep the space to the right of Cali free for the throw"),
             "figuren": [fig("cali", nr, "profile facing right", c, "berry pouch on his left hip; pouch holds 6 throughout, "
-                            "the 7th berry is the one in his hand, thrown here")],
+                            "the 7th berry is the one in his hand, thrown here; he throws with the same RIGHT arm "
+                            "from start to release, the berry never changes hands, no stem; the left hand stays empty")],
             "effekte": [eff("Beerenleuchten", [("no effect", 37), ("small orange glow at the berry on release", 4),
                                                 ("glowing streak starting to the right", 2), ("streak leaving frame right", 4),
                                                 ("no effect", F(6) - 47)])]}
@@ -470,7 +471,7 @@ def _061(nr=61):
     c = Folge()
     c.z("Cali standing three-quarter from behind, facing left, looking over his shoulder to the right toward the slope", 9)
     c.z("Cali turns: hips rotate toward the right, head already facing right", 3)
-    c.z("Cali turned to profile facing right, berry in his far (left) hand, trailing behind the body", 3, "links")
+    c.z("Cali turned to profile facing right, ONE berry in his RIGHT hand (the far arm, trailing behind the body), left hand empty", 3, "links")
     c.z("Cali wind-up: arm back at shoulder height, torso twisted away", 2, "links")
     c.z("Cali wind-up: arm fully back, elbow at 100°, front knee up", 2, "links")
     c.z("Cali throw: front foot plants, hips rotate, elbow leads", 2)
@@ -485,7 +486,9 @@ def _061(nr=61):
     return {"hintergrund": hg(HG["HG6"], f"by the roots of the Old Rowan, slope visible to the right, {licht(nr)}; full "
                                         "body; during the freeze the background is replaced by speed lines (HG12)"),
             "figuren": [fig("cali", nr, "three-quarter back turning to profile facing right", c,
-                            "pouch holds 5 throughout, the 6th berry is the one in his hand, thrown here")],
+                            "pouch holds 5 throughout, the 6th berry is the one in his hand, thrown here; he throws with the "
+                            "same RIGHT arm from start to release, the berry never changes hands, no stem; the left hand "
+                            "stays empty")],
             "effekte": [eff("Speedlines-Freeze", [("no effect", 33), ("radial speed lines, set A", 24),
                                                    ("radial speed lines, set B", 24), ("radial speed lines, set C", 24),
                                                    ("no effect", F(6) - 105)])]}

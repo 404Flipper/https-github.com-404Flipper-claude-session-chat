@@ -10,7 +10,7 @@
    "name": "cali",
    "sheet": "cali.png",
    "ansicht": "three-quarter back turning to profile facing right",
-   "fest": "elf boy, 10, GREY eyes (never brown), smooth cheeks with no marks or hatching, separate flat cap with a brim UNDER the grey hood (never merged into one pointed hat), grey hooded robe, dark blue tunic, berry pouch with single loose berries on the belt; NO slingshot, NO scar; throws ONE single berry by hand, never a bunch; core colours (keep exact, no drift): eyes grey #64645E, hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, trousers #51453B, boots #72503D, berries orange #E8682A; exactly 5 berries in his berry pouch (a berry in his hand is extra); pouch holds 5 throughout, the 6th berry is the one in his hand, thrown here",
+   "fest": "elf boy, 10, GREY eyes (never brown), smooth cheeks with no marks or hatching, separate flat cap with a brim UNDER the grey hood (never merged into one pointed hat), grey hooded robe, dark blue tunic, berry pouch with single loose berries on the belt; NO slingshot, NO scar; throws ONE single berry by hand, never a bunch; core colours (keep exact, no drift): eyes grey #64645E, hair dark brown #2A211B, skin #E9C8AD, hood/robe grey #847F79 (shadow #5E5650), tunic dark blue #292933, trousers #51453B, boots #72503D, berries orange #E8682A; exactly 5 berries in his berry pouch (a berry in his hand is extra); pouch holds 5 throughout, the 6th berry is the one in his hand, thrown here; he throws with the same RIGHT arm from start to release, the berry never changes hands, no stem; the left hand stays empty",
    "folge": [
     {
      "id": "00",
@@ -26,7 +26,7 @@
     },
     {
      "id": "02",
-     "pose": "Cali turned to profile facing right, berry in his far (left) hand, trailing behind the body",
+     "pose": "Cali turned to profile facing right, ONE berry in his RIGHT hand (the far arm, trailing behind the body), left hand empty",
      "seite": "links",
      "halten": 3
     },

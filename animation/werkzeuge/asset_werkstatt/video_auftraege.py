@@ -234,6 +234,10 @@ LOGIK = {  # Ortswechsel bei Sprüngen/Stürzen: Start- und Landepunkt (Logikpr�
                      "right of where he was hit",
     ("050a", "grimm"): "Grimm faces LEFT; the impact pushes him BACKWARDS to the RIGHT by one step, his feet dragging "
                        "two furrows in the ground (the only intended backward movement)",
+    ("048", "cali"): "Cali throws ONE berry with the same RIGHT arm (far arm) from wind-up to release; the berry never "
+                     "changes hands, no stem; his left hand stays empty",
+    ("061", "cali"): "Cali throws ONE berry with the same RIGHT arm (far arm) from wind-up to release; the berry never "
+                     "changes hands, no stem; his left hand stays empty",
     ("075", "cali"): "fireball on the LEFT; Cali dives to the RIGHT away from it, lands, rolls, comes up on one knee "
                      "right of centre",
     ("075a", "cali"): "blast from the LEFT throws him to the RIGHT; he lands, rolls and comes up on one knee right of "
