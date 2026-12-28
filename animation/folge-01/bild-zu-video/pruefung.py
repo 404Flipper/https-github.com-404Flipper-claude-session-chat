@@ -27,7 +27,7 @@ import statistics
 j={k:statistics.median([l.get(k,0) for l in laeufe]) for k in KEYS}
 j["problems"]=[p for l in laeufe for p in l.get("problems",[])]; j["laeufe"]=laeufe
 sc=[j[k] for k in KEYS]
-j["verdict"]="PASS" if min(sc)>=4 else "REDO"; j["hinweis"]="Median aus %d Läufen; gilt als Hinweis, Nachbesserung bei Wert <=2 oder unter 036/037 (Einigung Kontrolle 28.12.)"%len(laeufe); j["clip"]=os.path.basename(clip); j["modell"]="gemini Videoerkennung (flash)"
+j["verdict"]="PASS" if min(sc)>=4 else "REDO"; j["hinweis"]="Median aus %d Läufen; Schwelle: alle Werte >=4 (Entscheidung Sir 28.12.), sonst REDO"%len(laeufe); j["clip"]=os.path.basename(clip); j["modell"]="gemini Videoerkennung (flash)"
 out=os.path.splitext(clip)[0]+"_gemini_pruefung.json"; json.dump(j,open(out,"w"),ensure_ascii=False,indent=1)
 print(nr,j["verdict"],dict(zip(["logic","grounding","human_feel","model","beauty"],sc)))
 for p in j.get("problems",[]): print("  ",p)
