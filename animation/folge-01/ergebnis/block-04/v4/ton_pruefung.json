@@ -1,37 +1,37 @@
 {
  "lufs": -16.1,
  "true_peak": -2.9,
- "absenkung_min_db": -0.0,
+ "absenkung_min_db": 0.0,
  "saetze": [
   {
    "satz": "Abmarsch.",
    "start": 0.4,
-   "absenkung_db": 3.6
+   "absenkung_db": 3.8
   },
   {
    "satz": "Vier gegen vier. Gerecht.",
-   "start": 5.6,
+   "start": 5.1,
    "absenkung_db": 0.7
   },
   {
    "satz": "Wartet auf mich!",
-   "start": 14.8,
+   "start": 14.3,
    "absenkung_db": 2.1
   },
   {
    "satz": "Erster.",
-   "start": 21.2,
-   "absenkung_db": 0.5
+   "start": 20.7,
+   "absenkung_db": 0.7
   },
   {
    "satz": "Sieben Beeren. Sieben Treffer.",
-   "start": 24.7,
-   "absenkung_db": 0.9
+   "start": 24.2,
+   "absenkung_db": 0.3
   },
   {
    "satz": "Der Kessel bleibt hier. Wer was braucht, fragt. / Fenja links am Stamm. Brökk am Kessel. Pip hinter die Wurzeln. / Mich trifft sowieso keiner. / Er war schneller. Natürlich war er schneller.",
-   "start": 29.6,
-   "absenkung_db": -0.0
+   "start": 29.1,
+   "absenkung_db": 0.0
   }
  ]
 }
