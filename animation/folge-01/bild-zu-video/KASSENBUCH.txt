@@ -59,3 +59,5 @@ Video 062 Versuch 1 (5.0s) ~2.10 EUR
 075 Mund schließen 9 Edits ~1.26
 034 Brökk-Zyklus neu 5s ~2.10
 034 Quergang Brökk+Pip 2x5s ~4.20
+035 Figuren freistellen 4 Edits ~0.56
+035 Freistellen 2. Versuch 3 Edits ~0.42
