@@ -109,3 +109,9 @@ Jeder Clip bringt `gemini_pruefung` mit fünf Werten mit: Logik, Bodenhaftung, m
 - Gewicht: Absenken beim Aufsetzen, Nachschwung von Haar, Kleidung und Schwanz.
 
 „Flüssig“ im Sinne Sirs heißt natürlich und gewichtig, nicht gleichmäßig weich interpoliert. Die Entscheidung „Dreier mit Halten“ bleibt bestehen.
+
+## Büschel- und Beerenzahl (Entscheidung Sir, 28.12.2026: „Empfehlung annehmen“)
+
+- **Nah und Halbnah** (Büschel bzw. Beeren deutlich lesbar, z. B. 012, 027, 044a, Calis Beutel in 038 und 048): Die genaue Zahl ist Pflicht. Fehlende Büschel werden **lokal im Schlüsselbild eingesetzt** (wie die 5. Beere in 075a), nicht per Gemini-Edit. Im Clip prüft die Kontrolle, dass die Zahl über alle Bilder konstant bleibt.
+- **Totalen** (Büschel nur wenige Pixel groß, z. B. 043, 077): Es gilt „**Zahl bleibt im ganzen Clip gleich**“ statt einer genauen Zahl.
+- Für beide gilt: Nichts taucht auf oder verschwindet ohne Handlung (Objektpermanenz).

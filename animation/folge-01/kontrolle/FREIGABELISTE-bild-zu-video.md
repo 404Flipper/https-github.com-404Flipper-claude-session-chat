@@ -23,7 +23,7 @@ Stand: 28.12.2026, 00:50 UTC. Taktung nach Sirs Entscheidung: Dreier mit gehalte
 
 ## Schlüsselbilder freigegeben, noch nicht animiert
 035 v2, 037, 044a*, 044b, 048*, 050a, 059, 059a, 061, 067 v4, 075, 076 v2, 077, 027*, 038*, 043*
-(* wartet auf Sirs Entscheidung zur Büschelzahl in Totalen bzw. auf das lokale Einsetzen)
+(* Sir hat am 28.12. entschieden: 027, 038, 044a und 048 lokal ergänzen, dann frei; 043 als Totale frei, Zahl muss im Clip konstant bleiben)
 
 ## Zurück, Neuerzeugung offen
 044 v2 (spiegeln)
