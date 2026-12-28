@@ -12,6 +12,10 @@ const { DURATION, ev, vo, S } = sc;
 
 const N = Math.ceil(DURATION * SR);
 const bus = () => new Bus(N);
+// KI=0 baut die Fassung mit Synth-Musik und Synth-Effekten (Runde 9); Standard ist die KI-Fassung (ElevenLabs).
+const KI = process.env.KI !== '0';
+const KI_MUSIK_GAIN = process.env.KI_MUSIK_GAIN ? +process.env.KI_MUSIK_GAIN : 1.0;
+const KI_E4 = process.env.KI_E4 ? +process.env.KI_E4 : 16, KI_E5 = process.env.KI_E5 ? +process.env.KI_E5 : 17; // Sprachband-Absenkung E4 / E5 (dB)
 const voice = bus(), music = bus(), wind = bus(), nature = bus(), fx = bus();
 const treffer = bus(); // nur zum Messen: die Träger der Trefferpunkte allein (wird nicht gemischt)
 
@@ -96,109 +100,157 @@ function flutter(range, rate, cf, amp, gusts, seed) {
     fx.L[i] += x; fx.R[i] += x * 0.85;
   }
 }
-flutter(S.s3, 4.2, 900, 0.35, ev.gusts, 41);
-flutter(S.s4, 3.1, 650, 0.45, ev.capeGusts, 42); // +3,5 dB (Kontrolle v7-musik, Punkt 4)
+if (!KI) {
+  flutter(S.s3, 4.2, 900, 0.35, ev.gusts, 41);
+  flutter(S.s4, 3.1, 650, 0.45, ev.capeGusts, 42); // +3,5 dB (Kontrolle v7-musik, Punkt 4)
 
-// ---------- Trommelschlag (Einst. 1) ----------
-// −7 dB gegenüber v7 (Kontrolle v7-musik, Punkt 1): der zweite Donner soll der lauteste Moment des Prologs sein
-const TROMMEL = 0.45;
-fx.addMono(I.timpani(sc.m('D2'), { decay: 1.6 }), ev.drum, 0.75 * TROMMEL, -0.05);
-fx.addMono(I.tom(62, 0.5, 9), ev.drum, 0.5 * TROMMEL, 0.05);
-fx.addMono(I.thud(55, 0.25), ev.drum, 0.6 * TROMMEL);
+  // ---------- Trommelschlag (Einst. 1) ----------
+  // −7 dB gegenüber v7 (Kontrolle v7-musik, Punkt 1): der zweite Donner soll der lauteste Moment des Prologs sein
+  const TROMMEL = 0.45;
+  fx.addMono(I.timpani(sc.m('D2'), { decay: 1.6 }), ev.drum, 0.75 * TROMMEL, -0.05);
+  fx.addMono(I.tom(62, 0.5, 9), ev.drum, 0.5 * TROMMEL, 0.05);
+  fx.addMono(I.thud(55, 0.25), ev.drum, 0.6 * TROMMEL);
 
-// ---------- Glitzern (Einst. 2) ----------
-ev.glints.forEach((t, k) => {
-  const midi = [93, 96, 100][k % 3];
-  const g = k === 1 ? 1.259 : 1; // Glitzern 2 +2 dB (Hinweis Kontrolle v7-musik-8, Wunsch des Nutzers)
-  fx.addMono(I.bell(440 * Math.pow(2, (midi - 69) / 12), 0.5, 1.4, 3.5), t, 0.1 * g, -0.2 + 0.25 * k);
-  fx.addMono(I.musicBox(midi, { decay: 1.2 }), t, 0.06 * g, 0);
-});
+  // ---------- Glitzern (Einst. 2) ----------
+  ev.glints.forEach((t, k) => {
+    const midi = [93, 96, 100][k % 3];
+    const g = k === 1 ? 1.259 : 1; // Glitzern 2 +2 dB (Hinweis Kontrolle v7-musik-8, Wunsch des Nutzers)
+    fx.addMono(I.bell(440 * Math.pow(2, (midi - 69) / 12), 0.5, 1.4, 3.5), t, 0.1 * g, -0.2 + 0.25 * k);
+    fx.addMono(I.musicBox(midi, { decay: 1.2 }), t, 0.06 * g, 0);
+  });
 
-// ---------- Donnergrollen (Einst. 5) ----------
-{
-  const r = rng(51), lp1 = new OnePole(), lp2 = new OnePole();
-  let br = 0;
-  const [a] = S.s5;
-  for (let i = Math.floor((a - 0.05) * SR); i < N; i++) {
-    const t = i / SR;
-    br = 0.995 * br + 0.05 * r();
-    const env = ev.thunder.reduce((acc, x, k) => acc + (k ? 2.0 : 1.6) * (t >= x ? (1 - Math.exp(-(t - x) / 0.25)) * Math.exp(-(t - x) / (k ? 1.6 : 0.7)) : 0), 0)
-      * (0.75 + 0.25 * Math.sin(TAU * 1.7 * t) * Math.sin(TAU * 0.9 * t + 2));
-    const x = lp2.lp(lp1.lp(br, 140), 220) * env * 0.8;
-    fx.L[i] += x; fx.R[i] += x;
+  // ---------- Donnergrollen (Einst. 5) ----------
+  {
+    const r = rng(51), lp1 = new OnePole(), lp2 = new OnePole();
+    let br = 0;
+    const [a] = S.s5;
+    for (let i = Math.floor((a - 0.05) * SR); i < N; i++) {
+      const t = i / SR;
+      br = 0.995 * br + 0.05 * r();
+      const env = ev.thunder.reduce((acc, x, k) => acc + (k ? 2.0 : 1.6) * (t >= x ? (1 - Math.exp(-(t - x) / 0.25)) * Math.exp(-(t - x) / (k ? 1.6 : 0.7)) : 0), 0)
+        * (0.75 + 0.25 * Math.sin(TAU * 1.7 * t) * Math.sin(TAU * 0.9 * t + 2));
+      const x = lp2.lp(lp1.lp(br, 140), 220) * env * 0.8;
+      fx.L[i] += x; fx.R[i] += x;
+    }
+    fx.addMono(I.subBoom(2.6, 48, 26), ev.thunder[1], 0.5);
   }
-  fx.addMono(I.subBoom(2.6, 48, 26), ev.thunder[1], 0.5);
+} else {
+  // KI-Soundeffekte (ElevenLabs, Prompts in assets/ki/sfx-prompts.tsv). Zeiten aus score.js; versetzt um den gemessenen
+  // Anschlag bzw. das Maximum der Aufnahme, damit der Höhepunkt auf dem Bildereignis liegt.
+  const ki = (n) => MIX.loadAudio(path.join(__dirname, 'assets', 'ki', `sfx-${n}.flac`));
+  const put = (n, t, g, pan = 0) => { const b = ki(n); const l = Math.cos((pan + 1) * Math.PI / 4) * 1.414, r = Math.sin((pan + 1) * Math.PI / 4) * 1.414; const o = Math.round(t * SR); for (let i = 0; i < b.n; i++) { const j = o + i; if (j < 0 || j >= N) continue; fx.L[j] += b.L[i] * g * l; fx.R[j] += b.R[i] * g * r; } };
+  put('trommel', ev.drum - 0.03, 0.55);
+  ['glitzer1', 'glitzer2', 'glitzer3'].forEach((n, k) => put(n, ev.glints[k], [1.0, 0.6, 0.7][k], -0.2 + 0.25 * k));
+  ev.gusts.forEach((g, k) => put(k % 2 ? 'banner_b' : 'banner_a', g + 0.4 - (k % 2 ? 0.73 : 0.95), [0.45, 0.75, 1.0][k], 0.15)); // Maximum auf das Böen-Maximum (g + 0,4 s)
+  ev.capeGusts.forEach((g, k) => put(k ? 'umhang_b' : 'umhang_a', g + 0.4 - (k ? 0.25 : 0.28), [0.5, 0.32][k], -0.1));
+  put('donner1', ev.thunder[0] - 0.29, 0.42, 0.2); // Grollen beginnt auf dem Ereignis, schwillt an
+  put('donner2', ev.thunder[1] - 0.01, 0.6);
 }
 
-// ---------- Filmmusik (Musikabteilung, Leitmotive aus score.js) ----------
-// 1M1 Der Alte Baum (0–11): Liegeton, Harfe, Flöte mit dem Hauptthema, Chor und Taiko auf den Trommelschlag,
-//     Antwort in den Streichern. 1M2 Niemandsland (11–17): Spiccato-Ostinato, Streicher-Crescendo, Paukenwirbel.
-// 1M3 Wacht vom Hain (17–22): hell, Harfe auf die Böen, Calis Motiv auf der Flöte.
-// 1M4 Donnersippe (22–27): Braam auf den Donner, Taiko-Puls unter Max, Orchesterschlag auf den zweiten Donner.
-{
-  const C = require('./engine/audio/cinematic');
-  const M = sc.musik;
-  const at = (t) => M.chords.find((c) => t >= c.t0 && t < c.t1);
-  const add = (s, t, g) => music.addStereo(s.L, s.R, t, g);
+if (!KI) {
+  // ---------- Filmmusik (Musikabteilung, Leitmotive aus score.js) ----------
+  // 1M1 Der Alte Baum (0–11): Liegeton, Harfe, Flöte mit dem Hauptthema, Chor und Taiko auf den Trommelschlag,
+  //     Antwort in den Streichern. 1M2 Niemandsland (11–17): Spiccato-Ostinato, Streicher-Crescendo, Paukenwirbel.
+  // 1M3 Wacht vom Hain (17–22): hell, Harfe auf die Böen, Calis Motiv auf der Flöte.
+  // 1M4 Donnersippe (22–27): Braam auf den Donner, Taiko-Puls unter Max, Orchesterschlag auf den zweiten Donner.
+  {
+    const C = require('./engine/audio/cinematic');
+    const M = sc.musik;
+    const at = (t) => M.chords.find((c) => t >= c.t0 && t < c.t1);
+    const add = (s, t, g) => music.addStereo(s.L, s.R, t, g);
 
-  // Streicherflächen je Akkord (in 1M2 trägt das Ostinato, dort nur leise)
-  for (const c of M.chords) {
-    const quiet = c.t0 >= S.s3[0] && c.t0 < S.s3[1] ? 0.5 : 1;
-    if (c.t0 >= ev.thunder[0]) continue; // 1M4 trägt Braam und Chor
-    add(C.swell(c.midi, c.t1 - c.t0 + 0.3, { peak: 0.45, bright: 0.55, seed: Math.round(c.t0 * 10) }), c.t0, 0.09 * quiet); // setzt auf dem Schnitt ein, nicht davor
+    // Streicherflächen je Akkord (in 1M2 trägt das Ostinato, dort nur leise)
+    for (const c of M.chords) {
+      const quiet = c.t0 >= S.s3[0] && c.t0 < S.s3[1] ? 0.5 : 1;
+      if (c.t0 >= ev.thunder[0]) continue; // 1M4 trägt Braam und Chor
+      add(C.swell(c.midi, c.t1 - c.t0 + 0.3, { peak: 0.45, bright: 0.55, seed: Math.round(c.t0 * 10) }), c.t0, 0.09 * quiet); // setzt auf dem Schnitt ein, nicht davor
+    }
+    // Liegeton D unter 1M1 und 1M2
+    add(C.pedal(sc.m('D2'), S.s1[1] - S.s1[0] + 0.2, { tremolo: 0, depth: 0, attack: 1.5 }), S.s1[0], 0.06);
+    add(C.pedal(sc.m('D2'), S.s3[1] - S.s3[0] + 0.2, { tremolo: 12, depth: 0.45, attack: 0.8, seed: 4 }), S.s3[0], 0.08);
+
+    // 1M1: Harfe, Hauptthema auf der Flöte, Chor und Taiko auf den Trommelschlag, Streicher-Antwort
+    C.arpeggio(music, [50, 57, 62, 64, 65, 69], S.s1[0] + 0.25, { gap: 0.14, gain: 0.12, pan: 0 }); // der Alte Baum steht in der Mitte
+    for (const b of [music, treffer]) C.arpeggio(b, [46, 53, 58, 62, 65, 70], S.s2[0] + 0.05, { gap: 0.14, gain: 0.1, pan: 0, seed: 7 });
+    const fl1 = C.flute(M.baumThema.map(([n, t, d]) => [n, t - M.baumThema[0][1], d]), { seed: 3 });
+    music.addMono(fl1, M.baumThema[0][1], 0.22, -0.15);
+    // Trommelschlag: Taiko + Becken + kurzer Streicher-Swell (kein Braam: Kino-Mittel nur beim Donner)
+    for (const b of [music, treffer]) b.addMono(C.taiko(1.0, { seed: 2 }), ev.drum, 0.12, 0);
+    music.addMono(I.crash(3), ev.drum, 0.04, -0.1);
+    add(C.swell([sc.m('D3'), sc.m('A3'), sc.m('D4'), sc.m('F4')], 0.9, { peak: 0.15, bright: 0.7, seed: 2 }), ev.drum, 0.12);
+    add(C.choir([sc.m('D4'), sc.m('F4'), sc.m('A4')], 2.6, { syl: 'u', voices: 4, attack: 0.9, seed: 5 }), ev.drum, 0.14);
+    for (const [n, t, d] of M.baumAntwort) {
+      for (const [o, g] of [[0, 0.11], [-12, 0.07]]) add(C.swell([n + o], d + 0.15, { peak: 0.15, bright: 0.9, seed: n + o }), t, g);
+    }
+
+    // 1M2: Ostinato mit Crescendo, darunter steigende Shepard-Spannung
+    const O = M.ostinato;
+    for (const b of [music, treffer]) C.ostinato(b, {
+      t0: O.t0, t1: O.t1 - 0.3, step: O.step, chordAt: M.chordAt, gain: 0.13, // endet 0,3 s vor dem Schnitt (Luft vor der Wacht)
+      gainAt: (t) => 0.45 + 0.3 * ((t - O.t0) / (O.t1 - O.t0)),
+      pattern: [[0, 0, 1], [2, 0, 0.4], [1, 0, 0.4], [2, 0, 0.4], [0, 1, 0.8], [2, 0, 0.4], [1, 0, 0.4], [2, 0, 0.5]],
+    });
+    // Spannung: Streicher-Crescendo über den ganzen Schwenk und ein Paukenwirbel in der zweiten Hälfte (statt Shepard)
+    add(C.swell([sc.m('D3'), sc.m('A3'), sc.m('D4')], O.t1 - O.t0, { peak: 0.95, bright: 0.6, seed: 9 }), O.t0, 0.03);
+    { const w0 = (O.t0 + O.t1) / 2; const w1 = O.t1 - 0.3; for (let t = w0, k = 0; t < w1; t += 0.07, k++) { const u = (t - w0) / (w1 - w0); music.addMono(I.timpani(sc.m('D2'), { decay: 0.5, seed: 60 + k }), t, 0.012 + 0.02 * u * u, k % 2 ? 0.08 : -0.08); } } // Wirbel endet 0,3 s vor dem Schnitt
+    for (const b of [music, treffer]) C.ostinato(b, { t0: O.verdichtung, t1: O.t1 - 0.3, step: O.step * 2, chordAt: (t) => M.chordAt(t).map((n) => n - 12), pattern: [[0, 0, 1], [0, 0, 0.6]], gain: 0.08 });
+
+    // 1M3: Harfe auf die Umhang-Böen, Calis Motiv
+    for (const b of [music, treffer]) ev.capeGusts.forEach((g, k) => C.arpeggio(b, at(g).midi.concat(at(g).midi.map((n) => n + 12)), g, { gap: 0.1, gain: 0.045, pan: -0.3 + 0.6 * k, seed: 20 + k }));
+    const fl2 = C.flute(M.wachtMotiv.map(([n, t, d]) => [n, t - M.wachtMotiv[0][1], d]), { bright: 0.7, seed: 6 });
+    music.addMono(fl2, M.wachtMotiv[0][1], 0.05, -0.2); // Wacht: leicht links, leise genug für den Umhang
+
+    // 1M4: Der erste Donner gehört dem Grollen: leiser Taiko darauf, der Braam schwillt erst danach an.
+    // Puls unter Max' Satz (Donnersippe leicht rechts), dann Luft, dann der Schlag auf den zweiten Donner.
+    const nachDonner = ev.thunder[0] + 0.5; // erst grollt es allein, dann antwortet die Donnersippe
+    add(C.braam(sc.m('D2'), ev.thunder[1] - nachDonner - 0.5, { swell: 0.6, bright: 0.6, seed: 11 }), nachDonner, 0.08);
+    for (const b of [music, treffer]) b.addMono(C.taiko(1.2, { seed: 12 }), ev.thunder[0], 0.035, 0.15); // nur eine Verstärkung des Grollens
+    // tiefer Chor auf „o“ unter Max' Satz: D2/A2, also unter der Stimmlage (Grundton < 200 Hz)
+    add(C.choir([sc.m('D2'), sc.m('A2')], ev.thunder[1] - nachDonner - 0.5, { syl: 'o', voices: 5, attack: 1.2, seed: 13 }), nachDonner + 0.1, 0.18);
+    const P = M.donnerPuls;
+    for (let t = P.t0 + P.step, k = 1; t < P.t1; t += P.step, k++) music.addMono(C.taiko(k % 4 === 0 ? 1.1 : 0.8, { seed: 30 + k }), t, k % 4 === 0 ? 0.16 : 0.09, k % 2 ? 0.1 : 0.3);
+    { const h = C.hit(sc.m('D2'), { len: 1.4, seed: 14 }); add(h, ev.thunder[1], 0.5); treffer.addStereo(h.L, h.R, ev.thunder[1], 0.5); }
+    add(C.choir([sc.m('D4'), sc.m('F4'), sc.m('A4'), sc.m('D5')], 1.2, { syl: 'a', voices: 5, attack: 0.08, seed: 15 }), ev.thunder[1], 0.3);
   }
-  // Liegeton D unter 1M1 und 1M2
-  add(C.pedal(sc.m('D2'), S.s1[1] - S.s1[0] + 0.2, { tremolo: 0, depth: 0, attack: 1.5 }), S.s1[0], 0.06);
-  add(C.pedal(sc.m('D2'), S.s3[1] - S.s3[0] + 0.2, { tremolo: 12, depth: 0.45, attack: 0.8, seed: 4 }), S.s3[0], 0.08);
-
-  // 1M1: Harfe, Hauptthema auf der Flöte, Chor und Taiko auf den Trommelschlag, Streicher-Antwort
-  C.arpeggio(music, [50, 57, 62, 64, 65, 69], S.s1[0] + 0.25, { gap: 0.14, gain: 0.12, pan: 0 }); // der Alte Baum steht in der Mitte
-  for (const b of [music, treffer]) C.arpeggio(b, [46, 53, 58, 62, 65, 70], S.s2[0] + 0.05, { gap: 0.14, gain: 0.1, pan: 0, seed: 7 });
-  const fl1 = C.flute(M.baumThema.map(([n, t, d]) => [n, t - M.baumThema[0][1], d]), { seed: 3 });
-  music.addMono(fl1, M.baumThema[0][1], 0.22, -0.15);
-  // Trommelschlag: Taiko + Becken + kurzer Streicher-Swell (kein Braam: Kino-Mittel nur beim Donner)
-  for (const b of [music, treffer]) b.addMono(C.taiko(1.0, { seed: 2 }), ev.drum, 0.12, 0);
-  music.addMono(I.crash(3), ev.drum, 0.04, -0.1);
-  add(C.swell([sc.m('D3'), sc.m('A3'), sc.m('D4'), sc.m('F4')], 0.9, { peak: 0.15, bright: 0.7, seed: 2 }), ev.drum, 0.12);
-  add(C.choir([sc.m('D4'), sc.m('F4'), sc.m('A4')], 2.6, { syl: 'u', voices: 4, attack: 0.9, seed: 5 }), ev.drum, 0.14);
-  for (const [n, t, d] of M.baumAntwort) {
-    for (const [o, g] of [[0, 0.11], [-12, 0.07]]) add(C.swell([n + o], d + 0.15, { peak: 0.15, bright: 0.9, seed: n + o }), t, g);
+  // Konzertsaal-Hall auf die Musik (vor dem Ducking, damit der Hall mit abtaucht)
+  {
+    const { reverb } = require('./engine/audio/dsp');
+    const wet = reverb(music, { room: 0.88, damp: 0.3, predelay: 0.025, hp: 220, lp: 7000 });
+    if (!process.env.NOVERB && !KI) wet.mixInto(music, 0.6); // die KI-Musik bringt ihren Raum mit
   }
-
-  // 1M2: Ostinato mit Crescendo, darunter steigende Shepard-Spannung
-  const O = M.ostinato;
-  for (const b of [music, treffer]) C.ostinato(b, {
-    t0: O.t0, t1: O.t1 - 0.3, step: O.step, chordAt: M.chordAt, gain: 0.13, // endet 0,3 s vor dem Schnitt (Luft vor der Wacht)
-    gainAt: (t) => 0.45 + 0.3 * ((t - O.t0) / (O.t1 - O.t0)),
-    pattern: [[0, 0, 1], [2, 0, 0.4], [1, 0, 0.4], [2, 0, 0.4], [0, 1, 0.8], [2, 0, 0.4], [1, 0, 0.4], [2, 0, 0.5]],
+} else {
+  // KI-Filmmusik (ElevenLabs Music, Abschnittsplan assets/ki/musik-prolog-plan.json mit den Schnittzeiten aus score.js).
+  // Ihr Schlag auf dem Schnitt 6 s lag bei 6,04 s und der auf Donner 2 bei 26,04 s: um 70 ms vorgezogen, beide auf ±1 Bild.
+  const KI_VOR = 0.07;
+  // Platz für die Sprecher ohne Satzlücken: feste Absenkung NUR im Sprachband je Musikabschnitt (zwei breite Glocken-EQs
+  // bei 600 Hz und 2 kHz). Bass (Taiko, Blech-Fundament) und Höhen bleiben voll. Werte aus der Probemischung mit den
+  // Platzhalter-Stimmen (Ziel: Stimme ≥ 10 dB über der Musik im Band 300–3400 Hz). Auf Donner 2 öffnet sich das Band ganz.
+  // Umsetzung: je Absenkungsstufe eine mit ffmpeg entzerrte Fassung, an den Abschnittsgrenzen übergeblendet.
+  const SPRACHBAND = [[S.s1[0], 0], [S.s2[0], -3], [S.s3[0], -4], [S.s4[0], -KI_E4], [ev.thunder[0], -KI_E5], [ev.thunder[1] - 0.05, 0]];
+  const sbAt = (t) => { let k = 0; while (k + 1 < SPRACHBAND.length && t >= SPRACHBAND[k + 1][0]) k++; const [t0, g0] = SPRACHBAND[k];
+    if (k > 0) { const gp = SPRACHBAND[k - 1][1], len = k === SPRACHBAND.length - 1 ? 0.1 : Math.max(0.4, Math.abs(g0 - gp) / 6); if (t < t0 + len) return gp + (g0 - gp) * smooth(t0, t0 + len, t); }
+    return g0; };
+  const stufen = [...new Set(SPRACHBAND.map((x) => x[1]))].sort((a, b) => b - a);
+  const src = path.join(__dirname, 'assets', 'ki', 'musik-prolog.flac');
+  fs.mkdirSync(path.join(__dirname, 'out'), { recursive: true });
+  const fassung = stufen.map((g) => {
+    if (g === 0) return MIX.loadAudio(src, { at: -KI_VOR, length: DURATION });
+    const tmp = path.join(__dirname, 'out', `ki-sprachband${g}.wav`);
+    require('child_process').spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-af', `equalizer=f=600:t=o:w=1.6:g=${g},equalizer=f=2000:t=o:w=1.6:g=${g}`, '-c:a', 'pcm_f32le', tmp]);
+    return MIX.loadAudio(tmp, { at: -KI_VOR, length: DURATION });
   });
-  // Spannung: Streicher-Crescendo über den ganzen Schwenk und ein Paukenwirbel in der zweiten Hälfte (statt Shepard)
-  add(C.swell([sc.m('D3'), sc.m('A3'), sc.m('D4')], O.t1 - O.t0, { peak: 0.95, bright: 0.6, seed: 9 }), O.t0, 0.03);
-  { const w0 = (O.t0 + O.t1) / 2; const w1 = O.t1 - 0.3; for (let t = w0, k = 0; t < w1; t += 0.07, k++) { const u = (t - w0) / (w1 - w0); music.addMono(I.timpani(sc.m('D2'), { decay: 0.5, seed: 60 + k }), t, 0.012 + 0.02 * u * u, k % 2 ? 0.08 : -0.08); } } // Wirbel endet 0,3 s vor dem Schnitt
-  for (const b of [music, treffer]) C.ostinato(b, { t0: O.verdichtung, t1: O.t1 - 0.3, step: O.step * 2, chordAt: (t) => M.chordAt(t).map((n) => n - 12), pattern: [[0, 0, 1], [0, 0, 0.6]], gain: 0.08 });
-
-  // 1M3: Harfe auf die Umhang-Böen, Calis Motiv
-  for (const b of [music, treffer]) ev.capeGusts.forEach((g, k) => C.arpeggio(b, at(g).midi.concat(at(g).midi.map((n) => n + 12)), g, { gap: 0.1, gain: 0.045, pan: -0.3 + 0.6 * k, seed: 20 + k }));
-  const fl2 = C.flute(M.wachtMotiv.map(([n, t, d]) => [n, t - M.wachtMotiv[0][1], d]), { bright: 0.7, seed: 6 });
-  music.addMono(fl2, M.wachtMotiv[0][1], 0.05, -0.2); // Wacht: leicht links, leise genug für den Umhang
-
-  // 1M4: Der erste Donner gehört dem Grollen: leiser Taiko darauf, der Braam schwillt erst danach an.
-  // Puls unter Max' Satz (Donnersippe leicht rechts), dann Luft, dann der Schlag auf den zweiten Donner.
-  const nachDonner = ev.thunder[0] + 0.5; // erst grollt es allein, dann antwortet die Donnersippe
-  add(C.braam(sc.m('D2'), ev.thunder[1] - nachDonner - 0.5, { swell: 0.6, bright: 0.6, seed: 11 }), nachDonner, 0.08);
-  for (const b of [music, treffer]) b.addMono(C.taiko(1.2, { seed: 12 }), ev.thunder[0], 0.035, 0.15); // nur eine Verstärkung des Grollens
-  // tiefer Chor auf „o“ unter Max' Satz: D2/A2, also unter der Stimmlage (Grundton < 200 Hz)
-  add(C.choir([sc.m('D2'), sc.m('A2')], ev.thunder[1] - nachDonner - 0.5, { syl: 'o', voices: 5, attack: 1.2, seed: 13 }), nachDonner + 0.1, 0.18);
-  const P = M.donnerPuls;
-  for (let t = P.t0 + P.step, k = 1; t < P.t1; t += P.step, k++) music.addMono(C.taiko(k % 4 === 0 ? 1.1 : 0.8, { seed: 30 + k }), t, k % 4 === 0 ? 0.16 : 0.09, k % 2 ? 0.1 : 0.3);
-  { const h = C.hit(sc.m('D2'), { len: 1.4, seed: 14 }); add(h, ev.thunder[1], 0.5); treffer.addStereo(h.L, h.R, ev.thunder[1], 0.5); }
-  add(C.choir([sc.m('D4'), sc.m('F4'), sc.m('A4'), sc.m('D5')], 1.2, { syl: 'a', voices: 5, attack: 0.08, seed: 15 }), ev.thunder[1], 0.3);
+  for (let i = 0; i < N; i++) {
+    const g = sbAt(i / SR); let k = 0; while (k + 1 < stufen.length && g < stufen[k + 1]) k++;
+    const k2 = Math.min(k + 1, stufen.length - 1), u = k2 === k ? 0 : Math.min(1, Math.max(0, (stufen[k] - g) / (stufen[k] - stufen[k2])));
+    music.L[i] += KI_MUSIK_GAIN * ((1 - u) * fassung[k].L[i] + u * fassung[k2].L[i]);
+    music.R[i] += KI_MUSIK_GAIN * ((1 - u) * fassung[k].R[i] + u * fassung[k2].R[i]);
+  }
 }
 // Konzertsaal-Hall auf die Musik (vor dem Ducking, damit der Hall mit abtaucht)
 {
   const { reverb } = require('./engine/audio/dsp');
   const wet = reverb(music, { room: 0.88, damp: 0.3, predelay: 0.025, hp: 220, lp: 7000 });
-  if (!process.env.NOVERB) wet.mixInto(music, 0.6);
+  if (!process.env.NOVERB && !KI) wet.mixInto(music, 0.6); // die KI-Musik bringt ihren Raum mit
 }
 
 // ---------- Mischung ----------
@@ -262,7 +314,7 @@ function einheitlich(b, { win = 0.4, hop = 0.01, smooth = 0.35, maxCut = 15, max
 const shotsS = (() => { const g = [0, ev.drum - 0.3, S.s2[0], S.s3[0], (S.s3[0] + S.s3[1]) / 2, S.s4[0], ev.thunder[0] - 0.3, DURATION]; return g.slice(0, -1).map((a, k) => [a, g[k + 1]]); })();
 const fenster = (t) => SATZLUECKEN && sc.musik.voFenster.some((f) => t >= f.t0 - 0.3 && t < f.t1 + 0.3);
 const treffZeiten = [ev.drum, ...ev.thunder];
-function anheben(b, { maxDb = 6, ramp = 0.4 } = {}) {
+function anheben(b, { maxDb = KI ? 3 : 6, ramp = 0.4 } = {}) { // KI-Fassung: höchstens ±3 dB, damit der Aufbau der Musik bleibt
   const lev = shotsS.map(([a, c]) => { let e = 0, k = 0; for (let i = Math.floor(Math.max(a, 0.7) * SR); i < Math.floor(Math.min(c, DURATION - 0.9) * SR); i++) { if (fenster(i / SR)) continue; e += (b.L[i] ** 2 + b.R[i] ** 2) / 2; k++; } return k ? 10 * Math.log10(e / k + 1e-12) : null; });
   const ok = lev.filter((x) => x !== null).sort((x, y) => x - y), med = ok[Math.floor(ok.length / 2)];
   const gdb = lev.map((l) => (l === null ? 0 : Math.max(-maxDb, Math.min(maxDb, med - l))));
