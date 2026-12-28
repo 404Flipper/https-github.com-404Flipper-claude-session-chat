@@ -72,3 +72,16 @@ Atmo-Wind mit Richtung von links: Höhenband L−R ≥ +2 dB in Außenszenen.
 | Stimmung je Block | ungehört | Phil |
 
 **Fassung 3: FREIGEGEBEN (gemessen).** Ob die neue Musik die Stimmung trifft und wirklich frei von Gesang ist, entscheidet Phil beim Abhören.
+
+---
+
+## Fassung 5 auf Gesamtfassung v12 (Commit 5634a21), 28.12.2026: FREIGEGEBEN
+
+| Punkt | Gemessen | Urteil |
+|---|---|---|
+| Bild | MD5 aller drei Dateien = v12 | ok |
+| Lautheit / TP | 720p −16,3 / −2,4; Teil 1 −16,8 / −2,4; Teil 2 −15,9 / −4,3 (Teile 0,9 LU auseinander, im Rahmen ±1) | ok |
+| Treffer (Toneinsatz gegen Bildsprung) | 055: 272,90 / 273,00 · 061 Wurf: 309,25 (Abwurf) · 074 Wurf: 373,30 (Abwurf im Dreier-Clip ca. 373,2) · 075: 376,54 / 376,58 · 075a: 379,97 / Impact ab 380,0 | alle innerhalb von 2–3 Bildern, ok |
+| Übergang 27 s | Donner 2 −9 dB, Ausklang, dann Cello um −27 dB, ohne Loch | ok, gewollt |
+| Stille | einziges Fenster unter −45 dB ist das Ende bei 438 s | ok, keine Satzlücken |
+| Stimmung je Block | nicht messbar | Sir |
