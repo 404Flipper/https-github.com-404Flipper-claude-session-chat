@@ -56,3 +56,5 @@ Kriegsbemalung, Fenjas Haar und Felshang sind nicht erfasst worden. Die Helligke
 - Kontur in #2A1E28;
 - Ton und Lichtverlauf von einer vorhandenen Beere kopieren statt einer flachen Scheibe;
 - beide etwas tiefer in den Haufen setzen, teils verdeckt, nicht auf die Kante.
+
+**048 v2, Nachbesserung:** Die ergänzten Beeren sitzen jetzt im Haufen, in Ton, Glanz und Kontur wie die vorhandenen. **FREIGEGEBEN.** Damit sind 027, 038, 044a und 048 als Schlüsselbilder frei; animiert wird nach dem Aufladen.
