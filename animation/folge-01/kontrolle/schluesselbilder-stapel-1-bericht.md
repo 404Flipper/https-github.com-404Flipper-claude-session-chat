@@ -143,3 +143,5 @@ Abweichungen (`bilder/kb048-beutel-auge.png`):
 Schärfe: Die Hochskalierung von 1376×768 ist an den Konturen etwas weich, aber ohne Treppen. Für einen Clip trägt das.
 
 Hinweis an die Werkstatt (Prompt-Geometrie): „profile facing right, berry in his near (left) hand“ ist widersprüchlich. Wer nach rechts schaut, zeigt der Kamera seine rechte Seite; die nahe Hand ist also die rechte. Gemeint ist laut Zeichenauftrag die hintere Hand (Seite „links“ im Bild). Bitte „far (left) hand, trailing behind the body“ schreiben, sonst wechselt das Modell die Hand.
+
+**Korrektur 28.12.:** Mein Hinweis oben zur Prompt-Geometrie war falsch. Wer im Profil nach rechts schaut, zeigt der Kamera die **linke** Seite, und der rechte Arm ist der hintere. Die Werkstatt hat das in 61f6331 richtig formuliert: Cali wirft mit dem rechten, hinteren Arm, die linke Hand bleibt leer.
