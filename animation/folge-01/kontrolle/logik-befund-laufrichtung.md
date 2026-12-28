@@ -125,3 +125,8 @@ Der Prüfer streut um ±1 und gibt auch Clips ein REDO, die Sir und die Kontroll
 - 061: Die Faust liest sich ab Bild 60 als leere Hand mit Fingerlinien und sauberer Unterkante. In Bild 45 bleibt für eine Achtelsekunde ein kleiner Kringel in Konturfarbe; er ist in Bewegung nicht wahrnehmbar und keine Auflage.
 
 Damit sind 075 und 061 in der Dreier-Fassung freigegeben.
+
+## Rückfrage der Werkstatt zur Morgenvorschau (28.12., 08:42 UTC)
+
+1. **076, Blickrichtung:** Stichbilder bei 0, 2 und 4 s (`bilder/clip076-stichbilder.png`). Grimm und Max schauen nach **rechts**: Nase und Gesicht zeigen nach rechts, Toni hängt hinten links über Grimms Schulter. Max verlässt das Bild rechts. Grimm bleibt im Bild, weil die Kamera mitzieht; der Hintergrund wandert nach links (gemessen −84). Das ist der freigegebene Mitzieher, kein Fehler. Die Datei ist bitgleich mit der geprüften (MD5 2e4d6bfd…).
+2. **Grimms „Kapuze“:** Nebeneinander mit grimm.png (`bilder/grimm-076-067-050a-gegen-sheet.png`). Das Konzept zeigt eine zottelige Haarmähne mit runden Bärenohren, die das Gesicht wie eine Kapuze rahmt. Genau so erscheint Grimm in 050a, 067 und 076. Es gibt dort **kein Bärengesicht, keine Schnauze, keine Augen auf dem Kopf**. Sheet-treu, keine Änderung nötig. Das Verbot vom 27.12. richtete sich gegen den Bärenkopf mit Schnauze aus den früheren Clips, nicht gegen die Mähne.
