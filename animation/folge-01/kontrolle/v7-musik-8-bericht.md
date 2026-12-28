@@ -95,3 +95,12 @@ Hinweise:
 2. **True Peak:** −0,3 dB Reserve.
 3. **Leitmotive:** Die KI-Musik spielt die Serienthemen nicht (Hinweis der Musikabteilung). Ob das für Sir in Ordnung ist, entscheidet er.
 4. Ob es nach „großem Fantasy-Anime“ klingt und zur Stimmung passt, kann nur Sir hören.
+
+## Runde 11 (Commit a495c22), 28.12.2026: FREIGEGEBEN
+
+- Bild: MD5 identisch mit v7.
+- Lautheit −16,4 LUFS (innerhalb −16 ± 1), LRA 2,9, TP −1,6 dBTP. Die Reserve ist da.
+- Gegen R10: insgesamt −0,5 dB (Master). Abweichungen über 1 dB nur 21,9–22,9 s, also im Ausklang von Donner 1.
+- Donner 1, Spitze gegen 0,3 s davor: 6,5 dB (R10 4,7). Er trägt jetzt.
+- Donner 2 (13,0) und Glitzern 2 (6,4) sind unverändert.
+- Offen bei Sir: Klangurteil und die fehlenden Leitmotive.
