@@ -1,6 +1,6 @@
 # Freigabeliste Bild-zu-Video, Folge 1 (laufend geführt)
 
-Stand: 28.12.2026, 00:40 UTC. Taktung nach Sirs Entscheidung: Dreier mit gehaltenen Schlüsselposen. Freigegebene Zweier-Clips werden lokal neu getaktet.
+Stand: 28.12.2026, 00:50 UTC. Taktung nach Sirs Entscheidung: Dreier mit gehaltenen Schlüsselposen. Freigegebene Zweier-Clips werden lokal neu getaktet.
 
 ## Clips freigegeben
 | Nr | Datei | Bemerkung |
@@ -27,3 +27,25 @@ Stand: 28.12.2026, 00:40 UTC. Taktung nach Sirs Entscheidung: Dreier mit gehalte
 
 ## Zurück, Neuerzeugung offen
 044 v2 (spiegeln)
+
+## Neu getaktet auf Dreier mit Halten (81eefd2, Ordner bild-zu-video/dreier/), geprüft
+Diese Dateien ersetzen die Zweier-Fassungen der freigegebenen Clips:
+| Nr | Zeichn./s | Halte | Urteil |
+|---|---|---|---|
+| 028 | 6,6 | 3–8 Bilder | frei |
+| 036 | 7,8 | 3–6 | frei |
+| 037 | 8,0 | 3 (Laufzyklus, keine Schlüsselpose nötig) | frei |
+| 044b | 8,0 | 3 | frei |
+| 050a | 7,5 | 3–6 | frei |
+| 053 | 7,5 | 3–6 | frei |
+| 056 | 8,0 | 3–5 | frei |
+| 059 | 8,0 | 3 (Laufzyklus) | frei |
+| 059a | 7,7 | 3–5 | frei |
+| 067 | 6,8 | 3–7 | frei |
+| 074 | 5,2 | 3–29 (Schlusshalte 1,2 s aus der Kürzung) | frei |
+| 075a | 3,8 | 3–35 (Schlusshalte 1,46 s aus der Kürzung) | frei |
+| 062 | – | – | **nicht frei**, siehe unten |
+
+Kein Standbild über 1,5 s. Einzelbilder kommen nur als letztes Bild eines Clips vor.
+
+**062 v4:** Toni schaut und läuft jetzt nach links, das stimmt. Bei fester Kamera kommt er aber nur etwa 12 % der Bildbreite voran. Nach dem Sturz ist **der Mund weit offen und weint** (Synchro-Regel), bevor der Arm ihn verdeckt. Beleg `bilder/clip062-v4-mund.jpg`. Zurück; lokal retten lässt sich das nur, indem die Sitzphase bis zum verdeckten Arm durch die Halte des Armbilds ersetzt wird.
