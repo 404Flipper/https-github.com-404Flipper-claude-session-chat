@@ -21,3 +21,17 @@ Hintergrundstreifen oben im Bild, Phasenkorrelation, jedes 2. Bild. Bei Blick na
 Fenja 036 und 056 laufen mit 12 Zeichnungen je Sekunde (Zweier), 028 v3 mit etwa 8. Auch auf Zweiern wirkt das KI-Material weich, weil jede Zeichnung gleichmäßig zwischen den Posen liegt und keine Schlüsselpose gehalten wird. Ein 90er-Anime spart dagegen: Er läuft auf Dreiern und hält Antizipation, Landung und Endpose sichtbar.
 
 Vorschlag zur Abnahme durch Sir: 036 als Versuch **auf Dreiern** (8 Zeichnungen/s), dazu **Schlüsselposen 3–6 Bilder halten** (Absprung, höchster Punkt, Landung). Beide Fassungen nebeneinander vorlegen.
+
+## 059a v2 (Wunsch Sir: Hintergrund als Bewegungsunschärfe)
+
+| Punkt | Befund |
+|---|---|
+| Mitzieher | Toni bleibt im Bild, Hang, Mauer und Steine ziehen schräg nach rechts oben vorbei. Das passt zu einer Fahrt nach links unten. |
+| Unschärfe | Nur der Hintergrund ist verwischt, in Bewegungsrichtung. Gesicht, Hände, Fingerspitzen, Brille, Seil und Brettkante bleiben scharf, ohne Hof und ohne Saum (Bild 30 in voller Größe geprüft). |
+| Gliedmaßen | zwei Arme, zwei Beine in jedem 6. Bild; kurze Ärmel, grüne Unterarme |
+| Mund | geschlossen, lächelnd |
+| Kulisse | Geröllhang wie v1, kein Wald |
+
+**FREIGEGEBEN**, ersetzt v1. Beleg: `bilder/clip059a-v2-ablauf.jpg`.
+
+Zum Vorschlag der Koordination für schnelle Bewegungen: Mitzieher mit Hintergrundunschärfe passt für Rennen, Surfen und Flug (036, 037, 059, 062). Für Einstellungen, in denen das Drehbuch die Figur **aus dem Bild gehen** lässt (034, 076, 077), bleibt die feste Kamera.
