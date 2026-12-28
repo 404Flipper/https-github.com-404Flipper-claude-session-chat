@@ -63,16 +63,26 @@ def _beats(takte, fps=24):
     return teile
 
 
-def _pruefung(nr, figuren):
+def ist_totale(d):
+    """Je Figur: True, wenn sie in einer Totale steht oder klein in der Ferne ist (Sirs Zählregel: dort nur
+    „Zahl bleibt im Clip gleich“; nah/halbnah gilt die genaue Zahl)."""
+    weit = bool(re.search(r"wide shot|high wide", d["hintergrund"]["beschreibung"], re.I))
+    return {f["name"]: weit or bool(re.search(r"\bsmall\b|distance", f["ansicht"], re.I)) for f in d["figuren"]}
+
+
+def _pruefung(nr, figuren, totale=None):
+    totale = totale or {}
     p = ["Bild 0 = abgenommenes Schlüsselbild; Figur gegen das Sheet (Gesicht, Kostüm, Proportionen), Kernfarben "
          "laut 'fest' (ΔE ≤ 6), Beeren/Büschel/Trank #E8682A",
          "kein Morphing, keine Geisterbilder, keine schwimmenden Linien (4-fach); kein Standbild > 1,5 s; Abgabe auf Dreiern mit Halten", "Füße haften am Boden, kein Gleiten"]
     txt = " ".join(f["fest"] + " " + " ".join(e.get("pose", "") for e in f["folge"]) for f in figuren)
     if "max" in [f["name"] for f in figuren]:
-        p.append(f"Max: {Z.bueschel(int(re.sub(r'[^0-9]', '', nr)))}; KEINE Zündschnur; Büschelpaare 4-fach auf "
+        zahl = ("Büschelzahl bleibt im Clip gleich (Totale)" if totale.get("max") else Z.bueschel(int(re.sub(r'[^0-9]', '', nr))))
+        p.append(f"Max: {zahl}; KEINE Zündschnur; Büschelpaare 4-fach auf "
                  "Geisterbilder")
     if "cali" in [f["name"] for f in figuren]:
-        p.append(f"Cali: {Z.beeren(int(re.sub(r'[^0-9]', '', nr)))}; keine Schleuder, keine Narbe")
+        zahl = ("Beerenzahl bleibt im Clip gleich (Totale)" if totale.get("cali") else Z.beeren(int(re.sub(r'[^0-9]', '', nr))))
+        p.append(f"Cali: {zahl}; keine Schleuder, keine Narbe")
     if re.search(r"throw|wind-up|release", txt, re.I):
         p.append("Wurf: derselbe Wurfarm durchgehend (Seite laut 'seite'), lesbar als Ausholen – Pause – Wurf – "
                  "Nachschwung")
@@ -481,7 +491,7 @@ def verdichte(nr, dauer, d):
             "schluesselbild": schluessel, "bewegung": bew,
             "abgabe": "24 fps, on threes (8 drawings/s); hold key poses 3–6 frames (anticipation, take-off, apex, "
                       "impact/landing, end pose); no still longer than 1.5 s; 1920×1080, Lichtangleich an Bild 0",
-            "pruefung": _pruefung(nr, figuren) if figuren else
+            "pruefung": _pruefung(nr, figuren, ist_totale(d)) if figuren else
             ["reine Kulisse/Effekt: Stil wie die Kulisse, kein Flackern, Nebenbewegung ≤ 1,5 s Standbild"],
             "gemini_pruefung": gemini_pruefung(nr, dauer, d),
             "quelle": f"zeichenauftraege/e{nr}.json"}
