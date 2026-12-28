@@ -1450,13 +1450,13 @@ def _074(nr=74):
 @einst("075", 4)
 def _075(nr=75):
     c = Folge()
-    for p, h in [("Cali standing, eyes wide", 6), ("Cali antic crouch", 3), ("Cali dives sideways left", 2),
+    for p, h in [("Cali standing, eyes wide", 6), ("Cali antic crouch", 3), ("Cali dives sideways to the right, away from the blast on the left", 2),
                  ("Cali mid-air horizontal", 3), ("Cali lands on his shoulder", 2), ("Cali rolls", 3),
                  ("Cali comes up on one knee", 3)]:
         c.z(p, h)
     ruhe(c, "Cali on one knee, shielding his head with his arm", F(4) - 22)
     return {"hintergrund": hg(HG["HG6"], f"roots, {licht(nr)}"),
-            "figuren": [fig("cali", nr, "profile facing right, diving left", c)],
+            "figuren": [fig("cali", nr, "profile facing right, diving right", c)],
             "effekte": [eff("Explosion", [("no effect", 9), ("flash", 2), ("fireball", 2), ("fireball big", 2),
                                           ("smoke", 3), ("smoke thinning", 3), ("no effect", F(4) - 21)])]}
 

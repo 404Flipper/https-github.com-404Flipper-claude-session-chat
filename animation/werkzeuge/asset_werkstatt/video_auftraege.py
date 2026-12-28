@@ -232,9 +232,10 @@ LOGIK = {  # Ortswechsel bei Sprüngen/Stürzen: Start- und Landepunkt (Logikpr�
                      "right of where he was hit",
     ("050a", "grimm"): "Grimm faces LEFT; the impact pushes him BACKWARDS to the RIGHT by one step, his feet dragging "
                        "two furrows in the ground (the only intended backward movement)",
-    ("075", "cali"): "Cali starts upright and dives sideways to the LEFT, landing clearly left of his start, then rolls",
-    ("075a", "cali"): "the blast lifts Cali and throws him to the LEFT; he lands, rolls further left and comes up on "
-                      "one knee",
+    ("075", "cali"): "fireball on the LEFT; Cali dives to the RIGHT away from it, lands, rolls, comes up on one knee "
+                     "right of centre",
+    ("075a", "cali"): "blast from the LEFT throws him to the RIGHT; he lands, rolls and comes up on one knee right of "
+                      "centre",
 }
 
 
