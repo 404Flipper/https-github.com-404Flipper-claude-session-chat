@@ -1,0 +1,122 @@
+[
+ {
+  "nr": "044",
+  "start": 0.0,
+  "dauer": 6,
+  "saetze": []
+ },
+ {
+  "nr": "044a",
+  "start": 6.0,
+  "dauer": 3,
+  "saetze": []
+ },
+ {
+  "nr": "044b",
+  "start": 9.0,
+  "dauer": 2,
+  "saetze": []
+ },
+ {
+  "nr": "045",
+  "start": 11.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Nur drei. Wo ist die Dunkelelfe?",
+    "start": 12.2,
+    "ende": 15.4
+   }
+  ]
+ },
+ {
+  "nr": "046",
+  "start": 16.0,
+  "dauer": 4,
+  "saetze": [
+   {
+    "text": "Egal. Erst Max.",
+    "start": 16.8,
+    "ende": 19.2
+   }
+  ]
+ },
+ {
+  "nr": "047",
+  "start": 20.0,
+  "dauer": 4,
+  "saetze": []
+ },
+ {
+  "nr": "048",
+  "start": 24.0,
+  "dauer": 6,
+  "saetze": []
+ },
+ {
+  "nr": "049",
+  "start": 30.0,
+  "dauer": 5,
+  "saetze": []
+ },
+ {
+  "nr": "050",
+  "start": 35.0,
+  "dauer": 4,
+  "saetze": []
+ },
+ {
+  "nr": "050a",
+  "start": 39.0,
+  "dauer": 2,
+  "saetze": []
+ },
+ {
+  "nr": "051",
+  "start": 41.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Ein Wurf, ein Treffer? Von wegen!",
+    "start": 42.3,
+    "ende": 45.4
+   }
+  ]
+ },
+ {
+  "nr": "052",
+  "start": 46.0,
+  "dauer": 4,
+  "saetze": [
+   {
+    "text": "Guter Wurf, Kleiner. Aber nicht gut genug.",
+    "start": 46.4,
+    "ende": 49.6
+   }
+  ]
+ },
+ {
+  "nr": "053",
+  "start": 50.0,
+  "dauer": 6,
+  "saetze": []
+ },
+ {
+  "nr": "054",
+  "start": 56.0,
+  "dauer": 5,
+  "saetze": []
+ },
+ {
+  "nr": "055",
+  "start": 61.0,
+  "dauer": 5,
+  "saetze": []
+ },
+ {
+  "nr": "055a",
+  "start": 66.0,
+  "dauer": 3,
+  "saetze": []
+ }
+]

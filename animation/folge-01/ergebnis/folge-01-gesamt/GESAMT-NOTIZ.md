@@ -1,4 +1,72 @@
-# Beerenkrieg – Folge 1, Gesamtfassung (v8: 16 gezeichnete Einstellungen)
+# Beerenkrieg – Folge 1, Gesamtfassung (v12: 16 Dreier-Clips mit 90er-Filter, Leitmotive, Folge 7:18,2)
+
+**v12 (28.12.)**
+- **Bild-zu-Video:** alle 16 freien Dreier-Clips nach der Freigabeliste der Kontrolle (a382100): 028, 034, 036, 037, 044b, 050a, 053, 056, 059, 059a, 061, 067, 074, 075, 075a, 076. 062 bleibt Werkstatt.
+  - 90er-Filter `neunziger_mild` (2a840e3, von Sir abgenommen) einheitlich auf alle Clips, nach dem Umtakten und vor dem Ton. Taktgenaue Variante (`bild-zu-video/stil-90er/neunziger_mild_takttreu.py`): Sie rechnet zusätzlich bei jedem Zeichnungswechsel neu, so bleiben die Dreier-Halten exakt.
+  - Die Clips laufen bildgenau, nur mit Untertiteln darüber. Sicherungen der Werkstatt-Fassungen: `eNNN_vor_clip.json`.
+  - 034 ist 108 Bilder lang, die Einstellung deshalb 4,5 s statt 5 s.
+- **Impact-Frames (Wunsch Sir):** 050 nur Negativ und Weißblitz (Rot entfernt), 055, 062, 075 (1,0 s, Einschlag), 075a (0,5 s, Aufschlag). 055a ohne Impact.
+- **Ton:**
+  - Prolog = Filmmusik **Runde 12** (Leitmotive, 7e9effd), unverändert, ohne Limiter.
+  - Donner in 055a hervorgehoben: Bett und Musik −6 dB unter dem Treffer.
+  - Geräusche auf die neuen Clip-Treffer gelegt: 075 Explosion 1,0 s, 075a Explosion 0,1 s und Aufprall 0,5/0,85 s, 061 Wurf 1,75 s.
+  - Keine Satzlücken.
+- **Fassungen:** Prolog v11 (Ton R12) · B01 v5 · B02 v5 · B03 v5 · B04 v4 · B05 v8 · B06 v8 · B07 v6 · B08 v5.
+- **Bildzählung:** Gesamt **10 516 Bilder = 438,17 s**. Teil 1 5088 (0–212 s), Teil 2 5428, 720p 10 516. Alle Blöcke dekodiert = soll.
+- **Messung:** Master −16,1 LUFS / −2,2 dBTP. Teil 1 −16,1 / −2,2, Teil 2 −16,3 / −2,9, 720p −16,5 / −2,4 (Spur −0,3 dB).
+- Größen: teil1 48.4 MB · teil2 47.9 MB · 720p 48.1 MB.
+- Bekannter Bruch, kein Einbaufehler: Brökk trägt den Kessel ab 034 vor dem Bauch, in den Einzelbildern von 038 und 040 noch auf der Schulter.
+
+## v11
+
+**v11 (27.12.)**
+- **Anordnung von Sir (27.12.):** Die Bild-zu-Video-Fassungen werden eingebaut.
+  - **53:** Pilot v2 (cce9f12), 6,0 s, Länge unverändert.
+  - **74:** 82856fb, 4,00 s statt 5.
+  - **75a:** 82856fb, 2,67 s statt 3.
+  - Alle drei sind von der Kontrolle freigegeben, laufen bildgenau und unverändert (Werkstatt-Option `clip`) und sind in der Gesamtfassung geprüft: Jedes geprüfte Bild entspricht dem Clip-Bild, nicht dem Nachbarbild.
+- **Fassungen:** Prolog v11 (Ton Runde 8) · B01 v5 · B02 v5 · B03 v4 · B04 v3 · B05 v7 · B06 v7 · B07 v5 · B08 v5.
+- **Neue Bildzählung:** Gesamt **10 528 Bilder = 438,67 s** (vorher 10 560). Teil 1 hat 5088 Bilder (unverändert, 0–212 s), Teil 2 hat **5440**, 720p hat 10 528.
+- **Ton:**
+  - Keine Satzlücken. Treffer auf Wurf (53: 3,1 s, 74: 1,6 s) und Explosion/Aufprall (75a) liegen auf dem Bild.
+  - Untertitel in 74 bleibt 1,8 s stehen.
+  - Bett durchgehend über die Schnitte.
+- **Messung:**
+  - Master −16,0 LUFS / −1,4 dBFS.
+  - Teil 1 −16,1 / −1,5 dBTP; Teil 2 −16,3 / −1,8.
+  - 720p −16,5 / **−1,3 dBTP**: nur die 720p-Spur um −0,3 dB, wie von der Kontrolle angeregt.
+- Größen: Teil 1 48,4 MB, Teil 2 48,0 MB, 720p 48,2 MB.
+
+## v10
+
+**v10 (26.12., abends) – nur Ton**
+- **Prolog:** Die freigegebene Filmmusik der Musikabteilung, Runde 8 ohne Satzlücken (c78d8a0, Freigabe 7feebab), ist **unverändert** übernommen. Kein Höhenabsenker, kein Ausgleich, kein Limiter darüber. Die Spur ist genau 27,0 s lang; der Vergleich mit der Musikspur zeigt eine maximale Abweichung von 1,5·10⁻⁵, also identisch. Eine Kopie liegt in `ergebnis/v7-musik-8/`.
+- **Blöcke:** wie v9, ohne Satzlücken, lebhafte Musik, 10-dB-Fenster mit Gate (in `block_ton`). Prolog und Blöcke liegen je bei −16 LUFS und werden ohne weitere Bearbeitung aneinandergesetzt.
+- **Messung:**
+  - Master −16,1 LUFS, LRA 3,3 LU, Peak −1,4 dBFS.
+  - Teil 1 −16,1 LUFS / −1,5 dBTP, Teil 2 −16,4 / −2,9.
+  - 720p −16,3 / −1,1 dBTP: Die Donnerspitze im Prolog ist nach AAC 128k knapp, aber im Standard (≤ −1).
+  - Die Naht bei 27 s verhält sich wie in v9 (Schlag, Ausklang, Einblendung von Block 01), kein neuer Sprung.
+- **Bild** bitgleich zu v8/v9: 5088 / 5472 / 10 560 Bilder, 16 gezeichnete Einstellungen. Größen 48,4 / 48,3 / 48,4 MB.
+
+## v9
+
+**v9 (26.12., abends) – nur Ton**
+- **Anlass:** Entscheidung von Sir am 26.12. um 20:56 (SERIENREGELN 304250b, Prüfliste cf7af06): In der ganzen Folge werden Musik und Atmo unter Sätzen nicht mehr abgesenkt. Die Regel „Satzlücken bleiben“ vom Morgen ist aufgehoben.
+- **Umsetzung:**
+  - `ABSENKUNG = 1.0` in `ton.py`, auch die Geräusche werden nicht mehr abgesenkt.
+  - Der Prologton kommt wieder aus v9, ohne die zusätzliche Absenkung aus v10; der Höhenabsenker gegen Wind bleibt.
+  - Lebhafte Musik, 10-dB-Fenster und Noise-Gate gelten jetzt für die ganze Folge.
+- **Messung:**
+  - Master −16,0 LUFS / −3,1 dBTP; 720p −16,2 / −2,5.
+  - **Teil 1 −16,1 / −2,4, Teil 2 −16,2 / −2,9.** Beide Teile sind jetzt gleich laut (v8: −17,1 / −15,5).
+  - Loudness Range 3,4 LU (v8: 11,8). Kurzzeitpegel P5–P95 8,1 dB (v8: 15,8).
+  - Pegeländerung je 50 ms im Median 0,23 dB (v8: 0,28), also kein Pumpen.
+  - `ton_pruefung.json` zeigt die Satzabsenkung nur noch informativ (Median 0,7 dB).
+- **Bild** bitgleich zu v8 (Videospur kopiert): 5088 / 5472 / 10 560 Bilder, 16 gezeichnete Einstellungen.
+- Größen 48,4 / 48,3 / 48,4 MB.
+
+## v8
 
 **v8 (26.12.)**
 - **Fassungen:** Prolog v11 · B01 v5 · B02 v5 · B03 v4 · B04 v3 · B05 v6 · B06 v7 · B07 v4 · B08 v5.

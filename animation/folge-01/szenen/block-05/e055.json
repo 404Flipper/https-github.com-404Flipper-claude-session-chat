@@ -1748,14 +1748,18 @@
  ],
  "effekte": [
   {
-   "art": "blitz",
-   "zeit": 0.4
-  },
-  {
    "art": "wackeln",
    "zeit": 0.4,
    "dauer": 1.2,
    "staerke": 0.03
+  },
+  {
+   "art": "impact",
+   "zeit": 0.4,
+   "x": 0.45,
+   "y": 0.72,
+   "bilder": 2,
+   "blitz": 2
   }
  ]
 }

@@ -649,8 +649,49 @@ def _blitzstrahl(img, e, nr, stufe, fps):
             img[:] = img * 0.25 + 255 * 0.75
 
 
+def _impact(rgb, k, e):
+    """Impact-Frame (Anime-Schockbild) auf dem fertigen Bild, k = Bild seit dem Treffer.
+    k=0: Negativ in harter Zweitonfläche (helle Tusche auf tiefem Violett) mit Strahlen vom Trefferpunkt;
+    k=1: Rot-Schwarz-Zweiton mit Strahlen; k=2: Weißblitz über dem Originalbild (klingt ab)."""
+    H, W = rgb.shape[:2]
+    if k >= 2:
+        a = max(0.0, 0.75 - 0.3 * (k - 2))
+        return (rgb.astype(np.float32) * (1 - a) + 255 * a).astype(np.uint8)
+    g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    g = cv2.GaussianBlur(g, (0, 0), e.get("glatt", 2.0))  # bei feinem Muster (Gras in der Totale) stärker glätten
+    schwelle = float(np.percentile(g, e.get("schwelle", 55)))
+    t = np.clip((g - schwelle) / 18.0 + 0.5, 0, 1)                      # harter, kantenweicher Zweiton
+    kanten = cv2.Canny(g.astype(np.uint8), 40, 110).astype(np.float32) / 255 * (1.0 if e.get("kanten", True) else 0.0)
+    kanten = cv2.dilate(kanten, np.ones((2, 2), np.uint8))
+    cx, cy = int(e.get("x", 0.5) * W), int(e.get("y", 0.5) * H)
+    strahl = np.zeros((H, W), np.float32)
+    rng = np.random.default_rng(int(e.get("saat", 7)) + k)
+    for w in np.linspace(0, 2 * np.pi, int(e.get("strahlen", 34)), endpoint=False) + rng.uniform(0, 0.15, int(e.get("strahlen", 34))):
+        b = rng.uniform(0.006, 0.02)
+        r0 = rng.uniform(0.12, 0.3) * H; r1 = 2.2 * max(W, H)
+        pts = np.array([[cx + np.cos(w - b) * r0, cy + np.sin(w - b) * r0], [cx + np.cos(w) * r1, cy + np.sin(w) * r1],
+                        [cx + np.cos(w + b) * r0, cy + np.sin(w + b) * r0]], np.int32)
+        cv2.fillConvexPoly(strahl, pts, 1.0)
+    if e.get("fokus"):  # Totale: nur die Umgebung des Treffers im Zweiton, außen ruhige Grundfläche
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        r = np.hypot(xx - cx, yy - cy) / (e["fokus"] * H)
+        nah = np.clip(1.6 - r, 0, 1)[...]
+        t = t * nah + (1.0 if k == 0 else 0.0) * (1 - nah)
+        kanten = kanten * nah
+    if k == 0:  # Negativ: Dunkles und Konturen werden helle Tusche auf tiefem Violett, Strahlen hell
+        hell, dunkel = np.array([250, 244, 228], np.float32), np.array([28, 14, 52], np.float32)
+        m = np.maximum.reduce([1 - t, kanten, strahl * 0.85])
+    else:       # Rot auf Schwarz: Helles wird rot, Konturen schwarz, Strahlen rot
+        hell, dunkel = np.array([214, 34, 30], np.float32), np.array([12, 6, 8], np.float32)
+        m = np.maximum(np.where(kanten > 0, 0.0, t), strahl)
+    aus = dunkel[None, None, :] * (1 - m[..., None]) + hell[None, None, :] * m[..., None]
+    return np.clip(aus, 0, 255).astype(np.uint8)
+
+
 def _effekte(bild, liste, p, nr, stufe, dauer, fps):
     for e in liste:
+        if e["art"] == "impact":  # wird am fertigen Bild angewandt (siehe rendern)
+            continue
         if not (e.get("von", 0) <= nr / fps <= e.get("bis", 1e9)) and not (e["art"] == "zeichnung" and nr / fps > e.get("bis", 1e9)):
             continue  # Zeichnungen bleiben nach "bis" stehen (fertig gezogen)
         if e["art"] == "gegenlicht":
@@ -672,6 +713,33 @@ def _effekte(bild, liste, p, nr, stufe, dauer, fps):
         else:  # alle übrigen Arten aus effekte_kampf.py (Explosion, Druckwelle, Leuchtspur, Fiederblätter, Titel, Looks …)
             from . import effekte_kampf
             effekte_kampf.anwenden(bild, e, nr, stufe, dauer, fps)
+
+
+class _ClipLeser:
+    """Liest Bilder eines fertigen Clips (z. B. Bild-zu-Video) bildgenau, skaliert auf die Szenengröße.
+    Fortlaufendes Lesen über eine Pipe; bei Sprüngen (Vorschau) wird neu geöffnet."""
+    def __init__(self, pfad, W, H, fps):
+        self.pfad, self.W, self.H, self.fps = pfad, W, H, fps
+        self.proc, self.pos, self.letztes = None, 0, None
+
+    def _oeffnen(self, ab):
+        if self.proc:
+            self.proc.kill()
+        self.proc = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{ab / self.fps:.6f}", "-i", self.pfad,
+                                      "-vf", f"scale={self.W}:{self.H}:flags=lanczos,fps={self.fps}", "-f", "rawvideo",
+                                      "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        self.pos = ab
+
+    def bild(self, nr):
+        if self.proc is None or nr < self.pos or nr > self.pos + 48:
+            self._oeffnen(nr)
+        n = self.W * self.H * 3
+        while self.pos <= nr:
+            roh = self.proc.stdout.read(n)
+            if len(roh) < n:  # Clip zu Ende: letztes Bild halten
+                break
+            self.letztes = np.frombuffer(roh, np.uint8).reshape(self.H, self.W, 3); self.pos += 1
+        return self.letztes
 
 
 def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
@@ -736,11 +804,14 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
         vorschau = set(nummern)
         ff.stdin.close(); ff.wait()
         ff = None
+    clip = _ClipLeser(pfad(s["clip"]), W, H, fps) if s.get("clip") else None  # fertiger Clip als Bild (Bild-zu-Video)
     for nr in nummern:
         p = nr / max(1, gesamt - 1)
         t_zeichnung = (nr // stufe) * stufe / fps  # Folie wechselt nur alle `stufe` Bilder
         bild = np.zeros((H, W, 3), np.float32)
         objekte = [(e.get("tiefe", 0.5), "ebene", (e, b, box)) for e, b, box in ebenen]
+        if clip is not None:  # Clip-Einstellung: das Bild kommt fertig aus dem Clip; Untertitel, Effekte, Blende wie gewohnt
+            bild = clip.bild(nr).astype(np.float32); objekte = []
         objekte += [(f.s.get("tiefe", 0.7), "figur", f) for f in figs]
         objekte.sort(key=lambda o: o[0])
         hinter_fertig = False
@@ -849,6 +920,16 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
             km = stil.bildstand(np.dstack([korn_maske * 255] * 3).astype(np.uint8), bnr, nach.get("wackeln", 0.8))[..., :1].astype(np.float32) / 255
             mit_korn = (mit_korn * (1 - km) + ohne * km).astype(np.uint8)
         rgb = mit_korn
+        if clip is not None:  # freigegebener Clip bleibt unverändert (keine Vignette, kein Farbstich, kein Bildstand/Korn)
+            rgb = np.clip(bild, 0, 255).astype(np.uint8)
+        for e in s.get("effekte", []):  # Impact-Frames: 2 Schockbilder + abklingender Weißblitz ab dem Trefferbild
+            if e.get("art") == "impact":
+                k = nr - int(round(e["zeit"] * fps))
+                if 0 <= k < e.get("bilder", 2) + e.get("blitz", 2):
+                    kk = k if k < e.get("bilder", 2) else 2 + (k - e.get("bilder", 2))
+                    quelle = rgb if k >= e.get("bilder", 2) else np.clip(bild, 0, 255).astype(np.uint8)  # Schockbilder aus dem Bild vor Vignette/Korn
+                    stufe_k = (min(kk, 1) if e.get("rot", True) else 0) if k < e.get("bilder", 2) else kk  # "rot": false = ohne Rot/Schwarz-Bild
+                    rgb = _impact(quelle, stufe_k, e)
         blende = s.get("blende", {})
         tq = (nr // stufe) * stufe / fps
         f = max(1 - tq / blende["ein"] if blende.get("ein") else 0, (tq - (dauer - blende["aus"])) / blende["aus"] if blende.get("aus") else 0)

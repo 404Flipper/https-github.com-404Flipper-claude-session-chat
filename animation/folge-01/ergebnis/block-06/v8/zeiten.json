@@ -1,0 +1,164 @@
+[
+ {
+  "nr": "056",
+  "start": 0.0,
+  "dauer": 4,
+  "saetze": [
+   {
+    "text": "Daneben!",
+    "start": 1.4,
+    "ende": 3.4
+   }
+  ]
+ },
+ {
+  "nr": "057",
+  "start": 4.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Ist es vorbei?",
+    "start": 5.2,
+    "ende": 7.6
+   }
+  ]
+ },
+ {
+  "nr": "058",
+  "start": 9.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Spritzer zählen nicht. Nur Treffer.",
+    "start": 9.7,
+    "ende": 12.9
+   }
+  ]
+ },
+ {
+  "nr": "059",
+  "start": 14.0,
+  "dauer": 4,
+  "saetze": [
+   {
+    "text": "Toni. Natürlich läuft er allein los.",
+    "start": 14.5,
+    "ende": 17.6
+   }
+  ]
+ },
+ {
+  "nr": "059a",
+  "start": 18.0,
+  "dauer": 3,
+  "saetze": []
+ },
+ {
+  "nr": "060",
+  "start": 21.0,
+  "dauer": 4,
+  "saetze": [
+   {
+    "text": "Rechts! Der Goblin!",
+    "start": 21.5,
+    "ende": 24.0
+   }
+  ]
+ },
+ {
+  "nr": "060a",
+  "start": 25.0,
+  "dauer": 2,
+  "saetze": []
+ },
+ {
+  "nr": "061",
+  "start": 27.0,
+  "dauer": 6,
+  "saetze": []
+ },
+ {
+  "nr": "061a",
+  "start": 33.0,
+  "dauer": 2,
+  "saetze": []
+ },
+ {
+  "nr": "062",
+  "start": 35.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Waaah!",
+    "start": 36.1,
+    "ende": 37.6
+   }
+  ]
+ },
+ {
+  "nr": "063",
+  "start": 40.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Ich bin getroffen …",
+    "start": 41.0,
+    "ende": 43.8
+   }
+  ]
+ },
+ {
+  "nr": "064",
+  "start": 45.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Er weint ja.",
+    "start": 46.0,
+    "ende": 48.2
+   }
+  ]
+ },
+ {
+  "nr": "065",
+  "start": 50.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Die Tränke sind für die Wacht. Regel.",
+    "start": 50.6,
+    "ende": 53.4
+   }
+  ]
+ },
+ {
+  "nr": "066",
+  "start": 55.0,
+  "dauer": 4,
+  "saetze": []
+ },
+ {
+  "nr": "067",
+  "start": 59.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Ich hab dich.",
+    "start": 61.0,
+    "ende": 62.8
+   }
+  ]
+ },
+ {
+  "nr": "068",
+  "start": 64.0,
+  "dauer": 5,
+  "saetze": [
+   {
+    "text": "Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen.",
+    "start": 64.6,
+    "ende": 68.4
+   }
+  ]
+ }
+]

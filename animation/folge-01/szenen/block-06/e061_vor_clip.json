@@ -1,0 +1,156 @@
+{
+ "groesse": [
+  1920,
+  1080
+ ],
+ "fps": 24,
+ "dauer": 6,
+ "stufe": 2,
+ "kamera": {
+  "zoom": [
+   2.0,
+   2.0
+  ],
+  "zentrum": [
+   [
+    0.48,
+    1.12
+   ],
+   [
+    0.48,
+    1.12
+   ]
+  ]
+ },
+ "ebenen": [
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_00_himmel.png",
+   "tiefe": 0.1
+  },
+  {
+   "bild": "../../kulissen-ebenen/vogelbeerbaum-nah_01_land.png",
+   "tiefe": 0.6,
+   "wind": 0.06,
+   "wind_achse": "oben",
+   "wind_ab": 0.4
+  }
+ ],
+ "figuren": [
+  {
+   "bild": "../../assets/korrigiert/kessel_v9.png",
+   "pos": [
+    0.3865,
+    1.195
+   ],
+   "hoehe": 0.0607,
+   "tiefe": 0.612,
+   "atmen": 0,
+   "schatten": 0.35,
+   "alpha_einziehen": 1
+  },
+  {
+   "bild": "../../gemini/e061/e061_cali_000.png",
+   "folge": {
+    "bilder": "../../gemini/e061/e061_cali_*.png",
+    "takte": [
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      24
+     ],
+     [
+      9,
+      24
+     ],
+     [
+      10,
+      24
+     ],
+     [
+      11,
+      12
+     ],
+     [
+      12,
+      35
+     ]
+    ]
+   },
+   "pos": [
+    0.4481,
+    1.3118
+   ],
+   "hoehe": 0.6231,
+   "tiefe": 0.615,
+   "cel": false,
+   "licht": "auto",
+   "schatten": 0.4,
+   "schatten_breite": 0.3
+  }
+ ],
+ "effekte": [
+  {
+   "art": "leuchtspur",
+   "von": 2.95,
+   "bis": 3.6,
+   "punkte": [
+    [
+     0.5599999999999999,
+     0.43
+    ],
+    [
+     0.84,
+     0.38
+    ],
+    [
+     1.1400000000000001,
+     0.36
+    ]
+   ]
+  },
+  {
+   "art": "speedlines",
+   "x": 0.8,
+   "y": 0.4,
+   "anzahl": 45,
+   "von": 2.95,
+   "bis": 4.2
+  }
+ ],
+ "nachbearbeitung": {
+  "waerme": 0.9,
+  "korn": 0.0175
+ },
+ "untertitel": []
+}

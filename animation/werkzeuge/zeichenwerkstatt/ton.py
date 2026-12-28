@@ -188,6 +188,7 @@ def block_ton(einstellungen, ausgabe, ton=None):
     bett = np.zeros((n, 2), np.float32)
     musik = np.zeros(n, np.float32)
     fx = np.zeros((n, 2), np.float32)
+    fx_hv = np.zeros(n, np.float32); frei = np.zeros(n, bool)
     absenkung = np.ones(n, np.float32)
     standard = [["D3", "A3", "F4"], ["Bb2", "F3", "D4"], ["F3", "C4", "A4"], ["C3", "G3", "E4"]]
     t0 = 0.0
@@ -212,6 +213,9 @@ def block_ton(einstellungen, ausgabe, ton=None):
             pan = g.get("pan", 0.0)
             fx[b0:ende, 0] += x[:ende - b0] * g.get("staerke", 1.0) * (1 - max(0, pan))
             fx[b0:ende, 1] += x[:ende - b0] * g.get("staerke", 1.0) * (1 + min(0, pan))
+            if g.get("hervorheben"):  # Treffer soll sich durchsetzen: Ausgleich misst ihn nicht mit, Fenster lässt 6 dB Luft nach oben
+                fx_hv[b0:ende] += np.abs(x[:ende - b0]) * g.get("staerke", 1.0)
+                frei[max(0, b0 - int(0.05 * SR)):min(n, b0 + int(g.get("hervorheben_dauer", 1.2) * SR))] = True
         for u in e.get("untertitel", []):  # Platz für die Sprachaufnahme: Bett und Musik −12 dB (Standard: mindestens −6 dB)
             s0 = a0 + int((u["start"] - 0.3) * SR); s1 = a0 + int((u["ende"] + 0.3) * SR)
             absenkung[max(0, s0):min(n, s1)] = ABSENKUNG
@@ -282,7 +286,13 @@ def block_ton(einstellungen, ausgabe, ton=None):
     fen = np.hanning(int(0.3 * SR)); fen /= fen.sum()
     absenkung = np.convolve(absenkung, fen, mode="same").astype(np.float32)
     fx_ab = absenkung  # Geräusche unter Sätzen ebenso weit absenken (Platz für die Stimme)
-    mix = bett * absenkung[:, None] + (musik * absenkung)[:, None] * 0.8 + fx * fx_ab[:, None]
+    # Treffer hervorheben: Musik und Atmo unter dem Treffer kurz zurücknehmen (−6 dB, Einsatz 0,04 s, Ausklang 0,6 s)
+    platz = np.where(frei, 10 ** (-6 / 20), 1.0).astype(np.float32)
+    if frei.any():
+        an = int(0.04 * SR); aus = int(0.6 * SR)
+        fen = np.concatenate([np.linspace(0, 1, an), np.linspace(1, 0, aus)]); fen /= fen.sum()
+        platz = np.convolve(platz, fen, mode="same").astype(np.float32)
+    mix = bett * (absenkung * platz)[:, None] + (musik * absenkung * platz)[:, None] * 0.8 + fx * fx_ab[:, None]
     # Langsamer Pegelausgleich über die ganze Strecke: gemessen am Mix OHNE Satzabsenkung (die bleibt so erhalten),
     # Fenster 8 s, Ausgleich höchstens -6/+4 dB, weich geglättet (4 s), langsam genug, um die Satzabsenkung nicht zu verwischen. Laute und leise Passagen gleichen sich an.
     if ton.get("ausgleich", True):
@@ -298,7 +308,7 @@ def block_ton(einstellungen, ausgabe, ton=None):
         g = np.interp(np.arange(n) / schritt, np.arange(len(g_db)), 10 ** (g_db / 20)).astype(np.float32)
         mix *= g[:, None]
     if ton.get("gleichmaessig", True):
-        mix = gleichmaessig(mix, duck=absenkung)
+        mix = gleichmaessig(mix, duck=absenkung, frei=frei)
     fade = int(0.5 * SR)
     mix[:fade] *= np.linspace(0, 1, fade)[:, None]; mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
     roh = ausgabe + ".roh.f32"
@@ -309,14 +319,14 @@ def block_ton(einstellungen, ausgabe, ton=None):
     return ausgabe
 
 
-ABSENKUNG = 10 ** (-12 / 20)  # Entscheidung Sir 26.12. (SERIENREGELN): Satzlücken ≥ 6 dB; 12 dB (wie v4) mit weicher Kosinusrampe
+ABSENKUNG = 1.0  # Entscheidung Sir 26.12., 20:56 (SERIENREGELN 304250b): keine Satzlücken mehr; Wert < 1.0 schaltet die Absenkung wieder ein
 
 FENSTER_DB = 10.0   # Kurzzeitlautheit (0,4 s) bleibt in einem Fenster von höchstens 10 dB
 FENSTER_OBEN = 2.5  # davon über dem Median
 GATE_DB = -30.0     # Noise-Gate: was mehr als 30 dB unter dem Median liegt, gilt als Stille
 
 
-def gleichmaessig(mix, sr=None, fenster=FENSTER_DB, oben=FENSTER_OBEN, gate=GATE_DB, satz=None, duck=None):
+def gleichmaessig(mix, sr=None, fenster=FENSTER_DB, oben=FENSTER_OBEN, gate=GATE_DB, satz=None, duck=None, frei=None):
     """Mindestlautstärke + Obergrenze + Noise-Gate (Sir: „Ton schwankt extrem“).
     Die Kurzzeitlautheit (RMS über 0,4 s, Schritt 50 ms) wird in [Median − (fenster − oben), Median + oben] gezwungen:
     Leises wird angehoben, Lautes abgesenkt. Ausnahme Noise-Gate: Abschnitte, die mehr als |gate| dB unter dem Median
@@ -347,7 +357,11 @@ def gleichmaessig(mix, sr=None, fenster=FENSTER_DB, oben=FENSTER_OBEN, gate=GATE
     aussen = aktiv & ~sf
     M = float(np.median(L[aussen])) if np.any(aussen) else (float(np.median(L[aktiv])) if np.any(aktiv) else float(np.median(L)))
     unten, ob = M - (fenster - oben), M + oben
-    g = np.clip(L, unten, ob) - L
+    obergrenze = np.full(len(L), ob)
+    if frei is not None:  # hervorgehobene Treffer: 6 dB mehr Luft nach oben
+        ff = np.add.reduceat(np.asarray(frei, np.float32), np.arange(0, len(mono), hop)) > 0
+        obergrenze[ff[:len(L)]] = ob + 6.0
+    g = np.clip(L, unten, obergrenze) - L
     tor = (L < M + gate) & ~sf
     g[tor] = -20.0  # Gate zu (nie in Satzfenstern)
     # in Satzfenstern gilt derselbe Ausgleich wie außerhalb (gemessen ohne Absenkung), nur das Gate bleibt offen
