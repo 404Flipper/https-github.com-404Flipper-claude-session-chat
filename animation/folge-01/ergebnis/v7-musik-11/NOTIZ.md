@@ -1,9 +1,20 @@
-# Beerenkrieg F01 – Prolog · Runde 10: KI-Filmmusik und KI-Soundeffekte (ElevenLabs)
+# Beerenkrieg F01 – Prolog · Runde 11: KI-Fassung mit den Hinweisen der Kontrolle
+
+Runde 10 ist technisch freigegeben (`kontrolle/v7-musik-8-bericht.md`, Abschnitt Runde 10). Runde 11 setzt die zwei Hinweise um:
+- **Donner 1 +3 dB:** Effekt gegen Musik +8,2 dB (R10 +5,3). Spitze gegen 1 s davor 5,9 dB (R10 4,7 → 125 %).
+- **Master leiser:** −0,5 dB statt der geforderten −0,3 dB, weil der lautere Donner 1 die Spitzen wieder angehoben hat.
+  MP4 **−16,4 LUFS, LRA 2,9, TP −1,6 dBTP**; nach AAC 128k −1,5 dBTP (aus dem MP4 und aus der WAV gemessen).
+- Alles andere unverändert: Stimme gegen Musik im Sprachband c1 18,4 · m2 10,7 · c3 10,5 · c4 10,5 · m5 10,8 dB; Donner 2 4,2 dB über der Trommel.
+- Datei jetzt `beerenkrieg-f01-prolog-v7-musik-11.mp4` (Ordner v7-musik-10 umbenannt). Probe mit Stimmen: −15,7 LUFS, TP −1,4.
+
+---
+
+## Runde 10
 
 **Auftrag des Nutzers (28.12.):** Die Musik soll deutlich wirkungsvoller werden, in Richtung großer Fantasy-Anime-Scores und
 Zimmer-Handwerk, auf jede Situation abgestimmt, gemacht mit dem bereitgestellten KI-Werkzeug. Die Soundeffekte gehen in dieselbe Richtung.
 Bedingung: Die Musik darf sich nicht mit dem Bild beißen und darf die späteren menschlichen Sprecher nicht zudecken; keines von beiden zu laut.
-**Grundlage:** Runde 9 (Bild v7, ohne Satzlücken). **Datei:** `beerenkrieg-f01-prolog-v7-musik-10.mp4`, Videostrom MD5-gleich mit v7, ohne Stimmen.
+**Grundlage:** Runde 9 (Bild v7, ohne Satzlücken). **Datei damals:** `beerenkrieg-f01-prolog-v7-musik-10.mp4`, Videostrom MD5-gleich mit v7, ohne Stimmen.
 **Probe mit Stimmen:** `pruef-mit-platzhalterstimme.mp4` (Platzhalter aus `assets/vo` in Sprecherlautstärke).
 **Zurück zur alten Fassung:** `KI=0 node song.js` (Synth-Musik und Synth-Effekte von Runde 9).
 

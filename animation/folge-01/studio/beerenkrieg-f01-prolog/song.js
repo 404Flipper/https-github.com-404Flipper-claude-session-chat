@@ -143,7 +143,7 @@ if (!KI) {
   ['glitzer1', 'glitzer2', 'glitzer3'].forEach((n, k) => put(n, ev.glints[k], [1.0, 0.6, 0.7][k], -0.2 + 0.25 * k));
   ev.gusts.forEach((g, k) => put(k % 2 ? 'banner_b' : 'banner_a', g + 0.4 - (k % 2 ? 0.73 : 0.95), [0.45, 0.75, 1.0][k], 0.15)); // Maximum auf das Böen-Maximum (g + 0,4 s)
   ev.capeGusts.forEach((g, k) => put(k ? 'umhang_b' : 'umhang_a', g + 0.4 - (k ? 0.25 : 0.28), [0.5, 0.32][k], -0.1));
-  put('donner1', ev.thunder[0] - 0.29, 0.42, 0.2); // Grollen beginnt auf dem Ereignis, schwillt an
+  put('donner1', ev.thunder[0] - 0.29, 0.59, 0.2); // +3 dB (Kontrolle Runde 10) // Grollen beginnt auf dem Ereignis, schwillt an
   put('donner2', ev.thunder[1] - 0.01, 0.6);
 }
 
@@ -357,7 +357,7 @@ if (!MIT_STIMME) {
     else { anheben(mix); verdichten(mix); } // Runde 6
     finish(mix);
     // Ziel −16 LUFS im fertigen MP4. Das AAC-MP4 misst bei dieser Spur 0,5 LU leiser als die WAV (ffmpeg ebur128), daher −15,5.
-    const M2 = MIX.master(mix, 0.8, undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : -15.5 });
+    const M2 = MIX.master(mix, 0.8, undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : (KI ? -16.0 : -15.5) }); // KI-Fassung −0,5 dB für True-Peak-Reserve (Kontrolle Runde 10)
     M2LAST = M2;
     info = `, gemastert: ${M2.lufs.toFixed(1)} LUFS${anheben.info ? `; anheben: ${anheben.info}; verdichten: ${verdichten.info}` : ''}`;
     NAME = 'music.wav';

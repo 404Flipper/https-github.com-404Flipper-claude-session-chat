@@ -1,4 +1,4 @@
-c1 Sprachband 300–3400 Hz: Stimme -24.5  Musik -42.9  → Abstand 18.4 dB ok  (Wind -39.3)
+c1 Sprachband 300–3400 Hz: Stimme -24.5  Musik -43.0  → Abstand 18.4 dB ok  (Wind -39.3)
 m2 Sprachband 300–3400 Hz: Stimme -25.2  Musik -35.9  → Abstand 10.7 dB ok  (Wind -41.6)
 c3 Sprachband 300–3400 Hz: Stimme -24.2  Musik -34.7  → Abstand 10.5 dB ok  (Wind -34.1)
 c4 Sprachband 300–3400 Hz: Stimme -25.5  Musik -36.0  → Abstand 10.5 dB ok  (Wind -35.5)
