@@ -109,8 +109,9 @@ fx.addMono(I.thud(55, 0.25), ev.drum, 0.6 * TROMMEL);
 // ---------- Glitzern (Einst. 2) ----------
 ev.glints.forEach((t, k) => {
   const midi = [93, 96, 100][k % 3];
-  fx.addMono(I.bell(440 * Math.pow(2, (midi - 69) / 12), 0.5, 1.4, 3.5), t, 0.1, -0.2 + 0.25 * k);
-  fx.addMono(I.musicBox(midi, { decay: 1.2 }), t, 0.06, 0);
+  const g = k === 1 ? 1.259 : 1; // Glitzern 2 +2 dB (Hinweis Kontrolle v7-musik-8, Wunsch des Nutzers)
+  fx.addMono(I.bell(440 * Math.pow(2, (midi - 69) / 12), 0.5, 1.4, 3.5), t, 0.1 * g, -0.2 + 0.25 * k);
+  fx.addMono(I.musicBox(midi, { decay: 1.2 }), t, 0.06 * g, 0);
 });
 
 // ---------- Donnergrollen (Einst. 5) ----------
