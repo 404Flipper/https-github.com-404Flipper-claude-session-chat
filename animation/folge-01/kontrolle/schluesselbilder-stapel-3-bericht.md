@@ -51,3 +51,8 @@ Kriegsbemalung, Fenjas Haar und Felshang sind nicht erfasst worden. Die Helligke
 | 038 v2 | Calis Beutel zeigt 7 Beeren. Brökk trägt den Kessel schon **vor dem Bauch**, passend zu 034 neu. | **FREIGEGEBEN** |
 | 048 v2 | **Falsches Grundbild.** Freigegeben war die Fassung aus 6c72655 mit Cali stehend im Profil unter der Alten Eberesche mit Beeren in der Krone. Diese Datei zeigt Cali im **Ausfallschritt** vor einem Baum **ohne Beeren**, wie im verworfenen Stapel 3. Dazu bilden die 6 Beeren einen Ring um ein **schwarzes Loch**, das als Fehler liest (`bilder/kb038-048-beutel.png`). | **zurück**: die mittlere Beere aus dem richtigen Grundbild entfernen und die Lücke mit einer verschobenen Nachbarbeere schließen statt mit Beutelinnerem |
 | 044a | Max von hinten: 4 Büschel am Gürtel sichtbar, 1 in der Hand. | **Entscheidung der Kontrolle:** freigegeben. Die Gürtelbüschel hängen laut Sheet vorn und seitlich; von hinten sind 4 sichtbar, 2 vorne verdeckt. Bedingung: In 044 und 045, den Ansichten von vorn oder seitlich, müssen es 6 sein. |
+
+**048 v2 neu (52a1f64):** Jetzt auf dem richtigen Grundbild: Cali steht im Profil unter der Alten Eberesche, Beeren in der Krone, Kapuze über der Kappe, eine Beere in der hinteren Hand. Das Loch ist weg, es sind 6 Beeren. **Frei mit Auflage:** Die beiden ergänzten Beeren sitzen wie zwei Ohren auf den Ecken des Haufens. Sie sind flacher und blasser, ohne Schattierung, und haben eine bläuliche Kontur (`bilder/kb048-v2-beutel.jpg`). Bitte:
+- Kontur in #2A1E28;
+- Ton und Lichtverlauf von einer vorhandenen Beere kopieren statt einer flachen Scheibe;
+- beide etwas tiefer in den Haufen setzen, teils verdeckt, nicht auf die Kante.
