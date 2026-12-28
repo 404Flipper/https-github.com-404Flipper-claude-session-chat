@@ -49,3 +49,9 @@ Video 034 Versuch 1 (5.0s) ~2.10 EUR
 Video 062 Versuch 1 (5.0s) ~2.10 EUR
 Video 076 Versuch 1 (6.0s) ~2.52 EUR
 Video 044 Versuch 1 (6.0s) ~2.52 EUR
+Video 062 Versuch 0 (5.0s) ~2.10 EUR
+Video 061 Versuch 0 (6.0s) ~2.52 EUR
+Video 075 Versuch 0 (4.0s) ~1.68 EUR
+034 Ebenen: 3 Edits ~0.42
+Video 062 Versuch 1 (5.0s) ~2.10 EUR
+034 Ebenen: 2 Gehzyklen je 5s ~4.20

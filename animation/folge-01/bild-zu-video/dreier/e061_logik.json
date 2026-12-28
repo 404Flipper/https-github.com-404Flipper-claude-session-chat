@@ -1,0 +1,58 @@
+{
+ "figuren": [
+  {
+   "name": "Cali",
+   "geht": false,
+   "blick": "rechts",
+   "x": [
+    0.35,
+    0.35,
+    0.35
+   ],
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blickrichtung nach rechts passt zur Aktionsrichtung (Frames 0-29)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Keine Fortbewegung am Boden, Figur führt Standwurf aus (Frames 0-29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Konstant zwei Arme und zwei Beine mit korrekten Ärmeln (Frames 0-29)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Kleidung, Farben und Modellmerkmale stimmen durchgehend überein (Frames 0-29)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Einzige orange Beere wird geworfen, Anzahl korrekt (Frames 6-10)."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt geschlossen und unverändert (Frames 0-29)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Wurfrichtung nach rechts entspricht den Raumregeln (Frames 0-29)."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Zeigt Handzeichnung mit gehaltenen Schlüsselbildern (Frames 0-29)."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Beere wird konsistent geführt und verlässt die Hand logisch (Frames 6-11)."
+    }
+   }
+  }
+ ],
+ "gesamt": "ja",
+ "clip": "e061_L0.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 5085,
+ "hintergrund_dx_px480": 0,
+ "messung_nein": []
+}

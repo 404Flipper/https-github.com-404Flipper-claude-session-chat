@@ -20,7 +20,7 @@ for k in range(int(vers)):
     p=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','24','-i','-','-c:v','libx264','-crf','14','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
     for f in fr: p.stdin.write(f.tobytes())
     p.stdin.close(); p.wait()
-    d=bgdx(out); ok_r = blick=='-' or (blick=='links' and d>=-10) or (blick=='rechts' and d<=10)
+    d=bgdx(out); ok_r = blick=='-' or (blick=='links' and d<=10) or (blick=='rechts' and d>=-10)
     print(nr,k,'Hintergrund dx',d,'Richtung',('ok' if ok_r else 'RUECKWAERTS'),json.dumps(v.urteil(v.messen(fr,fr[0]))),flush=True)
     if not ok_r: continue
     l=subprocess.run(['python3','logik.py',nr,out]+nb,capture_output=True,text=True); print(l.stdout,flush=True)

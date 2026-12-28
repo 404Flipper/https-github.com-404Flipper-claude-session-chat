@@ -1,0 +1,58 @@
+{
+ "figuren": [
+  {
+   "name": "Cali",
+   "geht": false,
+   "blick": "rechts",
+   "x": [
+    0.48,
+    0.75,
+    0.72
+   ],
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Cali blickt und springt synchron nach rechts (Frames 4–9)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Kein Gehen auf der Stelle; Hechtsprung führt zu Positionswechsel über dem Boden."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Stets zwei Arme und zwei Beine, Ärmellänge durchgehend korrekt."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Kleidung, Mütze und Modellproportionen stimmen durchgehend mit dem Sheet überein."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Explosion stammt vom ankommenden Beerenbündel; Tasche bleibt unverändert."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt durchgehend geschlossen bzw. leicht angespannt."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Ausweichbewegung nach rechts weg von der Explosion auf der linken Seite passt logisch zu Shot 074."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Beutel und Kleidung bleiben konstant am Körper vorhanden."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Typische 2D-Animationsphasen mit gehaltenen Posen und klarer Gewichtsverlagerung."
+    }
+   }
+  }
+ ],
+ "gesamt": "ja",
+ "clip": "e075_L0.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 5858,
+ "hintergrund_dx_px480": 0,
+ "messung_nein": []
+}

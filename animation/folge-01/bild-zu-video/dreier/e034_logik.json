@@ -1,0 +1,106 @@
+{
+ "figuren": [
+  {
+   "name": "Brökk",
+   "geht": true,
+   "blick": "rechts",
+   "x": [
+    0.15,
+    0.7,
+    1.1
+   ],
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick und Laufrichtung sind durchgehend nach rechts gerichtet (Fr. 0–23)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Legt Wegstrecke zurück und verlässt das Bild nach rechts (Fr. 0–23)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Immer genau zwei Arme und Beine, Ärmel bleiben aufrollt (Fr. 0–23)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Erscheinungsbild, Schürze und Kessel entsprechen dem Modellblatt (Fr. 0–23)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Beeren im Kessel bleiben konstant, keine Waffen sichtbar (Fr. 0–23)."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt geschlossen und unverändert (Fr. 0–23)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Bewegungsrichtung nach rechts folgt exakt der Vorgabe der Shot Order (Fr. 0–23)."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Klassische 2D-Cel-Animation mit gutem Timing (Fr. 0–23)."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Kessel bleibt dauerhaft getragen, keine Objekte erscheinen spontan (Fr. 0–23)."
+    }
+   }
+  },
+  {
+   "name": "Pip",
+   "geht": true,
+   "blick": "rechts",
+   "x": [
+    0.85,
+    1.1,
+    1.1
+   ],
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Schaut und läuft stetig nach rechts (Fr. 0–13)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Schreitet zügig voran und verlässt den Bildrand rechts (Fr. 0–13)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Anatomie und Ärmellänge bleiben durchgehend korrekt (Fr. 0–13)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Kleidung, Barfuß-Design und Proportionen stimmen überein (Fr. 0–13)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Tränke im Rucksack bleiben unverändert, keine Projektile (Fr. 0–13)."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund ist unbewegt und geschlossen (Fr. 0–13)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Rechts gerichtetes Laufen entspricht den Shot-Order-Regeln (Fr. 0–13)."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Saubere handgezeichnete Bewegung ohne AI-Gleiten (Fr. 0–13)."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Rucksack bleibt stabil am Körper (Fr. 0–13)."
+    }
+   }
+  }
+ ],
+ "gesamt": "ja",
+ "clip": "e034_ebenen.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 8398,
+ "hintergrund_dx_px480": 0,
+ "messung_nein": []
+}

@@ -1,0 +1,154 @@
+{
+ "figuren": [
+  {
+   "name": "Toni",
+   "geht": false,
+   "blick": "rechts",
+   "x": [
+    0.3,
+    0.35,
+    0.25
+   ],
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Wird auf Grimms Schulter nach rechts getragen (Fr. 0-29)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Geht nicht selbst, bewegt sich passiv mit Grimm durch das Bild."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Zwei Arme und zwei Beine durchgehend korrekt (Fr. 0-29)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Modelltreu: Tunic, verschmierte Brille und braune Hose (Fr. 0-29)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine Geschosse vorhanden oder geworfen."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt geschlossen und unverändert (Fr. 0-29)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Bewegungsrichtung nach rechts schließt logisch an Folgeszenen an."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Saubere 2D-Animationsphasen ohne AI-Morphing."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Seil und Brille bleiben durchgehend erhalten."
+    }
+   }
+  },
+  {
+   "name": "Max",
+   "geht": true,
+   "blick": "rechts",
+   "x": [
+    0.75,
+    0.85,
+    1.05
+   ],
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick- und Laufrichtung zeigen einheitlich nach rechts (Fr. 0-24)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Schreitet kontinuierlich nach rechts voran und verlässt den Frame (Fr. 20-25)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Zwei Arme und zwei Beine im Laufzyklus konstant."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Ork-Körperbau, Kriegsbemalung und Beerenbündel modellkonform."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Genau 4 Beerenbündel am Gürtel bleiben unverändert."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt geschlossen im Profil sichtbar."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Schließt nahtlos an die Gehrichtung der Nachbarschuss-Vorgabe an."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Traditionelle Limited-Animation auf Zweiern."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Keine spontan erscheinenden oder verschwindenden Objekte."
+    }
+   }
+  },
+  {
+   "name": "Grimm",
+   "geht": true,
+   "blick": "rechts",
+   "x": [
+    0.35,
+    0.45,
+    0.35
+   ],
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Schaut nach rechts und bewegt sich in diese Richtung (Fr. 0-29)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Macht kontinuierliche Schritte über den Boden bei vorbeiziehendem Hintergrund."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Beide Arme voll mit Fell bedeckt, zwei Beine sichtbar."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Bärenohren, Schild und Fellkleidung entsprechen den Vorgaben."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine Geschosse im Einsatz."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund unverändert geschlossen (Fr. 0-29)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Einheitliche Bewegung nach rechts passend zum Szenenverlauf."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Klassischer 2D-Zeichentrickstil ohne Sliding-Effekte."
+    },
+    "objekt_permanenz": {
+     "ok": "ja",
+     "grund": "Holzschild und getragener Charakter bleiben stabil am Platz."
+    }
+   }
+  }
+ ],
+ "gesamt": "ja",
+ "clip": "e076_L0.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 9751,
+ "hintergrund_dx_px480": 74,
+ "messung_nein": []
+}
