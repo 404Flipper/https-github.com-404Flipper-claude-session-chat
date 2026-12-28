@@ -88,3 +88,11 @@ Zu vergleichen sind:
 5. **Requisiten und Zustand**: Beeren- und Büschelzahl, verschmierte Brille, Saft auf der Kleidung, Schild, Toni über der Schulter. Nichts taucht auf oder verschwindet ohne Handlung.
 
 Die **räumliche Grundordnung** der Folge 1 gilt für jede Anschlussprüfung: Die Wacht verteidigt die Alte Eberesche und wirft vom Baum **nach rechts** zum Hang; die Angreifer kommen vom Hang und laufen **nach links** zum Baum. Ausnahme ist der Abzug am Ende (076/077): Grimm und Max gehen nach rechts davon.
+
+## Taktung der Bild-zu-Video-Clips (Entscheidung Sir, 28.12.2026: „Dreier mit Halten“)
+
+- Abgabe **auf Dreiern** (8 Zeichnungen/s), nicht mehr auf Zweiern.
+- **Schlüsselposen halten**, je 3–6 Bilder: Antizipation, Absprung, höchster Punkt, Aufprall bzw. Landung, Endpose.
+- Die Standbildgrenze von 1,5 s bleibt.
+- Prüfung: Zeichnungen pro Sekunde bei etwa 8 (Abweichung nur in den Halten), Halte an den Schlüsselposen sichtbar.
+- Gilt für alle neuen Clips und für die Neuabgabe der bereits freigegebenen (Taktung lokal aus dem Rohclip, ohne neue Erzeugung).
