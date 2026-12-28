@@ -1,0 +1,156 @@
+{
+ "figuren": [
+  {
+   "name": "Grimm",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick- und Gehrichtung weisen durchgehend nach links."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Läuft von Frame 0 bis 29 auf der Stelle."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Anzahl der Gliedmaßen und Ärmelform bleiben konstant."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Design entspricht stets dem Modellblatt."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine abweichenden Geschosse vorhanden."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mundpartie bleibt unbewegt."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Schnittfolge schließt logisch an."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Stimmiger 2D-Zeichenstil ohne AI-Verzerrungen."
+    }
+   }
+  },
+  {
+   "name": "Max",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blickrichtung stimmt mit Bewegungsrichtung überein."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Macht von Frame 0 bis 29 keinen Fortschritt im Bild."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Gliedmaßen und Ärmellängen sind unverändert."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Kleidung und Proportionen bleiben modellgetreu."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Beerenanzahl am Gürtel ist konstant."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt geschlossen."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Anschluss zur Folgeszene ist korrekt."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Klassischer 2D-Animationsstil."
+    }
+   }
+  },
+  {
+   "name": "Toni",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Orientierung nach links ist konsistent."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Walkcycle erfolgt von Frame 0 bis 29 auf der Stelle."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Zwei Arme und zwei Beine durchgehend sichtbar."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Erscheinungsbild entspricht den Vorgaben."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine unpassenden Gegenstände."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Keine Mundbewegung vorhanden."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Schnittübergang ist unauffällig."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Saubere 2D-Traditionsanimation."
+    }
+   }
+  },
+  {
+   "name": "Selin",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blickt durchgehend nach links."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Keine räumliche Vorwärtsbewegung von Frame 0 bis 29."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Anatomie bleibt korrekt und stabil."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Modelltreue bezüglich Kapuze und Bekleidung gewahrt."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Beerenbündel in der Hand bleibt unverändert."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund durch Tuch verdeckt und ruhig."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Anschluss ist stimmig."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Konsistente 2D-Darstellung."
+    }
+   }
+  }
+ ],
+ "gesamt": "nein",
+ "clip": "e035_zweier_v26.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 11589
+}

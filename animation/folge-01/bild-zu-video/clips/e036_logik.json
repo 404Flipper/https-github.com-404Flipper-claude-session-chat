@@ -1,0 +1,45 @@
+{
+ "figuren": [
+  {
+   "name": "Fenja",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick- und Bewegungsrichtung zeigen durchgehend nach rechts (Frames 0–23)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Fenja bewegt sich beim Sprung sichtbar über dem Grund vorwärts (Frames 0–17)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Zwei Arme und zwei Beine in allen Frames, Ärmellänge bleibt stabil (Frames 0–23)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Kleidung, Farben und Merkmale entsprechen der Modellvorlage (Frames 0–23)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Es sind keine Geschosse im Bild vorhanden."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Der Mund bleibt geschlossen und unverändert (Frames 0–23)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Szenenwechsel zu Nachbarshots verläuft logisch."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Klassischer 2D-Zeichentrickstil ohne sichtbares AI-Morphing (Frames 0–23)."
+    }
+   }
+  }
+ ],
+ "gesamt": "ja",
+ "clip": "e036_zweier_v25.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 6624
+}

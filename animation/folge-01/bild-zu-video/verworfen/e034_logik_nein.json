@@ -1,0 +1,82 @@
+{
+ "figuren": [
+  {
+   "name": "Brökk",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick- und Gehrichtung verlaufen durchgehend nach rechts."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Bewegt sich stetig über den Boden und verlässt das Bild um Frame 20."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Anzahl der Gliedmaßen und Ärmellänge bleiben konstant."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Kleidung und Proportionen entsprechen den Vorgaben."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine Geschosse vorhanden."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt unverändert geschlossen."
+    },
+    "anschluss": {
+     "ok": "nein",
+     "grund": "Positionswechsel relativ zu Pip zwischen Frame 0 und Frame 4."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Klassischer 2D-Zeichentrick-Stil ohne AI-Morphing."
+    }
+   }
+  },
+  {
+   "name": "Pip",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Schaut und geht einheitlich nach rechts."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Schreitet kontinuierlich nach rechts voran."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Stets zwei Arme und Beine ohne anatomische Fehler."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Stimmt mit dem Model Sheet überein."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine Geschosse im Bild."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt stumm und geschlossen."
+    },
+    "anschluss": {
+     "ok": "nein",
+     "grund": "Fällt zwischen Frame 0 und Frame 4 ohne Übergang hinter Brökk zurück."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Saubere 2D-Handschrittanimation."
+    }
+   }
+  }
+ ],
+ "gesamt": "nein",
+ "clip": "e034_zweier_v26.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 7151
+}

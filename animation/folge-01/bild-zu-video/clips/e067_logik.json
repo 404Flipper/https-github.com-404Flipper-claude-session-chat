@@ -1,0 +1,82 @@
+{
+ "figuren": [
+  {
+   "name": "Grimm",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blickrichtung und Hebebewegung stimmen durchgehend überein (Fr. 0-29)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Kein Gehen vorhanden; Ausführung im Stand stabil."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Zwei fellbedeckte Arme und zwei Beine stets korrekt dargestellt."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Modelltreue bei Kleidung, Schild und Gesicht bleibt gewahrt."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine Geschosse im Bildfeld vorhanden."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt dauerhaft geschlossen oder verdeckt."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Position schließt direkt an den vorherigen Shot e062 an."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Klassische 2D-Handzeichnung auf Zweiern ohne KI-Artefakte."
+    }
+   }
+  },
+  {
+   "name": "Toni",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Haltung entspricht der passiven Anhebebewegung (Fr. 0-29)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Wird getragen und läuft nicht eigenständig."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Exakt zwei Arme und zwei Beine in allen Frames."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Brillenverschmutzung und Proportionen passen zum Modellblatt."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine Geschosse vorhanden."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt durchgehend reglos und geschlossen."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Sitzende Ausgangsposition schließt logisch an Shot 62 an."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Konsistente handgezeichnete Phasierung."
+    }
+   }
+  }
+ ],
+ "gesamt": "ja",
+ "clip": "e067_zweier_v25.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 8697
+}

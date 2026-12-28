@@ -1,0 +1,119 @@
+{
+ "figuren": [
+  {
+   "name": "Grimm",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick- und Laufrichtung sind durchgehend nach links ausgerichtet (Frames 0-29)."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Figur läuft auf der Stelle, kein Raumgewinn gegenüber dem Hintergrund (Frames 0-29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Stets zwei Arme und zwei Beine sichtbar, Ärmel bleiben unverändert (Frames 0-29)."
+    },
+    "figurentreue": {
+     "ok": "nein",
+     "grund": "Trägt eine Bärenfellkapuze statt bloßer Bärenohren im Haar (Frames 0-29)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine fehlerhaften Projektile oder Waffen vorhanden."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt geschlossen und bewegt sich nicht (Frames 0-29)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Szenenübergang schließt logisch an die Folgeszene an."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Zeigt klassische handgezeichnete 2D-Animationsphasen."
+    }
+   }
+  },
+  {
+   "name": "Max",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Schaut und bewegt sich konsistent nach links (Frames 0-29)."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Laufbewegung erfolgt ohne Positionsveränderung im Bild (Frames 0-29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Gliedmaßenanzahl und Kleidung bleiben konstant (Frames 0-29)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Design, Bemalung und Beerenbüschel entsprechen dem Modellblatt (Frames 0-29)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Anzahl der Beerenbüschel bleibt unverändert, keine Geschosse vorhanden."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt während des Gehens unverändert geschlossen (Frames 0-29)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Anschluss zur Folgeszene ist korrekt dargestellt."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Stabiler 2D-Zeichentrickstil ohne störendes Morphing."
+    }
+   }
+  },
+  {
+   "name": "Toni",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Ausrichtung und Gehrichtung verlaufen parallel nach links (Frames 0-29)."
+    },
+    "vorankommen": {
+     "ok": "nein",
+     "grund": "Bewegt sich nicht über den Boden vorwärts (Frames 0-29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Exakt zwei Arme und zwei Beine durchgehend vorhanden (Frames 0-29)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Brille, Ohren und Outfit stimmen mit der Vorgabe überein (Frames 0-29)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine Projektile vorhanden."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt fest geschlossen (Frames 0-29)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Logischer Übergang zur benachbarten Einstellung."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Traditioneller Look mit klaren Keyframes."
+    }
+   }
+  }
+ ],
+ "gesamt": "nein",
+ "clip": "e044_zweier_v26.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 10062
+}

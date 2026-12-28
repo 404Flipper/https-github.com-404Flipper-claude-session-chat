@@ -1,0 +1,119 @@
+{
+ "figuren": [
+  {
+   "name": "Toni",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick- und Transportrichtung stimmen überein (Frames 0-29)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Bewegt sich passiv mit Grimm über den Boden vorwärts (Frames 0-29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Anzahl und Ärmellänge der Gliedmaßen korrekt (Frames 0-29)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Aussehen und Kleidung entsprechen dem Modellblatt (Frames 0-29)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine unzulässigen Geschosse vorhanden."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt durchgehend geschlossen (Frames 0-29)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Anschluss an den Nachbarshot e067 ist stimmig."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Klassischer 2D-Zeichenstil auf Zweiern (Frames 0-29)."
+    }
+   }
+  },
+  {
+   "name": "Max",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick- und Laufrichtung nach rechts stimmen überein (Frames 0-24)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Schreitet voran und verlässt das Bild nach rechts (Frames 0-28)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Stets zwei Arme und Beine ohne Extra-Gliedmaßen (Frames 0-24)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Modelltreue mit 4 Beerenbündeln gewahrt (Frames 0-24)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Beerenbündel korrekt ohne Waffen oder Zündschnüre."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund bleibt unverändert geschlossen (Frames 0-24)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Logische Kontinuität im Szeneablauf gegeben."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Saubere 2D-Gehanimation auf Zweiern (Frames 0-24)."
+    }
+   }
+  },
+  {
+   "name": "Grimm",
+   "antworten": {
+    "blick_bewegung": {
+     "ok": "ja",
+     "grund": "Blick- und Laufrichtung nach rechts stimmen überein (Frames 0-29)."
+    },
+    "vorankommen": {
+     "ok": "ja",
+     "grund": "Schreitet konstant über den Untergrund nach rechts (Frames 0-29)."
+    },
+    "gliedmassen": {
+     "ok": "ja",
+     "grund": "Pelzbedeckte Arme und Gliedmaßen sind korrekt (Frames 0-29)."
+    },
+    "figurentreue": {
+     "ok": "ja",
+     "grund": "Modellgetreues Design ohne Morphing (Frames 0-29)."
+    },
+    "geschoss_zahl": {
+     "ok": "ja",
+     "grund": "Keine fehlerhaften Geschosse enthalten."
+    },
+    "mund": {
+     "ok": "ja",
+     "grund": "Mund zeigt keine unpassenden Bewegungen (Frames 0-29)."
+    },
+    "anschluss": {
+     "ok": "ja",
+     "grund": "Nahtloser Anschluss an Nachbarshot e067."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Traditionelle 2D-Handzeichenanimation (Frames 0-29)."
+    }
+   }
+  }
+ ],
+ "gesamt": "ja",
+ "clip": "e076_zweier_v25.mp4",
+ "modell": "gemini Bilderkennung (flash)",
+ "tokens": 10266
+}
