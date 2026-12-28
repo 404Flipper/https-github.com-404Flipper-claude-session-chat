@@ -46,3 +46,13 @@ Zum Vorschlag der Koordination für schnelle Bewegungen: Mitzieher mit Hintergru
 | 074 → 075a | verschiedene Figuren, Schnitt auf die Explosion | in Ordnung |
 
 062 neu: „Toni runs crouched to the LEFT toward the tree (camera tracks, background scrolls RIGHT); the berry comes from the LEFT and hits his goggles; he is thrown backwards to the RIGHT and lands sitting.“
+
+## Abgaben 6d88e9c (erste Clips mit Gemini-Logikprüfung)
+
+| Clip | Eigene Messung | Urteil |
+|---|---|---|
+| 036 v25 | Hintergrund −38 (richtig bei Blick nach rechts), dazu wandert Fenja im Bild von links zur Mitte. Ansprung, Flug, Landung in der Hocke. Kostüm, Hose braun, 2 Arme und 2 Beine. | **FREIGEGEBEN** (Fassung Zweier oder Dreier nach Sirs Wahl) |
+| 067 v25 | Grimm nach Konzept (stämmig, Fellarme, Strickgürtel, Ohren am Kopf). Er kniet, hebt Toni und trägt ihn am Ende über der Schulter, Kopf nach unten. Das schließt an 076 an. Tonis Brille ist verschmiert. | **FREIGEGEBEN** |
+| 076 v25 | Feste Kamera (Hintergrund 0). Max geht nach rechts aus dem Bild, das ist richtig. **Grimm bleibt die ganzen 6 s an derselben Bildstelle** (dunkler Schwerpunkt x = 214–217 von 480): Er **geht auf der Stelle**. Dazu schaut er nach LINKS, während der Abzug nach rechts geht. | **zurück**. Die Gemini-Logikprüfung hat das als „ja“ durchgelassen. |
+
+**Zur Gemini-Logikprüfung:** Sie hat bei 076 eine Figur, die auf der Stelle geht, nicht erkannt. Die Prüfung muss deshalb **je Figur** einzeln fragen und braucht zusätzlich eine Messung: Bildposition jeder Figur im ersten, mittleren und letzten Bild. Bei fester Kamera muss sich jede gehende Figur um mindestens 25 % der Bildbreite in Blickrichtung verschieben.
