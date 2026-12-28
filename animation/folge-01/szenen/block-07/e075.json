@@ -129,6 +129,14 @@
    "anzahl": 30,
    "von": 0.25,
    "bis": 0.75
+  },
+  {
+   "art": "impact",
+   "zeit": 0.5,
+   "x": 0.6,
+   "y": 0.72,
+   "bilder": 2,
+   "blitz": 2
   }
  ],
  "nachbearbeitung": {

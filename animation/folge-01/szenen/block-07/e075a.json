@@ -9,5 +9,15 @@
  "clip": "../../clips/e075a_zweier_2_67s.mp4",
  "ebenen": [],
  "figuren": [],
- "untertitel": []
+ "untertitel": [],
+ "effekte": [
+  {
+   "art": "impact",
+   "zeit": 0.6,
+   "x": 0.55,
+   "y": 0.6,
+   "bilder": 2,
+   "blitz": 2
+  }
+ ]
 }

@@ -149,6 +149,14 @@
    "zeit": 0.1,
    "dauer": 0.6,
    "staerke": 0.015
+  },
+  {
+   "art": "impact",
+   "zeit": 0.1,
+   "x": 0.5,
+   "y": 0.56,
+   "bilder": 2,
+   "blitz": 2
   }
  ]
 }

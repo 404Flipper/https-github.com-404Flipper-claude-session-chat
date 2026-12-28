@@ -184,6 +184,14 @@
    "zeit": 1.0,
    "dauer": 0.5,
    "staerke": 0.012
+  },
+  {
+   "art": "impact",
+   "zeit": 1.0,
+   "x": 0.578,
+   "y": 0.275,
+   "bilder": 2,
+   "blitz": 2
   }
  ],
  "nachbearbeitung": {

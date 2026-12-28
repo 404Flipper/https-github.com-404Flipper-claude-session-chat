@@ -80,6 +80,14 @@
    "zeit": 1.0,
    "dauer": 0.5,
    "staerke": 0.015
+  },
+  {
+   "art": "impact",
+   "zeit": 1.0,
+   "x": 0.5,
+   "y": 0.5,
+   "bilder": 2,
+   "blitz": 2
   }
  ],
  "nachbearbeitung": {

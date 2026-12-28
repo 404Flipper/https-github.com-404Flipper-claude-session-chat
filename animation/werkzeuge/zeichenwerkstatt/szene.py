@@ -649,8 +649,43 @@ def _blitzstrahl(img, e, nr, stufe, fps):
             img[:] = img * 0.25 + 255 * 0.75
 
 
+def _impact(rgb, k, e):
+    """Impact-Frame (Anime-Schockbild) auf dem fertigen Bild, k = Bild seit dem Treffer.
+    k=0: Negativ in harter Zweitonfläche (helle Tusche auf tiefem Violett) mit Strahlen vom Trefferpunkt;
+    k=1: Rot-Schwarz-Zweiton mit Strahlen; k=2: Weißblitz über dem Originalbild (klingt ab)."""
+    H, W = rgb.shape[:2]
+    if k >= 2:
+        a = max(0.0, 0.75 - 0.3 * (k - 2))
+        return (rgb.astype(np.float32) * (1 - a) + 255 * a).astype(np.uint8)
+    g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    g = cv2.GaussianBlur(g, (0, 0), 2.0)
+    schwelle = float(np.percentile(g, e.get("schwelle", 55)))
+    t = np.clip((g - schwelle) / 18.0 + 0.5, 0, 1)                      # harter, kantenweicher Zweiton
+    kanten = cv2.Canny(g.astype(np.uint8), 40, 110).astype(np.float32) / 255
+    kanten = cv2.dilate(kanten, np.ones((2, 2), np.uint8))
+    cx, cy = int(e.get("x", 0.5) * W), int(e.get("y", 0.5) * H)
+    strahl = np.zeros((H, W), np.float32)
+    rng = np.random.default_rng(int(e.get("saat", 7)) + k)
+    for w in np.linspace(0, 2 * np.pi, int(e.get("strahlen", 34)), endpoint=False) + rng.uniform(0, 0.15, int(e.get("strahlen", 34))):
+        b = rng.uniform(0.006, 0.02)
+        r0 = rng.uniform(0.12, 0.3) * H; r1 = 2.2 * max(W, H)
+        pts = np.array([[cx + np.cos(w - b) * r0, cy + np.sin(w - b) * r0], [cx + np.cos(w) * r1, cy + np.sin(w) * r1],
+                        [cx + np.cos(w + b) * r0, cy + np.sin(w + b) * r0]], np.int32)
+        cv2.fillConvexPoly(strahl, pts, 1.0)
+    if k == 0:  # Negativ: Dunkles und Konturen werden helle Tusche auf tiefem Violett, Strahlen hell
+        hell, dunkel = np.array([250, 244, 228], np.float32), np.array([28, 14, 52], np.float32)
+        m = np.maximum.reduce([1 - t, kanten, strahl * 0.85])
+    else:       # Rot auf Schwarz: Helles wird rot, Konturen schwarz, Strahlen rot
+        hell, dunkel = np.array([214, 34, 30], np.float32), np.array([12, 6, 8], np.float32)
+        m = np.maximum(np.where(kanten > 0, 0.0, t), strahl)
+    aus = dunkel[None, None, :] * (1 - m[..., None]) + hell[None, None, :] * m[..., None]
+    return np.clip(aus, 0, 255).astype(np.uint8)
+
+
 def _effekte(bild, liste, p, nr, stufe, dauer, fps):
     for e in liste:
+        if e["art"] == "impact":  # wird am fertigen Bild angewandt (siehe rendern)
+            continue
         if not (e.get("von", 0) <= nr / fps <= e.get("bis", 1e9)) and not (e["art"] == "zeichnung" and nr / fps > e.get("bis", 1e9)):
             continue  # Zeichnungen bleiben nach "bis" stehen (fertig gezogen)
         if e["art"] == "gegenlicht":
@@ -881,6 +916,13 @@ def rendern(spez_pfad, ausgabe, vorschau_bilder=None, nur_zeiten=None):
         rgb = mit_korn
         if clip is not None:  # freigegebener Clip bleibt unverändert (keine Vignette, kein Farbstich, kein Bildstand/Korn)
             rgb = np.clip(bild, 0, 255).astype(np.uint8)
+        for e in s.get("effekte", []):  # Impact-Frames: 2 Schockbilder + abklingender Weißblitz ab dem Trefferbild
+            if e.get("art") == "impact":
+                k = nr - int(round(e["zeit"] * fps))
+                if 0 <= k < e.get("bilder", 2) + e.get("blitz", 2):
+                    kk = k if k < e.get("bilder", 2) else 2 + (k - e.get("bilder", 2))
+                    quelle = rgb if k >= e.get("bilder", 2) else np.clip(bild, 0, 255).astype(np.uint8)  # Schockbilder aus dem Bild vor Vignette/Korn
+                    rgb = _impact(quelle, min(kk, 1) if k < e.get("bilder", 2) else kk, e)
         blende = s.get("blende", {})
         tq = (nr // stufe) * stufe / fps
         f = max(1 - tq / blende["ein"] if blende.get("ein") else 0, (tq - (dauer - blende["aus"])) / blende["aus"] if blende.get("aus") else 0)
