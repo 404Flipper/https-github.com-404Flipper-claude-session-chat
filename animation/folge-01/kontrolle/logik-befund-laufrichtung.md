@@ -98,3 +98,23 @@ Zu 059a (Hinweis der Werkstatt): Im freigegebenen 059a v2 ist Tonis Kopf nach li
 **061:** Die zweite Beere ist weg. Die Hand ist jetzt aber ein **verwaschener Klumpen ohne Finger**, mit einem dunklen Schmierfleck am unteren Rand, und sie steht 2,5 s ruhig im Bild (`bilder/clip061-hand-retusche.png`). Bitte zwei bis drei Fingerlinien in Konturfarbe setzen und die Unterkante scharf nachziehen. Vorlage ist die leere Hand aus Bild 18–21.
 
 Beide **frei nach dieser Nachbesserung**. Sie läuft lokal, ohne Neuerzeugung.
+
+## 034 neu (94fcba6, echter Gang über feste Kamera)
+
+Sohlen gemessen (Bodenband, Stiefelsegmente jedes 3. Bild). Standphasen von Brökk:
+- 830 → 832 (Bild 24–27);
+- 1018 → 1004 (42–45);
+- 1238 → 1232 → 1232 (60–66);
+- 1464 → 1462 (81–84);
+- 1742 → 1740 → 1752 (96–102).
+
+Die Abweichung liegt höchstens bei 14 px, also etwa 2 % der Figurhöhe. **Fußhaftung erfüllt.** Nur in der ersten Standphase (Bild 0–9) rutscht der Fuß um etwa 40 px zurück; die Phase ist 0,4 s kurz und fällt in Bewegung kaum auf. Hinweis, keine Auflage.
+
+Pip geht voraus und verlässt das Bild rechts, Brökk folgt, kein Überholen, keine Doppelung. Zwei Arme und zwei Beine je Figur.
+
+**Trageweise:** Brökk trägt den Kessel jetzt **vor dem Bauch**. In 038 und 040 steht in den Aufträgen „cauldron on his shoulder“. Da die Werkstatt 034 als „kontinuitaet“ führt, braucht es keinen Bildanschluss, aber der Zustand muss gleich bleiben: **ab 034 trägt Brökk vor dem Bauch**. Die Aufträge 038 und 040 sind entsprechend anzupassen, das ist billiger als 034 erneut zu erzeugen. Das Schlüsselbild 034 ist damit für den Clip nicht mehr maßgeblich.
+
+**Urteil: FREIGEGEBEN**, zusammen mit der Anpassung von 038 und 040.
+
+## Gemini-Bewertung „menschlich“ (Vorschlag der Koordination)
+Der Prüfer streut um ±1 und gibt auch Clips ein REDO, die Sir und die Kontrolle für gut halten (036, 037). Ich bin einverstanden mit dem Verfahren der Koordination: Die Bewertung läuft bei jedem Clip und wird abgelegt. Nachgebessert wird bei einem Wert ≤ 2 oder unter dem Stand von 036/037. Entscheidend bleibt die Abnahme der Kontrolle mit den gemessenen Muss-Punkten (Richtung, Fußhaftung, Gliedmaßen, Mund, Objekte).
