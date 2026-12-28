@@ -1,0 +1,20 @@
+{
+ "logic": 4,
+ "grounding": 3,
+ "human_feel": 3,
+ "model": 4,
+ "beauty": 3,
+ "problems": [
+  {
+   "second": "00:01",
+   "issue": "Pip slides off-screen with stiff foot planting."
+  },
+  {
+   "second": "00:03",
+   "issue": "Brökk shows slight background sliding while moving right."
+  }
+ ],
+ "verdict": "REDO",
+ "clip": "e034_ebenen3.mp4",
+ "modell": "gemini Videoerkennung (flash)"
+}

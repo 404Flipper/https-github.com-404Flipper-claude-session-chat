@@ -1,0 +1,20 @@
+{
+ "logic": 4,
+ "grounding": 3,
+ "human_feel": 3,
+ "model": 4,
+ "beauty": 4,
+ "problems": [
+  {
+   "second": 2,
+   "issue": "Floaty leap motion lacks realistic weight and weight distribution."
+  },
+  {
+   "second": 3,
+   "issue": "Abrupt landing transition into crouch with minor foot sliding."
+  }
+ ],
+ "verdict": "REDO",
+ "clip": "e036_dreier.mp4",
+ "modell": "gemini Videoerkennung (flash)"
+}

@@ -1,0 +1,20 @@
+{
+ "logic": 4,
+ "grounding": 3,
+ "human_feel": 3,
+ "model": 4,
+ "beauty": 4,
+ "problems": [
+  {
+   "second": 1,
+   "issue": "Foot contact slips slightly against moving path."
+  },
+  {
+   "second": 3,
+   "issue": "Run cycle shows minor treadmill sliding effect."
+  }
+ ],
+ "verdict": "REDO",
+ "clip": "e037_dreier.mp4",
+ "modell": "gemini Videoerkennung (flash)"
+}

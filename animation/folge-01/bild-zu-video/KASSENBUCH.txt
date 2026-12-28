@@ -57,3 +57,5 @@ Video 062 Versuch 1 (5.0s) ~2.10 EUR
 034 Ebenen: 2 Gehzyklen je 5s ~4.20
 035/044 Kulissen leeren 2 Edits ~0.28
 075 Mund schließen 9 Edits ~1.26
+034 Brökk-Zyklus neu 5s ~2.10
+034 Quergang Brökk+Pip 2x5s ~4.20

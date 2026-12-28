@@ -6,45 +6,45 @@
    "blick": "rechts",
    "x": [
     0.15,
-    0.7,
-    1.1
+    0.5,
+    0.95
    ],
    "antworten": {
     "blick_bewegung": {
      "ok": "ja",
-     "grund": "Blick und Laufrichtung sind durchgehend nach rechts gerichtet (Fr. 0–23)."
+     "grund": "Blick- und Laufrichtung sind durchgehend nach rechts gerichtet (Fr. 0–26)."
     },
     "vorankommen": {
      "ok": "ja",
-     "grund": "Legt Wegstrecke zurück und verlässt das Bild nach rechts (Fr. 0–23)."
+     "grund": "Bewegt sich stetig über den Boden von links nach rechts."
     },
     "gliedmassen": {
      "ok": "ja",
-     "grund": "Immer genau zwei Arme und Beine, Ärmel bleiben aufrollt (Fr. 0–23)."
+     "grund": "Stets zwei Arme und Beine, Ärmellänge unverändert."
     },
     "figurentreue": {
      "ok": "ja",
-     "grund": "Erscheinungsbild, Schürze und Kessel entsprechen dem Modellblatt (Fr. 0–23)."
+     "grund": "Modelltreue bezüglich Kleidung, Haare und Proportionen gewahrt."
     },
     "geschoss_zahl": {
      "ok": "ja",
-     "grund": "Beeren im Kessel bleiben konstant, keine Waffen sichtbar (Fr. 0–23)."
+     "grund": "Orange Beeren im Kessel bleiben in Form und Anzahl konstant."
     },
     "mund": {
      "ok": "ja",
-     "grund": "Mund bleibt geschlossen und unverändert (Fr. 0–23)."
+     "grund": "Mund bleibt während der gesamten Einstellung geschlossen."
     },
     "anschluss": {
      "ok": "ja",
-     "grund": "Bewegungsrichtung nach rechts folgt exakt der Vorgabe der Shot Order (Fr. 0–23)."
-    },
-    "bewegungscharakter": {
-     "ok": "ja",
-     "grund": "Klassische 2D-Cel-Animation mit gutem Timing (Fr. 0–23)."
+     "grund": "Hält die im Shot-Order vorgegebene Bewegungsrichtung nach rechts ein."
     },
     "objekt_permanenz": {
      "ok": "ja",
-     "grund": "Kessel bleibt dauerhaft getragen, keine Objekte erscheinen spontan (Fr. 0–23)."
+     "grund": "Der Kessel bleibt durchgehend getragen und wechselt nicht."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Handgezeichneter Bewegungsablauf mit passendem Timing auf Dreiern."
     }
    }
   },
@@ -54,53 +54,53 @@
    "blick": "rechts",
    "x": [
     0.85,
-    1.1,
+    1.05,
     1.1
    ],
    "antworten": {
     "blick_bewegung": {
      "ok": "ja",
-     "grund": "Schaut und läuft stetig nach rechts (Fr. 0–13)."
+     "grund": "Blickt und läuft nach rechts (Fr. 0–16)."
     },
     "vorankommen": {
      "ok": "ja",
-     "grund": "Schreitet zügig voran und verlässt den Bildrand rechts (Fr. 0–13)."
+     "grund": "Schreitet voran und verlässt das Bild auf der rechten Seite."
     },
     "gliedmassen": {
      "ok": "ja",
-     "grund": "Anatomie und Ärmellänge bleiben durchgehend korrekt (Fr. 0–13)."
+     "grund": "Keine überzähligen Gliedmaßen, Ärmel bleiben konstant."
     },
     "figurentreue": {
      "ok": "ja",
-     "grund": "Kleidung, Barfuß-Design und Proportionen stimmen überein (Fr. 0–13)."
+     "grund": "Stimmt mit dem Modellblatt überein (barfuß, grünes Hemd, Rucksack)."
     },
     "geschoss_zahl": {
      "ok": "ja",
-     "grund": "Tränke im Rucksack bleiben unverändert, keine Projektile (Fr. 0–13)."
+     "grund": "Keine Projektile vorhanden."
     },
     "mund": {
      "ok": "ja",
-     "grund": "Mund ist unbewegt und geschlossen (Fr. 0–13)."
+     "grund": "Mund ist geschlossen und unbegleitend von Sprachtext."
     },
     "anschluss": {
      "ok": "ja",
-     "grund": "Rechts gerichtetes Laufen entspricht den Shot-Order-Regeln (Fr. 0–13)."
-    },
-    "bewegungscharakter": {
-     "ok": "ja",
-     "grund": "Saubere handgezeichnete Bewegung ohne AI-Gleiten (Fr. 0–13)."
+     "grund": "Folgt der geforderten Laufrichtung nach rechts."
     },
     "objekt_permanenz": {
      "ok": "ja",
-     "grund": "Rucksack bleibt stabil am Körper (Fr. 0–13)."
+     "grund": "Rucksack und Tränke verbleiben unverändert am Körper."
+    },
+    "bewegungscharakter": {
+     "ok": "ja",
+     "grund": "Guter handgezeichneter Eindruck ohne KI-Gleiten."
     }
    }
   }
  ],
  "gesamt": "ja",
- "clip": "e034_ebenen.mp4",
+ "clip": "e034_ebenen3.mp4",
  "modell": "gemini Bilderkennung (flash)",
- "tokens": 8398,
+ "tokens": 7775,
  "hintergrund_dx_px480": 0,
  "messung_nein": []
 }
