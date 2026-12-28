@@ -96,3 +96,5 @@ Die **räumliche Grundordnung** der Folge 1 gilt für jede Anschlussprüfung: Di
 - Die Standbildgrenze von 1,5 s bleibt.
 - Prüfung: Zeichnungen pro Sekunde bei etwa 8 (Abweichung nur in den Halten), Halte an den Schlüsselposen sichtbar.
 - Gilt für alle neuen Clips und für die Neuabgabe der bereits freigegebenen (Taktung lokal aus dem Rohclip, ohne neue Erzeugung).
+
+**Präzisierung Sir (28.12., über die Werkstatt):** Den Vergleich „Endbild der Vor-Einstellung gegen Startbild“ (Bildposition, Bildseite) gibt es nur bei durchgehender Handlung (`anschluss.art = "handlung"`: 059a, 044b, 050a, 063, 079), und auch dort ist er optional. Bei allen anderen Anschlüssen (`"kontinuitaet"`, eigener Ausschnitt) werden nur Grundordnung (Richtung), Zustand und Requisiten geprüft, keine Bildposition.
