@@ -9,7 +9,7 @@ fassungen = [('Prolog', F+'ergebnis/v11/beerenkrieg-f01-prolog-v11.mp4', None),
              ('Block 04', F+'ergebnis/block-04/v5/block-04.mp4', F+'szenen/block-04/block.json'),
              ('Block 05', F+'ergebnis/block-05/v8/block-05.mp4', F+'szenen/block-05/block.json'),
              ('Block 06', F+'ergebnis/block-06/v9/block-06.mp4', F+'szenen/block-06/block.json'),
-             ('Block 07', F+'ergebnis/block-07/v6/block-07.mp4', F+'szenen/block-07/block.json'),
+             ('Block 07', F+'ergebnis/block-07/v7/block-07.mp4', F+'szenen/block-07/block.json'),
              ('Block 08', F+'ergebnis/block-08/v5/block-08.mp4', F+'szenen/block-08/block.json')]
 A = '/tmp/claude-0/s/985919070159/gesamt/'; os.makedirs(A, exist_ok=True)
 einst, zeiten = [], []
