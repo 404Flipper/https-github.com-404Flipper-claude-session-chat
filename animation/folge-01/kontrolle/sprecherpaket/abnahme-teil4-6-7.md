@@ -46,3 +46,7 @@ Zur R14-Prüffassung: Die Musik erklärt die ≈ −10 dB Differenz mit der geme
 - **Teil 7 (83c593e): abgenommen bis auf eine Zeile.** Modi und Abstände laut Dialogbuch, keine Lippensynchronität, Schnitt-Ausnahme, Wildtrack-Arten – alles gut.
   Widerspruch: 83c593e verlangt die Takeliste „im Format von Teil 4 (Markdown)“, Teil 4 liefert inzwischen CSV je Figur als Lieferformat (Markdown nur zum Lesen).
   Entscheidung Kontrolle: **CSV ist Lieferformat** (maschinenlesbar, Spalte `gewaehlt`). Musik ändert Abschnitt 7 entsprechend; danach Sammelbranch von d3ffacb auf den neuen Stand heben.
+
+## Nachtrag 3: Teil 7 auf 7312f33 – **abgenommen**
+Diff 83c593e → 7312f33: nur die Lieferzeile (Abschnitt 8) geändert, jetzt CSV `F01_takeliste_<FIGUR>.csv` mit Spalte `gewaehlt` (= Spalte in 7f70e06), Markdown nur Lesefassung. Studio hat Abschnitt 7 (Pegelziele) bestätigt.
+Sammelbranch bitte auf Musik 7312f33 heben.
