@@ -31,3 +31,8 @@ Beerenbüschel haben keine Zündschnur und keinen Glimmpunkt. Das Drehbuch nennt
 ## Mundbewegung (Entscheidung Phil, 30.12.2026)
 
 In der **Endfassung** bewegen sich die Münder der Figuren, die im Bild sprechen. Die Mundbewegung wird nach den echten Sprachaufnahmen angelegt. Bis dahin bleiben alle Münder geschlossen. Die Zeilen mit Figur im Bild werden deshalb eng am Untertitel aufgenommen (±0,2 s). Gedanken und Erzähler (z. B. 059, 074) bekommen auch später keinen bewegten Mund. **Max (Entscheidung Phil, 30.12.2026):** In der Endfassung darf auch Max mit sichtbarem, bewegtem Mund sprechen; die Regel „nur von hinten, verdeckt oder klein“ gilt nur bis zur Endfassung.
+
+
+## Prolog-Musik Folge 1 (Entscheidung Phil, 30.12.2026)
+
+Der Prolog von Folge 1 trägt **Runde 14** (Musik `dc3959c`) statt Runde 12. Gesamtfassung v13, Bildvorlage und M&E-Stems werden mit Runde 14 gebaut.
