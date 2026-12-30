@@ -40,3 +40,9 @@ STIMMCHARAKTER-probestimmen.md (Beitrag zu Teil 2) gesichtet: sachlich, keine Fr
 - Hinweis (kein Fehler): B06-001 Fenja steht als „Off“, ist aber im Bild mit verdecktem Mund. Für die Sprecherin in der Regie „im Bild, Mund verdeckt – frei sprechen“ vermerken, damit sie nicht wie aus der Ferne ruft.
 
 Urteil: **Teil 1 vorläufig endabgenommen.** Bestätigung der Zeitcodes am Bild folgt mit v13.
+
+## Nachtrag 2: Dialogbuch ae9a754 (Mund-Entscheidung Sir)
+- Gegen 4711472 nur geändert: Bildlage B02-009, B06-004, B07-004 P → O (Modus Off/Gedanke/Gedanke unverändert). TC aller 66 Zeilen = Studio-Mundliste 8439906; Bildlage P = genau die 8 P-Zeilen des Studios.
+- Grundregel Z. 8 entspricht Teil 7 (3cedef1).
+- Eine Restkorrektur: Z. 31 „Max spricht nur von hinten, hinter dem Schild oder klein im Hintergrund“ – ergänzen „bis zur Endfassung; danach darf Max im Bild mit bewegtem Mund sprechen (Entscheidung Sir 30.12., bba78d4)“.
+Urteil: **Teil 1 abgenommen** (nach der Ein-Satz-Ergänzung, keine erneute Prüfung nötig außer Sichtkontrolle). Bildbestätigung der Zeitcodes an v13 bleibt offen.
