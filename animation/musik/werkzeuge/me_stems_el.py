@@ -7,7 +7,7 @@ Blöcke: Die ElevenLabs-Stems (musik, atmo, sfx) liegen VOR dem Begrenzer und tr
 Der Master von mischen.py wird hier nachgebaut: ab 27,0 s (vorher Prolog), Ausblenden der letzten 2,5 s,
 dann derselbe Begrenzer (aresample 192 kHz, alimiter limit=0.56 attack=1 release=80 level=false, aresample 48 kHz).
 Die Stems werden auf diesen Master abgeglichen wie in me_stems_bloecke.py:
-  1) Versatz der Begrenzer-Vorausschau (gemessen, 48 Samples = 1 ms) -> Stems werden mitverschoben;
+  1) Versatz der Begrenzer-Vorausschau (gemessen, 48 Samples = 1 ms) -> der Master wird zurückgeschoben (Versatz 0 zum Bild);
   2) Reduktion des Begrenzers als Kurve (Hüllkurven-Verhältnis Master / Stem-Summe, höchstens 1, geglättet).
 Prolog: me-*.wav aus song.js (Runde 14, me_prolog_r14_stems.patch); Gesamt = dessen music.wav.
 Rest = Gesamt − Summe der Stems, damit Musik + Atmo + Effekte + Rest = Gesamt aufgeht.
@@ -67,8 +67,7 @@ def schiebe(x, o):
     return y
 
 
-S = {k: schiebe(x, vers) for k, x in S.items()}
-summe = sum(S.values())
+mix = schiebe(mix, -vers)  # Versatz 0 zum Bild: der Master wird um die Begrenzer-Vorausschau zurückgeschoben, die Stems bleiben bildgenau
 H = 48
 
 
@@ -87,7 +86,7 @@ gr = np.concatenate([gr, np.ones(N - n, np.float32)])
 for k in S:
     S[k] = S[k] * gr[:, None]
 summe_b = sum(S.values())
-blk_info = {'begrenzer_versatz_samples': vers, 'begrenzer_reduktion_max_db': round(float(20 * np.log10(gr.min())), 1),
+blk_info = {'begrenzer_versatz_samples': vers, 'begrenzer_reduktion_max_db': round(float(20 * np.log10(gr[AB:N - SR].min())), 1),  # nur Blöcke, ohne die letzte Sekunde (Ausblende)
             'bloecke_rest_unter_master_db': float(round(db(summe_b[AB:] - mix[AB:]) - db(mix[AB:]), 1))}
 print(blk_info)
 
