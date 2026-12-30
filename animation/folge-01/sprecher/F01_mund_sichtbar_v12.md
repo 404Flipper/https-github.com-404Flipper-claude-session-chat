@@ -33,7 +33,7 @@ Bis zur Endfassung gilt (PRODUKTIONSPLAN.md, nachgetragen dad9fd1): Münder blei
 | B02-006 | 017 | 00:01:19:17 | 00:01:22:14 | **P** | Pip, Profil | konform (Kontrolle be08d92) | Cali? Kommt Max heute auch? |
 | B02-007 | 018 | 00:01:24:19 | 00:01:26:22 | **O** | Cali, Maske vor dem Mund |  | Max kommt immer. |
 | B02-008 | 019 | 00:01:29:14 | 00:01:32:10 | **P** | Pip, Profil | konform (Kontrolle be08d92) | Früher hat er mir die Tränke getragen. |
-| B02-009 | 019 | 00:01:33:00 | 00:01:34:14 | **O** | Pip, Profil | Gedanke, ausgenommen (Koordination dad9fd1) | *Früher.* |
+| B02-009 | 019 | 00:01:33:00 | 00:01:34:14 | **O** | Pip, Profil – Cali spricht aus dem Off (PRODUKTIONSPLAN Einst. 19) | Off (Kontrolle, 30.12.) | *Früher.* |
 | B02-010 | 020 | 00:01:35:10 | 00:01:38:07 | **O** | Schild verdeckt den Mund |  | *Grimm fragt nie was. Deshalb mag ich ihn.* |
 | B02-011 | 020 | 00:01:38:14 | 00:01:39:17 | **O** | Schild verdeckt den Mund |  | Hm. |
 | B02-012 | 021 | 00:01:40:14 | 00:01:43:17 | **F** | Figur am Hang, klein, seitlich |  | Cali kommt bestimmt zuerst. Wie immer. |
