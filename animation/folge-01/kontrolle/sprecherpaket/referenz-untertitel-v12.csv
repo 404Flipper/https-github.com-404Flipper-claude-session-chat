@@ -1,9 +1,9 @@
 Block;Einstellung;Ein_s;Aus_s;Text;Figur;Off/gedämpft
-P;1;1.2;;Das ist der Alte Baum.;"Off (Prolog; Sprecher im Drehbuch klären, Zeile 5 passt zu Cali)";Off
-P;2;6.8;;Wer ihn hält, hat Munition.;"Off (Prolog; Sprecher im Drehbuch klären, Zeile 5 passt zu Cali)";Off
-P;3;12.3;;Wer ihn verliert, hat nichts.;"Off (Prolog; Sprecher im Drehbuch klären, Zeile 5 passt zu Cali)";Off
-P;4;17.9;;Früher gab es nur eine Armee.;"Off (Prolog; Sprecher im Drehbuch klären, Zeile 5 passt zu Cali)";Off
-P;5;22.65;;Meine Armee. Und mein kleiner Bruder war der Beste darin.;"Off (Prolog; Sprecher im Drehbuch klären, Zeile 5 passt zu Cali)";Off
+P;1;1.2;;Das ist der Alte Baum.;Cali;Off
+P;2;6.8;;Wer ihn hält, hat Munition.;Max;Off
+P;3;12.3;;Wer ihn verliert, hat nichts.;Cali;Off
+P;4;17.9;;Früher gab es nur eine Armee.;Cali;Off
+P;5;22.65;;Meine Armee. Und mein kleiner Bruder war der Beste darin.;Max;Off
 01;006;27.6;30.6;Dann ist er gegangen. Einfach so.;Cali;
 01;007;32.7;35.2;Einer musste ja gehen.;Max;
 01;008;39.8;41.7;Jetzt ist er der Feind.;Cali;

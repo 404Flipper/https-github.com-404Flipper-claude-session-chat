@@ -4,9 +4,9 @@ Grundlage: Gesamtfassung v12 (Studio 5b67c0f), 10 516 Bilder = 438,17 s. Auftrag
 
 ## Referenz der Kontrolle
 `referenz-untertitel-v12.csv`: 66 Zeilen, aus den Block-`zeiten.json` der in v12 verbauten Fassungen gerechnet (Prolog 27,0 s, dann B01 v5 … B08 v5 aneinander; die Summe ergibt genau 438,17 s). Figur und Off stammen aus der Einstellungsliste v2.
-- Verteilung: Max 22, Cali 13, Fenja 8, Pip 6, Brökk 5, Toni 4, Grimm 2, Selin 1, Prolog-Off 5.
+- Verteilung: Max 24, Cali 16, Fenja 8, Pip 6, Brökk 5, Toni 4, Grimm 2, Selin 1.
 - 23 Zeilen sind als Off oder gedämpft markiert, dazu die 5 Prolog-Zeilen.
-- **Offene Frage ans Dialogbuch:** Wer spricht den Prolog? Die Liste sagt nur „Off-UT“. Zeile 5 („Meine Armee. Und mein kleiner Bruder …“) passt zu Cali.
+- Prolog-Sprecher laut AUFTRAG-studio.md (Drehbuch): P1 Cali, P2 Max, P3 Cali, P4 Cali, P5 **Max** (alle Off). Mein Vorschlag „P5 = Cali“ war falsch.
 
 ## Prüfpunkte
 | Nr | Teil | Prüfung | Methode | Grenze |
