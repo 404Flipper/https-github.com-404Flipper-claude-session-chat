@@ -1,6 +1,6 @@
 # Beerenkrieg – Folge 1: Dialogbuch (v12)
 
-Teil 1 des Sprecherpakets (`AUFTRAG-sprecherpaket.md`). Erstellt von der ElevenLabs-Abteilung aus den Timecodes des Studios (`claude/beerenkrieg-studio` fa6459f, Gesamtfassung v12 5b67c0f mit den Synchro-Korrekturen für v13) und der Figurenzuordnung der Kontrolle (`referenz-untertitel-v12.csv`). Maschinenlesbar: `F01_dialogbuch_v12.csv`. Erzeugt mit `dialogbuch.py`, Prüfprotokoll `pruefung-dialogbuch.txt`.
+Teil 1 des Sprecherpakets (`AUFTRAG-sprecherpaket.md`). Erstellt von der ElevenLabs-Abteilung aus den Timecodes des Studios (`claude/beerenkrieg-studio` 35924fd, Gesamtfassung v12 5b67c0f mit den Synchro-Korrekturen für v13) und der Figurenzuordnung der Kontrolle (`referenz-untertitel-v12.csv`). Maschinenlesbar: `F01_dialogbuch_v12.csv`. Erzeugt mit `dialogbuch.py`, Prüfprotokoll `pruefung-dialogbuch.txt`.
 
 ## Grundregeln für die Aufnahme
 
@@ -40,7 +40,7 @@ Die Kontrolle hat die Prüffälle im Bild geprüft (`kontrolle/sprecherpaket/abn
 | B06-010 | 067 | Grimm | Gesicht frontal | Off am Ende von 066, 067 stumm | 00:05:37:14–00:05:39:10 |
 | B07-005 | 076 | Max | Max mittelgroß im Profil | Off über den Schnitt 076/077 | 00:06:26:13–00:06:29:08 |
 
-Außerdem als Gedanke geführt: B06-004 (059, Max nicht im Bild) und B07-004 (074, Max grinst mit geschlossenem Mund; laut Kontrolle bleibt er zu). Die Timecodes stammen aus der korrigierten Datei des Studios (fa6459f); dadurch rückt auch B07-006 auf 00:06:29:13–00:06:33:03. Die Bildvorlage folgt mit der Gesamtfassung v13.
+Außerdem als Gedanke geführt: B06-004 (059, Max nicht im Bild) und B07-004 (074, Max grinst mit geschlossenem Mund; laut Kontrolle bleibt er zu). Die Timecodes stammen aus der korrigierten Datei des Studios (35924fd); dadurch rückt auch B07-006 auf 00:06:29:13–00:06:33:03. Die Bildvorlage folgt mit der Gesamtfassung v13.
 
 Die übrigen Zeilen mit Mund im Bild hat die Kontrolle im Bild als regelkonform bestätigt (Profil, verdeckt oder Gedanke). Für sie gilt dasselbe: geschlossener oder verdeckter Mund, Timing frei.
 
@@ -156,7 +156,7 @@ Die übrigen Zeilen mit Mund im Bild hat die Kontrolle im Bild als regelkonform 
 | B07-002 | 070 | 00:05:55:02 | 00:05:57:17 | Max | Gedanke | Wirf schon. Zeig’s mir. | drängend, bittend, fast flüsternd · leise, nah · ruhig | 2.62 s | 4 | 1.5 |
 | B07-003 | 072 | 00:06:03:02 | 00:06:06:22 | Cali | Gedanke | Letzten Sommer hat er mir das Werfen beigebracht. | Erinnerung, weich, verwaschen wie das Bild · leise, nah · langsam | 3.83 s | 13 | 3.4 |
 | B07-004 | 074 | 00:06:13:12 | 00:06:15:07 | Max | Gedanke | Dann eben nicht. | enttäuscht, überspielt mit Grinsen · leise, nah · kurz; im Bild grinst Max mit geschlossenem Mund, Synchro-Prüffall (siehe Hinweise) | 1.79 s | 4 | 2.2 |
-| B07-005 | 076+077 | 00:06:26:13 | 00:06:29:08 | Max | Off | Das war erst der Anfang! | großspurig, Abschiedsruf über die Schulter · laut (gerufen) · kräftig; setzt ein, wenn Max aus dem Bild ist, Off über den Schnitt 076/077 | 2.79 s | 6 | 2.1 |
+| B07-005 | 076+077 | 00:06:26:14 | 00:06:29:08 | Max | Off | Das war erst der Anfang! | großspurig, Abschiedsruf über die Schulter · laut (gerufen) · kräftig; setzt ein, wenn Max aus dem Bild ist, Off über den Schnitt 076/077 | 2.75 s | 6 | 2.2 |
 | B07-006 | 077 | 00:06:29:13 | 00:06:33:03 | Max | Gedanke | Er ist noch nicht so weit. Aber bald. | ruhige Zuversicht, Bruderstolz · leise, nah · langsam, „Aber bald.“ mit kleinem Lächeln | 3.58 s | 9 | 2.5 |
 | B07-007 | 078 | 00:06:33:18 | 00:06:37:14 | Fenja | Bild | Du hattest ihn. Warum hast du nicht geworfen? | leise, ernst, keine Anklage · leise · ruhig | 3.83 s | 12 | 3.1 |
 | B07-008 | 079 | 00:06:39:18 | 00:06:42:09 | Cali | Bild | … Der Wind war falsch. | Ausrede, kaum hörbar unsicher, nach kurzer Pause · leise · langsam, Atem vor „Der“ | 2.62 s | 4 | 1.5 |

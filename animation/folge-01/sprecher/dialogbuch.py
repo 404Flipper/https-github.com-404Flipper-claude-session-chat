@@ -2,7 +2,7 @@
 """Dialogbuch Folge 1 (Teil 1 des Sprecherpakets) aus den v12-Timecodes des Studios.
 
 Eingaben (unter quellen/, unverändert übernommen):
-  F01_timecodes_v12.csv        Studio, claude/beerenkrieg-studio fa6459f
+  F01_timecodes_v12.csv        Studio, claude/beerenkrieg-studio 35924fd
   referenz-untertitel-v12.csv  Kontrolle, Figur und Off je Zeile
   F01_mund_sichtbar_v12.csv    Studio, Bildlage je Zeile (O/F/P)
 Ausgaben: F01_dialogbuch_v12.csv, DIALOGBUCH-F01.md, pruefung-dialogbuch.txt
@@ -89,7 +89,7 @@ REGIE = {
 # Abnahme Mundliste der Kontrolle (claude/beerenkrieg-kontrolle be08d92): diese Zeilen
 # verstoßen im Bild gegen die Synchro-Regel und werden Off bzw. Gedanke.
 ABNAHME_OFF = {'B01-002', 'B04-001', 'B06-001', 'B06-010', 'B07-005'}
-# Vom Studio danach verschoben (fa6459f); die Referenz der Kontrolle hat noch die alten Zeiten.
+# Vom Studio danach verschoben (35924fd); die Referenz der Kontrolle hat noch die alten Zeiten.
 VERSCHOBEN = {'B04-001', 'B06-001', 'B06-010', 'B07-005', 'B07-006'}
 
 VOKAL = 'aeiouyäöü'
@@ -164,7 +164,7 @@ def main():
     md = []
     md.append('# Beerenkrieg – Folge 1: Dialogbuch (v12)\n')
     md.append('Teil 1 des Sprecherpakets (`AUFTRAG-sprecherpaket.md`). Erstellt von der ElevenLabs-Abteilung aus den Timecodes des Studios '
-              '(`claude/beerenkrieg-studio` fa6459f, Gesamtfassung v12 5b67c0f mit den Synchro-Korrekturen für v13) und der Figurenzuordnung der Kontrolle '
+              '(`claude/beerenkrieg-studio` 35924fd, Gesamtfassung v12 5b67c0f mit den Synchro-Korrekturen für v13) und der Figurenzuordnung der Kontrolle '
               '(`referenz-untertitel-v12.csv`). Maschinenlesbar: `F01_dialogbuch_v12.csv`. Erzeugt mit `dialogbuch.py`, Prüfprotokoll `pruefung-dialogbuch.txt`.\n')
     md.append('## Grundregeln für die Aufnahme\n')
     md.append('- **Kinder, die Krieger spielen.** Alle Figuren sind echte Kinder (7–12) an Max\' Geburtstag. Gespielt wird mit kindlichem Ernst und Pathos. '
@@ -203,7 +203,7 @@ def main():
     md.append('| B07-005 | 076 | Max | Max mittelgroß im Profil | Off über den Schnitt 076/077 | 00:06:26:13–00:06:29:08 |')
     md.append('')
     md.append('Außerdem als Gedanke geführt: B06-004 (059, Max nicht im Bild) und B07-004 (074, Max grinst mit geschlossenem Mund; laut Kontrolle bleibt er zu). '
-              'Die Timecodes stammen aus der korrigierten Datei des Studios (fa6459f); dadurch rückt auch B07-006 auf 00:06:29:13–00:06:33:03. Die Bildvorlage folgt mit der Gesamtfassung v13.\n')
+              'Die Timecodes stammen aus der korrigierten Datei des Studios (35924fd); dadurch rückt auch B07-006 auf 00:06:29:13–00:06:33:03. Die Bildvorlage folgt mit der Gesamtfassung v13.\n')
     md.append('Die übrigen Zeilen mit Mund im Bild hat die Kontrolle im Bild als regelkonform bestätigt (Profil, verdeckt oder Gedanke). Für sie gilt dasselbe: geschlossener oder verdeckter Mund, Timing frei.\n')
     for z in pf:
         md.append(f"- {z['zeilen_id']} ({z['figur']}, Einst. {z['einstellung']}): {z['im_bild']} – **{mund[z['zeilen_id']].get('status', '')}**")
