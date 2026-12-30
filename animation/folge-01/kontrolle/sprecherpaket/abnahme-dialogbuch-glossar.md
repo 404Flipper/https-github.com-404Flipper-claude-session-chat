@@ -31,3 +31,12 @@ Bildlage „P“ darf nach Umsetzung bei keiner Zeile mehr stehen.
 ## Urteil
 Teil 1 und Teil 3 **inhaltlich freigegeben**. Endabnahme Teil 1 nach Einarbeitung der fünf Mundlisten-Änderungen. Die geänderten Zeitcodes prüfe ich erneut auf ±2 Bilder gegen den neuen Schnitt.
 STIMMCHARAKTER-probestimmen.md (Beitrag zu Teil 2) gesichtet: sachlich, keine Freigabe für Stimmerzeugung unterstellt, Platzhalter bleiben intern – passt.
+
+## Nachtrag: Dialogbuch 181bc2c gegen Studio-Mundliste fa6459f
+
+- Referenz für die sechs verschobenen Zeilen auf fa6459f nachgezogen (B01-002, B04-001, B06-001, B06-010, B07-005, B07-006).
+- 66/66 Zeilen: Ein/Aus gegen fa6459f 0 Abweichungen (±2 Bilder), TC = Sekunden, Text und Figur unverändert, keine Zeile länger als ihr Fenster, keine Überlappung.
+- Modus: Bild 39, Gedanke 14, Off 8, Erzähler 5. Bildlage: O 43, F 12, P 11 (alle 11 als konform bestätigt).
+- Hinweis (kein Fehler): B06-001 Fenja steht als „Off“, ist aber im Bild mit verdecktem Mund. Für die Sprecherin in der Regie „im Bild, Mund verdeckt – frei sprechen“ vermerken, damit sie nicht wie aus der Ferne ruft.
+
+Urteil: **Teil 1 vorläufig endabgenommen.** Bestätigung der Zeitcodes am Bild folgt mit v13.
