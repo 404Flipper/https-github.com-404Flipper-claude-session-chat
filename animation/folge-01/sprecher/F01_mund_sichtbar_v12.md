@@ -12,7 +12,7 @@ Grundlage: Gesamtfassung v12 (Studio, 5b67c0f), je Zeile drei Bilder gesichtet; 
 
 Zählung nach Umsetzung der Kontrolle (be08d92) und Ausnahme der Gedanken: P 8, F 12, O 46 von 66 Zeilen. Fünf Verstöße gelöst ohne neues Bild: 007 Gedanke, „Abmarsch.“ nach 033, 056 Einsatz später, „Ich hab dich.“ nach 066, 076 Einsatz später und über den Schnitt in 077.
 
-Bis zur Endfassung gilt (PRODUKTIONSPLAN.md, nachgetragen dad9fd1): Münder bleiben zu, keine Mundanimation; aufgenommen wird nach Timing (Zeilenbalken in der Bildvorlage). Max-Regel (nur von hinten, verdeckt oder klein) gilt weiter, bis Sir anders entscheidet. Die früheren Verdachtsfälle 007 (B01-002) und 074 (B07-004) sind als Gedanken gelöst.
+Bis zur Endfassung gilt (PRODUKTIONSPLAN.md, nachgetragen dad9fd1): Münder bleiben zu, keine Mundanimation; aufgenommen wird nach Timing (Zeilenbalken in der Bildvorlage). Max-Regel (nur von hinten, verdeckt oder klein) gilt bis zur Endfassung; danach darf auch Max mit sichtbarem, bewegtem Mund sprechen (Entscheidung Sir 30.12., Koordination bba78d4). Die Lösungen für 007 und 076 bleiben. Die früheren Verdachtsfälle 007 (B01-002) und 074 (B07-004) sind als Gedanken gelöst.
 
 | Zeile | Einst. | Ein | Aus | Kat. | im Bild | Status | Text |
 |---|---|---|---|---|---|---|---|
