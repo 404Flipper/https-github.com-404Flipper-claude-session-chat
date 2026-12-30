@@ -1,0 +1,67 @@
+Block;Einstellung;Ein_s;Aus_s;Text;Figur;Off/gedämpft
+P;1;1.2;;Das ist der Alte Baum.;"Off (Prolog; Sprecher im Drehbuch klären, Zeile 5 passt zu Cali)";Off
+P;2;6.8;;Wer ihn hält, hat Munition.;"Off (Prolog; Sprecher im Drehbuch klären, Zeile 5 passt zu Cali)";Off
+P;3;12.3;;Wer ihn verliert, hat nichts.;"Off (Prolog; Sprecher im Drehbuch klären, Zeile 5 passt zu Cali)";Off
+P;4;17.9;;Früher gab es nur eine Armee.;"Off (Prolog; Sprecher im Drehbuch klären, Zeile 5 passt zu Cali)";Off
+P;5;22.65;;Meine Armee. Und mein kleiner Bruder war der Beste darin.;"Off (Prolog; Sprecher im Drehbuch klären, Zeile 5 passt zu Cali)";Off
+01;006;27.6;30.6;Dann ist er gegangen. Einfach so.;Cali;
+01;007;32.7;35.2;Einer musste ja gehen.;Max;
+01;008;39.8;41.7;Jetzt ist er der Feind.;Cali;
+01;009;43.7;45.8;Jetzt bin ich der Feind.;Max;
+02;011;50.8;53.8;Zweiundvierzig Schuss. Alle reif.;Brökk;
+02;012;56.6;59.9;Sechs Büschel. Mehr gab die Hecke nicht her.;Max;
+02;013;61.6;64.2;Heiltränke sind auch fertig!;Pip;
+02;014;66.6;69.4;Drei Fallen, Chef! Drei Stück!;Toni;
+02;015;72.0;73.4;Mhm.;Max;
+02;017;79.7;82.6;Cali? Kommt Max heute auch?;Pip;
+02;018;84.8;86.9;Max kommt immer.;Cali;
+02;019;89.6;92.4;Früher hat er mir die Tränke getragen.;Pip;
+02;019;93.0;94.6;Früher.;Cali;Off
+02;020;95.4;98.3;Grimm fragt nie was. Deshalb mag ich ihn.;Max;Off
+02;020;98.6;99.7;Hm.;Grimm;
+02;021;100.6;103.7;Cali kommt bestimmt zuerst. Wie immer.;Selin;
+02;022;105.6;109.0;Soll er ruhig. Der Kleine hat eh schon Angst.;Max;
+03;023;110.8;114.2;Grimm vorn. Toni über den Hang.;Max;Off
+03;024;116.4;118.4;Und Selin …;Max;Off
+03;027;130.1;132.6;Donnersippe! Zum Baum!;Max;
+03;028;138.0;139.6;Sie kommen!;Fenja;
+03;029;141.7;144.9;Die Donnersippe. Zum Baum.;Fenja;
+03;030;147.8;150.4;Dann sind wir zuerst da.;Cali;
+03;031;152.6;155.6;Gegen Max? Auf offenem Feld?;Fenja;
+03;032;158.0;160.3;Gerade gegen Max.;Cali;
+04;034;163.4;164.8;Abmarsch.;Brökk;
+04;035;168.1;170.7;Vier gegen vier. Gerecht.;Max;Off
+04;037;177.3;179.4;Wartet auf mich!;Pip;
+04;038;183.7;185.1;Erster.;Cali;Off
+04;039;187.2;190.1;Sieben Beeren. Sieben Treffer.;Cali;Off
+04;040;192.1;195.7;Der Kessel bleibt hier. Wer was braucht, fragt.;Brökk;
+04;041;197.1;201.9;Fenja links am Stamm. Brökk am Kessel. Pip hinter die Wurzeln.;Cali;
+04;042;203.1;205.7;Mich trifft sowieso keiner.;Fenja;
+04;043;207.1;210.9;Er war schneller. Natürlich war er schneller.;Max;Off
+05;045;223.7;226.9;Nur drei. Wo ist die Dunkelelfe?;Fenja;
+05;046;228.3;230.7;Egal. Erst Max.;Cali;
+05;051;253.8;256.9;Ein Wurf, ein Treffer? Von wegen!;Max;
+05;052;257.9;261.1;Guter Wurf, Kleiner. Aber nicht gut genug.;Max;Off
+06;056;281.9;283.9;Daneben!;Fenja;
+06;057;285.7;288.1;Ist es vorbei?;Pip;gedämpft
+06;058;290.2;293.4;Spritzer zählen nicht. Nur Treffer.;Brökk;
+06;059;295.0;298.1;Toni. Natürlich läuft er allein los.;Max;Off
+06;060;302.0;304.5;Rechts! Der Goblin!;Fenja;
+06;062;316.6;318.1;Waaah!;Toni;
+06;063;321.5;324.3;Ich bin getroffen …;Toni;
+06;064;326.5;328.7;Er weint ja.;Pip;
+06;065;331.1;333.9;Die Tränke sind für die Wacht. Regel.;Brökk;
+06;067;341.5;343.3;Ich hab dich.;Grimm;
+06;068;345.1;348.9;Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen.;Max;Off
+07;069;350.9;353.7;Na los, Kleiner! Wirf!;Max;
+07;070;355.1;357.7;Wirf schon. Zeig’s mir.;Max;Off
+07;072;363.1;366.9;Letzten Sommer hat er mir das Werfen beigebracht.;Cali;Off
+07;074;373.5;375.3;Dann eben nicht.;Max;Off
+07;076;382.77;385.57;Das war erst der Anfang!;Max;
+07;077;388.77;392.37;Er ist noch nicht so weit. Aber bald.;Max;Off
+07;078;393.77;397.57;Du hattest ihn. Warum hast du nicht geworfen?;Fenja;
+07;079;399.77;402.37;… Der Wind war falsch.;Cali;
+08;082;412.77;416.37;Meine Fallen hab ich nicht mal benutzt.;Toni;
+08;083;417.77;419.77;Die brauchen wir noch.;Max;
+08;083;420.17;422.77;Sag’s ihm einfach. Gut gemacht.;Max;Off
+08;084;423.77;427.57;Wir halten den Baum. Heute gehört er uns.;Cali;Off
