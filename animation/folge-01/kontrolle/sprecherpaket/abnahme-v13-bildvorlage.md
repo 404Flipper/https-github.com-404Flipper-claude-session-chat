@@ -16,3 +16,10 @@
 v13 und Bildvorlage tragen noch Prolog R12 und den bisherigen Block-Ton. Sir hat danach entschieden: **Prolog R14, Blöcke ElevenLabs-Ton (Fassung 5)**. Für die Sprecher reicht die Bildvorlage zum Timing (Bild und Zeitcodes ändern sich nicht); vor der Auslieferung des Pakets soll ihr Ton gegen die neue M&E getauscht werden. Die Gesamtfassung bekommt den neuen Ton als v14.
 
 Urteil: **Teil 5 abgenommen** (Zeitcodes und Bildvorlage), Tontausch als Auflage.
+
+## Nachtrag: Studio 47e2e5f – Ton nach Sirs Entscheidungen – **Auflage erfüllt**
+- Videoströme von 720p und Bildvorlage MD5-gleich mit 0762862 → Untertitel-Prüfung (66/66 ±2 Bilder) gilt unverändert; Timecode-CSV unverändert.
+- Ton v13 720p: 0–27 s gegen R14 (dc3959c) Versatz 0, −0,2 dB, Korrelation 0,997; ab 27 s gegen ElevenLabs Fassung 5 (5634a21) Versatz 0, −0,06 dB, Korrelation 0,999.
+- Bildvorlage-Ton gegen v13: Versatz 0, Korrelation 0,992; Prolog ohne Stimmen (Sprachband max. +0,7 dB gegen R14-Vorschau); keine Satzlücke (leisestes 0,5-s-Fenster nur ganz am Anfang).
+- Lautheit: 720p −16,3 LUFS / −2,4 dBTP, Bildvorlage −16,4 / −2,1 – bestätigt.
+**v13 und Bildvorlage abgenommen.** Teil 6 (M&E) muss nach Neuberechnung denselben Ton ohne Stimmen liefern; Abgleich mit der Bildvorlage bei der M&E-Prüfung.
