@@ -1,0 +1,26 @@
+{
+ "laenge_s": 438.1666666666667,
+ "bilder_24fps": 10516.0,
+ "rest_unter_gesamt_db": -19.8,
+ "summe_gleich_gesamt_max_abweichung": 1.4901161193847656e-08,
+ "F01_ME_musik": {
+  "lufs": -17.0,
+  "true_peak_dbtp": -1.7
+ },
+ "F01_ME_atmo": {
+  "lufs": -18.8,
+  "true_peak_dbtp": -5.4
+ },
+ "F01_ME_effekte": {
+  "lufs": -15.5,
+  "true_peak_dbtp": -2.1
+ },
+ "F01_ME_rest": {
+  "lufs": -31.7,
+  "true_peak_dbtp": -9.1
+ },
+ "F01_ME_gesamt": {
+  "lufs": -16.1,
+  "true_peak_dbtp": -2.4
+ }
+}
