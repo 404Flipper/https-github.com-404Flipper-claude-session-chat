@@ -12,3 +12,6 @@
 2. **Abschnitte „Probestimme“:** Die Platzhalter sind laut STIMMCHARAKTER-probestimmen.md erwachsene, hochgepitchte TTS-Stimmen und für das Casting nicht maßgeblich; Sir hat sie ohnehin nicht gewollt. Statt einer leeren Platzhalterzeile: „Keine verwertbare Probestimme – Besetzung nach Stimmfarbe oben.“ Keine Platzhalter-Audiodatei ins Paket.
 
 Urteil: **Teil 2 inhaltlich abgenommen**, formal nach den zwei Punkten.
+
+## Nachtrag: Werkstatt e2ada33 – **abgenommen**
+Übersicht nachgerechnet gegen Dialogbuch 4711472: Off/Gedanke/Erzähler und Summen von `sprechlaenge_s` je Figur stimmen exakt (Max 16/41,2 s … Selin 0/2,2 s). „Probestimme“ bei allen acht Figuren ersetzt, „vorläufig“ und zeilen_vorlaeufig.csv entfernt.
