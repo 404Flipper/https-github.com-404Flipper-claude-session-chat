@@ -14,7 +14,7 @@ Alle Figuren sind **echte Kinder aus der Nachbarschaft**, die an Max' Geburtstag
 **Zeilen und Länge:** Nach dem Dialogbuch F01 v12 (`animation/folge-01/sprecher/F01_dialogbuch_v12.csv` und `DIALOGBUCH-F01.md`, Branch `claude/beerenkrieg-elevenlabs`, Commit 4711472). Dort stehen alle 66 Zeilen mit Zeilen-ID, Timecode, Modus und Regie. Die Länge ist die Summe der Spalte `sprechlaenge_s`.
 
 **Für alle Rollen:**
-- **Synchro-Regel der Serie:** Kein Mund bewegt sich, es gibt keine Lippensynchronität (Serienregel). Aufgenommen wird nur nach Timing laut Bildvorlage (Liste in Teil 5), gespielt wird frei.
+- **Synchro-Regel:** Die Münder sind in der Bildvorlage noch geschlossen. In der Endfassung werden sie nach den Aufnahmen animiert. Bild-Zeilen eng am Untertitel (±0,2 s) und deutlich artikuliert; Off, Gedanke und Erzähler frei.
 - **Off-Gedanken** (z. B. bei Max) leiser und näher am Mikrofon sprechen, nicht gespielt laut.
 - **Alter:** Alle Figuren sind Kinder zwischen 7 und 12, auch in der Spielrolle. Besetzung mit Kindern oder mit erwachsenen Sprecherinnen und Sprechern, die glaubwürdig jung klingen (im Anime üblich). Die Figuren sind Kinder, keine Karikaturen.
 - **Ton der Serie:** abenteuerlich und warmherzig, mit leisen, ernsten Momenten (Max und Cali), kein Klamauk.
