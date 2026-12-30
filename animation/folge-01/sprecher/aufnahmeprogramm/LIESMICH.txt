@@ -41,7 +41,7 @@ Es läuft vollständig auf Ihrem Rechner, ohne Internet und ohne Installation.
   des Untertitels. Die Aufnahme endet von selbst kurz nach dem Fenster.
 - Die Münder in der Bildvorlage sind noch geschlossen. In der Endfassung werden sie nach
   Ihren Aufnahmen animiert. Deshalb gilt:
-    Bild-Zeilen: Einsatz auf den Untertitel, +/- 0,2 s
+    Bild-Zeilen: Einsatz auf den Untertitel, +/- 0,2 s, deutlich artikuliert
     Off, Gedanke, Erzähler: frei im Fenster
     Nie länger als der Untertitel.
 - Nach jedem Take prüft das Programm Pegel und Timing und zeigt das Ergebnis farbig an.
