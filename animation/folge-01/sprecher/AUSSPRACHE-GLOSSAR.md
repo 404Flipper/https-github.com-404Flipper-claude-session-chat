@@ -12,10 +12,10 @@ Teil 3 des Sprecherpakets. Erstellt von der ElevenLabs-Abteilung. Grundlage sind
 | Name | IPA | Umschrift | Hinweise |
 |---|---|---|---|
 | Max | [maks] | MAKS | kurzes a |
-| Cali | [ˈkaːli] | KAA-li | Betonung vorn, langes a, „C“ wie K. **Offen:** Ist englisch „Callie“ [ˈkɛli] gemeint? Bitte von Sir bestätigen. Bis dahin gilt KAA-li. |
+| Cali | [ˈkaːli] | KAA-li | Betonung vorn, langes a, „C“ wie K. Nicht englisch „Callie“. **Entschieden (Sir, 30.12.)** |
 | Toni | [ˈtoːni] | TOO-ni | langes o |
 | Grimm | [ɡʁɪm] | GRIMM | kurzes i, Doppel-m kurz |
-| Selin | [zeˈliːn] | se-LIIN | Betonung **hinten**, langes i. Das S am Anfang wie in „Sonne“ (stimmhaft). Wird der Name türkisch ausgesprochen, ist es ein scharfes S [seˈlin]. Bitte von Sir bestätigen. |
+| Selin | [zeˈliːn] | se-LIIN | Betonung **hinten**, langes i. Das S am Anfang stimmhaft wie in „Sonne“, kein scharfes S. **Entschieden (Sir, 30.12.)** |
 | Fenja | [ˈfɛnja] | FEN-ja | kurzes e, „j“ wie in „ja“ |
 | Pip | [pɪp] | PIPP | kurzes i |
 | Brökk | [bʁœk] | BRÖKK | **mit ö**, kurz (wie in „Böck“), hartes k am Ende. Nicht „Brock“ und nicht „Brück“. |
@@ -59,7 +59,7 @@ Teil 3 des Sprecherpakets. Erstellt von der ElevenLabs-Abteilung. Grundlage sind
 
 Ork (Max), Elf (Cali), Fuchsmädchen (Fenja), Sanitäter (Pip), Zwerg (Brökk), Kobold (Toni), Bärenkrieger (Grimm), Dunkelelfe (Selin). Die Rollen färben die Stimme **nicht**: Es sind Kinder, die spielen.
 
-## Offene Punkte für Sir
+## Entscheidungen
 
-1. **Cali:** KAA-li (Vorschlag) oder englisch KEL-li?
-2. **Selin:** stimmhaftes S (se-LIIN, deutsch) oder scharfes S (türkisch)?
+1. **Cali:** KAA-li [ˈkaːli], deutsch, langes a, Betonung vorn. Entschieden (Sir, 30.12.)
+2. **Selin:** se-LIIN [zeˈliːn], stimmhaftes S wie in „Sonne“. Entschieden (Sir, 30.12.)
