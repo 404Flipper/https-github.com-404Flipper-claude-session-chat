@@ -1,5 +1,7 @@
 # Technische Vorgaben Sprachaufnahme – Vorschlag Studio (zur Abstimmung mit der Musikabteilung)
 
+> **Überholt:** Gültig ist die gemeinsam festgelegte Fassung `07-technische-vorgaben.md` der Musikabteilung (claude/beerenkrieg-musik, d3ffacb). Dieser Vorschlag bleibt nur zur Nachvollziehbarkeit.
+
 Stand 30.12.2026, Grundlage Gesamtfassung v12 (5b67c0f). Endgültig wird, was Musikabteilung und Studio gemeinsam festlegen.
 
 ## Bild und Zeit
