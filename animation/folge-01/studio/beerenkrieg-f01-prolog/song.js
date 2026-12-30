@@ -14,13 +14,13 @@ const N = Math.ceil(DURATION * SR);
 const bus = () => new Bus(N);
 // KI=0 baut die Fassung mit Synth-Musik und Synth-Effekten (Runde 9); Standard ist die KI-Fassung (ElevenLabs).
 const KI = process.env.KI !== '0';
-const KI_MUSIK_GAIN = process.env.KI_MUSIK_GAIN ? +process.env.KI_MUSIK_GAIN : 1.0;
+const KI_MUSIK_GAIN = process.env.KI_MUSIK_GAIN ? +process.env.KI_MUSIK_GAIN : (process.env.MUSIK_R12 ? 1.0 : 0.4); // Komposition R14 ist ≈ 8 dB heißer gemischt als R12
 const KI_ATMO = { baum: 3.0, niemandsland: 0.55, hain: 3.6, donnersippe: 0.5 }; // Pegel der Klangräume (Rohpegel −46 / −24 / −35 / −18 LUFS)
 // Lautstärke-Charakter je Szene (dB, statisch): Baum intim, Niemandsland neutral, Hain leicht, Donnersippe schwer
 const SZENEN_DB = { baum: -2, niemandsland: 0, hain: -1, donnersippe: 1.5 };
 const KI_E4 = process.env.KI_E4 ? +process.env.KI_E4 : 17.5, KI_E5 = process.env.KI_E5 ? +process.env.KI_E5 : 18.5; // Sprachband-Absenkung E4 / E5 (dB)
 const motive = bus(); // Leitmotive über der KI-Musik (eigene Spur zum Messen)
-const LM = { flöte: 0.15, streicher: 0.17, blech: 0.12 };
+const LM = process.env.MUSIK_R12 ? { flöte: 0.15, streicher: 0.17, blech: 0.12 } : { flöte: 0.15, streicher: 0.36, blech: 0.15 }; // R14: Antwort +6,5 dB gegen Celesta/Pizzicato der Beeren-Szene, Ruf +2 dB
 const voice = bus(), music = bus(), wind = bus(), nature = bus(), fx = bus();
 const treffer = bus(); // nur zum Messen: die Träger der Trefferpunkte allein (wird nicht gemischt)
 
@@ -165,9 +165,9 @@ if (!KI) {
   const ki = (n) => MIX.loadAudio(path.join(__dirname, 'assets', 'ki', `sfx-${n}.flac`));
   const put = (n, t, g, pan = 0) => { const b = ki(n); const l = Math.cos((pan + 1) * Math.PI / 4) * 1.414, r = Math.sin((pan + 1) * Math.PI / 4) * 1.414; const o = Math.round(t * SR); for (let i = 0; i < b.n; i++) { const j = o + i; if (j < 0 || j >= N) continue; fx.L[j] += b.L[i] * g * l; fx.R[j] += b.R[i] * g * r; } };
   put('trommel', ev.drum - 0.03, 0.55);
-  ['glitzer1', 'glitzer2', 'glitzer3'].forEach((n, k) => put(n, ev.glints[k], [1.0, 0.6, 0.7][k], -0.2 + 0.25 * k));
+  ['glitzer1', 'glitzer2', 'glitzer3'].forEach((n, k) => put(n, ev.glints[k], [1.0, process.env.MUSIK_R12 ? 0.6 : 0.85, 0.7][k], -0.2 + 0.25 * k));
   ev.gusts.forEach((g, k) => put(k % 2 ? 'banner_b' : 'banner_a', g + 0.4 - (k % 2 ? 0.73 : 0.95), [0.45, 0.75, 1.0][k], 0.15)); // Maximum auf das Böen-Maximum (g + 0,4 s)
-  ev.capeGusts.forEach((g, k) => put(k ? 'umhang_b' : 'umhang_a', g + 0.4 - (k ? 0.25 : 0.28), [0.5, 0.32][k], -0.1));
+  ev.capeGusts.forEach((g, k) => put(k ? 'umhang_b' : 'umhang_a', g + 0.4 - (k ? 0.25 : 0.28), [0.5, process.env.MUSIK_R12 ? 0.32 : 0.45][k], -0.1));
   put('donner1', ev.thunder[0] - 0.29, 0.59, 0.2); // +3 dB (Kontrolle Runde 10) // Grollen beginnt auf dem Ereignis, schwillt an
   put('donner2', ev.thunder[1] - 0.01, 0.6);
 }
@@ -246,7 +246,9 @@ if (!KI) {
 } else {
   // KI-Filmmusik (ElevenLabs Music, Abschnittsplan assets/ki/musik-prolog-plan.json mit den Schnittzeiten aus score.js).
   // Ihr Schlag auf dem Schnitt 6 s lag bei 6,04 s und der auf Donner 2 bei 26,04 s: um 70 ms vorgezogen, beide auf ±1 Bild.
-  const KI_VOR = 0.07;
+  // MUSIK_R12=1 nimmt die von Sir abgenommene Komposition aus Runde 12 (70 ms vorgezogen). Standard ist die vielfältigere Komposition
+  // aus Runde 14 (Fassung b von drei): um 0,2 s vorgezogen, dann liegen ihre Akzente auf Donner 2 (±0), den Böen 11,6/13,9 s und Glitzern 9,0 s.
+  const R12 = !!process.env.MUSIK_R12, KI_VOR = R12 ? 0.07 : 0.2;
   // Platz für die Sprecher ohne Satzlücken: feste Absenkung NUR im Sprachband je Musikabschnitt (zwei breite Glocken-EQs
   // bei 600 Hz und 2 kHz). Bass (Taiko, Blech-Fundament) und Höhen bleiben voll. Werte aus der Probemischung mit den
   // Platzhalter-Stimmen (Ziel: Stimme ≥ 10 dB über der Musik im Band 300–3400 Hz). Auf Donner 2 öffnet sich das Band ganz.
@@ -256,7 +258,7 @@ if (!KI) {
     if (k > 0) { const gp = SPRACHBAND[k - 1][1], len = k === SPRACHBAND.length - 1 ? 0.1 : Math.max(0.4, Math.abs(g0 - gp) / 6); if (t < t0 + len) return gp + (g0 - gp) * smooth(t0, t0 + len, t); }
     return g0; };
   const stufen = [...new Set(SPRACHBAND.map((x) => x[1]))].sort((a, b) => b - a);
-  const src = path.join(__dirname, 'assets', 'ki', 'musik-prolog.flac');
+  const src = path.join(__dirname, 'assets', 'ki', R12 ? 'musik-prolog-r12.flac' : 'musik-prolog.flac');
   fs.mkdirSync(path.join(__dirname, 'out'), { recursive: true });
   const fassung = stufen.map((g) => {
     if (g === 0) return MIX.loadAudio(src, { at: -KI_VOR, length: DURATION });
@@ -267,8 +269,9 @@ if (!KI) {
   for (let i = 0; i < N; i++) {
     const g = sbAt(i / SR); let k = 0; while (k + 1 < stufen.length && g < stufen[k + 1]) k++;
     const k2 = Math.min(k + 1, stufen.length - 1), u = k2 === k ? 0 : Math.min(1, Math.max(0, (stufen[k] - g) / (stufen[k] - stufen[k2])));
-    music.L[i] += KI_MUSIK_GAIN * ((1 - u) * fassung[k].L[i] + u * fassung[k2].L[i]);
-    music.R[i] += KI_MUSIK_GAIN * ((1 - u) * fassung[k].R[i] + u * fassung[k2].R[i]);
+    const sg = R12 ? 1 : 10 ** ((-3.5 * inShot(i / SR, [S.s4[0], ev.thunder[0]], 0.4)) / 20); // R14: Hain-Abschnitt −3,5 dB (dichte Tanzmusik, Calis Satz)
+    music.L[i] += KI_MUSIK_GAIN * sg * ((1 - u) * fassung[k].L[i] + u * fassung[k2].L[i]);
+    music.R[i] += KI_MUSIK_GAIN * sg * ((1 - u) * fassung[k].R[i] + u * fassung[k2].R[i]);
   }
   // Leitmotive (LEITMOTIVE.md) über der KI-Musik, Wunsch von Sir (28.12.). Die KI-Musik steht in D-Dorisch (gemessen 94–97 %),
   // die Motive passen ohne Reibung. Zeiten aus score.js (musik.*): alle Melodien liegen in den Lücken zwischen den Sätzen;
@@ -282,7 +285,7 @@ if (!KI) {
     const fl2 = C.flute(M.wachtMotiv.map(([n, t, d]) => [n, t - M.wachtMotiv[0][1], d]), { bright: 0.7, seed: 6 });
     mot.addMono(fl2, M.wachtMotiv[0][1], LM.flöte * 1.5, -0.25); // Wacht leicht links, vom Donner abgebrochen (wachtBis)
     const ruf = (t, okt, g, stab, oktaven = [[0, 1], [12, 0.5]]) => [[sc.m('D2'), 0, 0.28], [sc.m('F2'), 0.32, 0.7]].forEach(([n, d0, d]) => { for (const [o, k] of oktaven) { const b = I.brassNote(n + 12 * okt + o, d, { bright: 0.8, stab, seed: n + o }); mot.addStereo(b.L.map((v) => v * 0.85), b.R, t + d0, g * k); } });
-    ruf(ev.thunder[0] + 0.5, 0, LM.blech * 1.3, false, [[0, 1]]); // nur tief: reicht in Max' Satz hinein       // Donnersippe-Ruf tief, nach dem Grollen, leicht rechts
+    ruf(ev.thunder[0] + 0.5, 0, LM.blech * 1.5, false, [[0, 1]]); // nur tief: reicht in Max' Satz hinein       // Donnersippe-Ruf tief, nach dem Grollen, leicht rechts
     ruf(ev.thunder[1], 1, LM.blech * 3.2, true);         // auf Donner 2 eine Oktave höher, als Teil des Höhepunkts
     // Luft vor den Treffern (Kontrolle Runde 12): Motive 0,3 s vor Trommel, Glitzern und Donner 1 um 12 dB leiser, weiche Rampen;
     // Ende der Baum-Flöte (6,3–6,65 s) um 3 dB leiser; Wacht-Anfang während der Umhang-Böe 2 um 4 dB leiser.

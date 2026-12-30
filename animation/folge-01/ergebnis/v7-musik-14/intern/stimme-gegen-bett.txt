@@ -1,0 +1,5 @@
+c1 Bett gesamt 18.6 dB ok | Sprachband 300–3400 Hz: Stimme -24.4  Musik -46.1  → Abstand 21.7 dB ok  (Wind -50.2)
+m2 Bett gesamt 16.1 dB ok | Sprachband 300–3400 Hz: Stimme -25.1  Musik -42.6  → Abstand 17.5 dB ok  (Wind -52.2)
+c3 Bett gesamt 13.2 dB ok | Sprachband 300–3400 Hz: Stimme -24.1  Musik -39.5  → Abstand 15.4 dB ok  (Wind -41.8)
+c4 Bett gesamt 10.7 dB ok | Sprachband 300–3400 Hz: Stimme -25.4  Musik -37.5  → Abstand 12.1 dB ok  (Wind -44.1)
+m5 Bett gesamt 11.0 dB ok | Sprachband 300–3400 Hz: Stimme -22.8  Musik -34.6  → Abstand 11.8 dB ok  (Wind -43.5)

@@ -1,0 +1,2 @@
+musik-prolog-r12.flac   Baum 90 bpm (0.30) · Beeren 60 bpm (0.20) · Niemandsland 90 bpm (0.56) · Hain 60 bpm (0.25) · Donnersippe 60 bpm (0.42) · Höhepunkt 60 bpm (0.32)
+musik-prolog.flac       Baum frei (0.03) · Beeren frei (0.13) · Niemandsland 146 bpm (0.19) · Hain frei (0.13) · Donnersippe frei (0.13) · Höhepunkt 55 bpm (0.19)

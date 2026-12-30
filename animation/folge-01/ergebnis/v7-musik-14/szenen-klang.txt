@@ -1,0 +1,10 @@
+== beerenkrieg-f01-prolog-v7-musik-13.mp4
+  Baum         Tief  15 %  Mitte  56 %  Hoch 29.1 %  · Stereobreite -5.1 dB
+  Niemandsland Tief  27 %  Mitte  40 %  Hoch 33.4 %  · Stereobreite -4.2 dB
+  Hain         Tief  14 %  Mitte  46 %  Hoch 40.5 %  · Stereobreite -2.2 dB
+  Donnersippe  Tief  54 %  Mitte  39 %  Hoch  7.2 %  · Stereobreite -3.4 dB
+== beerenkrieg-f01-prolog-v7-musik-14.mp4
+  Baum         Tief  10 %  Mitte  60 %  Hoch 29.1 %  · Stereobreite -4.5 dB
+  Niemandsland Tief  23 %  Mitte  43 %  Hoch 33.6 %  · Stereobreite -4.1 dB
+  Hain         Tief   5 %  Mitte  42 %  Hoch 52.7 %  · Stereobreite -1.5 dB
+  Donnersippe  Tief  55 %  Mitte  38 %  Hoch  7.1 %  · Stereobreite -3.5 dB

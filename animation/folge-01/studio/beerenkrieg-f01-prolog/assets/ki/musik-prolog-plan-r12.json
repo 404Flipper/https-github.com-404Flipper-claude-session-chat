@@ -1,0 +1,149 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "epic fantasy anime soundtrack",
+   "hybrid orchestral score",
+   "cinematic film score",
+   "D minor, dorian colour",
+   "around 90 bpm",
+   "wooden flute, harp, strings, low brass, taiko drums",
+   "wide dynamic arc from intimate to massive",
+   "instrumental"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "lyrics",
+   "singing",
+   "pop",
+   "EDM",
+   "rock drum kit",
+   "electric guitar",
+   "synth lead",
+   "comedy",
+   "cheesy"
+  ],
+  "sections": [
+   {
+    "section_name": "Old Tree",
+    "duration_ms": 6000,
+    "lines": [],
+    "positive_local_styles": [
+     "sacred ancient tree at dawn",
+     "solo wooden flute, sparse",
+     "soft harp arpeggios",
+     "low sustained string pedal on D",
+     "intimate, quiet, leaves space for narration"
+    ],
+    "negative_local_styles": [
+     "drums",
+     "brass",
+     "loud",
+     "dense"
+    ]
+   },
+   {
+    "section_name": "Glowing Berries",
+    "duration_ms": 5000,
+    "lines": [],
+    "positive_local_styles": [
+     "warm strings swell",
+     "gentle celesta sparkles",
+     "wonder and reverence",
+     "quiet under narration"
+    ],
+    "negative_local_styles": [
+     "drums",
+     "brass",
+     "lead melody in midrange"
+    ]
+   },
+   {
+    "section_name": "No Man's Land",
+    "duration_ms": 6000,
+    "lines": [],
+    "positive_local_styles": [
+     "driving spiccato string ostinato",
+     "low taiko heartbeat",
+     "rising tension and suspense",
+     "crescendo",
+     "dark, restrained midrange"
+    ],
+    "negative_local_styles": [
+     "flute melody",
+     "bright major chords",
+     "choir"
+    ]
+   },
+   {
+    "section_name": "Grove of the Watch",
+    "duration_ms": 4750,
+    "lines": [],
+    "positive_local_styles": [
+     "bright hopeful flute motif",
+     "harp glissando",
+     "light strings, F major colour",
+     "gentle and moderate volume, clearly softer than the finale"
+    ],
+    "negative_local_styles": [
+     "heavy percussion",
+     "dark",
+     "brass",
+     "loud",
+     "climax"
+    ]
+   },
+   {
+    "section_name": "Thunder Clan Rising",
+    "duration_ms": 4200,
+    "lines": [],
+    "positive_local_styles": [
+     "ominous low brass drone",
+     "steady low taiko pulse",
+     "menacing low strings",
+     "growing louder continuously",
+     "low register, restrained midrange under narration"
+    ],
+    "negative_local_styles": [
+     "flute",
+     "harp",
+     "high lead melody",
+     "vocals",
+     "fade out",
+     "ending"
+    ]
+   },
+   {
+    "section_name": "Thunder Clan Climax",
+    "duration_ms": 4000,
+    "lines": [],
+    "positive_local_styles": [
+     "massive orchestral hit on the downbeat",
+     "full brass and huge taiko ensemble",
+     "loudest moment of the piece",
+     "sustained power, no fade out"
+    ],
+    "negative_local_styles": [
+     "fade out",
+     "silence",
+     "quiet ending",
+     "flute",
+     "vocals"
+    ]
+   },
+   {
+    "section_name": "Tail",
+    "duration_ms": 3000,
+    "lines": [],
+    "positive_local_styles": [
+     "sustained brass and taiko power continues",
+     "ringing orchestra"
+    ],
+    "negative_local_styles": [
+     "silence",
+     "flute"
+    ]
+   }
+  ]
+ },
+ "respect_sections_durations": true
+}
