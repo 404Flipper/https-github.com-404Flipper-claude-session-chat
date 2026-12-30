@@ -1,8 +1,8 @@
 """M&E-Stems der ganzen Folge 1 (Sprecherpaket Teil 6, Musikabteilung).
 
-Setzt Prolog-Stems (aus song.js, Runde 12, ME_STEMS-Ausgabe me-*.wav) und Block-Stems (me_stems_bloecke.py)
+Setzt Prolog-Stems (aus song.js, ME_STEMS-Ausgabe me-*.wav; Runde 14 seit 30.12.) und Block-Stems (me_stems_bloecke.py)
 aneinander, in der Reihenfolge und Länge von szenen/gesamt_zusammensetzen.py (v12):
-  Gesamt-M&E = Prolog-Mischung Runde 12 (verlustfreie WAV, 27,0 s; v12 nimmt deren AAC-Kopie) + Blockmischung.
+  Gesamt-M&E = verlustfreie Prolog-Mischung (music.wav, 27,0 s) + Blockmischung.
 Die Stem-Summe weicht davon nur durch die Begrenzer (Prolog-Master, Block-Normierung) ab; dieser Unterschied wird als
 eigener Stem „rest“ ausgegeben. Atmo + Musik + Effekte + Rest = Gesamt-M&E (bis auf Rundung).
 
@@ -32,7 +32,7 @@ def laenge(x, n):
 NP = int(round(PROLOG_S * SR))
 pro = {k: laenge(lade(f'{PRO}/me-{k}.wav'), NP) for k in ('musik', 'atmo', 'fx')}
 blk = {k: lade(f'{BLK}/bloecke_{k}.wav') for k in ('musik', 'atmo', 'fx')}
-pro_mix = laenge(lade(PRO_MP4), NP)  # verlustfreie Prolog-Mischung Runde 12 (27,0 s)
+pro_mix = laenge(lade(PRO_MP4), NP)  # verlustfreie Prolog-Mischung (27,0 s)
 blk_mix = lade(f'{BLK}/bloecke_mix.wav')
 NB = len(blk_mix)
 stems = {k: np.concatenate([pro[k], laenge(blk[k], NB)]) for k in pro}

@@ -1,34 +1,37 @@
 # Sprecherpaket Folge 1 · Teil 6: Ton ohne Sprache (M&E)
 
-Musikabteilung, 30.12.2026. Grundlage ist die Gesamtfassung **v12** (Studio, 5b67c0f); darin der Prolog in **Runde 12** (Musikabteilung 7e9effd).
+Musikabteilung, 30.12.2026. Grundlage ist die Gesamtfassung **v12** (Studio, 5b67c0f), Prolog jetzt in **Runde 14** (Musikabteilung dc3959c, Entscheidung Sir 30.12.). Blöcke, Länge und Nullpunkt sind unverändert.
 
 ## Dateien
 Alle Dateien: FLAC, 48 kHz, 24 bit, Stereo, **438,167 s = 10 516 Bilder bei 24 fps**, Start bei Timecode 00:00:00:00 wie die Bildvorlage.
 
 | Datei | Inhalt | integriert | True Peak |
 |---|---|---|---|
-| `F01_ME_gesamt.flac` | fertige Mischung aus Musik und Effekten, ohne Stimmen. Das ist der Ton von v12 (dort als AAC-Kopie) | −16,1 LUFS | −2,4 dBTP |
-| `F01_ME_musik.flac` | Musik: Prolog-Filmmusik (KI-Musik + Leitmotive), Blockmusik (Akkordbett und Puls) | −17,0 LUFS | −1,7 dBTP |
-| `F01_ME_atmo.flac` | Atmo: Wind, Grillen, Blätter, Klangbetten der Blöcke | −18,8 LUFS | −5,4 dBTP |
+| `F01_ME_gesamt.flac` | fertige Mischung aus Musik und Effekten, ohne Stimmen: Prolog Runde 14 (verlustfreie Mischung) + Blöcke wie in v12 | −16,0 LUFS | −2,4 dBTP |
+| `F01_ME_musik.flac` | Musik: Prolog-Filmmusik (KI-Musik + Leitmotive), Blockmusik (Akkordbett und Puls) | −16,9 LUFS | −2,5 dBTP |
+| `F01_ME_atmo.flac` | Atmo: Wind, Grillen, Blätter, Klangbetten der Blöcke | −19,2 LUFS | −4,9 dBTP |
 | `F01_ME_effekte.flac` | Geräusche: Trommel, Glitzern, Banner, Umhang, Donner, Würfe, Explosionen … | −15,5 LUFS | −2,1 dBTP |
-| `F01_ME_rest.flac` | Rest der Begrenzer (Prolog-Master, Block-Normierung), damit die Summe exakt aufgeht | −31,7 LUFS | −9,1 dBTP |
+| `F01_ME_rest.flac` | Rest des Begrenzers der Block-Normierung, damit die Summe exakt aufgeht | −31,5 LUFS | −9,1 dBTP |
 | `F01_ME_einstellungen.csv` | 95 Einstellungen mit Timecode Ein/Aus, Atmo und Geräuschen | | |
 | `me-messung.json` | Messwerte | | |
 
-**Musik + Atmo + Effekte + Rest = Gesamt** (größte Abweichung 1,5·10⁻⁸). Der Rest liegt 19,8 dB unter der Gesamtmischung. Er stammt fast nur aus Geräuschspitzen,
+**Musik + Atmo + Effekte + Rest = Gesamt** (größte Abweichung 1,5·10⁻⁸). Der Rest liegt 20,4 dB unter der Gesamtmischung. Im Prolog ist er praktisch null (−140 dB), weil dort auch die Kompressor- und Begrenzerkurve des Masters auf jeden Stem übertragen wird.
+In den Blöcken stammt er fast nur aus Geräuschspitzen,
 an denen der Begrenzer der Blöcke bis zu 21,6 dB eingreift (Energie zu 83 % über 8 kHz). Wer nur Musik, Atmo und Effekte mischt, hört an diesen Stellen etwas
 offenere Spitzen als in v12. Die Lautheit bleibt gleich.
 
-**Geprüft:** Die Gesamtmischung deckt sich mit dem Ton von v12 (Teil 1 und Teil 2) bis auf −17,1 / −18,8 dB Rest; das ist die AAC-Codierung der Videos.
-Die Blockmischung habe ich mit den Werkzeugen des Studios neu gerechnet: Gegen v12 ergibt sich kein Versatz (0 Samples).
-Das Prolog-Neurendern ist bitgleich mit Runde 12 (neu codiert ergibt es dasselbe MP4).
+**Geprüft:** Ab 27,0 s (Blöcke) sind alle Stems sampelgleich mit dem abgenommenen Stand (Runde-12-Prolog). Die Blockmischung deckt sich mit dem Ton von v12 bis auf die AAC-Codierung der Videos
+(−17,1 / −18,8 dB Rest), ohne Versatz (0 Samples). Das Prolog-Neurendern ist bitgleich mit Runde 14: Neu codiert ergibt es denselben Ton wie das freigegebene MP4 (dc3959c).
+Die Gesamtfassung mit dem Prolog in Runde 14 liefert das Studio (v13 oder später); bis dahin weicht der Prolog in v12 (Runde 12) von dieser M&E ab.
 
 ## Wie es gebaut ist (wiederholbar)
 - Blöcke: `animation/musik/werkzeuge/me_stems_bloecke.py`, im Ordner `animation/werkzeuge` eines Checkouts von v12 (5b67c0f). Es nutzt `block_ton` des Studios
   und wendet jede Verstärkungskurve (Treffer-Platz, Ausgleich, gleichmaessig, Blenden, Normierung) identisch auf jeden Stem an. Den Begrenzer-Versatz
   (48 Samples = 1 ms) und die Begrenzer-Reduktion überträgt es als Kurve.
-- Prolog: `song.js` im Stand 7e9effd mit Stem-Ausgabe (`me-*.wav`): dieselben Verstärkungskurven (Abschnittsausgleich, Kompression, Blenden, Master-Verstärkung).
-- Zusammensetzen: `animation/musik/werkzeuge/me_stems_gesamt.py`.
+- Prolog: `song.js` im Stand dc3959c mit `animation/musik/werkzeuge/me_prolog_r14_stems.patch` (Stem-Ausgabe `me-*.wav`): dieselben Verstärkungskurven (Abschnittsausgleich,
+  Kompression, Hochpass, Blenden) und die Verstärkung des Masters je Sample (Drive × Kompressor × Begrenzer). Aufruf `STEMS=1 node song.js`.
+  (Der Runde-12-Stand ist mit `me_prolog_r12_stems.patch` auf 7e9effd wiederholbar.)
+- Zusammensetzen: `animation/musik/werkzeuge/me_stems_gesamt.py <prolog-out> <prolog-out>/music.wav <block-ordner> <ausgabe>`.
 
 ## Pegelvorgabe für die Sprachaufnahme und die Endmischung
 - **Aufnahme:** siehe `../07-technische-vorgaben.md` (Spitze etwa −12 dBFS, Rufe höchstens −6 dBFS, nichts begrenzt).
@@ -42,5 +45,4 @@ Das Prolog-Neurendern ist bitgleich mit Runde 12 (neu codiert ergibt es dasselbe
   damit nichts ins Mikrofon übersprechen kann.
 
 ## Hinweis zum Prolog
-Sir hat am 28.12. Runde 12 übernommen; die Runden 13 (Klangräume je Szene) und 14 (vielfältigere Komposition) liegen bei der Kontrolle bzw. bei Sir.
-Übernimmt Sir eine davon, rechne ich die Stems neu (gleiches Verfahren, nur der Prolog ändert sich; Länge und Timecode bleiben).
+Sir hat am 30.12. **Runde 14** für den Prolog entschieden (vorher Runde 12, 28.12.). Die Stems sind damit neu gerechnet; nur die ersten 27,0 s haben sich geändert.

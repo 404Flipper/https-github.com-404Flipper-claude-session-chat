@@ -1,9 +1,9 @@
 teil;einstellung;tc_ein;tc_aus;start_s;ende_s;atmo_und_geraeusche
-Prolog;P-E1;00:00:00:00;00:00:06:00;0.000;6.000;Prolog-Ton Runde 12: Synth-Wind, KI-Effekte, KI-Musik mit Leitmotiven
-Prolog;P-E2;00:00:06:00;00:00:11:00;6.000;11.000;Prolog-Ton Runde 12: Synth-Wind, KI-Effekte, KI-Musik mit Leitmotiven
-Prolog;P-E3;00:00:11:00;00:00:17:00;11.000;17.000;Prolog-Ton Runde 12: Synth-Wind, KI-Effekte, KI-Musik mit Leitmotiven
-Prolog;P-E4;00:00:17:00;00:00:22:00;17.000;22.000;Prolog-Ton Runde 12: Synth-Wind, KI-Effekte, KI-Musik mit Leitmotiven
-Prolog;P-E5;00:00:22:00;00:00:27:00;22.000;27.000;Prolog-Ton Runde 12: Synth-Wind, KI-Effekte, KI-Musik mit Leitmotiven
+Prolog;P-E1;00:00:00:00;00:00:06:00;0.000;6.000;Prolog-Ton Runde 14: Synth-Wind, KI-Atmo Klangraum Baum, KI-Effekte, KI-Musik mit Leitmotiven
+Prolog;P-E2;00:00:06:00;00:00:11:00;6.000;11.000;Prolog-Ton Runde 14: Synth-Wind, KI-Atmo Klangraum Baum, KI-Effekte, KI-Musik mit Leitmotiven
+Prolog;P-E3;00:00:11:00;00:00:17:00;11.000;17.000;Prolog-Ton Runde 14: Synth-Wind, KI-Atmo Klangraum Niemandsland, KI-Effekte, KI-Musik mit Leitmotiven
+Prolog;P-E4;00:00:17:00;00:00:22:00;17.000;22.000;Prolog-Ton Runde 14: Synth-Wind, KI-Atmo Klangraum Hain, KI-Effekte, KI-Musik mit Leitmotiven
+Prolog;P-E5;00:00:22:00;00:00:27:00;22.000;27.000;Prolog-Ton Runde 14: Synth-Wind, KI-Atmo Klangraum Donnersippe, KI-Effekte, KI-Musik mit Leitmotiven
 Block 01;006;00:00:27:00;00:00:32:00;27.000;32.000;hain
 Block 01;007;00:00:32:00;00:00:37:00;32.000;37.000;fels
 Block 01;008;00:00:37:00;00:00:42:00;37.000;42.000;stille | herzschlag@1.4;herzschlag@2.4

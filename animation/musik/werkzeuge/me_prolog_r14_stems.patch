@@ -1,0 +1,85 @@
+diff --git a/animation/folge-01/studio/beerenkrieg-f01-prolog/engine/audio/mix.js b/animation/folge-01/studio/beerenkrieg-f01-prolog/engine/audio/mix.js
+index 237e498..d68f46b 100644
+--- a/animation/folge-01/studio/beerenkrieg-f01-prolog/engine/audio/mix.js
++++ b/animation/folge-01/studio/beerenkrieg-f01-prolog/engine/audio/mix.js
+@@ -116,13 +116,14 @@ function master(b, drive = 0.8, ceiling = 0.84, { truePeak = true, lufs: target
+ function masterOnce(b, drive, ceiling, truePeak) {
+   const N = b.n;
+   let env = 0;
++  const G = new Float32Array(N); // ME_STEMS: Verstärkung je Sample (Drive × Kompressor × Begrenzer)
+   for (let i = 0; i < N; i++) {
+     const l = b.L[i] * drive, r = b.R[i] * drive;
+     const lvl = Math.max(Math.abs(l), Math.abs(r));
+     env = lvl > env ? env + (lvl - env) * 0.002 : env + (lvl - env) * 0.00008;
+     const thr = 0.5;
+     const g = env > thr ? Math.pow(thr / env, 0.35) : 1;
+-    b.L[i] = l * g; b.R[i] = r * g;
++    b.L[i] = l * g; b.R[i] = r * g; G[i] = drive * g;
+   }
+   const la = Math.round(0.004 * SR);
+   const peak = new Float32Array(N);
+@@ -143,9 +144,11 @@ function masterOnce(b, drive, ceiling, truePeak) {
+   let g = 1;
+   for (let i = 0; i < N; i++) {
+     g = want[i] < g ? want[i] : g + (want[i] - g) * 0.0006;
++    G[i] *= g;
+     b.L[i] = Math.max(-ceiling, Math.min(ceiling, b.L[i] * g));
+     b.R[i] = Math.max(-ceiling, Math.min(ceiling, b.R[i] * g));
+   }
++  masterOnce.gain = G;
+ }
+ 
+ // Lo-fi tape: slow wow + fast flutter (a modulated delay line), a gentle low-pass and soft saturation.
+@@ -221,4 +224,5 @@ function mixdown(stems, gains, { stemDir = null } = {}) {
+   return out;
+ }
+ 
++master.gainCurve = () => masterOnce.gain;
+ module.exports = { sidechain, gate, fadeOut, highpass, master, lufs, lofi, duck, loadAudio, writeWav, mixdown };
+diff --git a/animation/folge-01/studio/beerenkrieg-f01-prolog/song.js b/animation/folge-01/studio/beerenkrieg-f01-prolog/song.js
+index 3ffbe0e..7114707 100644
+--- a/animation/folge-01/studio/beerenkrieg-f01-prolog/song.js
++++ b/animation/folge-01/studio/beerenkrieg-f01-prolog/song.js
+@@ -379,7 +379,7 @@ function anheben(b, { maxDb = KI ? 3 : 6, ramp = 0.4 } = {}) { // KI-Fassung: h
+   const gAt = (t) => { let k = shotsS.findIndex(([a, c]) => t >= a && t < c); if (k < 0) k = shotsS.length - 1;
+     if (k < shotsS.length - 1) { const c = shotsS[k][1], d = gdb[k + 1] - gdb[k], len = Math.max(ramp, Math.abs(d) / 3); if (t > c - len) return gdb[k] + d * smooth(c - len, c, t); }
+     return gdb[k]; };
+-  for (let i = 0; i < b.n; i++) { const x = 10 ** (gAt(i / SR) / 20); b.L[i] *= x; b.R[i] *= x; }
++  for (let i = 0; i < b.n; i++) { const x = 10 ** (gAt(i / SR) / 20); b.L[i] *= x; b.R[i] *= x; if (globalThis.ME) for (const e of Object.values(globalThis.ME)) { e.L[i] *= x; e.R[i] *= x; } }
+ }
+ function verdichten(b, { ratio = 2, attack = 0.03, release = 0.4, maxRed = 6, knee = 0 } = {}) {
+   // Schwelle: Lautheit der Spur außerhalb der Sätze (RMS 50 ms), damit nur das obere Drittel verdichtet wird
+@@ -396,7 +396,7 @@ function verdichten(b, { ratio = 2, attack = 0.03, release = 0.4, maxRed = 6, kn
+     const over = Math.max(0, lvl(i) - thr), want = Math.min(maxRed, over * (1 - 1 / ratio)) * (1 - aus(i / SR));
+     red = want > red ? aA * red + (1 - aA) * want : aR * red + (1 - aR) * want;
+     maxR = Math.max(maxR, red);
+-    const x = 10 ** (-red / 20); b.L[i] *= x; b.R[i] *= x;
++    const x = 10 ** (-red / 20); b.L[i] *= x; b.R[i] *= x; if (globalThis.ME) for (const e of Object.values(globalThis.ME)) { e.L[i] *= x; e.R[i] *= x; }
+   }
+   verdichten.info = `Schwelle ${thr.toFixed(1)} dB, größte Absenkung ${maxR.toFixed(1)} dB`;
+ }
+@@ -406,12 +406,14 @@ const PLATZ = !!process.env.PLATZ_FUER_STIMME;
+ let mix = ref, NAME = 'music_mit_stimme.wav', info = '', M2LAST = null;
+ if (!MIT_STIMME) {
+   mix = MIX.mixdown({ music, wind, nature, fx }, GAIN);
++  // ME_STEMS (Sprecherpaket Teil 6): Einzelspuren mit denselben Verstärkungskurven wie die Mischung
++  globalThis.ME = { musik: MIX.mixdown({ music }, GAIN), atmo: MIX.mixdown({ wind, nature }, GAIN), fx: MIX.mixdown({ fx }, GAIN) };
+   if (PLATZ) { finish(mix); MIX.master(mix, MR.drive); NAME = 'music_platz_fuer_stimme.wav'; }
+   else {
+-    MIX.highpass(mix, 30);
++    MIX.highpass(mix, 30); if (globalThis.ME) for (const e of Object.values(globalThis.ME)) MIX.highpass(e, 30);
+     if (process.env.RADIKAL) { einheitlich(mix); einheitlich(mix, { win: 0.3, smooth: 0.25, maxCut: 6, maxBoost: 6 }); } // Runde 5, nicht freigegeben
+     else { anheben(mix); verdichten(mix); } // Runde 6
+-    finish(mix);
++    finish(mix); if (globalThis.ME) for (const e of Object.values(globalThis.ME)) finish(e);
+     // Ziel −16 LUFS im fertigen MP4. Das AAC-MP4 misst bei dieser Spur 0,5 LU leiser als die WAV (ffmpeg ebur128), daher −15,5.
+     const M2 = MIX.master(mix, 0.8, KI ? 0.75 : undefined, { lufs: process.env.LUFS ? parseFloat(process.env.LUFS) : (KI ? -15.8 : -15.5) }); // KI-Fassung: Limiter-Grenze −2,5 dBTP (dichtes Blech schwingt bei AAC über), −16 LUFS im MP4 für True-Peak-Reserve (Kontrolle Runde 10)
+     M2LAST = M2;
+@@ -420,6 +422,7 @@ if (!MIT_STIMME) {
+   }
+ }
+ MIX.writeWav(path.join(out, NAME), mix);
++if (globalThis.ME && typeof M2LAST !== 'undefined' && M2LAST) for (const [k, e] of Object.entries(globalThis.ME)) { const G = MIX.master.gainCurve(); for (let i = 0; i < e.n; i++) { e.L[i] *= G[i]; e.R[i] *= G[i]; } MIX.writeWav(path.join(out, `me-${k}.wav`), e); }
+ // PRUEF_VO=1: Prüf-Mischung für die Kontrolle – die fertige Spur plus Platzhalter-Stimmen (assets/vo), Stimme so laut
+ // wie in der Referenz eingemessen (Verstärkung des Masters aus der Referenz × Verhältnis der beiden Master).
+ if (process.env.PRUEF_VO && !MIT_STIMME && !PLATZ) {
