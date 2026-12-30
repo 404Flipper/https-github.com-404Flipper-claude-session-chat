@@ -163,3 +163,5 @@ Eigene Messung (Vorschau ohne Stimmen):
 - Treffer: laut vor-den-treffern.txt alle auf oder über R13, nur Banner 3 4,4 → 4,1 dB (−0,3 dB, unter der Hörschwelle). Stimme gegen Bett 10,7–18,6 dB, ausreichend.
 
 Urteil: **technisch freigegeben.** Ob „vielfältiger“ erreicht ist, ist Geschmack – gemessen ist die Abwechslung vor allem rhythmisch. Vorschau an Sir zur Entscheidung R13 oder R14.
+
+**Entscheidung Sir (30.12., an die Kontrolle): Prolog-Musik = Runde 14 (Musik dc3959c).** Folgen: M&E-Stems (Sprecherpaket Teil 6) mit R14-Prolog neu rechnen und erneut prüfen; Gesamtfassung/Bildvorlage mit R14-Prolog. Offen bleibt Sirs Wahl ElevenLabs-Ton (v5) gegen bisherigen Ton für die Blöcke.
