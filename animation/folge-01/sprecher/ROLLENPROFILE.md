@@ -14,7 +14,7 @@ Alle Figuren sind **echte Kinder aus der Nachbarschaft**, die an Max' Geburtstag
 **Zeilen und Länge:** Die Werte sind *vorläufig*. Gezählt sind die 66 Zeilen der Referenz-Untertitel der Kontrolle (`animation/folge-01/kontrolle/sprecherpaket/referenz-untertitel-v12.csv`, Branch `claude/beerenkrieg-kontrolle`), die bis zum Dialogbuch als Grundlage gelten. Die Länge ist geschätzt (Silben ÷ 4 pro Sekunde, ruhiges Kindertempo). Die verbindlichen Werte mit Zeilen-ID und Timecode stehen im Dialogbuch (Teil 1); nach dessen Lieferung werden sie hier ersetzt. Die Liste je Zeile steht in `zeilen_vorlaeufig.csv`.
 
 **Für alle Rollen:**
-- **Synchro-Regel der Serie:** Kaum ein Mund ist im Bild in Bewegung. Sprecher erscheinen von hinten, im Profil, verdeckt oder sind Off. Es gibt also kaum Lippensynchronität, aber Timing auf den Schnitt (Liste in Teil 5).
+- **Synchro-Regel der Serie:** Kein Mund bewegt sich, es gibt keine Lippensynchronität (Serienregel). Aufgenommen wird nur nach Timing laut Bildvorlage (Liste in Teil 5), gespielt wird frei.
 - **Off-Gedanken** (z. B. bei Max) leiser und näher am Mikrofon sprechen, nicht gespielt laut.
 - **Alter:** Alle Figuren sind Kinder zwischen 7 und 12, auch in der Spielrolle. Besetzung mit Kindern oder mit erwachsenen Sprecherinnen und Sprechern, die glaubwürdig jung klingen (im Anime üblich). Die Figuren sind Kinder, keine Karikaturen.
 - **Ton der Serie:** abenteuerlich und warmherzig, mit leisen, ernsten Momenten (Max und Cali), kein Klamauk.
@@ -57,7 +57,7 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
 - **Wesen:** Ernst, kontrolliert, verantwortungsbewusst; führt seine Gruppe ruhig. Unter der Ruhe sitzt Max' Weggang: Wut, Stolz und Zuneigung zugleich. Im entscheidenden Moment wirft er nicht und gibt es nicht zu.
 - **Stimmfarbe:** Ein echter Zehnjähriger, klar, hell, für sein Alter eher ruhig-tief, wenig Vibrato. Keine Elfen-Ätherik.
 - **Tempo/Sprechweise:** Knapp, entschieden, kurze Sätze. Keine großen Ausbrüche; Gefühl liegt im Unterton. In der Rückblende (Off) weicher, erinnernd.
-- **Eigenheiten:** Spricht fast nie mehr als zwei Sätze. Der Mund ist meist im Kapuzenschatten (kein Lippensync). Die letzte Zeile mit Zögern davor.
+- **Eigenheiten:** Spricht fast nie mehr als zwei Sätze. Die letzte Zeile mit Zögern davor.
 - **Prolog (Off-Erzähler, P1, P3 und P4):** „Das ist der Alte Baum.“ · „Wer ihn verliert, hat nichts.“ · „Früher gab es nur eine Armee.“ Cali eröffnet die Folge. Im Prolog erzählen beide Brüder aus dem Off (Drehbuch, `AUFTRAG-studio.md`). Ruhiger und rückblickend als in der Handlung, sachlich mit leiser Bitterkeit bei „Früher“.
 - **Vorsprechtext:**
   1. „Max kommt immer.“ *(ruhige Gewissheit, kein Lob)*
@@ -97,7 +97,7 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
 - **Wesen:** Bedächtig, ordentlich, Regelmensch, wortkarg, trockener Humor ohne es zu merken. Verlässlich, aber stur.
 - **Stimmfarbe:** Ein Neunjähriger, für ein Kind tief und brummig, rund. Er verstellt sich gern. Kein alter Zwerg.
 - **Tempo/Sprechweise:** Langsam, Punkt hinter jedem Satz. Zahlen und Regeln wie Tatsachen.
-- **Eigenheiten:** Kurze Feststellungen ohne Gefühlsfarbe. Der Mund ist hinter dem Bart (kein Lippensync).
+- **Eigenheiten:** Kurze Feststellungen ohne Gefühlsfarbe.
 - **Vorsprechtext:**
   1. „Zweiundvierzig Schuss. Alle reif.“ *(zufrieden, nüchtern)*
   2. „Spritzer zählen nicht. Nur Treffer.“ *(trocken, stur)*
