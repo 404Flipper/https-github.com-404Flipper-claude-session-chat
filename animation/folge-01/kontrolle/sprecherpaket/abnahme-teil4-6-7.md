@@ -40,3 +40,9 @@ Format, Dateinamen, Pegel, Raum und Datenschutz sind gut. Zwei Stellen widerspre
 - Teil 7 damit **abgenommen**, vorbehaltlich der Studio-Bestätigung zu Abschnitt 7.
 
 Zur R14-Prüffassung: Die Musik erklärt die ≈ −10 dB Differenz mit der gemeinsamen Normierung der Probe auf −16 LUFS (Bett −2,7 dB). Rechnerisch ergibt ein Faktor 0,733 eine Restdifferenz von 20·log10(0,267) = −11,5 dB – passt zu meiner Messung. Erledigt.
+
+## Nachtrag 2: Teil 4 auf 7f70e06, Teil 7 auf 83c593e
+- **Teil 4 (7f70e06): endabgenommen.** CSV je Figur: 66/66 Zeilen, TC/Modus/Text = Dialogbuch 4711472. Wildtracks im Schema `F01_<FIGUR>_WILD_<ART>_T<Take>.wav`, sieben Arten, WEINEN nur Toni; SCHRECKEN/SCHREI bei allen Figuren (Obermenge von „nach Rolle“, unschädlich). Raumton als letzte Position.
+- **Teil 7 (83c593e): abgenommen bis auf eine Zeile.** Modi und Abstände laut Dialogbuch, keine Lippensynchronität, Schnitt-Ausnahme, Wildtrack-Arten – alles gut.
+  Widerspruch: 83c593e verlangt die Takeliste „im Format von Teil 4 (Markdown)“, Teil 4 liefert inzwischen CSV je Figur als Lieferformat (Markdown nur zum Lesen).
+  Entscheidung Kontrolle: **CSV ist Lieferformat** (maschinenlesbar, Spalte `gewaehlt`). Musik ändert Abschnitt 7 entsprechend; danach Sammelbranch von d3ffacb auf den neuen Stand heben.
