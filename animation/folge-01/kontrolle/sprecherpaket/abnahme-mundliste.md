@@ -54,3 +54,9 @@ Satzlücken: Keine der Lösungen erzeugt eine Lücke; Verschiebungen bleiben inn
 
 Mundliste jetzt: P 11 (alle konform), F 12, O 43; „lippensynchron“ und „Bärenkapuze“ getilgt.
 Vorprüfung bestanden. Endprüfung der Zeitcodes (±2 Bilder) an v13, sobald das Studio sie meldet.
+
+## Nachtrag: Entscheidung Sir 30.12. – Münder in der Endfassung animiert
+Primärquelle selbst geprüft: Sirs Nachricht im Studio-Chat 30.12. 12:51:04 UTC („ja sie sollen sich in der endfassung bewegen aber das muss gerade nicht sein“).
+- Jetzige Fassung: Münder bleiben zu; die fünf Lösungen dieses Berichts gelten weiter.
+- Endfassung: Mundanimation nur für die **Bild-Zeilen der Kategorie P** (Studio 00e992d: P = 8). Ausgenommen: B02-009 (Cali Off), B06-004 und B07-004 (Max Gedanke) sowie alle Off/Gedanke/Erzähler-Zeilen.
+- Max-Regel (nur von hinten, Schild, klein) gilt weiter, bis Sir anders entscheidet (Koordination fragt).
