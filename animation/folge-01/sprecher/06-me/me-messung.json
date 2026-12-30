@@ -1,26 +1,30 @@
 {
  "laenge_s": 438.1666666666667,
  "bilder_24fps": 10516.0,
- "rest_unter_gesamt_db": -20.4,
- "summe_gleich_gesamt_max_abweichung": 1.4901161193847656e-08,
+ "begrenzer_versatz_samples": 48,
+ "begrenzer_reduktion_max_db": -8.8,
+ "bloecke_rest_unter_master_db": -18.9,
+ "rest_unter_gesamt_db": -19.1,
+ "prolog_rest_unter_gesamt_db": -140.2,
+ "summe_gleich_gesamt_max_abweichung": 2.7755575615628914e-17,
  "F01_ME_musik": {
-  "lufs": -16.9,
+  "lufs": -18.5,
   "true_peak_dbtp": -2.5
  },
  "F01_ME_atmo": {
-  "lufs": -19.2,
-  "true_peak_dbtp": -4.9
+  "lufs": -20.9,
+  "true_peak_dbtp": -3.7
  },
  "F01_ME_effekte": {
-  "lufs": -15.5,
-  "true_peak_dbtp": -2.1
+  "lufs": -17.6,
+  "true_peak_dbtp": -3.0
  },
  "F01_ME_rest": {
-  "lufs": -31.5,
-  "true_peak_dbtp": -9.1
+  "lufs": -31.7,
+  "true_peak_dbtp": -10.9
  },
  "F01_ME_gesamt": {
-  "lufs": -16.0,
+  "lufs": -16.2,
   "true_peak_dbtp": -2.4
  }
 }

@@ -1,37 +1,41 @@
 # Sprecherpaket Folge 1 · Teil 6: Ton ohne Sprache (M&E)
 
-Musikabteilung, 30.12.2026. Grundlage ist die Gesamtfassung **v12** (Studio, 5b67c0f), Prolog jetzt in **Runde 14** (Musikabteilung dc3959c, Entscheidung Sir 30.12.). Blöcke, Länge und Nullpunkt sind unverändert.
+Musikabteilung, 30.12.2026. **Entscheidung Sir (30.12.):** Blöcke mit dem **ElevenLabs-Ton Fassung 5** (claude/beerenkrieg-elevenlabs 5634a21, Stems b5384fe),
+Prolog mit der Musik **Runde 14** (Musikabteilung dc3959c). Bildvorlage Gesamtfassung v12/v13, Länge und Nullpunkt unverändert.
 
 ## Dateien
 Alle Dateien: FLAC, 48 kHz, 24 bit, Stereo, **438,167 s = 10 516 Bilder bei 24 fps**, Start bei Timecode 00:00:00:00 wie die Bildvorlage.
 
 | Datei | Inhalt | integriert | True Peak |
 |---|---|---|---|
-| `F01_ME_gesamt.flac` | fertige Mischung aus Musik und Effekten, ohne Stimmen: Prolog Runde 14 (verlustfreie Mischung) + Blöcke wie in v12 | −16,0 LUFS | −2,4 dBTP |
-| `F01_ME_musik.flac` | Musik: Prolog-Filmmusik (KI-Musik + Leitmotive), Blockmusik (Akkordbett und Puls) | −16,9 LUFS | −2,5 dBTP |
-| `F01_ME_atmo.flac` | Atmo: Wind, Grillen, Blätter, Klangbetten der Blöcke | −19,2 LUFS | −4,9 dBTP |
-| `F01_ME_effekte.flac` | Geräusche: Trommel, Glitzern, Banner, Umhang, Donner, Würfe, Explosionen … | −15,5 LUFS | −2,1 dBTP |
-| `F01_ME_rest.flac` | Rest des Begrenzers der Block-Normierung, damit die Summe exakt aufgeht | −31,5 LUFS | −9,1 dBTP |
-| `F01_ME_einstellungen.csv` | 95 Einstellungen mit Timecode Ein/Aus, Atmo und Geräuschen | | |
+| `F01_ME_gesamt.flac` | fertige Mischung ohne Stimmen: Prolog Runde 14 (0–27,0 s) + ElevenLabs-Master Fassung 5 (ab 27,0 s) | −16,2 LUFS | −2,4 dBTP |
+| `F01_ME_musik.flac` | Musik: Prolog-Filmmusik (KI-Musik + Leitmotive), ElevenLabs-Musik der Blöcke (11 Stücke) | −18,5 LUFS | −2,5 dBTP |
+| `F01_ME_atmo.flac` | Atmo: Prolog-Wind und Klangräume, ElevenLabs-Flächen (Wiese, Fels, Graben, Rückblende, Abend) | −20,9 LUFS | −3,7 dBTP |
+| `F01_ME_effekte.flac` | Geräusche: Prolog-Effekte, ElevenLabs-Effekte der Blöcke (51 Effekte, 68 Einsätze) | −17,6 LUFS | −3,0 dBTP |
+| `F01_ME_rest.flac` | Rest des Begrenzers im ElevenLabs-Master, damit die Summe exakt aufgeht | −31,7 LUFS | −10,9 dBTP |
+| `F01_ME_einstellungen.csv` | 95 Einstellungen mit Timecode Ein/Aus, Atmo, Geräuschen (Name@Sekunde ab Einstellungsbeginn) und Musikstück | | |
 | `me-messung.json` | Messwerte | | |
 
-**Musik + Atmo + Effekte + Rest = Gesamt** (größte Abweichung 1,5·10⁻⁸). Der Rest liegt 20,4 dB unter der Gesamtmischung. Im Prolog ist er praktisch null (−140 dB), weil dort auch die Kompressor- und Begrenzerkurve des Masters auf jeden Stem übertragen wird.
-In den Blöcken stammt er fast nur aus Geräuschspitzen,
-an denen der Begrenzer der Blöcke bis zu 21,6 dB eingreift (Energie zu 83 % über 8 kHz). Wer nur Musik, Atmo und Effekte mischt, hört an diesen Stellen etwas
-offenere Spitzen als in v12. Die Lautheit bleibt gleich.
+**Musik + Atmo + Effekte + Rest = Gesamt** (exakt bis auf Rundung). Der Rest liegt 19,1 dB unter der Gesamtmischung.
+Im Prolog ist er praktisch null (−140 dB), weil dort die Verstärkung des Masters je Sample auf jeden Stem übertragen wird.
+In den Blöcken stammt er aus dem Begrenzer des ElevenLabs-Masters (bis 8,8 dB Reduktion an Geräuschspitzen). Wer nur Musik, Atmo und Effekte mischt,
+hört dort etwas offenere Spitzen. Die Lautheit bleibt gleich.
 
-**Geprüft:** Ab 27,0 s (Blöcke) sind alle Stems sampelgleich mit dem abgenommenen Stand (Runde-12-Prolog). Die Blockmischung deckt sich mit dem Ton von v12 bis auf die AAC-Codierung der Videos
-(−17,1 / −18,8 dB Rest), ohne Versatz (0 Samples). Das Prolog-Neurendern ist bitgleich mit Runde 14: Neu codiert ergibt es denselben Ton wie das freigegebene MP4 (dc3959c).
-Die Gesamtfassung mit dem Prolog in Runde 14 liefert das Studio (v13 oder später); bis dahin weicht der Prolog in v12 (Runde 12) von dieser M&E ab.
+**Geprüft:**
+- Der ElevenLabs-Master ist aus den Stems nachgebaut wie in `mischen.py`: ab 27,0 s, die letzten 2,5 s ausgeblendet, derselbe Begrenzer.
+  Gemessen −16,2 LUFS und −2,4 dBTP, das sind die Werte des Originals (`ton-elevenlabs/out/messung.json`).
+- Der Begrenzer-Versatz von 48 Samples (1 ms) ist gemessen. Die Stems sind darauf verschoben, wie der Ton unter der Bildvorlage.
+- Die ElevenLabs-Stems sind 16 Samples länger (438,167 s gerundet). Gekürzt auf 10 516 Bilder.
+- Das Prolog-Neurendern ist bitgleich mit Runde 14: Neu codiert ergibt es denselben Ton wie das freigegebene MP4 (dc3959c).
+- Noch offen: der Abgleich gegen den Ton der Gesamtfassung, sobald das Studio sie mit ElevenLabs-Ton und Prolog R14 liefert.
 
 ## Wie es gebaut ist (wiederholbar)
-- Blöcke: `animation/musik/werkzeuge/me_stems_bloecke.py`, im Ordner `animation/werkzeuge` eines Checkouts von v12 (5b67c0f). Es nutzt `block_ton` des Studios
-  und wendet jede Verstärkungskurve (Treffer-Platz, Ausgleich, gleichmaessig, Blenden, Normierung) identisch auf jeden Stem an. Den Begrenzer-Versatz
-  (48 Samples = 1 ms) und die Begrenzer-Reduktion überträgt es als Kurve.
-- Prolog: `song.js` im Stand dc3959c mit `animation/musik/werkzeuge/me_prolog_r14_stems.patch` (Stem-Ausgabe `me-*.wav`): dieselben Verstärkungskurven (Abschnittsausgleich,
-  Kompression, Hochpass, Blenden) und die Verstärkung des Masters je Sample (Drive × Kompressor × Begrenzer). Aufruf `STEMS=1 node song.js`.
-  (Der Runde-12-Stand ist mit `me_prolog_r12_stems.patch` auf 7e9effd wiederholbar.)
-- Zusammensetzen: `animation/musik/werkzeuge/me_stems_gesamt.py <prolog-out> <prolog-out>/music.wav <block-ordner> <ausgabe>`.
+- `animation/musik/werkzeuge/me_stems_el.py <el-stems> <prolog-out> <ausgabe>`:
+  - **Blöcke:** die drei ElevenLabs-Stems (vor dem Begrenzer, mit Master-Verstärkung), den Master daraus nachbauen und die Begrenzer-Reduktion als Kurve übertragen.
+  - **Prolog:** `me-*.wav` und `music.wav` aus `song.js`.
+- Prolog: `song.js` im Stand dc3959c mit `animation/musik/werkzeuge/me_prolog_r14_stems.patch` (Aufruf `STEMS=1 node song.js`).
+  Er überträgt dieselben Verstärkungskurven (Abschnittsausgleich, Kompression, Hochpass, Blenden) und die Verstärkung des Masters je Sample (Drive × Kompressor × Begrenzer).
+- Frühere Stände mit dem Werkstatt-Ton des Studios in den Blöcken: `me_stems_bloecke.py` + `me_stems_gesamt.py` (Commit 1f528e0 mit R14, davor R12).
 
 ## Pegelvorgabe für die Sprachaufnahme und die Endmischung
 - **Aufnahme:** siehe `../07-technische-vorgaben.md` (Spitze etwa −12 dBFS, Rufe höchstens −6 dBFS, nichts begrenzt).
@@ -44,5 +48,5 @@ Die Gesamtfassung mit dem Prolog in Runde 14 liefert das Studio (v13 oder späte
 - **Kopfhörer im Studio:** Sprecher hören die M&E-Gesamtmischung zur Orientierung etwa 10 dB leiser als die eigene Stimme, über geschlossene Kopfhörer,
   damit nichts ins Mikrofon übersprechen kann.
 
-## Hinweis zum Prolog
-Sir hat am 30.12. **Runde 14** für den Prolog entschieden (vorher Runde 12, 28.12.). Die Stems sind damit neu gerechnet; nur die ersten 27,0 s haben sich geändert.
+## Hinweis zu den Entscheidungen
+Sir hat am 30.12. Runde 14 für den Prolog (vorher Runde 12) und den ElevenLabs-Ton Fassung 5 für die Blöcke (vorher Werkstatt-Ton des Studios) gewählt.
