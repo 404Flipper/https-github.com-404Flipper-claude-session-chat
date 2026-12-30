@@ -94,5 +94,12 @@
   "waerme": 0.9,
   "korn": 0.0175
  },
- "untertitel": []
+ "untertitel": [
+  {
+   "text": "Ich hab dich.",
+   "start": 2.1,
+   "ende": 3.9,
+   "kursiv": false
+  }
+ ]
 }

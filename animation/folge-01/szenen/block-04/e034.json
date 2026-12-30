@@ -8,13 +8,6 @@
  "stufe": 2,
  "ebenen": [],
  "figuren": [],
- "untertitel": [
-  {
-   "text": "Abmarsch.",
-   "start": 0.4,
-   "ende": 1.8,
-   "kursiv": false
-  }
- ],
+ "untertitel": [],
  "clip": "../../clips/e034_dreier_90er.mp4"
 }

@@ -73,5 +73,12 @@
   "korn": 0.0,
   "wackeln": 0.0
  },
- "untertitel": []
+ "untertitel": [
+  {
+   "text": "Abmarsch.",
+   "start": 0.5,
+   "ende": 1.9,
+   "kursiv": false
+  }
+ ]
 }

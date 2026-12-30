@@ -164,7 +164,8 @@
   {
    "text": "Einer musste ja gehen.",
    "start": 0.7,
-   "ende": 3.2
+   "ende": 3.2,
+   "kursiv": true
   }
  ]
 }

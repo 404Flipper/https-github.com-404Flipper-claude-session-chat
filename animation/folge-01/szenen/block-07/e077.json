@@ -102,9 +102,16 @@
  },
  "untertitel": [
   {
+   "text": "Das war erst der Anfang!",
+   "start": 0.0,
+   "ende": 1.175,
+   "kursiv": false,
+   "fortsetzung": true
+  },
+  {
    "text": "Er ist noch nicht so weit. Aber bald.",
-   "start": 0.6,
-   "ende": 4.2,
+   "start": 1.375,
+   "ende": 4.975,
    "kursiv": true
   }
  ]

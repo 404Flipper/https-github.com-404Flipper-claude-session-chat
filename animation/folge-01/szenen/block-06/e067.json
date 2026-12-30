@@ -8,13 +8,6 @@
  "stufe": 2,
  "ebenen": [],
  "figuren": [],
- "untertitel": [
-  {
-   "text": "Ich hab dich.",
-   "start": 2.0,
-   "ende": 3.8,
-   "kursiv": false
-  }
- ],
+ "untertitel": [],
  "clip": "../../clips/e067_dreier_90er.mp4"
 }
