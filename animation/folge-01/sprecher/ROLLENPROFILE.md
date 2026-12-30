@@ -9,9 +9,9 @@ Alle Figuren sind **echte Kinder aus der Nachbarschaft**, die an Max' Geburtstag
 
 **Regie für alle Rollen:** Gesprochen werden Kinder, die Krieger spielen. Es sind die Stimmen der echten Kinder im Alter laut Profil, mit dem Ernst und Pathos, den Kinder im Spiel haben. **Keine Monster- oder Fantasiestimmen:** Max klingt nicht wie ein Ork, Grimm nicht wie ein Bär und Brökk nicht wie ein alter Zwerg. Wo eine Stimme tief ist, ist sie *für ein Kind* tief, weil das Kind sich gern verstellt.
 
-**Grundlage:** Aussehen aus den Model Sheets (`animation/folge-01/referenzen/figuren/`), Wesen und Handeln aus Drehbuch Rev. 17 / `PRODUKTIONSPLAN.md`. Der Stimmcharakter der Probestimmen kommt von der ElevenLabs-Abteilung und wird je Figur unter **„Probestimme“** ergänzt.
+**Grundlage:** Aussehen aus den Model Sheets (`animation/folge-01/referenzen/figuren/`), Wesen und Handeln aus Drehbuch Rev. 17 / `PRODUKTIONSPLAN.md`.
 
-**Zeilen und Länge:** Die Werte sind *vorläufig*. Gezählt sind die 66 Zeilen der Referenz-Untertitel der Kontrolle (`animation/folge-01/kontrolle/sprecherpaket/referenz-untertitel-v12.csv`, Branch `claude/beerenkrieg-kontrolle`), die bis zum Dialogbuch als Grundlage gelten. Die Länge ist geschätzt (Silben ÷ 4 pro Sekunde, ruhiges Kindertempo). Die verbindlichen Werte mit Zeilen-ID und Timecode stehen im Dialogbuch (Teil 1); nach dessen Lieferung werden sie hier ersetzt. Die Liste je Zeile steht in `zeilen_vorlaeufig.csv`.
+**Zeilen und Länge:** Nach dem Dialogbuch F01 v12 (`animation/folge-01/sprecher/F01_dialogbuch_v12.csv` und `DIALOGBUCH-F01.md`, Branch `claude/beerenkrieg-elevenlabs`, Commit 4711472). Dort stehen alle 66 Zeilen mit Zeilen-ID, Timecode, Modus und Regie. Die Länge ist die Summe der Spalte `sprechlaenge_s`.
 
 **Für alle Rollen:**
 - **Synchro-Regel der Serie:** Kein Mund bewegt sich, es gibt keine Lippensynchronität (Serienregel). Aufgenommen wird nur nach Timing laut Bildvorlage (Liste in Teil 5), gespielt wird frei.
@@ -21,16 +21,16 @@ Alle Figuren sind **echte Kinder aus der Nachbarschaft**, die an Max' Geburtstag
 
 ## Übersicht
 
-| Figur | Seite | Alter | Zeilen | davon Off | Silben | ca. Länge |
+| Figur | Seite | Alter | Zeilen | davon Off/Gedanke/Erzähler | Silben | Sprechlänge |
 |---|---|---|---|---|---|---|
-| Max | Donnersippe | 12 | 24 | 14 (davon 2 Prolog) | 184 | 46 s |
-| Cali | Wacht vom Hain | 10 | 16 | 8 (davon 3 Prolog) | 109 | 27 s |
-| Fenja | Wacht vom Hain | 10 | 8 | 0 | 53 | 13 s |
-| Pip | Wacht vom Hain | 7 | 6 | 0 (1 gedämpft) | 36 | 9 s |
-| Brökk | Wacht vom Hain | 9 | 5 | 0 | 36 | 9 s |
-| Toni | Donnersippe | 8 | 4 | 0 | 22 | 6 s |
-| Grimm | Donnersippe | 10 | 2 | 0 | 4 | 1 s |
-| Selin | Donnersippe | 11 | 1 | 0 | 9 | 2 s |
+| Max | Donnersippe | 12 | 24 | 16 (11 Gedanke, 3 Off, 2 Erzähler) | 186 | 41,2 s |
+| Cali | Wacht vom Hain | 10 | 16 | 8 (3 Erzähler, 3 Gedanke, 2 Off) | 110 | 24,2 s |
+| Fenja | Wacht vom Hain | 10 | 8 | 1 (Off, B06-001 verdeckt) | 53 | 12,0 s |
+| Pip | Wacht vom Hain | 7 | 6 | 0 | 36 | 8,1 s |
+| Brökk | Wacht vom Hain | 9 | 5 | 1 (Off, B04-001) | 36 | 8,0 s |
+| Toni | Donnersippe | 8 | 4 | 0 | 22 | 4,8 s |
+| Grimm | Donnersippe | 10 | 2 | 1 (Off, B06-010) | 4 | 0,9 s |
+| Selin | Donnersippe | 11 | 1 | 0 | 10 | 2,2 s |
 
 Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe unten. Grimm und Selin lassen sich gut mit einer anderen Rolle doppeln, wenn die Stimmen deutlich verschieden sind.
 
@@ -49,7 +49,7 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
   2. „Na los, Kleiner! Wirf!“ *(Herausforderung, Arme offen, halb Spott, halb Hoffnung)*
   3. *(Off, leise)* „Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen.“
 - **Wildtracks:** Ausholen und Wurf (Anstrengung), kurzes Lachen, Grinsen-Atmer.
-- **Probestimme:** *(ElevenLabs-Abteilung)*
+- **Probestimme:** Keine verwertbare Probestimme – Besetzung nach Stimmfarbe oben.
 
 ## Cali — Anführer der Wacht vom Hain
 - **Sheet:** `referenzen/figuren/cali.png`. Spielrolle: Elfenjunge, 10, graue Kapuzenrobe über einer Kappe, dunkelblaue Tunika, Beerenbeutel. Graue Augen. Wirft einzelne Beeren mit der Hand.
@@ -64,7 +64,7 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
   2. „Gerade gegen Max.“ *(trotzig, fest)*
   3. „… Der Wind war falsch.“ *(Ausrede, kaum hörbar unsicher, nach kurzer Pause)*
 - **Wildtracks:** Hechtsprung und Aufprall, Atmer nach dem Abrollen, angespanntes Ausatmen vor dem Wurf.
-- **Probestimme:** *(ElevenLabs-Abteilung)*
+- **Probestimme:** Keine verwertbare Probestimme – Besetzung nach Stimmfarbe oben.
 
 ## Fenja — Späherin der Wacht
 - **Sheet:** `referenzen/figuren/fenja.jpg`. Spielrolle: Fuchsmädchen, 10, Fuchsohren und -schwanz, rote Zöpfe, Sommersprossen, hellgrünes Hemd, braune Weste.
@@ -77,7 +77,7 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
   2. „Mich trifft sowieso keiner.“ *(grinsend, lässig)*
   3. „Du hattest ihn. Warum hast du nicht geworfen?“ *(leise, ernst, keine Anklage)*
 - **Wildtracks:** Absprung, Landung, kurzes Lachen.
-- **Probestimme:** *(ElevenLabs-Abteilung)*
+- **Probestimme:** Keine verwertbare Probestimme – Besetzung nach Stimmfarbe oben.
 
 ## Pip — Sanitäter der Wacht
 - **Sheet:** `referenzen/figuren/pip.jpg`. Spielrolle: Sanitäter. Der Kleinste, 7, Locken, barfuß, grünes Hemd, großer Lederrucksack mit Fläschchen, oranger Heiltrank.
@@ -90,7 +90,7 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
   2. „Früher hat er mir die Tränke getragen.“ *(leise, traurig)*
   3. „Wartet auf mich!“ *(rufend, außer Atem, im Lauf)*
 - **Wildtracks:** Hecheln beim Rennen, Ducken und Aufprall, gedämpftes Wimmern, Klirren-Reaktion.
-- **Probestimme:** *(ElevenLabs-Abteilung)*
+- **Probestimme:** Keine verwertbare Probestimme – Besetzung nach Stimmfarbe oben.
 
 ## Brökk — Versorger der Wacht
 - **Sheet:** `referenzen/figuren/broekk.jpg`. Spielrolle: stämmiger Zwergenjunge, 9, roter Bart, senfgelbes Hemd, Lederschürze, schwarzer Kessel mit 42 Beeren.
@@ -103,7 +103,7 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
   2. „Spritzer zählen nicht. Nur Treffer.“ *(trocken, stur)*
   3. „Die Tränke sind für die Wacht. Regel.“ *(streng, endgültig)*
 - **Wildtracks:** Anstrengung beim Kessel-Heben und -Absetzen, Brummen.
-- **Probestimme:** *(ElevenLabs-Abteilung)*
+- **Probestimme:** Keine verwertbare Probestimme – Besetzung nach Stimmfarbe oben.
 
 ## Toni — Fallensteller der Donnersippe
 - **Sheet:** `referenzen/figuren/toni.jpg`. Spielrolle: grünhäutiger Kobold, 8, große Ohren, Messingbrille auf der Stirn (ab Einstellung 62 verschmiert), Seil, geflickte Kleidung, breites Grinsen.
@@ -116,7 +116,7 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
   2. „Waaah!“ *(Treffer und Sturz)*
   3. „Meine Fallen hab ich nicht mal benutzt.“ *(kleinlaut, enttäuscht)*
 - **Wildtracks:** Kichern, Rennen geduckt, Aufprall, Schniefen und Weinen (Mund verdeckt).
-- **Probestimme:** *(ElevenLabs-Abteilung)*
+- **Probestimme:** Keine verwertbare Probestimme – Besetzung nach Stimmfarbe oben.
 
 ## Grimm — Schildträger der Donnersippe
 - **Sheet:** `referenzen/figuren/grimm.png`, `grimm-seite.jpg`. Spielrolle: Bärenkrieger. Der Größte, 10, zottelige Mähne mit runden Bärenohren, Bärenfell an Armen und Körper, Krallen, großer runder Holzschild.
@@ -127,7 +127,7 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
   1. „Hm.“ *(Zustimmung, brummig-freundlich)*
   2. „Ich hab dich.“ *(sanft, als er Toni aufhebt)*
 - **Wildtracks:** Stoß gegen den Schild (Abfangen), Rutschen, Heben, Stapfen durchs Wasser.
-- **Probestimme:** *(ElevenLabs-Abteilung)*
+- **Probestimme:** Keine verwertbare Probestimme – Besetzung nach Stimmfarbe oben.
 
 ## Selin — Späherin der Donnersippe
 - **Sheet:** `referenzen/figuren/selin.jpg`. Spielrolle: Dunkelelfe, 11, lila Haut, weiße Haare, orange Augen, schwarzer Kapuzenpulli mit Schal bis zur Nase.
@@ -136,8 +136,8 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
 - **Tempo/Sprechweise:** Ruhig, knapp, ein kleines wissendes Lächeln.
 - **Vorsprechtext:** „Cali kommt bestimmt zuerst. Wie immer.“
 - **Wildtracks:** leiser Atem, kurzes Nicken-Hm.
-- **Probestimme:** *(ElevenLabs-Abteilung)*
+- **Probestimme:** Keine verwertbare Probestimme – Besetzung nach Stimmfarbe oben.
 
 ---
 
-*Vorläufig: Zeilenzahlen und Längen werden nach Eingang des Dialogbuchs (Teil 1) mit IDs und Timecodes aus v12 ersetzt.*
+*Probestimmen: Die Platzhalter der ElevenLabs-Abteilung sind erwachsene, hochgepitchte TTS-Stimmen und für das Casting nicht maßgeblich. Dem Paket liegt keine Platzhalter-Audiodatei bei.*
