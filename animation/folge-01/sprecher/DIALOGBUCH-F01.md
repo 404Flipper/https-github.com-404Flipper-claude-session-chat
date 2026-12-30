@@ -5,11 +5,11 @@ Teil 1 des Sprecherpakets (`AUFTRAG-sprecherpaket.md`). Erstellt von der ElevenL
 ## Grundregeln für die Aufnahme
 
 - **Kinder, die Krieger spielen.** Alle Figuren sind echte Kinder (7–12) an Max' Geburtstag. Gespielt wird mit kindlichem Ernst und Pathos. Keine Monster-, Ork-, Bären- oder Elfenstimmen, keine verstellten Erwachsenenstimmen. Max und Cali sind leibliche Brüder.
-- **Münder:** Münder in der Bildvorlage noch geschlossen; in der Endfassung nach den Aufnahmen animiert. Bild-Zeilen eng am Untertitel (±0,2 s) und deutlich artikuliert; Off, Gedanke und Erzähler frei im Fenster. *(Entscheidung Sir, 30.12.)*
+- **Münder:** Münder in der Bildvorlage noch geschlossen; in der Endfassung nach den Aufnahmen animiert. Bild-Zeilen eng am Untertitel (±0,2 s) und deutlich artikuliert; Off, Gedanke und Erzähler frei im Fenster, ohne Mundanimation. *(Entscheidung Sir, 30.12.)*
 - **Modus:** *Bild* = Figur im Bild, aber von hinten, im Profil mit geschlossenem Mund oder verdeckt; normal gesprochen. *Off* = Figur nicht im Bild (oder Mund nicht zu sehen), hörbar gesprochen. *Gedanke* = innere Stimme: leiser, nah am Mikrofon, nicht laut gespielt. *Erzähler* = Prolog, beide Brüder aus dem Off, rückblickend.
 - **Regie** steht als *Emotion · Lautstärke · Tempo*.
 - **Länge:** *Fenster* = Ein bis Aus laut Untertitel. *Silben/s* = Silben ÷ Fenster (Grenze 6). *Sprechlänge* = Silben ÷ 4,5 (ruhiges Kindertempo), eine Schätzung als Orientierung.
-- **Bildlage** (Studio, Mundliste): O = Off/verdeckt, F = Figur klein oder fern, P = Prüffall Synchro-Regel (Mund im Bild).
+- **Bildlage** (Studio, Mundliste): O = Off/verdeckt, F = Figur klein oder fern, P = Figur spricht im Bild, Mund wird nach der Aufnahme animiert.
 - Zeitbasis 24 fps, nicht drop-frame, TC ab 00:00:00:00. Folge 1 = 10 516 Bilder = 00:07:18:04.
 
 ## Übersicht je Figur
@@ -28,7 +28,7 @@ Teil 1 des Sprecherpakets (`AUFTRAG-sprecherpaket.md`). Erstellt von der ElevenL
 
 ## Hinweise an Studio und Kontrolle (Synchro-Regel)
 
-Die Mundliste des Studios führt 11 Zeilen als Prüffall (Mund im Bild). In der Bildvorlage sind alle Münder geschlossen; die Mundanimation folgt nach den Aufnahmen. Die folgende Zuordnung zu Bild, Off und Gedanke stammt aus der Abnahme der Kontrolle und bleibt unverändert. Max spricht nur von hinten, hinter dem Schild oder klein im Hintergrund.
+Die Mundliste des Studios führt 8 Zeilen mit Bildlage P (Figur spricht im Bild, Mundanimation nach der Aufnahme). In der Bildvorlage sind alle Münder geschlossen; die Mundanimation folgt nach den Aufnahmen. Die folgende Zuordnung zu Bild, Off und Gedanke stammt aus der Abnahme der Kontrolle und bleibt unverändert. Max spricht nur von hinten, hinter dem Schild oder klein im Hintergrund.
 
 Die Kontrolle hat die Prüffälle im Bild geprüft (`kontrolle/sprecherpaket/abnahme-mundliste.md`, be08d92). Fünf Zeilen verstoßen gegen die Regel und sind hier als Off bzw. Gedanke geführt:
 
@@ -42,19 +42,16 @@ Die Kontrolle hat die Prüffälle im Bild geprüft (`kontrolle/sprecherpaket/abn
 
 Außerdem als Gedanke geführt: B06-004 (059, Max nicht im Bild) und B07-004 (074, Max grinst mit geschlossenem Mund; laut Kontrolle bleibt er zu). Die Timecodes stammen aus der korrigierten Datei des Studios (35924fd); dadurch rückt auch B07-006 auf 00:06:29:13–00:06:33:03. Die Bildvorlage folgt mit der Gesamtfassung v13.
 
-Die übrigen Zeilen mit Mund im Bild hat die Kontrolle im Bild als regelkonform bestätigt (Profil, verdeckt oder Gedanke). Sie bleiben Bild-Zeilen: eng am Untertitel sprechen.
+Die Zeilen mit Bildlage P hat die Kontrolle bestätigt. Sie sind Bild-Zeilen: eng am Untertitel sprechen, deutlich artikuliert.
 
 - B02-001 (Brökk, Einst. 011): Brökk am Kessel, Halbtotale, Gesicht frontal-seitlich – **konform (Kontrolle be08d92)**
 - B02-003 (Pip, Einst. 013): Pip, Profil – **konform (Kontrolle be08d92)**
 - B02-006 (Pip, Einst. 017): Pip, Profil – **konform (Kontrolle be08d92)**
 - B02-008 (Pip, Einst. 019): Pip, Profil – **konform (Kontrolle be08d92)**
-- B02-009 (Cali, Einst. 019): Pip, Profil – **konform (Kontrolle be08d92)**
 - B03-004 (Fenja, Einst. 028): Fenja, Sprung, am Ende Hand am Mund (Ruf) – **konform (Kontrolle be08d92)**
 - B03-007 (Fenja, Einst. 031): Fenja im Profil – **konform (Kontrolle be08d92)**
 - B04-003 (Pip, Einst. 037): Pip, Profil (Dreier-Clip) – **konform (Kontrolle be08d92)**
-- B06-004 (Max, Einst. 059): Toni läuft, Profil – Zeile kursiv (Gedanke, Off) – **konform: Gedanke**
 - B06-007 (Toni, Einst. 063): Toni, Halbnah im Profil – **konform (Kontrolle be08d92)**
-- B07-004 (Max, Einst. 074): Max, Halbtotale – Zeile kursiv (Gedanke), Mund zu – **konform: Gedanke**
 
 ## Dialogbuch
 

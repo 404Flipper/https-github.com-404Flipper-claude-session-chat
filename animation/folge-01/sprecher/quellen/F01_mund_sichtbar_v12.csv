@@ -8,15 +8,15 @@ B01-001,006,00:00:27:14,00:00:30:14,O,Off/verdeckt,nur Hand mit Beere,,nein,Dann
 B01-002,007,00:00:32:17,00:00:35:05,O,Off/verdeckt,"Max, Halbnah Dreiviertel – als Gedanke (kursiv), Mund zu",gelöst: Gedanke (Kontrolle be08d92),ja,Einer musste ja gehen.
 B01-003,008,00:00:39:19,00:00:41:17,O,Off/verdeckt,"Augen-Groß, Mund außerhalb",,nein,Jetzt ist er der Feind.
 B01-004,009,00:00:43:17,00:00:45:19,O,Off/verdeckt,"Augen-Groß, Mund außerhalb",,nein,Jetzt bin ich der Feind.
-B02-001,011,00:00:50:19,00:00:53:19,P,Prüffall Synchro-Regel,"Brökk am Kessel, Halbtotale, Gesicht frontal-seitlich",konform (Kontrolle be08d92),nein,Zweiundvierzig Schuss. Alle reif.
+B02-001,011,00:00:50:19,00:00:53:19,P,Mundanimation in der Endfassung,"Brökk am Kessel, Halbtotale, Gesicht frontal-seitlich",konform (Kontrolle be08d92),nein,Zweiundvierzig Schuss. Alle reif.
 B02-002,012,00:00:56:14,00:00:59:22,O,Off/verdeckt,"Gürtel-Groß, kein Gesicht",,nein,Sechs Büschel. Mehr gab die Hecke nicht her.
-B02-003,013,00:01:01:14,00:01:04:05,P,Prüffall Synchro-Regel,"Pip, Profil",konform (Kontrolle be08d92),nein,Heiltränke sind auch fertig!
+B02-003,013,00:01:01:14,00:01:04:05,P,Mundanimation in der Endfassung,"Pip, Profil",konform (Kontrolle be08d92),nein,Heiltränke sind auch fertig!
 B02-004,014,00:01:06:14,00:01:09:10,F,nach Timing (klein/fern),"Figur auf Fels, sehr klein",,nein,"Drei Fallen, Chef! Drei Stück!"
 B02-005,015,00:01:12:00,00:01:13:10,O,Off/verdeckt,von hinten,,nein,Mhm.
-B02-006,017,00:01:19:17,00:01:22:14,P,Prüffall Synchro-Regel,"Pip, Profil",konform (Kontrolle be08d92),nein,Cali? Kommt Max heute auch?
+B02-006,017,00:01:19:17,00:01:22:14,P,Mundanimation in der Endfassung,"Pip, Profil",konform (Kontrolle be08d92),nein,Cali? Kommt Max heute auch?
 B02-007,018,00:01:24:19,00:01:26:22,O,Off/verdeckt,"Cali, Maske vor dem Mund",,nein,Max kommt immer.
-B02-008,019,00:01:29:14,00:01:32:10,P,Prüffall Synchro-Regel,"Pip, Profil",konform (Kontrolle be08d92),nein,Früher hat er mir die Tränke getragen.
-B02-009,019,00:01:33:00,00:01:34:14,P,Prüffall Synchro-Regel,"Pip, Profil",konform (Kontrolle be08d92),ja,Früher.
+B02-008,019,00:01:29:14,00:01:32:10,P,Mundanimation in der Endfassung,"Pip, Profil",konform (Kontrolle be08d92),nein,Früher hat er mir die Tränke getragen.
+B02-009,019,00:01:33:00,00:01:34:14,O,Off/verdeckt,"Pip, Profil – Cali spricht aus dem Off (PRODUKTIONSPLAN Einst. 19)","Off (Kontrolle, 30.12.)",ja,Früher.
 B02-010,020,00:01:35:10,00:01:38:07,O,Off/verdeckt,Schild verdeckt den Mund,,ja,Grimm fragt nie was. Deshalb mag ich ihn.
 B02-011,020,00:01:38:14,00:01:39:17,O,Off/verdeckt,Schild verdeckt den Mund,,nein,Hm.
 B02-012,021,00:01:40:14,00:01:43:17,F,nach Timing (klein/fern),"Figur am Hang, klein, seitlich",,nein,Cali kommt bestimmt zuerst. Wie immer.
@@ -24,14 +24,14 @@ B02-013,022,00:01:45:14,00:01:49:00,O,Off/verdeckt,"vorn von hinten, hinten klei
 B03-001,023,00:01:50:19,00:01:54:05,O,Off/verdeckt,Sandzeichnung,,ja,Grimm vorn. Toni über den Hang.
 B03-002,024,00:01:56:10,00:01:58:10,O,Off/verdeckt,Sandzeichnung,,ja,Und Selin …
 B03-003,027,00:02:10:02,00:02:12:14,O,Off/verdeckt,von hinten,,nein,Donnersippe! Zum Baum!
-B03-004,028,00:02:18:00,00:02:19:14,P,Prüffall Synchro-Regel,"Fenja, Sprung, am Ende Hand am Mund (Ruf)",konform (Kontrolle be08d92),nein,Sie kommen!
+B03-004,028,00:02:18:00,00:02:19:14,P,Mundanimation in der Endfassung,"Fenja, Sprung, am Ende Hand am Mund (Ruf)",konform (Kontrolle be08d92),nein,Sie kommen!
 B03-005,029,00:02:21:17,00:02:24:22,F,nach Timing (klein/fern),"vorn Kapuze von hinten, Fenja klein",,nein,Die Donnersippe. Zum Baum.
 B03-006,030,00:02:27:19,00:02:30:10,O,Off/verdeckt,"Cali, Maske vor dem Mund",,nein,Dann sind wir zuerst da.
-B03-007,031,00:02:32:14,00:02:35:14,P,Prüffall Synchro-Regel,Fenja im Profil,konform (Kontrolle be08d92),nein,Gegen Max? Auf offenem Feld?
+B03-007,031,00:02:32:14,00:02:35:14,P,Mundanimation in der Endfassung,Fenja im Profil,konform (Kontrolle be08d92),nein,Gegen Max? Auf offenem Feld?
 B03-008,032,00:02:38:00,00:02:40:07,O,Off/verdeckt,"Cali im Profil, Maske/Kapuze – bitte prüfen",,nein,Gerade gegen Max.
 B04-001,033,00:02:41:12,00:02:42:22,O,Off/verdeckt,"033: Häuserzeile, keine Figur – Off-Ruf von Brökk vor dem Schnitt",gelöst: Zeile nach 033 verschoben,nein,Abmarsch.
 B04-002,035,00:02:48:02,00:02:50:17,F,nach Timing (klein/fern),"Totale, Figuren klein",,ja,Vier gegen vier. Gerecht.
-B04-003,037,00:02:57:07,00:02:59:10,P,Prüffall Synchro-Regel,"Pip, Profil (Dreier-Clip)",konform (Kontrolle be08d92),nein,Wartet auf mich!
+B04-003,037,00:02:57:07,00:02:59:10,P,Mundanimation in der Endfassung,"Pip, Profil (Dreier-Clip)",konform (Kontrolle be08d92),nein,Wartet auf mich!
 B04-004,038,00:03:03:17,00:03:05:02,F,nach Timing (klein/fern),"Gruppe am Baum, klein",,ja,Erster.
 B04-005,039,00:03:07:05,00:03:10:02,O,Off/verdeckt,Hand/Beutel-Groß,,ja,Sieben Beeren. Sieben Treffer.
 B04-006,040,00:03:12:02,00:03:15:17,F,nach Timing (klein/fern),"Figur am Stamm, klein",,nein,"Der Kessel bleibt hier. Wer was braucht, fragt."
@@ -45,10 +45,10 @@ B05-004,052,00:04:17:22,00:04:21:02,O,Off/verdeckt,Schild verdeckt den Mund,,ja,
 B06-001,056,00:04:42:08,00:04:44:07,O,Off/verdeckt,"Fenja, ab 282,35 s Arm vor dem Mund","gelöst: Einsatz +0,43 s",nein,Daneben!
 B06-002,057,00:04:45:17,00:04:48:02,O,Off/verdeckt,Figur im Gras versteckt,,nein,Ist es vorbei?
 B06-003,058,00:04:50:05,00:04:53:10,O,Off/verdeckt,"Körper-Groß, kein Gesicht",,nein,Spritzer zählen nicht. Nur Treffer.
-B06-004,059,00:04:55:00,00:04:58:02,P,Prüffall Synchro-Regel,"Toni läuft, Profil – Zeile kursiv (Gedanke, Off)",konform: Gedanke,ja,Toni. Natürlich läuft er allein los.
+B06-004,059,00:04:55:00,00:04:58:02,O,Gedanke – kein bewegter Mund,"Toni läuft, Profil – Zeile kursiv (Gedanke, Off)","Gedanke, ausgenommen (Koordination dad9fd1)",ja,Toni. Natürlich läuft er allein los.
 B06-005,060,00:05:02:00,00:05:04:12,O,Off/verdeckt,Fenja abgewandt (3/4 von hinten),,nein,Rechts! Der Goblin!
 B06-006,062,00:05:16:14,00:05:18:02,F,nach Timing (klein/fern),"Figur sehr klein, sitzend",,nein,Waaah!
-B06-007,063,00:05:21:12,00:05:24:07,P,Prüffall Synchro-Regel,"Toni, Halbnah im Profil",konform (Kontrolle be08d92),nein,Ich bin getroffen …
+B06-007,063,00:05:21:12,00:05:24:07,P,Mundanimation in der Endfassung,"Toni, Halbnah im Profil",konform (Kontrolle be08d92),nein,Ich bin getroffen …
 B06-008,064,00:05:26:12,00:05:28:17,O,Off/verdeckt,Pip (3/4 von hinten),,nein,Er weint ja.
 B06-009,065,00:05:31:02,00:05:33:22,O,Off/verdeckt,"Augen-Groß, Mund außerhalb",,nein,Die Tränke sind für die Wacht. Regel.
 B06-010,066,00:05:37:14,00:05:39:10,O,Off/verdeckt,"066: Pip abgewandt – Off von Grimm vor dem Schnitt, 067 stumm",gelöst: Zeile nach 066 verschoben,nein,Ich hab dich.
@@ -56,7 +56,7 @@ B06-011,068,00:05:45:02,00:05:48:22,O,Off/verdeckt,"vorn von hinten, hinten klei
 B07-001,069,00:05:50:22,00:05:53:17,O,Off/verdeckt,"Cali seitlich, Maske; hinten klein",,nein,"Na los, Kleiner! Wirf!"
 B07-002,070,00:05:55:02,00:05:57:17,O,Off/verdeckt,von hinten,,ja,Wirf schon. Zeig’s mir.
 B07-003,072,00:06:03:02,00:06:06:22,O,Off/verdeckt,"Rückblende, beide von hinten",,ja,Letzten Sommer hat er mir das Werfen beigebracht.
-B07-004,074,00:06:13:12,00:06:15:07,P,Prüffall Synchro-Regel,"Max, Halbtotale – Zeile kursiv (Gedanke), Mund zu",konform: Gedanke,ja,Dann eben nicht.
+B07-004,074,00:06:13:12,00:06:15:07,O,Gedanke – kein bewegter Mund,"Max, Halbtotale – Zeile kursiv (Gedanke), Mund zu","Gedanke, ausgenommen (Koordination dad9fd1)",ja,Dann eben nicht.
 B07-005,076+077,00:06:26:14,00:06:29:08,O,Off/verdeckt,"076 ab 386,58 s: Max aus dem Bild, Grimm mit Toni im Profil (spricht nicht); läuft über den Schnitt in 077 (Totale)","gelöst: Einsatz später, Off über den Schnitt",nein,Das war erst der Anfang!
 B07-006,077,00:06:29:13,00:06:33:03,F,nach Timing (klein/fern),"077: Totale, Figuren klein – rückt nach (ab 389,54 s)",nachgerückt,ja,Er ist noch nicht so weit. Aber bald.
 B07-007,078,00:06:33:18,00:06:37:14,F,nach Timing (klein/fern),Figuren klein am Stamm,,nein,Du hattest ihn. Warum hast du nicht geworfen?

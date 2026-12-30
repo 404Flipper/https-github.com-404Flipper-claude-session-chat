@@ -4,7 +4,7 @@
 Eingaben (unter quellen/, unverändert übernommen):
   F01_timecodes_v12.csv        Studio, claude/beerenkrieg-studio 35924fd
   referenz-untertitel-v12.csv  Kontrolle, Figur und Off je Zeile
-  F01_mund_sichtbar_v12.csv    Studio, Bildlage je Zeile (O/F/P)
+  F01_mund_sichtbar_v12.csv    Studio 8439906, Bildlage je Zeile (O/F/P)
 Ausgaben: F01_dialogbuch_v12.csv, DIALOGBUCH-F01.md, pruefung-dialogbuch.txt
 """
 import csv, re, os, sys
@@ -170,7 +170,7 @@ def main():
     md.append('- **Kinder, die Krieger spielen.** Alle Figuren sind echte Kinder (7–12) an Max\' Geburtstag. Gespielt wird mit kindlichem Ernst und Pathos. '
               'Keine Monster-, Ork-, Bären- oder Elfenstimmen, keine verstellten Erwachsenenstimmen. Max und Cali sind leibliche Brüder.\n'
               '- **Münder:** Münder in der Bildvorlage noch geschlossen; in der Endfassung nach den Aufnahmen animiert. '
-              'Bild-Zeilen eng am Untertitel (±0,2 s) und deutlich artikuliert; Off, Gedanke und Erzähler frei im Fenster. '
+              'Bild-Zeilen eng am Untertitel (±0,2 s) und deutlich artikuliert; Off, Gedanke und Erzähler frei im Fenster, ohne Mundanimation. '
               '*(Entscheidung Sir, 30.12.)*\n'
               '- **Modus:** *Bild* = Figur im Bild, aber von hinten, im Profil mit geschlossenem Mund oder verdeckt; normal gesprochen. '
               '*Off* = Figur nicht im Bild (oder Mund nicht zu sehen), hörbar gesprochen. '
@@ -179,7 +179,7 @@ def main():
               '- **Regie** steht als *Emotion · Lautstärke · Tempo*.\n'
               '- **Länge:** *Fenster* = Ein bis Aus laut Untertitel. *Silben/s* = Silben ÷ Fenster (Grenze 6). '
               '*Sprechlänge* = Silben ÷ 4,5 (ruhiges Kindertempo), eine Schätzung als Orientierung.\n'
-              '- **Bildlage** (Studio, Mundliste): O = Off/verdeckt, F = Figur klein oder fern, P = Prüffall Synchro-Regel (Mund im Bild).\n'
+              '- **Bildlage** (Studio, Mundliste): O = Off/verdeckt, F = Figur klein oder fern, P = Figur spricht im Bild, Mund wird nach der Aufnahme animiert.\n'
               '- Zeitbasis 24 fps, nicht drop-frame, TC ab 00:00:00:00. Folge 1 = 10 516 Bilder = 00:07:18:04.\n')
     md.append('## Übersicht je Figur\n')
     md.append('| Figur | Zeilen | Bild | Off | Gedanke | Erzähler | Silben | Fenster gesamt | Sprechlänge ca. |')
@@ -191,7 +191,7 @@ def main():
 
     md.append('## Hinweise an Studio und Kontrolle (Synchro-Regel)\n')
     pf = [z for z in zeilen if z['bildlage'] == 'P']
-    md.append(f'Die Mundliste des Studios führt {len(pf)} Zeilen als Prüffall (Mund im Bild). In der Bildvorlage sind alle Münder geschlossen; die Mundanimation folgt nach den Aufnahmen. '
+    md.append(f'Die Mundliste des Studios führt {len(pf)} Zeilen mit Bildlage P (Figur spricht im Bild, Mundanimation nach der Aufnahme). In der Bildvorlage sind alle Münder geschlossen; die Mundanimation folgt nach den Aufnahmen. '
               'Die folgende Zuordnung zu Bild, Off und Gedanke stammt aus der Abnahme der Kontrolle und bleibt unverändert. Max spricht nur von hinten, hinter dem Schild oder klein im Hintergrund.\n')
     md.append('Die Kontrolle hat die Prüffälle im Bild geprüft (`kontrolle/sprecherpaket/abnahme-mundliste.md`, be08d92). '
               'Fünf Zeilen verstoßen gegen die Regel und sind hier als Off bzw. Gedanke geführt:\n')
@@ -205,7 +205,7 @@ def main():
     md.append('')
     md.append('Außerdem als Gedanke geführt: B06-004 (059, Max nicht im Bild) und B07-004 (074, Max grinst mit geschlossenem Mund; laut Kontrolle bleibt er zu). '
               'Die Timecodes stammen aus der korrigierten Datei des Studios (35924fd); dadurch rückt auch B07-006 auf 00:06:29:13–00:06:33:03. Die Bildvorlage folgt mit der Gesamtfassung v13.\n')
-    md.append('Die übrigen Zeilen mit Mund im Bild hat die Kontrolle im Bild als regelkonform bestätigt (Profil, verdeckt oder Gedanke). Sie bleiben Bild-Zeilen: eng am Untertitel sprechen.\n')
+    md.append('Die Zeilen mit Bildlage P hat die Kontrolle bestätigt. Sie sind Bild-Zeilen: eng am Untertitel sprechen, deutlich artikuliert.\n')
     for z in pf:
         md.append(f"- {z['zeilen_id']} ({z['figur']}, Einst. {z['einstellung']}): {z['im_bild']} – **{mund[z['zeilen_id']].get('status', '')}**")
     md.append('')
