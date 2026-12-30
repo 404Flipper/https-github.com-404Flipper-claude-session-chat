@@ -46,3 +46,8 @@ Urteil: **Teil 1 vorläufig endabgenommen.** Bestätigung der Zeitcodes am Bild 
 - Grundregel Z. 8 entspricht Teil 7 (3cedef1).
 - Eine Restkorrektur: Z. 31 „Max spricht nur von hinten, hinter dem Schild oder klein im Hintergrund“ – ergänzen „bis zur Endfassung; danach darf Max im Bild mit bewegtem Mund sprechen (Entscheidung Sir 30.12., bba78d4)“.
 Urteil: **Teil 1 abgenommen** (nach der Ein-Satz-Ergänzung, keine erneute Prüfung nötig außer Sichtkontrolle). Bildbestätigung der Zeitcodes an v13 bleibt offen.
+
+## Nachtrag 3: Endabnahme Teil 1 (ElevenLabs 40c39eb) und Teil 5 Mundliste (Studio 8439906)
+- 40c39eb: Z. 31 um „bis zur Endfassung; danach darf Max im Bild mit bewegtem Mund sprechen“ ergänzt. **Teil 1 endabgenommen.**
+- Sammelbranch 2f05c10: CSV, Mundliste (= 8439906) und Teil 7 (= Musik 3cedef1) aktuell; **DIALOGBUCH-F01.md noch auf ae9a754** – auf 40c39eb heben.
+- **Teil 5, Mundliste: endabgenommen** (P 8 / F 12 / O 46, deckungsgleich mit dem Dialogbuch). Teil 5, Bildvorlage v13: noch nicht geliefert; Prüfung (Zeitcodes ±2 Bilder, Zeilenbalken, Vorwarnung, Block-Ausschnitte mit Start-TC im Namen) folgt bei Lieferung.
