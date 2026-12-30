@@ -36,3 +36,5 @@ In der **Endfassung** bewegen sich die Münder der Figuren, die im Bild sprechen
 ## Prolog-Musik Folge 1 (Entscheidung Phil, 30.12.2026)
 
 Der Prolog von Folge 1 trägt **Runde 14** (Musik `dc3959c`) statt Runde 12. Gesamtfassung v13, Bildvorlage und M&E-Stems werden mit Runde 14 gebaut.
+
+**Ton der Blöcke (Entscheidung Phil, 30.12.2026):** Nach dem Prolog gilt der ElevenLabs-Ton (Fassung 5, `5634a21`). Die M&E-Stems werden aus ElevenLabs-Ton und Prolog Runde 14 neu gerechnet.
