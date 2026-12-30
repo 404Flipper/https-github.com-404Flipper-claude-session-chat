@@ -59,5 +59,5 @@ Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt 
   wenn sie **für den ganzen Block gleich bleibt** (wie im Prolog), nicht nur unter einzelnen Sätzen. Sonst entscheidet Sir.
 
 ## 8. Lieferung
-- Ordner je Figur: `F01_<FIGUR>/`, darin alle Takes, Wildtracks und der Raumton der Sitzung; dazu die angekreuzte **Takeliste im Format von Teil 4** (Markdown je Figur, die gewählten Takes angekreuzt).
+- Ordner je Figur: `F01_<FIGUR>/`, darin alle Takes, Wildtracks und der Raumton der Sitzung; dazu die angekreuzte **Takeliste als CSV** aus Teil 4 (`F01_takeliste_<FIGUR>.csv`, gewählten Take in der Spalte `gewaehlt` eintragen). Die Markdown-Liste `F01_takeliste_<FIGUR>.md` ist nur die Lesefassung.
 - **Keine persönlichen Daten** von Sprecherinnen und Sprechern in Dateinamen, Metadaten oder Ordnernamen.
