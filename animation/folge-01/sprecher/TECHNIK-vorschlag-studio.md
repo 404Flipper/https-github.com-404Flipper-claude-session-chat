@@ -17,5 +17,5 @@ Stand 30.12.2026, Grundlage Gesamtfassung v12 (5b67c0f). Endgültig wird, was Mu
 
 ## Anlegen im Bild
 - Ein-Timecode der Zeile = Sollbeginn des ersten Lauts. Die Untertitelzeit ist die obere Grenze; die Zeile darf kürzer sein, nicht länger.
-- Zeilen der Kategorie **L** (siehe `F01_mund_sichtbar_v12.md`): Länge und Betonungen nah an der Untertitelzeit; bei **F** und **O** frei innerhalb der Zeit.
+- Keine Mundanimation (Grundregel der Serie): aufgenommen wird nur nach Timing. Länge und Betonungen nah an der Untertitelzeit; die Zeilenbalken der Bildvorlage zeigen Beginn und Ende.
 - Endmischung durch Studio: Sprache auf etwa −23 bis −20 LUFS (Dialognorm) und Gesamtmischung −16 LUFS ±1, True Peak ≤ −1 dBTP, keine Satzlücken in Musik und Atmo (Entscheidung Sir 26.12.).
