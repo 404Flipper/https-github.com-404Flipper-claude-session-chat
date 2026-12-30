@@ -26,3 +26,8 @@ In der ganzen Folge liegt das Musik- und Atmo-Bett unter jedem Satz mindestens 6
 
 ## Keine sichtbare Zündschnur (26.12.)
 Beerenbüschel haben keine Zündschnur und keinen Glimmpunkt. Das Drehbuch nennt in 53 und 74 nur „SFX: Zündschnur“ als Geräusch. Von Sir bemerkt, Fehler lag im Produktionsplan.
+
+
+## Mundbewegung (Entscheidung Phil, 30.12.2026)
+
+In der **Endfassung** bewegen sich die Münder der Figuren, die im Bild sprechen. Die Mundbewegung wird nach den echten Sprachaufnahmen angelegt. Bis dahin bleiben alle Münder geschlossen. Die Zeilen mit Figur im Bild werden deshalb eng am Untertitel aufgenommen (±0,2 s). Ob die Max-Regel (nur von hinten, verdeckt oder klein) bestehen bleibt, ist noch offen.
