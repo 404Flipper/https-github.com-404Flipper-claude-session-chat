@@ -14,7 +14,7 @@ Q = os.path.join(HIER, 'quellen')
 FPS = 24
 
 # Modus: Erzähler (Prolog, Off) · Bild (Figur im Bild; Mund verdeckt, von hinten
-# oder geschlossen, Timing frei) · Off (Figur nicht im Bild, hörbar gesprochen) ·
+# oder geschlossen; eng am Untertitel ±0,2 s, Mund wird nach der Aufnahme animiert) · Off (Figur nicht im Bild, hörbar gesprochen) ·
 # Gedanke (innere Stimme, nah am Mikrofon, nicht gespielt laut).
 # Regie: Emotion · Lautstärke · Tempo.
 REGIE = {
@@ -169,8 +169,9 @@ def main():
     md.append('## Grundregeln für die Aufnahme\n')
     md.append('- **Kinder, die Krieger spielen.** Alle Figuren sind echte Kinder (7–12) an Max\' Geburtstag. Gespielt wird mit kindlichem Ernst und Pathos. '
               'Keine Monster-, Ork-, Bären- oder Elfenstimmen, keine verstellten Erwachsenenstimmen. Max und Cali sind leibliche Brüder.\n'
-              '- **Keine Lippensynchronität.** In der Serie spricht niemand mit sichtbarem Mund. Die Timecodes sind reine **Timing-Fenster** laut Bildvorlage: '
-              'Die Zeile soll im Fenster Ein–Aus liegen, gespielt wird frei.\n'
+              '- **Münder:** Münder in der Bildvorlage noch geschlossen; in der Endfassung nach den Aufnahmen animiert. '
+              'Bild-Zeilen eng am Untertitel (±0,2 s) und deutlich artikuliert; Off, Gedanke und Erzähler frei im Fenster. '
+              '*(Entscheidung Sir, 30.12.)*\n'
               '- **Modus:** *Bild* = Figur im Bild, aber von hinten, im Profil mit geschlossenem Mund oder verdeckt; normal gesprochen. '
               '*Off* = Figur nicht im Bild (oder Mund nicht zu sehen), hörbar gesprochen. '
               '*Gedanke* = innere Stimme: leiser, nah am Mikrofon, nicht laut gespielt. '
@@ -190,8 +191,8 @@ def main():
 
     md.append('## Hinweise an Studio und Kontrolle (Synchro-Regel)\n')
     pf = [z for z in zeilen if z['bildlage'] == 'P']
-    md.append(f'Die Mundliste des Studios führt {len(pf)} Zeilen als Prüffall (Mund im Bild). Für das Dialogbuch gilt: Der Mund bewegt sich nie. '
-              'Steht die Figur im Bild, muss ihr Mund geschlossen oder verdeckt bleiben. Max spricht nur von hinten, hinter dem Schild oder klein im Hintergrund.\n')
+    md.append(f'Die Mundliste des Studios führt {len(pf)} Zeilen als Prüffall (Mund im Bild). In der Bildvorlage sind alle Münder geschlossen; die Mundanimation folgt nach den Aufnahmen. '
+              'Die folgende Zuordnung zu Bild, Off und Gedanke stammt aus der Abnahme der Kontrolle und bleibt unverändert. Max spricht nur von hinten, hinter dem Schild oder klein im Hintergrund.\n')
     md.append('Die Kontrolle hat die Prüffälle im Bild geprüft (`kontrolle/sprecherpaket/abnahme-mundliste.md`, be08d92). '
               'Fünf Zeilen verstoßen gegen die Regel und sind hier als Off bzw. Gedanke geführt:\n')
     md.append('| Zeile | Einst. | Figur | Befund | im Dialogbuch | Timecode |')
@@ -204,7 +205,7 @@ def main():
     md.append('')
     md.append('Außerdem als Gedanke geführt: B06-004 (059, Max nicht im Bild) und B07-004 (074, Max grinst mit geschlossenem Mund; laut Kontrolle bleibt er zu). '
               'Die Timecodes stammen aus der korrigierten Datei des Studios (35924fd); dadurch rückt auch B07-006 auf 00:06:29:13–00:06:33:03. Die Bildvorlage folgt mit der Gesamtfassung v13.\n')
-    md.append('Die übrigen Zeilen mit Mund im Bild hat die Kontrolle im Bild als regelkonform bestätigt (Profil, verdeckt oder Gedanke). Für sie gilt dasselbe: geschlossener oder verdeckter Mund, Timing frei.\n')
+    md.append('Die übrigen Zeilen mit Mund im Bild hat die Kontrolle im Bild als regelkonform bestätigt (Profil, verdeckt oder Gedanke). Sie bleiben Bild-Zeilen: eng am Untertitel sprechen.\n')
     for z in pf:
         md.append(f"- {z['zeilen_id']} ({z['figur']}, Einst. {z['einstellung']}): {z['im_bild']} – **{mund[z['zeilen_id']].get('status', '')}**")
     md.append('')
