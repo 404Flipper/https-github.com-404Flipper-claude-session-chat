@@ -29,3 +29,9 @@ Urteil: **Teil 5 abgenommen** (Zeitcodes und Bildvorlage), Tontausch als Auflage
 - Ton gegen F01_ME_gesamt.flac (be4a5f8): 720p Versatz 0, −0,10 dB, Korrelation 0,998 (AAC 320k); Bildvorlage Versatz 0, −0,22 dB, Korrelation 0,989 (AAC 192k); Ausschnitt B06 ebenso, an der Episodenzeit 00:04:40:12 deckungsgleich.
 - Restabweichung nur Codec; die verlustfreie Referenz für die Mischung ist F01_ME_gesamt.flac.
 **Sprecherpaket Folge 1 vollständig abgenommen.**
+
+## Nachtrag 3: Studio 9a500c9 – M&E 3e8f4b3 – **abgenommen**
+- Bild unverändert (MD5 wie 0762862).
+- Ton gegen F01_ME_gesamt.flac 3e8f4b3 bei 1-Sample-Auflösung: Prolog und Blöcke **Versatz 0** in 720p und Bildvorlage (Korrelation 720p 0,994/0,999; Bildvorlage 0,951/0,991).
+- Bildvorlage-Prolog: −0,76 dB, Rest −10 dB, fast nur über 4 kHz (AAC 192k, oberhalb 16 kHz beschnitten); unter 4 kHz −19 dB. Für die Bildvorlage als Abhör- und Timing-Spur unerheblich; maßgeblich für die Mischung ist die FLAC.
+**Sprecherpaket Folge 1 endgültig abgenommen.**
