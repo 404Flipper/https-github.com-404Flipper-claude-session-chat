@@ -61,3 +61,12 @@ Teil 1 führt Off, Teil 5 (Studio 00e992d) Gedanke. Es gilt **Off**: PRODUKTIONS
 - 5 Stems, 438,167 s, Summe = gesamt (3,6·10⁻⁷), gesamt −16,0 LUFS / −2,4 dBTP – bestätigt.
 - Prolog 0–27 s gegen freigegebene R14-Vorschau (AAC): Versatz 0 Samples, Pegel +0,07 dB, Korrelation 0,980, Rest −14 dB – im Rahmen der AAC-Codierung der Vorschau.
 - **Offen:** Ab 27 s sind die Stems laut Musik samplegleich mit dem alten Stand, also bisheriger Block-Ton. Sir hat für die Blöcke den **ElevenLabs-Ton (Fassung 5)** entschieden; Stems dafür liegen bei ElevenLabs b5384fe (vor dem Limiter, neu begrenzen). Teil 6 erst danach abnehmbar.
+
+## Nachtrag 6: Teil 6 (Musik be4a5f8) – R14 + ElevenLabs F5 – **abgenommen**
+- 5 Stems 48 kHz/24 bit/Stereo, 21 032 000 Samples = 438,167 s = 10 516 Bilder; Summe = gesamt (3,6·10⁻⁷).
+- LUFS/TP: gesamt −16,2/−2,4 · musik −18,5/−2,5 · atmo −20,9/−3,7 · effekte −17,6/−3,0 · rest −31,7/−10,9 – bestätigt.
+- Gegen Ton v13 720p (Studio 47e2e5f): Versatz 0, −0,11 dB, Korrelation 0,995, Rest −19,8 dB (AAC). Gegen Bildvorlage: Versatz 0, Korrelation 0,988.
+- Hinweis Größe: gesamt 97,1 MiB, atmo 95,6 MiB – knapp unter 100 MiB je Datei; bei künftigen Änderungen ggf. teilen.
+- Studio tauscht die M&E-Summe 1:1 in die Bildvorlage; diesen Commit prüfe ich auf Bitgleichheit nach.
+
+**Damit Sprecherpaket Teil 8: alle Teile 1–7 abgenommen.** Benennung v13 (Tonstand R14 + EL5 in der GESAMT-NOTIZ) ist für die Kontrolle in Ordnung.
