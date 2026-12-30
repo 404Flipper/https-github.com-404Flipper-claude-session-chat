@@ -2,6 +2,9 @@
 
 Grundlage: Gesamtfassung v12 (Studio, 5b67c0f), je Zeile drei Bilder gesichtet; Stand nach Umsetzung der Kontroll-Lösungen (Rollennamen statt Beschreibungen) (Anfang, Mitte, Ende der Zeile). Timecodes 24 fps, ab 00:00:00:00.
 
+
+> **Entscheidung Sir (30.12.2026):** In der Endfassung sollen sich die Münder bewegen. Für jetzt ist das nicht nötig; die Bilder bleiben vorerst mit geschlossenem Mund. Die Zeilen der Kategorie **P** (Mund im Bild, die Figur im Bild spricht) bekommen später Mundanimation, deshalb dort Länge und Betonung eng am Untertitel aufnehmen (±0,2 s), damit sie später lippensynchron angelegt werden können.
+
 **Kategorien**
 - **P** – **Prüffall Synchro-Regel**: Mund einer Figur im Bild sichtbar. Spricht laut Dialogbuch diese Figur, ist es ein Verstoß; die Kontrolle schlägt eine Bildlösung ohne Neuerzeugung vor (Zeile verschieben, Ausschnitt ändern, Gedanke, Zwischenschnitt), das Studio setzt um. Spricht jemand anderes, ist die Zeile Off.
 - **F** – Figur klein oder fern: nach Timing, Länge der Zeile einhalten.
