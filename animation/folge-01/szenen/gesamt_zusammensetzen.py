@@ -3,10 +3,10 @@ sys.path.insert(0, '.')
 from zeichenwerkstatt import ton, block
 F = '../folge-01/'
 fassungen = [('Prolog', F+'ergebnis/v11/beerenkrieg-f01-prolog-v11.mp4', None),
-             ('Block 01', F+'ergebnis/block-01/v5/block-01.mp4', F+'szenen/block-01/block.json'),
+             ('Block 01', F+'ergebnis/block-01/v6/block-01.mp4', F+'szenen/block-01/block.json'),
              ('Block 02', F+'ergebnis/block-02/v5/block-02.mp4', F+'szenen/block-02/block.json'),
-             ('Block 03', F+'ergebnis/block-03/v5/block-03.mp4', F+'szenen/block-03/block.json'),
-             ('Block 04', F+'ergebnis/block-04/v4/block-04.mp4', F+'szenen/block-04/block.json'),
+             ('Block 03', F+'ergebnis/block-03/v6/block-03.mp4', F+'szenen/block-03/block.json'),
+             ('Block 04', F+'ergebnis/block-04/v5/block-04.mp4', F+'szenen/block-04/block.json'),
              ('Block 05', F+'ergebnis/block-05/v8/block-05.mp4', F+'szenen/block-05/block.json'),
              ('Block 06', F+'ergebnis/block-06/v8/block-06.mp4', F+'szenen/block-06/block.json'),
              ('Block 07', F+'ergebnis/block-07/v6/block-07.mp4', F+'szenen/block-07/block.json'),
