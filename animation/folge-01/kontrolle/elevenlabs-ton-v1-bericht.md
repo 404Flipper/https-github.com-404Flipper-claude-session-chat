@@ -85,3 +85,5 @@ Atmo-Wind mit Richtung von links: Höhenband L−R ≥ +2 dB in Außenszenen.
 | Übergang 27 s | Donner 2 −9 dB, Ausklang, dann Cello um −27 dB, ohne Loch | ok, gewollt |
 | Stille | einziges Fenster unter −45 dB ist das Ende bei 438 s | ok, keine Satzlücken |
 | Stimmung je Block | nicht messbar | Sir |
+
+**Entscheidung Sir (30.12., an die Kontrolle): Für die Blöcke von Folge 1 gilt der ElevenLabs-Ton (Fassung 5, 5634a21).** Zusammen mit Prolog-Musik Runde 14. Folgen: v13/Bildvorlage mit ElevenLabs-Ton in den Blöcken; M&E-Stems (Sprecherpaket Teil 6) aus ElevenLabs-Ton + R14-Prolog neu rechnen; Kontrolle prüft beides erneut (Länge 438,167 s, Summe, Versatz, Stimmenfreiheit, −16 LUFS / TP ≤ −1).
