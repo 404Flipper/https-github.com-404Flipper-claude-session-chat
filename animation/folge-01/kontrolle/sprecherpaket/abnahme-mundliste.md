@@ -40,3 +40,17 @@ Vier Verstöße sind ohne neues Bild lösbar; nur 067 braucht ggf. Sir, falls 06
 4. Für 007, 074 (und 059) Off/Gedanke im Dialogbuch kennzeichnen, damit die Sprecher wissen, dass kein Bildbezug zum Mund besteht.
 
 Satzlücken: Keine der Lösungen erzeugt eine Lücke; Verschiebungen bleiben innerhalb des bestehenden Tonteppichs. Nach Umsetzung prüfe ich die neuen Zeitcodes erneut (±2 Bilder).
+
+## Nachtrag: Umsetzung Studio fa6459f – Vorprüfung am Bild von v12
+
+| Zeile | Neu | Bildprüfung (v12-Standbilder) | Ergebnis |
+|---|---|---|---|
+| B01-002 | 007, kursiv/Gedanke | Mund bleibt zu | ok |
+| B04-001 | 033, 161,5–162,9 s, Off | Häuserzeile, keine Figur | ok |
+| B06-001 | 056, 282,35–284,3 s | Arm ab 282,35 s bis Zeilenende vor dem Mund | ok |
+| B06-010 | 066, 337,6–339,4 s, Off | nur Pip (spricht nicht), Grimm nicht im Bild; 067 stumm | ok |
+| B07-005 | 076→077, 386,5–389,3 s, Off | Max' Kopf ab 386,55 s aus dem Bild, in 077 nur winzig fern | ok |
+| B07-006 | 077, 389,5–393,1 s | Totale, Figuren klein; 0,2 s Luft zur Vorzeile, Bett läuft durch | ok |
+
+Mundliste jetzt: P 11 (alle konform), F 12, O 43; „lippensynchron“ und „Bärenkapuze“ getilgt.
+Vorprüfung bestanden. Endprüfung der Zeitcodes (±2 Bilder) an v13, sobald das Studio sie meldet.
