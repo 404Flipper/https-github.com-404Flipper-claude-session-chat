@@ -1,5 +1,7 @@
-# M&E-Stems
+# M&E-Stems und Bildvorlage
 
-Die Audiodateien (F01_ME_gesamt/_musik/_atmo/_effekte/_rest.flac, 48 kHz/24 bit, zusammen 227 MB) liegen auf
-Branch `claude/beerenkrieg-musik`, Commit `c0cd3f6`, Pfad `animation/folge-01/sprecher/06-me/`.
-Sie werden hier nicht doppelt eingecheckt. Prolog-Musik: Sir hat am 30.12. **Runde 14** (dc3959c) gewählt. Für die Blöcke gilt der ElevenLabs-Ton (Fassung 5, 5634a21). Die Stems auf c0cd3f6 tragen noch Runde 12 und den bisherigen Ton; die Musikabteilung rechnet sie neu, danach wird dieser Verweis aktualisiert.
+- **M&E-Stems** (F01_ME_gesamt/_musik/_atmo/_effekte/_rest.flac, 48 kHz/24 bit): Branch `claude/beerenkrieg-musik`, Commit `be4a5f8`,
+  Pfad `animation/folge-01/sprecher/06-me/`. Ton: Prolog Runde 14 (dc3959c), Blöcke ElevenLabs Fassung 5 (5634a21), Entscheidungen Sir 30.12.
+  Von der Kontrolle abgenommen. Wegen der Größe hier nicht doppelt eingecheckt.
+- **Bildvorlage** (F01_bildvorlage_v13_720p.mp4 und 9 Block-Ausschnitte): Branch `claude/beerenkrieg-studio`, Commit `47e2e5f`,
+  Pfad `animation/folge-01/sprecher/bildvorlage/`. Von der Kontrolle abgenommen. Der Ton wird noch 1:1 gegen die M&E-Summe getauscht (Prolog angleichen).
