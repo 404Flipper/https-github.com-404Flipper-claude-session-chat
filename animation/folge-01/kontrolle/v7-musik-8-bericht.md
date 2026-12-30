@@ -148,3 +148,18 @@ Hinweise:
 - Schnitte (0,5 s davor / danach): 6 s −2,8 · 11 s +0,1 · 17 s +0,1 · 22 s +4,9 dB. Der Sprung bei 22 s ist Donner 1 auf dem Schnitt, gewollt und wie in R12.
 - Stimme gegen das ganze Bett im Sprachband, je Fenster gegen R12 gemessen: im Median 4,3 dB **besser**, kein Fenster schlechter (mindestens +1,7). Die vertiefte Sprachband-Absenkung wirkt.
 - Ob jeder Klangraum zur Szene passt (warm am Baum, hohl im Niemandsland, luftig im Hain, schwer bei der Donnersippe), entscheidet Sir beim Hören.
+
+## Runde 14 (Musik dc3959c) – neue Komposition „vielfältiger“, ElevenLabs-Erzeugung von Sir freigegeben
+
+Eigene Messung (Vorschau ohne Stimmen):
+- Videostrom MD5 ee11aee6… = v7 = R13, 27,000 s, 1920×1080/24, AAC 48 kHz Stereo.
+- −16,0 LUFS, LRA 5,0 LU (R13 3,6), True Peak −2,0 dBTP, nach AAC 128k −1,5 dBTP. Bestätigt.
+- Stimmenfreiheit: Differenz intern − Vorschau steigt nur in den Stimmsekunden (1–2, 7–8, 12, 18, 23–25) auf +3 bis +12 dB; die Vorschau enthält keine Platzhalterstimme.
+- Vielfalt je Abschnitt (0–6 / 6–11 / 11–17 / 17–22 / 22–27 s), R13 → R14:
+  - Spektralschwerpunkt 7312→7759 · 9459→9419 · 8858→8932 · 8689→8485 · 7538→7755 Hz (kaum verändert),
+  - Einsätze/s 7,3→5,5 · 4,0→1,4 · 6,5→5,0 · 3,6→2,6 · 10,6→11,0 (ruhiger, stärker gestaffelt),
+  - Stereobreite S/M unverändert (−6,8…−1,5 dB).
+  Deckt sich mit der Selbstauskunft der Musikabteilung: Der Unterschied liegt im Puls und in der Dynamik (LRA +1,4 LU), nicht in Klangfarbe oder Breite.
+- Treffer: laut vor-den-treffern.txt alle auf oder über R13, nur Banner 3 4,4 → 4,1 dB (−0,3 dB, unter der Hörschwelle). Stimme gegen Bett 10,7–18,6 dB, ausreichend.
+
+Urteil: **technisch freigegeben.** Ob „vielfältiger“ erreicht ist, ist Geschmack – gemessen ist die Abwechslung vor allem rhythmisch. Vorschau an Sir zur Entscheidung R13 oder R14.
