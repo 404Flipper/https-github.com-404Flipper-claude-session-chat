@@ -28,7 +28,7 @@ Teil 1 des Sprecherpakets (`AUFTRAG-sprecherpaket.md`). Erstellt von der ElevenL
 
 ## Hinweise an Studio und Kontrolle (Synchro-Regel)
 
-Die Mundliste des Studios führt 8 Zeilen mit Bildlage P (Figur spricht im Bild, Mundanimation nach der Aufnahme). In der Bildvorlage sind alle Münder geschlossen; die Mundanimation folgt nach den Aufnahmen. Die folgende Zuordnung zu Bild, Off und Gedanke stammt aus der Abnahme der Kontrolle und bleibt unverändert. Max spricht nur von hinten, hinter dem Schild oder klein im Hintergrund.
+Die Mundliste des Studios führt 8 Zeilen mit Bildlage P (Figur spricht im Bild, Mundanimation nach der Aufnahme). In der Bildvorlage sind alle Münder geschlossen; die Mundanimation folgt nach den Aufnahmen. Die folgende Zuordnung zu Bild, Off und Gedanke stammt aus der Abnahme der Kontrolle und bleibt unverändert. Max spricht nur von hinten, hinter dem Schild oder klein im Hintergrund, bis zur Endfassung; danach darf Max im Bild mit bewegtem Mund sprechen (Entscheidung Sir 30.12., Koordination bba78d4).
 
 Die Kontrolle hat die Prüffälle im Bild geprüft (`kontrolle/sprecherpaket/abnahme-mundliste.md`, be08d92). Fünf Zeilen verstoßen gegen die Regel und sind hier als Off bzw. Gedanke geführt:
 
