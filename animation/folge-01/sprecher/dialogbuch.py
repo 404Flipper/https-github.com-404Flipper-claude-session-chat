@@ -24,7 +24,7 @@ REGIE = {
  'P00-004': ('Erzähler', 'erinnernd, ein Hauch Wehmut auf „Früher“ · leise · langsam'),
  'P00-005': ('Erzähler', 'Stolz mit Rest Wehmut, kleine Pause nach „Meine Armee.“ · mittel · ruhig, zweiter Satz wärmer'),
  'B01-001': ('Bild', 'verletzt, aber beherrscht; Gegenschnitt-Monolog zu Max (getrennte Orte) · leise · langsam, „Einfach so.“ nachgeschoben; im Bild nur Calis Hand'),
- 'B01-002': ('Bild', 'trotzig-gleichgültig gespielt, darunter schlechtes Gewissen · leise · ruhig; im Bild Profil mit geschlossenem Mund, Synchro-Prüffall (siehe Hinweise)'),
+ 'B01-002': ('Gedanke', 'trotzig-gleichgültig gespielt, darunter schlechtes Gewissen · leise, nah · ruhig; Max im Bild, Mund zu (Abnahme Mundliste: Gedanke)'),
  'B01-003': ('Bild', 'kalt entschlossen, Wut unterdrückt · leise · langsam, jedes Wort gesetzt'),
  'B01-004': ('Bild', 'Antwort auf Cali, halb Trotz, halb Grinsen · leise · langsam, Spiegel zu B01-003'),
  'B02-001': ('Bild', 'zufrieden, nüchtern, zählt wie ein Buchhalter · mittel · bedächtig, Punkt hinter jedem Satz'),
@@ -48,7 +48,7 @@ REGIE = {
  'B03-006': ('Bild', 'entschlossen, ruhig · mittel · knapp'),
  'B03-007': ('Bild', 'skeptisch, frech · mittel · zügig, zwei Fragen'),
  'B03-008': ('Bild', 'trotzig, fest · mittel · knapp, Betonung auf „Gerade“'),
- 'B04-001': ('Bild', 'trocken, gemütlich-entschlossen · mittel · ein Wort, ruhig'),
+ 'B04-001': ('Off', 'trocken, gemütlich-entschlossen, Ruf an die Gruppe · mittel · ein Wort, ruhig; wird als Off-Ruf ans Ende von 033 vorgezogen, neuer TC folgt vom Studio'),
  'B04-002': ('Gedanke', 'zufrieden, fair-spielerisch · leise, nah · ruhig'),
  'B04-003': ('Bild', 'außer Atem, ängstlich zurückgelassen · laut (gerufen) · im Lauf, hechelnd'),
  'B04-004': ('Off', 'leiser Triumph · leise · ein Wort, kurz'),
@@ -61,7 +61,7 @@ REGIE = {
  'B05-002': ('Bild', 'kalt fokussiert · mittel · knapp'),
  'B05-003': ('Bild', 'spöttisch-provozierend, gerufen · laut · zügig'),
  'B05-004': ('Gedanke', 'Anerkennung, die er nicht laut sagt; Grinsen · leise, nah · ruhig'),
- 'B06-001': ('Bild', 'triumphierend, frech · laut (gerufen) · kurz'),
+ 'B06-001': ('Off', 'triumphierend, frech · laut (gerufen) · kurz; Einsatz rückt um etwa 0,4 s nach hinten (Arm vor dem Mund), neuer TC folgt vom Studio'),
  'B06-002': ('Bild', 'ängstlich, gedämpft unter dem Rucksack · leise, gedämpft (unter Decke o. Ä. aufnehmen oder in der Mischung dämpfen) · zögernd'),
  'B06-003': ('Bild', 'trocken, stur · mittel · bedächtig, Punkt hinter jedem Satz'),
  'B06-004': ('Gedanke', 'Sorge hinter Spott · leise, nah · ruhig, „Natürlich“ seufzend'),
@@ -70,13 +70,13 @@ REGIE = {
  'B06-007': ('Bild', 'weinerlich, kleinlaut, tut dramatisch · leise · langsam, verklingend'),
  'B06-008': ('Bild', 'erschrocken-mitfühlend, flüsternd · leise · zögernd'),
  'B06-009': ('Bild', 'streng, endgültig, unsicher darunter · mittel · bedächtig, „Regel.“ als Schlusspunkt'),
- 'B06-010': ('Bild', 'sanft, beschützend · leise · langsam'),
+ 'B06-010': ('Off', 'sanft, beschützend · leise · langsam; wird als Off ans Ende von 066 gelegt, 067 bleibt stumm, neuer TC folgt vom Studio'),
  'B06-011': ('Gedanke', 'Schuldgefühl, ehrlich · leise, nah · langsam, mit Pause zwischen den Sätzen'),
  'B07-001': ('Bild', 'Herausforderung, Arme offen, halb Spott, halb Hoffnung · laut (gerufen über die Wiese) · kräftig'),
  'B07-002': ('Gedanke', 'drängend, bittend, fast flüsternd · leise, nah · ruhig'),
  'B07-003': ('Gedanke', 'Erinnerung, weich, verwaschen wie das Bild · leise, nah · langsam'),
  'B07-004': ('Gedanke', 'enttäuscht, überspielt mit Grinsen · leise, nah · kurz; im Bild grinst Max mit geschlossenem Mund, Synchro-Prüffall (siehe Hinweise)'),
- 'B07-005': ('Bild', 'großspurig, Abschiedsruf über die Schulter · laut (gerufen) · kräftig; Max klein oder von hinten'),
+ 'B07-005': ('Off', 'großspurig, Abschiedsruf über die Schulter · laut (gerufen) · kräftig; Einsatz rückt auf etwa 386,3 s (Max aus dem Bild), Off über den Schnitt in 077, neuer TC folgt vom Studio'),
  'B07-006': ('Gedanke', 'ruhige Zuversicht, Bruderstolz · leise, nah · langsam, „Aber bald.“ mit kleinem Lächeln'),
  'B07-007': ('Bild', 'leise, ernst, keine Anklage · leise · ruhig'),
  'B07-008': ('Bild', 'Ausrede, kaum hörbar unsicher, nach kurzer Pause · leise · langsam, Atem vor „Der“'),
@@ -85,6 +85,10 @@ REGIE = {
  'B08-003': ('Gedanke', 'ärgert sich über sich selbst, weich · leise, nah · ruhig, „Gut gemacht.“ fast zärtlich'),
  'B08-004': ('Gedanke', 'ruhiger Stolz, Abschluss der Folge · leise bis mittel, nah · langsam, getragen'),
 }
+
+# Abnahme Mundliste der Kontrolle (claude/beerenkrieg-kontrolle be08d92): diese Zeilen
+# verstoßen im Bild gegen die Synchro-Regel und werden Off bzw. Gedanke.
+ABNAHME_OFF = {'B01-002', 'B04-001', 'B06-001', 'B06-010', 'B07-005'}
 
 VOKAL = 'aeiouyäöü'
 DIPH = ('äu', 'eu', 'ei', 'ai', 'au', 'ie')
@@ -123,7 +127,7 @@ def main():
         if tc_bild(t['ein_tc']) != int(t['ein_bild']) or tc_bild(t['aus_tc']) != int(t['aus_bild']):
             fehler.append(f'{zid}: TC und Bildnummer passen nicht zusammen')
         modus, regie = REGIE[zid]
-        ref_off = r['Off/gedämpft'] == 'Off'
+        ref_off = r['Off/gedämpft'] == 'Off' or zid in ABNAHME_OFF
         if ref_off == (modus == 'Bild'):
             fehler.append(f'{zid}: Referenz {"Off" if ref_off else "im Bild"}, Dialogbuch {modus}')
         syl = silben(t['text'])
@@ -185,14 +189,19 @@ def main():
     md.append('## Hinweise an Studio und Kontrolle (Synchro-Regel)\n')
     pf = [z for z in zeilen if z['bildlage'] == 'P']
     md.append(f'Die Mundliste des Studios führt {len(pf)} Zeilen als Prüffall (Mund im Bild). Für das Dialogbuch gilt: Der Mund bewegt sich nie. '
-              'Steht die Figur im Bild, muss ihr Mund geschlossen oder verdeckt bleiben. Besonders wichtig sind die beiden Max-Zeilen, '
-              'weil Max nur von hinten, hinter dem Schild oder klein im Hintergrund sprechen darf:\n')
-    md.append('- **B01-002** (Einst. 007, „Einer musste ja gehen.“): Max im Profil, Mund im Bild. Im Dialogbuch als *Bild* mit geschlossenem Mund geführt. '
-              'Die Zeile ist Teil eines Gegenschnitt-Monologs (Cali und Max an getrennten Orten, B01-001 bis B01-004). Falls sich der Mund im Bild bewegt, '
-              'muss das Studio ihn schließen oder die Einstellung so schneiden, dass er nicht zu sehen ist. Alternativ kann die Zeile als *Gedanke* gesprochen werden; '
-              'das entscheidet Sir.')
-    md.append('- **B07-004** (Einst. 074, „Dann eben nicht.“, kursiv): Max wirft grinsend. Im Dialogbuch als *Gedanke* geführt, daher kein Widerspruch, '
-              'solange das Grinsen mit geschlossenem Mund gezeichnet ist.\n')
+              'Steht die Figur im Bild, muss ihr Mund geschlossen oder verdeckt bleiben. Max spricht nur von hinten, hinter dem Schild oder klein im Hintergrund.\n')
+    md.append('Die Kontrolle hat die Prüffälle im Bild geprüft (`kontrolle/sprecherpaket/abnahme-mundliste.md`, be08d92). '
+              'Fünf Zeilen verstoßen gegen die Regel und sind hier als Off bzw. Gedanke geführt:\n')
+    md.append('| Zeile | Einst. | Figur | Befund | im Dialogbuch | Timecode |')
+    md.append('|---|---|---|---|---|---|')
+    md.append('| B01-002 | 007 | Max | Max halbnah im Bild | Gedanke | unverändert |')
+    md.append('| B04-001 | 034 | Brökk | Mund sichtbar | Off-Ruf, vorgezogen ans Ende von 033 | **folgt vom Studio** |')
+    md.append('| B06-001 | 056 | Fenja | erste 0,4 s Mund sichtbar | Off, Einsatz ca. 0,4 s später | **folgt vom Studio** |')
+    md.append('| B06-010 | 067 | Grimm | Gesicht frontal | Off ans Ende von 066, 067 stumm (sonst Entscheidung Sir) | **folgt vom Studio** |')
+    md.append('| B07-005 | 076 | Max | Max mittelgroß im Profil | Off über den Schnitt in 077, Einsatz ca. 386,3 s | **folgt vom Studio** |')
+    md.append('')
+    md.append('Außerdem als Gedanke geführt: B06-004 (059, Max nicht im Bild) und B07-004 (074, Max grinst mit geschlossenem Mund; laut Kontrolle bleibt er zu). '
+              'Die Timecodes in dieser Fassung sind noch die von v12. Sobald das Studio die Verschiebungen umgesetzt hat, wird das Dialogbuch mit den neuen Timecodes neu erzeugt.\n')
     md.append('Die übrigen Prüffälle sind andere Figuren im Profil oder halbnah. Für sie gilt dasselbe: geschlossener oder verdeckter Mund, Timing frei.\n')
     for z in pf:
         md.append(f"- {z['zeilen_id']} ({z['figur']}, Einst. {z['einstellung']}): {z['im_bild']}")

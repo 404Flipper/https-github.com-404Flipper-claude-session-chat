@@ -16,22 +16,31 @@ Teil 1 des Sprecherpakets (`AUFTRAG-sprecherpaket.md`). Erstellt von der ElevenL
 
 | Figur | Zeilen | Bild | Off | Gedanke | Erzähler | Silben | Fenster gesamt | Sprechlänge ca. |
 |---|---|---|---|---|---|---|---|---|
-| Max | 24 | 10 | 2 | 10 | 2 | 186 | 67.6 s | 41 s |
+| Max | 24 | 8 | 3 | 11 | 2 | 186 | 67.6 s | 41 s |
 | Cali | 16 | 8 | 2 | 3 | 3 | 110 | 42.3 s | 24 s |
-| Fenja | 8 | 8 | 0 | 0 | 0 | 53 | 22.0 s | 12 s |
+| Fenja | 8 | 7 | 1 | 0 | 0 | 53 | 22.0 s | 12 s |
 | Pip | 6 | 6 | 0 | 0 | 0 | 36 | 15.0 s | 8 s |
-| Brökk | 5 | 5 | 0 | 0 | 0 | 36 | 14.0 s | 8 s |
+| Brökk | 5 | 4 | 1 | 0 | 0 | 36 | 14.0 s | 8 s |
 | Toni | 4 | 4 | 0 | 0 | 0 | 22 | 10.8 s | 5 s |
-| Grimm | 2 | 2 | 0 | 0 | 0 | 4 | 2.9 s | 1 s |
+| Grimm | 2 | 1 | 1 | 0 | 0 | 4 | 2.9 s | 1 s |
 | Selin | 1 | 1 | 0 | 0 | 0 | 10 | 3.1 s | 2 s |
 | **Summe** | **66** | | | | | **457** | **177.7 s** | |
 
 ## Hinweise an Studio und Kontrolle (Synchro-Regel)
 
-Die Mundliste des Studios führt 16 Zeilen als Prüffall (Mund im Bild). Für das Dialogbuch gilt: Der Mund bewegt sich nie. Steht die Figur im Bild, muss ihr Mund geschlossen oder verdeckt bleiben. Besonders wichtig sind die beiden Max-Zeilen, weil Max nur von hinten, hinter dem Schild oder klein im Hintergrund sprechen darf:
+Die Mundliste des Studios führt 16 Zeilen als Prüffall (Mund im Bild). Für das Dialogbuch gilt: Der Mund bewegt sich nie. Steht die Figur im Bild, muss ihr Mund geschlossen oder verdeckt bleiben. Max spricht nur von hinten, hinter dem Schild oder klein im Hintergrund.
 
-- **B01-002** (Einst. 007, „Einer musste ja gehen.“): Max im Profil, Mund im Bild. Im Dialogbuch als *Bild* mit geschlossenem Mund geführt. Die Zeile ist Teil eines Gegenschnitt-Monologs (Cali und Max an getrennten Orten, B01-001 bis B01-004). Falls sich der Mund im Bild bewegt, muss das Studio ihn schließen oder die Einstellung so schneiden, dass er nicht zu sehen ist. Alternativ kann die Zeile als *Gedanke* gesprochen werden; das entscheidet Sir.
-- **B07-004** (Einst. 074, „Dann eben nicht.“, kursiv): Max wirft grinsend. Im Dialogbuch als *Gedanke* geführt, daher kein Widerspruch, solange das Grinsen mit geschlossenem Mund gezeichnet ist.
+Die Kontrolle hat die Prüffälle im Bild geprüft (`kontrolle/sprecherpaket/abnahme-mundliste.md`, be08d92). Fünf Zeilen verstoßen gegen die Regel und sind hier als Off bzw. Gedanke geführt:
+
+| Zeile | Einst. | Figur | Befund | im Dialogbuch | Timecode |
+|---|---|---|---|---|---|
+| B01-002 | 007 | Max | Max halbnah im Bild | Gedanke | unverändert |
+| B04-001 | 034 | Brökk | Mund sichtbar | Off-Ruf, vorgezogen ans Ende von 033 | **folgt vom Studio** |
+| B06-001 | 056 | Fenja | erste 0,4 s Mund sichtbar | Off, Einsatz ca. 0,4 s später | **folgt vom Studio** |
+| B06-010 | 067 | Grimm | Gesicht frontal | Off ans Ende von 066, 067 stumm (sonst Entscheidung Sir) | **folgt vom Studio** |
+| B07-005 | 076 | Max | Max mittelgroß im Profil | Off über den Schnitt in 077, Einsatz ca. 386,3 s | **folgt vom Studio** |
+
+Außerdem als Gedanke geführt: B06-004 (059, Max nicht im Bild) und B07-004 (074, Max grinst mit geschlossenem Mund; laut Kontrolle bleibt er zu). Die Timecodes in dieser Fassung sind noch die von v12. Sobald das Studio die Verschiebungen umgesetzt hat, wird das Dialogbuch mit den neuen Timecodes neu erzeugt.
 
 Die übrigen Prüffälle sind andere Figuren im Profil oder halbnah. Für sie gilt dasselbe: geschlossener oder verdeckter Mund, Timing frei.
 
@@ -70,7 +79,7 @@ Die übrigen Prüffälle sind andere Figuren im Profil oder halbnah. Für sie gi
 | ID | Einst. | Ein | Aus | Figur | Modus | Text | Regie | Fenster | Silben | Silben/s |
 |---|---|---|---|---|---|---|---|---|---|---|
 | B01-001 | 006 | 00:00:27:14 | 00:00:30:14 | Cali | Bild | Dann ist er gegangen. Einfach so. | verletzt, aber beherrscht; Gegenschnitt-Monolog zu Max (getrennte Orte) · leise · langsam, „Einfach so.“ nachgeschoben; im Bild nur Calis Hand | 3.00 s | 9 | 3.0 |
-| B01-002 | 007 | 00:00:32:17 | 00:00:35:05 | Max | Bild | Einer musste ja gehen. | trotzig-gleichgültig gespielt, darunter schlechtes Gewissen · leise · ruhig; im Bild Profil mit geschlossenem Mund, Synchro-Prüffall (siehe Hinweise) | 2.50 s | 7 | 2.8 |
+| B01-002 | 007 | 00:00:32:17 | 00:00:35:05 | Max | Gedanke | Einer musste ja gehen. | trotzig-gleichgültig gespielt, darunter schlechtes Gewissen · leise, nah · ruhig; Max im Bild, Mund zu (Abnahme Mundliste: Gedanke) | 2.50 s | 7 | 2.8 |
 | B01-003 | 008 | 00:00:39:19 | 00:00:41:17 | Cali | Bild | Jetzt ist er der Feind. | kalt entschlossen, Wut unterdrückt · leise · langsam, jedes Wort gesetzt | 1.92 s | 5 | 2.6 |
 | B01-004 | 009 | 00:00:43:17 | 00:00:45:19 | Max | Bild | Jetzt bin ich der Feind. | Antwort auf Cali, halb Trotz, halb Grinsen · leise · langsam, Spiegel zu B01-003 | 2.08 s | 5 | 2.4 |
 
@@ -109,7 +118,7 @@ Die übrigen Prüffälle sind andere Figuren im Profil oder halbnah. Für sie gi
 
 | ID | Einst. | Ein | Aus | Figur | Modus | Text | Regie | Fenster | Silben | Silben/s |
 |---|---|---|---|---|---|---|---|---|---|---|
-| B04-001 | 034 | 00:02:43:10 | 00:02:44:19 | Brökk | Bild | Abmarsch. | trocken, gemütlich-entschlossen · mittel · ein Wort, ruhig | 1.38 s | 2 | 1.5 |
+| B04-001 | 034 | 00:02:43:10 | 00:02:44:19 | Brökk | Off | Abmarsch. | trocken, gemütlich-entschlossen, Ruf an die Gruppe · mittel · ein Wort, ruhig; wird als Off-Ruf ans Ende von 033 vorgezogen, neuer TC folgt vom Studio | 1.38 s | 2 | 1.5 |
 | B04-002 | 035 | 00:02:48:02 | 00:02:50:17 | Max | Gedanke | Vier gegen vier. Gerecht. | zufrieden, fair-spielerisch · leise, nah · ruhig | 2.62 s | 6 | 2.3 |
 | B04-003 | 037 | 00:02:57:07 | 00:02:59:10 | Pip | Bild | Wartet auf mich! | außer Atem, ängstlich zurückgelassen · laut (gerufen) · im Lauf, hechelnd | 2.12 s | 4 | 1.9 |
 | B04-004 | 038 | 00:03:03:17 | 00:03:05:02 | Cali | Off | Erster. | leiser Triumph · leise · ein Wort, kurz | 1.38 s | 2 | 1.5 |
@@ -132,7 +141,7 @@ Die übrigen Prüffälle sind andere Figuren im Profil oder halbnah. Für sie gi
 
 | ID | Einst. | Ein | Aus | Figur | Modus | Text | Regie | Fenster | Silben | Silben/s |
 |---|---|---|---|---|---|---|---|---|---|---|
-| B06-001 | 056 | 00:04:41:22 | 00:04:43:22 | Fenja | Bild | Daneben! | triumphierend, frech · laut (gerufen) · kurz | 2.00 s | 3 | 1.5 |
+| B06-001 | 056 | 00:04:41:22 | 00:04:43:22 | Fenja | Off | Daneben! | triumphierend, frech · laut (gerufen) · kurz; Einsatz rückt um etwa 0,4 s nach hinten (Arm vor dem Mund), neuer TC folgt vom Studio | 2.00 s | 3 | 1.5 |
 | B06-002 | 057 | 00:04:45:17 | 00:04:48:02 | Pip | Bild | Ist es vorbei? | ängstlich, gedämpft unter dem Rucksack · leise, gedämpft (unter Decke o. Ä. aufnehmen oder in der Mischung dämpfen) · zögernd | 2.38 s | 4 | 1.7 |
 | B06-003 | 058 | 00:04:50:05 | 00:04:53:10 | Brökk | Bild | Spritzer zählen nicht. Nur Treffer. | trocken, stur · mittel · bedächtig, Punkt hinter jedem Satz | 3.21 s | 8 | 2.5 |
 | B06-004 | 059 | 00:04:55:00 | 00:04:58:02 | Max | Gedanke | Toni. Natürlich läuft er allein los. | Sorge hinter Spott · leise, nah · ruhig, „Natürlich“ seufzend | 3.08 s | 10 | 3.2 |
@@ -141,7 +150,7 @@ Die übrigen Prüffälle sind andere Figuren im Profil oder halbnah. Für sie gi
 | B06-007 | 063 | 00:05:21:12 | 00:05:24:07 | Toni | Bild | Ich bin getroffen … | weinerlich, kleinlaut, tut dramatisch · leise · langsam, verklingend | 2.79 s | 5 | 1.8 |
 | B06-008 | 064 | 00:05:26:12 | 00:05:28:17 | Pip | Bild | Er weint ja. | erschrocken-mitfühlend, flüsternd · leise · zögernd | 2.21 s | 3 | 1.4 |
 | B06-009 | 065 | 00:05:31:02 | 00:05:33:22 | Brökk | Bild | Die Tränke sind für die Wacht. Regel. | streng, endgültig, unsicher darunter · mittel · bedächtig, „Regel.“ als Schlusspunkt | 2.83 s | 9 | 3.2 |
-| B06-010 | 067 | 00:05:41:12 | 00:05:43:07 | Grimm | Bild | Ich hab dich. | sanft, beschützend · leise · langsam | 1.79 s | 3 | 1.7 |
+| B06-010 | 067 | 00:05:41:12 | 00:05:43:07 | Grimm | Off | Ich hab dich. | sanft, beschützend · leise · langsam; wird als Off ans Ende von 066 gelegt, 067 bleibt stumm, neuer TC folgt vom Studio | 1.79 s | 3 | 1.7 |
 | B06-011 | 068 | 00:05:45:02 | 00:05:48:22 | Max | Gedanke | Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen. | Schuldgefühl, ehrlich · leise, nah · langsam, mit Pause zwischen den Sätzen | 3.83 s | 15 | 3.9 |
 
 ### Block 07
@@ -152,7 +161,7 @@ Die übrigen Prüffälle sind andere Figuren im Profil oder halbnah. Für sie gi
 | B07-002 | 070 | 00:05:55:02 | 00:05:57:17 | Max | Gedanke | Wirf schon. Zeig’s mir. | drängend, bittend, fast flüsternd · leise, nah · ruhig | 2.62 s | 4 | 1.5 |
 | B07-003 | 072 | 00:06:03:02 | 00:06:06:22 | Cali | Gedanke | Letzten Sommer hat er mir das Werfen beigebracht. | Erinnerung, weich, verwaschen wie das Bild · leise, nah · langsam | 3.83 s | 13 | 3.4 |
 | B07-004 | 074 | 00:06:13:12 | 00:06:15:07 | Max | Gedanke | Dann eben nicht. | enttäuscht, überspielt mit Grinsen · leise, nah · kurz; im Bild grinst Max mit geschlossenem Mund, Synchro-Prüffall (siehe Hinweise) | 1.79 s | 4 | 2.2 |
-| B07-005 | 076 | 00:06:22:18 | 00:06:25:14 | Max | Bild | Das war erst der Anfang! | großspurig, Abschiedsruf über die Schulter · laut (gerufen) · kräftig; Max klein oder von hinten | 2.83 s | 6 | 2.1 |
+| B07-005 | 076 | 00:06:22:18 | 00:06:25:14 | Max | Off | Das war erst der Anfang! | großspurig, Abschiedsruf über die Schulter · laut (gerufen) · kräftig; Einsatz rückt auf etwa 386,3 s (Max aus dem Bild), Off über den Schnitt in 077, neuer TC folgt vom Studio | 2.83 s | 6 | 2.1 |
 | B07-006 | 077 | 00:06:28:18 | 00:06:32:09 | Max | Gedanke | Er ist noch nicht so weit. Aber bald. | ruhige Zuversicht, Bruderstolz · leise, nah · langsam, „Aber bald.“ mit kleinem Lächeln | 3.62 s | 9 | 2.5 |
 | B07-007 | 078 | 00:06:33:18 | 00:06:37:14 | Fenja | Bild | Du hattest ihn. Warum hast du nicht geworfen? | leise, ernst, keine Anklage · leise · ruhig | 3.83 s | 12 | 3.1 |
 | B07-008 | 079 | 00:06:39:18 | 00:06:42:09 | Cali | Bild | … Der Wind war falsch. | Ausrede, kaum hörbar unsicher, nach kurzer Pause · leise · langsam, Atem vor „Der“ | 2.62 s | 4 | 1.5 |
