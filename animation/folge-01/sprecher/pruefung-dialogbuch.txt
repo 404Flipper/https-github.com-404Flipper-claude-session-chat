@@ -3,6 +3,6 @@ D1 Text wortgleich zur Referenz: ok
 D2 Ein-Zeit gegen Referenz (±2 Bilder, Referenz auf 0,1 s gerundet) und TC/Bildnummer: ok
 D3 IDs eindeutig, Schema: ok
 D4 Figur je Zeile aus Referenz übernommen: ok
-D5 Modus gegen Off der Referenz: ok; Prüffälle Bildlage P: 11
+D5 Modus gegen Off der Referenz: ok; Bildlage P: 11, davon nicht als konform bestätigt: 0
 D6 Silben/s ≤ 6: ok; Maximum 4.2 (P00-005)
 Hinweis: B04-001, B06-001, B06-010, B07-005, B07-006 sind vom Studio verschoben (fa6459f, Synchro-Korrektur); D2 prüft sie nur gegen TC/Bildnummer, nicht gegen die alte Referenz.

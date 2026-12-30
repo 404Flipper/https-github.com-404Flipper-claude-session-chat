@@ -204,9 +204,9 @@ def main():
     md.append('')
     md.append('Außerdem als Gedanke geführt: B06-004 (059, Max nicht im Bild) und B07-004 (074, Max grinst mit geschlossenem Mund; laut Kontrolle bleibt er zu). '
               'Die Timecodes stammen aus der korrigierten Datei des Studios (fa6459f); dadurch rückt auch B07-006 auf 00:06:29:13–00:06:33:03. Die Bildvorlage folgt mit der Gesamtfassung v13.\n')
-    md.append('Die übrigen Prüffälle sind andere Figuren im Profil oder halbnah. Für sie gilt dasselbe: geschlossener oder verdeckter Mund, Timing frei.\n')
+    md.append('Die übrigen Zeilen mit Mund im Bild hat die Kontrolle im Bild als regelkonform bestätigt (Profil, verdeckt oder Gedanke). Für sie gilt dasselbe: geschlossener oder verdeckter Mund, Timing frei.\n')
     for z in pf:
-        md.append(f"- {z['zeilen_id']} ({z['figur']}, Einst. {z['einstellung']}): {z['im_bild']}")
+        md.append(f"- {z['zeilen_id']} ({z['figur']}, Einst. {z['einstellung']}): {z['im_bild']} – **{mund[z['zeilen_id']].get('status', '')}**")
     md.append('')
 
     md.append('## Dialogbuch\n')
@@ -231,7 +231,7 @@ def main():
     prot.append(f'D2 Ein-Zeit gegen Referenz (±2 Bilder, Referenz auf 0,1 s gerundet) und TC/Bildnummer: {"ok" if not [e for e in fehler if "Ein " in e or "TC" in e] else "FEHLER"}')
     prot.append(f'D3 IDs eindeutig, Schema: {"ok" if not [e for e in fehler if "Schema" in e] else "FEHLER"}')
     prot.append(f'D4 Figur je Zeile aus Referenz übernommen: ok')
-    prot.append(f'D5 Modus gegen Off der Referenz: {"ok" if not [e for e in fehler if "Off" in e] else "FEHLER"}; Prüffälle Bildlage P: {len(pf)}')
+    prot.append(f'D5 Modus gegen Off der Referenz: {"ok" if not [e for e in fehler if "Off" in e] else "FEHLER"}; Bildlage P: {len(pf)}, davon nicht als konform bestätigt: {len([z for z in pf if not mund[z['zeilen_id']].get('status', '').startswith('konform')])}')
     prot.append(f'D6 Silben/s ≤ 6: {"ok" if not warn else "WARNUNG"}; Maximum {max(float(z["silben_je_s"]) for z in zeilen):.1f} '
                 f'({max(zeilen, key=lambda z: float(z["silben_je_s"]))["zeilen_id"]})')
     prot += fehler + warn

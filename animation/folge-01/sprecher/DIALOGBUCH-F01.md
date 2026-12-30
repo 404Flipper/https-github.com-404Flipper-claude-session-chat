@@ -42,19 +42,19 @@ Die Kontrolle hat die Prüffälle im Bild geprüft (`kontrolle/sprecherpaket/abn
 
 Außerdem als Gedanke geführt: B06-004 (059, Max nicht im Bild) und B07-004 (074, Max grinst mit geschlossenem Mund; laut Kontrolle bleibt er zu). Die Timecodes stammen aus der korrigierten Datei des Studios (fa6459f); dadurch rückt auch B07-006 auf 00:06:29:13–00:06:33:03. Die Bildvorlage folgt mit der Gesamtfassung v13.
 
-Die übrigen Prüffälle sind andere Figuren im Profil oder halbnah. Für sie gilt dasselbe: geschlossener oder verdeckter Mund, Timing frei.
+Die übrigen Zeilen mit Mund im Bild hat die Kontrolle im Bild als regelkonform bestätigt (Profil, verdeckt oder Gedanke). Für sie gilt dasselbe: geschlossener oder verdeckter Mund, Timing frei.
 
-- B02-001 (Brökk, Einst. 011): Brökk am Kessel, Halbtotale, Gesicht frontal-seitlich
-- B02-003 (Pip, Einst. 013): Pip, Profil
-- B02-006 (Pip, Einst. 017): Pip, Profil
-- B02-008 (Pip, Einst. 019): Pip, Profil
-- B02-009 (Cali, Einst. 019): Pip, Profil
-- B03-004 (Fenja, Einst. 028): Fenja, Sprung, am Ende Hand am Mund (Ruf)
-- B03-007 (Fenja, Einst. 031): Fenja im Profil
-- B04-003 (Pip, Einst. 037): Pip, Profil (Dreier-Clip)
-- B06-004 (Max, Einst. 059): Toni läuft, Profil – Zeile kursiv (Gedanke, Off)
-- B06-007 (Toni, Einst. 063): Toni, Halbnah im Profil
-- B07-004 (Max, Einst. 074): Max, Halbtotale – Zeile kursiv (Gedanke), Mund zu
+- B02-001 (Brökk, Einst. 011): Brökk am Kessel, Halbtotale, Gesicht frontal-seitlich – **konform (Kontrolle be08d92)**
+- B02-003 (Pip, Einst. 013): Pip, Profil – **konform (Kontrolle be08d92)**
+- B02-006 (Pip, Einst. 017): Pip, Profil – **konform (Kontrolle be08d92)**
+- B02-008 (Pip, Einst. 019): Pip, Profil – **konform (Kontrolle be08d92)**
+- B02-009 (Cali, Einst. 019): Pip, Profil – **konform (Kontrolle be08d92)**
+- B03-004 (Fenja, Einst. 028): Fenja, Sprung, am Ende Hand am Mund (Ruf) – **konform (Kontrolle be08d92)**
+- B03-007 (Fenja, Einst. 031): Fenja im Profil – **konform (Kontrolle be08d92)**
+- B04-003 (Pip, Einst. 037): Pip, Profil (Dreier-Clip) – **konform (Kontrolle be08d92)**
+- B06-004 (Max, Einst. 059): Toni läuft, Profil – Zeile kursiv (Gedanke, Off) – **konform: Gedanke**
+- B06-007 (Toni, Einst. 063): Toni, Halbnah im Profil – **konform (Kontrolle be08d92)**
+- B07-004 (Max, Einst. 074): Max, Halbtotale – Zeile kursiv (Gedanke), Mund zu – **konform: Gedanke**
 
 ## Dialogbuch
 
