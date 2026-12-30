@@ -2,7 +2,7 @@
 """Dialogbuch Folge 1 (Teil 1 des Sprecherpakets) aus den v12-Timecodes des Studios.
 
 Eingaben (unter quellen/, unverändert übernommen):
-  F01_timecodes_v12.csv        Studio, claude/beerenkrieg-studio 0e485d1
+  F01_timecodes_v12.csv        Studio, claude/beerenkrieg-studio fa6459f
   referenz-untertitel-v12.csv  Kontrolle, Figur und Off je Zeile
   F01_mund_sichtbar_v12.csv    Studio, Bildlage je Zeile (O/F/P)
 Ausgaben: F01_dialogbuch_v12.csv, DIALOGBUCH-F01.md, pruefung-dialogbuch.txt
@@ -48,7 +48,7 @@ REGIE = {
  'B03-006': ('Bild', 'entschlossen, ruhig · mittel · knapp'),
  'B03-007': ('Bild', 'skeptisch, frech · mittel · zügig, zwei Fragen'),
  'B03-008': ('Bild', 'trotzig, fest · mittel · knapp, Betonung auf „Gerade“'),
- 'B04-001': ('Off', 'trocken, gemütlich-entschlossen, Ruf an die Gruppe · mittel · ein Wort, ruhig; wird als Off-Ruf ans Ende von 033 vorgezogen, neuer TC folgt vom Studio'),
+ 'B04-001': ('Off', 'trocken, gemütlich-entschlossen, Ruf an die Gruppe · mittel · ein Wort, ruhig; wird als Off-Ruf ans Ende von 033 vorgezogen'),
  'B04-002': ('Gedanke', 'zufrieden, fair-spielerisch · leise, nah · ruhig'),
  'B04-003': ('Bild', 'außer Atem, ängstlich zurückgelassen · laut (gerufen) · im Lauf, hechelnd'),
  'B04-004': ('Off', 'leiser Triumph · leise · ein Wort, kurz'),
@@ -61,7 +61,7 @@ REGIE = {
  'B05-002': ('Bild', 'kalt fokussiert · mittel · knapp'),
  'B05-003': ('Bild', 'spöttisch-provozierend, gerufen · laut · zügig'),
  'B05-004': ('Gedanke', 'Anerkennung, die er nicht laut sagt; Grinsen · leise, nah · ruhig'),
- 'B06-001': ('Off', 'triumphierend, frech · laut (gerufen) · kurz; Einsatz rückt um etwa 0,4 s nach hinten (Arm vor dem Mund), neuer TC folgt vom Studio'),
+ 'B06-001': ('Off', 'triumphierend, frech · laut (gerufen) · kurz; Einsatz 0,4 s später, Arm vor dem Mund'),
  'B06-002': ('Bild', 'ängstlich, gedämpft unter dem Rucksack · leise, gedämpft (unter Decke o. Ä. aufnehmen oder in der Mischung dämpfen) · zögernd'),
  'B06-003': ('Bild', 'trocken, stur · mittel · bedächtig, Punkt hinter jedem Satz'),
  'B06-004': ('Gedanke', 'Sorge hinter Spott · leise, nah · ruhig, „Natürlich“ seufzend'),
@@ -70,13 +70,13 @@ REGIE = {
  'B06-007': ('Bild', 'weinerlich, kleinlaut, tut dramatisch · leise · langsam, verklingend'),
  'B06-008': ('Bild', 'erschrocken-mitfühlend, flüsternd · leise · zögernd'),
  'B06-009': ('Bild', 'streng, endgültig, unsicher darunter · mittel · bedächtig, „Regel.“ als Schlusspunkt'),
- 'B06-010': ('Off', 'sanft, beschützend · leise · langsam; wird als Off ans Ende von 066 gelegt, 067 bleibt stumm, neuer TC folgt vom Studio'),
+ 'B06-010': ('Off', 'sanft, beschützend · leise · langsam; Off am Ende von 066, Grimm erreicht Toni außerhalb des Bildes; 067 stumm'),
  'B06-011': ('Gedanke', 'Schuldgefühl, ehrlich · leise, nah · langsam, mit Pause zwischen den Sätzen'),
  'B07-001': ('Bild', 'Herausforderung, Arme offen, halb Spott, halb Hoffnung · laut (gerufen über die Wiese) · kräftig'),
  'B07-002': ('Gedanke', 'drängend, bittend, fast flüsternd · leise, nah · ruhig'),
  'B07-003': ('Gedanke', 'Erinnerung, weich, verwaschen wie das Bild · leise, nah · langsam'),
  'B07-004': ('Gedanke', 'enttäuscht, überspielt mit Grinsen · leise, nah · kurz; im Bild grinst Max mit geschlossenem Mund, Synchro-Prüffall (siehe Hinweise)'),
- 'B07-005': ('Off', 'großspurig, Abschiedsruf über die Schulter · laut (gerufen) · kräftig; Einsatz rückt auf etwa 386,3 s (Max aus dem Bild), Off über den Schnitt in 077, neuer TC folgt vom Studio'),
+ 'B07-005': ('Off', 'großspurig, Abschiedsruf über die Schulter · laut (gerufen) · kräftig; setzt ein, wenn Max aus dem Bild ist, Off über den Schnitt 076/077'),
  'B07-006': ('Gedanke', 'ruhige Zuversicht, Bruderstolz · leise, nah · langsam, „Aber bald.“ mit kleinem Lächeln'),
  'B07-007': ('Bild', 'leise, ernst, keine Anklage · leise · ruhig'),
  'B07-008': ('Bild', 'Ausrede, kaum hörbar unsicher, nach kurzer Pause · leise · langsam, Atem vor „Der“'),
@@ -89,6 +89,8 @@ REGIE = {
 # Abnahme Mundliste der Kontrolle (claude/beerenkrieg-kontrolle be08d92): diese Zeilen
 # verstoßen im Bild gegen die Synchro-Regel und werden Off bzw. Gedanke.
 ABNAHME_OFF = {'B01-002', 'B04-001', 'B06-001', 'B06-010', 'B07-005'}
+# Vom Studio danach verschoben (fa6459f); die Referenz der Kontrolle hat noch die alten Zeiten.
+VERSCHOBEN = {'B04-001', 'B06-001', 'B06-010', 'B07-005', 'B07-006'}
 
 VOKAL = 'aeiouyäöü'
 DIPH = ('äu', 'eu', 'ei', 'ai', 'au', 'ie')
@@ -122,7 +124,7 @@ def main():
     for t, r in zip(tc, ref):
         zid = t['zeilen_id']
         if t['text'] != r['Text']: fehler.append(f'{zid}: Text weicht von Referenz ab: {t["text"]!r} / {r["Text"]!r}')
-        if abs(float(t['ein_s']) - float(r['Ein_s'])) > 2 / FPS + 0.05:  # Referenz auf 0,1 s gerundet
+        if zid not in VERSCHOBEN and abs(float(t['ein_s']) - float(r['Ein_s'])) > 2 / FPS + 0.05:  # Referenz auf 0,1 s gerundet
             fehler.append(f'{zid}: Ein {t["ein_s"]} gegen Referenz {r["Ein_s"]}')
         if tc_bild(t['ein_tc']) != int(t['ein_bild']) or tc_bild(t['aus_tc']) != int(t['aus_bild']):
             fehler.append(f'{zid}: TC und Bildnummer passen nicht zusammen')
@@ -162,7 +164,7 @@ def main():
     md = []
     md.append('# Beerenkrieg – Folge 1: Dialogbuch (v12)\n')
     md.append('Teil 1 des Sprecherpakets (`AUFTRAG-sprecherpaket.md`). Erstellt von der ElevenLabs-Abteilung aus den Timecodes des Studios '
-              '(`claude/beerenkrieg-studio` 0e485d1, Gesamtfassung v12 5b67c0f) und der Figurenzuordnung der Kontrolle '
+              '(`claude/beerenkrieg-studio` fa6459f, Gesamtfassung v12 5b67c0f mit den Synchro-Korrekturen für v13) und der Figurenzuordnung der Kontrolle '
               '(`referenz-untertitel-v12.csv`). Maschinenlesbar: `F01_dialogbuch_v12.csv`. Erzeugt mit `dialogbuch.py`, Prüfprotokoll `pruefung-dialogbuch.txt`.\n')
     md.append('## Grundregeln für die Aufnahme\n')
     md.append('- **Kinder, die Krieger spielen.** Alle Figuren sind echte Kinder (7–12) an Max\' Geburtstag. Gespielt wird mit kindlichem Ernst und Pathos. '
@@ -195,13 +197,13 @@ def main():
     md.append('| Zeile | Einst. | Figur | Befund | im Dialogbuch | Timecode |')
     md.append('|---|---|---|---|---|---|')
     md.append('| B01-002 | 007 | Max | Max halbnah im Bild | Gedanke | unverändert |')
-    md.append('| B04-001 | 034 | Brökk | Mund sichtbar | Off-Ruf, vorgezogen ans Ende von 033 | **folgt vom Studio** |')
-    md.append('| B06-001 | 056 | Fenja | erste 0,4 s Mund sichtbar | Off, Einsatz ca. 0,4 s später | **folgt vom Studio** |')
-    md.append('| B06-010 | 067 | Grimm | Gesicht frontal | Off ans Ende von 066, 067 stumm (sonst Entscheidung Sir) | **folgt vom Studio** |')
-    md.append('| B07-005 | 076 | Max | Max mittelgroß im Profil | Off über den Schnitt in 077, Einsatz ca. 386,3 s | **folgt vom Studio** |')
+    md.append('| B04-001 | 034 | Brökk | Mund sichtbar | Off-Ruf am Ende von 033 | 00:02:41:12–00:02:42:22 |')
+    md.append('| B06-001 | 056 | Fenja | erste 0,4 s Mund sichtbar | Off, Einsatz 0,4 s später | 00:04:42:08–00:04:44:07 |')
+    md.append('| B06-010 | 067 | Grimm | Gesicht frontal | Off am Ende von 066, 067 stumm | 00:05:37:14–00:05:39:10 |')
+    md.append('| B07-005 | 076 | Max | Max mittelgroß im Profil | Off über den Schnitt 076/077 | 00:06:26:13–00:06:29:08 |')
     md.append('')
     md.append('Außerdem als Gedanke geführt: B06-004 (059, Max nicht im Bild) und B07-004 (074, Max grinst mit geschlossenem Mund; laut Kontrolle bleibt er zu). '
-              'Die Timecodes in dieser Fassung sind noch die von v12. Sobald das Studio die Verschiebungen umgesetzt hat, wird das Dialogbuch mit den neuen Timecodes neu erzeugt.\n')
+              'Die Timecodes stammen aus der korrigierten Datei des Studios (fa6459f); dadurch rückt auch B07-006 auf 00:06:29:13–00:06:33:03. Die Bildvorlage folgt mit der Gesamtfassung v13.\n')
     md.append('Die übrigen Prüffälle sind andere Figuren im Profil oder halbnah. Für sie gilt dasselbe: geschlossener oder verdeckter Mund, Timing frei.\n')
     for z in pf:
         md.append(f"- {z['zeilen_id']} ({z['figur']}, Einst. {z['einstellung']}): {z['im_bild']}")
@@ -210,8 +212,8 @@ def main():
     md.append('## Dialogbuch\n')
     block_alt = None
     for z in zeilen:
-        if z['block'] != block_alt:
-            block_alt = z['block']
+        if z['zeilen_id'][:3] != block_alt:
+            block_alt = z['zeilen_id'][:3]
             titel = 'Prolog' if block_alt == 'P00' else f'Block {block_alt[1:]}'
             md.append(f'\n### {titel}\n')
             md.append('| ID | Einst. | Ein | Aus | Figur | Modus | Text | Regie | Fenster | Silben | Silben/s |')
