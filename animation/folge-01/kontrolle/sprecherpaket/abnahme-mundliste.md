@@ -60,3 +60,4 @@ Primärquelle selbst geprüft: Sirs Nachricht im Studio-Chat 30.12. 12:51:04 UTC
 - Jetzige Fassung: Münder bleiben zu; die fünf Lösungen dieses Berichts gelten weiter.
 - Endfassung: Mundanimation nur für die **Bild-Zeilen der Kategorie P** (Studio 00e992d: P = 8). Ausgenommen: B02-009 (Cali Off), B06-004 und B07-004 (Max Gedanke) sowie alle Off/Gedanke/Erzähler-Zeilen.
 - Max-Regel (nur von hinten, Schild, klein) gilt weiter, bis Sir anders entscheidet (Koordination fragt).
+- **Max-Regel (Nachtrag):** Sir im Koordinations-Chat 30.12. 12:54:03 UTC (Desktop-App) auf die Frage, ob Max künftig mit sichtbarem, bewegtem Mund sprechen darf: „darf sich bewegen“ – selbst nachgelesen. Endfassung: Max darf im Bild mit bewegtem Mund sprechen; bis dahin gilt die Max-Regel, 007 (Gedanke) und 076 (Off) bleiben. Eingetragen Koordination bba78d4.
