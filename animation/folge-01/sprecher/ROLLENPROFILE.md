@@ -4,7 +4,7 @@ Teil 2 des Sprecherpakets (Auftrag `animation/folge-01/sprecher/AUFTRAG-sprecher
 
 **Grundlage:** Aussehen aus den Model Sheets (`animation/folge-01/referenzen/figuren/`), Wesen und Handeln aus Drehbuch Rev. 17 / `PRODUKTIONSPLAN.md`. Der Stimmcharakter der Probestimmen kommt von der ElevenLabs-Abteilung und wird je Figur unter **„Probestimme“** ergänzt.
 
-**Zeilen und Länge:** Die Werte sind *vorläufig*. Gezählt sind die Untertitelzeilen aus dem Produktionsplan, die Länge ist geschätzt (Silben ÷ 4 pro Sekunde, ruhiges Kindertempo). Die verbindlichen Werte mit Zeilen-ID und Timecode stehen im Dialogbuch (Teil 1); nach dessen Lieferung werden sie hier ersetzt. Die Liste je Zeile steht in `zeilen_vorlaeufig.csv`.
+**Zeilen und Länge:** Die Werte sind *vorläufig*. Gezählt sind die 66 Zeilen der Referenz-Untertitel der Kontrolle (`animation/folge-01/kontrolle/sprecherpaket/referenz-untertitel-v12.csv`, Branch `claude/beerenkrieg-kontrolle`), die bis zum Dialogbuch als Grundlage gelten. Die Länge ist geschätzt (Silben ÷ 4 pro Sekunde, ruhiges Kindertempo). Die verbindlichen Werte mit Zeilen-ID und Timecode stehen im Dialogbuch (Teil 1); nach dessen Lieferung werden sie hier ersetzt. Die Liste je Zeile steht in `zeilen_vorlaeufig.csv`.
 
 **Für alle Rollen:**
 - **Synchro-Regel der Serie:** Kaum ein Mund ist im Bild in Bewegung. Sprecher erscheinen von hinten, im Profil, verdeckt oder sind Off. Es gibt also kaum Lippensynchronität, aber Timing auf den Schnitt (Liste in Teil 5).
@@ -16,14 +16,13 @@ Teil 2 des Sprecherpakets (Auftrag `animation/folge-01/sprecher/AUFTRAG-sprecher
 
 | Figur | Seite | Alter | Zeilen | davon Off | Silben | ca. Länge |
 |---|---|---|---|---|---|---|
-| Max | Donnersippe | 12 | 22 | 12 | 160 | 40 s |
-| Cali | Wacht vom Hain | 10 | 13 | 5 | 88 | 22 s |
+| Max | Donnersippe | 12 | 24 | 14 (davon 2 Prolog) | 184 | 46 s |
+| Cali | Wacht vom Hain | 10 | 16 | 8 (davon 3 Prolog) | 109 | 27 s |
 | Fenja | Wacht vom Hain | 10 | 8 | 0 | 53 | 13 s |
-| Pip | Wacht vom Hain | 7 | 6 | 1 | 36 | 9 s |
-| Brökk | Wacht vom Hain | 9 | 5 | 0 | 35 | 9 s |
-| Prolog-Erzähler | – | – | 5 | 5 | 44 | 11 s |
+| Pip | Wacht vom Hain | 7 | 6 | 0 (1 gedämpft) | 36 | 9 s |
+| Brökk | Wacht vom Hain | 9 | 5 | 0 | 36 | 9 s |
 | Toni | Donnersippe | 8 | 4 | 0 | 22 | 6 s |
-| Grimm | Donnersippe | 10 | 2 | 0 | 3 | 1 s |
+| Grimm | Donnersippe | 10 | 2 | 0 | 4 | 1 s |
 | Selin | Donnersippe | 11 | 1 | 0 | 9 | 2 s |
 
 Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe unten. Grimm und Selin lassen sich gut mit einer anderen Rolle doppeln, wenn die Stimmen deutlich verschieden sind.
@@ -36,6 +35,7 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
 - **Stimmfarbe:** Junge kurz vor dem Stimmbruch, kernig, etwas rau, mit hörbarem Grinsen. Die Off-Gedanken sind weicher, leiser und älter wirkend.
 - **Tempo/Sprechweise:** Im Bild zügig, kommandierend, provozierend („Na los, Kleiner!“). In den Off-Gedanken langsam, mit Pausen, ehrlich.
 - **Eigenheiten:** Nennt Cali „Kleiner“. Kurze Grunz-Antworten („Mhm.“). Zwei Ebenen: was er sagt und was er denkt. Die meisten Zeilen sind Off.
+- **Prolog (Off-Erzähler, P2 und P5):** „Wer ihn hält, hat Munition.“ · „Meine Armee. Und mein kleiner Bruder war der Beste darin.“ Im Prolog erzählen beide Brüder aus dem Off (Drehbuch, `AUFTRAG-studio.md`). Ruhiger und rückblickend als in der Handlung, kein Kommandoton. In P5 klingt Stolz durch, mit einem Rest Wehmut.
 - **Vorsprechtext:**
   1. „Donnersippe! Zum Baum!“ *(Schlachtruf, voll, mitreißend)*
   2. „Na los, Kleiner! Wirf!“ *(Herausforderung, Arme offen, halb Spott, halb Hoffnung)*
@@ -49,6 +49,7 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
 - **Stimmfarbe:** Klar, hell, eher ruhig-tief für sein Alter, wenig Vibrato.
 - **Tempo/Sprechweise:** Knapp, entschieden, kurze Sätze. Keine großen Ausbrüche; Gefühl liegt im Unterton. In der Rückblende (Off) weicher, erinnernd.
 - **Eigenheiten:** Spricht fast nie mehr als zwei Sätze. Der Mund ist meist im Kapuzenschatten (kein Lippensync). Die letzte Zeile mit Zögern davor.
+- **Prolog (Off-Erzähler, P1, P3 und P4):** „Das ist der Alte Baum.“ · „Wer ihn verliert, hat nichts.“ · „Früher gab es nur eine Armee.“ Cali eröffnet die Folge. Im Prolog erzählen beide Brüder aus dem Off (Drehbuch, `AUFTRAG-studio.md`). Ruhiger und rückblickend als in der Handlung, sachlich mit leiser Bitterkeit bei „Früher“.
 - **Vorsprechtext:**
   1. „Max kommt immer.“ *(ruhige Gewissheit, kein Lob)*
   2. „Gerade gegen Max.“ *(trotzig, fest)*
@@ -127,10 +128,6 @@ Dazu kommen **Wildtracks** (Atmer, Anstrengung, Lachen, Schreie) je Figur, siehe
 - **Vorsprechtext:** „Cali kommt bestimmt zuerst. Wie immer.“
 - **Wildtracks:** leiser Atem, kurzes Nicken-Hm.
 - **Probestimme:** *(ElevenLabs-Abteilung)*
-
-## Prolog-Erzähler
-- **Zeilen (Off, Einstellungen 1–5):** „Das ist der Alte Baum.“ · „Wer ihn hält, hat Munition.“ · „Wer ihn verliert, hat nichts.“ · „Früher gab es nur eine Armee.“ · „Meine Armee. Und mein kleiner Bruder war der Beste darin.“
-- **Offen zur Zuordnung:** Die Zeilen sind ohne Figur angelegt. „Meine Armee … mein kleiner Bruder“ setzt einen älteren Erzähler voraus. Nach dem Sheet ist Max mit 12 der Ältere, was für Max als Erzähler spräche. Die Koordination bzw. das Dialogbuch legt die Zuordnung fest. Bis dahin: ruhiger, erinnernder Erzählton, Off, leicht gedämpft.
 
 ---
 

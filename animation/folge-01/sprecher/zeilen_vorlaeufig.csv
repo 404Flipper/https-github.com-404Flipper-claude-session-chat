@@ -1,0 +1,67 @@
+block,einstellung,ein_s,figur,bild_oder_off,text
+P,1,1.2,Cali,Off,Das ist der Alte Baum.
+P,2,6.8,Max,Off,"Wer ihn hält, hat Munition."
+P,3,12.3,Cali,Off,"Wer ihn verliert, hat nichts."
+P,4,17.9,Cali,Off,Früher gab es nur eine Armee.
+P,5,22.65,Max,Off,Meine Armee. Und mein kleiner Bruder war der Beste darin.
+01,006,27.6,Cali,Bild,Dann ist er gegangen. Einfach so.
+01,007,32.7,Max,Bild,Einer musste ja gehen.
+01,008,39.8,Cali,Bild,Jetzt ist er der Feind.
+01,009,43.7,Max,Bild,Jetzt bin ich der Feind.
+02,011,50.8,Brökk,Bild,Zweiundvierzig Schuss. Alle reif.
+02,012,56.6,Max,Bild,Sechs Büschel. Mehr gab die Hecke nicht her.
+02,013,61.6,Pip,Bild,Heiltränke sind auch fertig!
+02,014,66.6,Toni,Bild,"Drei Fallen, Chef! Drei Stück!"
+02,015,72.0,Max,Bild,Mhm.
+02,017,79.7,Pip,Bild,Cali? Kommt Max heute auch?
+02,018,84.8,Cali,Bild,Max kommt immer.
+02,019,89.6,Pip,Bild,Früher hat er mir die Tränke getragen.
+02,019,93.0,Cali,Off,Früher.
+02,020,95.4,Max,Off,Grimm fragt nie was. Deshalb mag ich ihn.
+02,020,98.6,Grimm,Bild,Hm.
+02,021,100.6,Selin,Bild,Cali kommt bestimmt zuerst. Wie immer.
+02,022,105.6,Max,Bild,Soll er ruhig. Der Kleine hat eh schon Angst.
+03,023,110.8,Max,Off,Grimm vorn. Toni über den Hang.
+03,024,116.4,Max,Off,Und Selin …
+03,027,130.1,Max,Bild,Donnersippe! Zum Baum!
+03,028,138.0,Fenja,Bild,Sie kommen!
+03,029,141.7,Fenja,Bild,Die Donnersippe. Zum Baum.
+03,030,147.8,Cali,Bild,Dann sind wir zuerst da.
+03,031,152.6,Fenja,Bild,Gegen Max? Auf offenem Feld?
+03,032,158.0,Cali,Bild,Gerade gegen Max.
+04,034,163.4,Brökk,Bild,Abmarsch.
+04,035,168.1,Max,Off,Vier gegen vier. Gerecht.
+04,037,177.3,Pip,Bild,Wartet auf mich!
+04,038,183.7,Cali,Off,Erster.
+04,039,187.2,Cali,Off,Sieben Beeren. Sieben Treffer.
+04,040,192.1,Brökk,Bild,"Der Kessel bleibt hier. Wer was braucht, fragt."
+04,041,197.1,Cali,Bild,Fenja links am Stamm. Brökk am Kessel. Pip hinter die Wurzeln.
+04,042,203.1,Fenja,Bild,Mich trifft sowieso keiner.
+04,043,207.1,Max,Off,Er war schneller. Natürlich war er schneller.
+05,045,223.7,Fenja,Bild,Nur drei. Wo ist die Dunkelelfe?
+05,046,228.3,Cali,Bild,Egal. Erst Max.
+05,051,253.8,Max,Bild,"Ein Wurf, ein Treffer? Von wegen!"
+05,052,257.9,Max,Off,"Guter Wurf, Kleiner. Aber nicht gut genug."
+06,056,281.9,Fenja,Bild,Daneben!
+06,057,285.7,Pip,gedämpft,Ist es vorbei?
+06,058,290.2,Brökk,Bild,Spritzer zählen nicht. Nur Treffer.
+06,059,295.0,Max,Off,Toni. Natürlich läuft er allein los.
+06,060,302.0,Fenja,Bild,Rechts! Der Goblin!
+06,062,316.6,Toni,Bild,Waaah!
+06,063,321.5,Toni,Bild,Ich bin getroffen …
+06,064,326.5,Pip,Bild,Er weint ja.
+06,065,331.1,Brökk,Bild,Die Tränke sind für die Wacht. Regel.
+06,067,341.5,Grimm,Bild,Ich hab dich.
+06,068,345.1,Max,Off,Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen.
+07,069,350.9,Max,Bild,"Na los, Kleiner! Wirf!"
+07,070,355.1,Max,Off,Wirf schon. Zeig’s mir.
+07,072,363.1,Cali,Off,Letzten Sommer hat er mir das Werfen beigebracht.
+07,074,373.5,Max,Off,Dann eben nicht.
+07,076,382.77,Max,Bild,Das war erst der Anfang!
+07,077,388.77,Max,Off,Er ist noch nicht so weit. Aber bald.
+07,078,393.77,Fenja,Bild,Du hattest ihn. Warum hast du nicht geworfen?
+07,079,399.77,Cali,Bild,… Der Wind war falsch.
+08,082,412.77,Toni,Bild,Meine Fallen hab ich nicht mal benutzt.
+08,083,417.77,Max,Bild,Die brauchen wir noch.
+08,083,420.17,Max,Off,Sag’s ihm einfach. Gut gemacht.
+08,084,423.77,Cali,Off,Wir halten den Baum. Heute gehört er uns.
