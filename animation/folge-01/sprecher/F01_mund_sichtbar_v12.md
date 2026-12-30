@@ -6,13 +6,13 @@ Grundlage: Gesamtfassung v12 (Studio, 5b67c0f), je Zeile drei Bilder gesichtet; 
 > **Entscheidung Sir (30.12.2026):** In der Endfassung sollen sich die Münder bewegen. Für jetzt ist das nicht nötig; die Bilder bleiben vorerst mit geschlossenem Mund. Die Zeilen der Kategorie **P** (Mund im Bild, die Figur im Bild spricht) bekommen später Mundanimation, deshalb dort Länge und Betonung eng am Untertitel aufnehmen (±0,2 s), damit sie später lippensynchron angelegt werden können.
 
 **Kategorien**
-- **P** – **Prüffall Synchro-Regel**: Mund einer Figur im Bild sichtbar. Spricht laut Dialogbuch diese Figur, ist es ein Verstoß; die Kontrolle schlägt eine Bildlösung ohne Neuerzeugung vor (Zeile verschieben, Ausschnitt ändern, Gedanke, Zwischenschnitt), das Studio setzt um. Spricht jemand anderes, ist die Zeile Off.
+- **P** – **Mundanimation in der Endfassung**: Mund der sprechenden Figur im Bild. Jetzt Münder zu; in der Endfassung bewegt (Entscheidung Sir 30.12.). Länge und Betonung eng am Untertitel (±0,2 s). Gedanken (kursiv, z. B. 059, 074) sind ausgenommen und bekommen keinen bewegten Mund.
 - **F** – Figur klein oder fern: nach Timing, Länge der Zeile einhalten.
 - **O** – Off, verdeckt (Maske, Schild, Bildrand), von hinten oder abgewandt: frei.
 
-Zählung nach Umsetzung der Kontrolle (be08d92): P 11 (alle konform), F 12, O 43 von 66 Zeilen. Fünf Verstöße gelöst ohne neues Bild: 007 Gedanke, „Abmarsch.“ nach 033, 056 Einsatz später, „Ich hab dich.“ nach 066, 076 Einsatz später und über den Schnitt in 077.
+Zählung nach Umsetzung der Kontrolle (be08d92) und Ausnahme der Gedanken: P 8, F 12, O 46 von 66 Zeilen. Fünf Verstöße gelöst ohne neues Bild: 007 Gedanke, „Abmarsch.“ nach 033, 056 Einsatz später, „Ich hab dich.“ nach 066, 076 Einsatz später und über den Schnitt in 077.
 
-Grundregel der Serie (PRODUKTIONSPLAN.md Z. 15): Niemand spricht mit sichtbarem Mund, es gibt keine Mundanimation. Die Münder bleiben zu, aufgenommen wird nur nach Timing (Zeilenbalken in der Bildvorlage). Verdacht auf Verstoß: 007 (B01-002) und 074 (B07-004), Max im Bild.
+Bis zur Endfassung gilt (PRODUKTIONSPLAN.md, nachgetragen dad9fd1): Münder bleiben zu, keine Mundanimation; aufgenommen wird nach Timing (Zeilenbalken in der Bildvorlage). Max-Regel (nur von hinten, verdeckt oder klein) gilt weiter, bis Sir anders entscheidet. Verdacht auf Verstoß: 007 (B01-002) und 074 (B07-004), Max im Bild.
 
 | Zeile | Einst. | Ein | Aus | Kat. | im Bild | Status | Text |
 |---|---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ Grundregel der Serie (PRODUKTIONSPLAN.md Z. 15): Niemand spricht mit sichtbarem 
 | B02-006 | 017 | 00:01:19:17 | 00:01:22:14 | **P** | Pip, Profil | konform (Kontrolle be08d92) | Cali? Kommt Max heute auch? |
 | B02-007 | 018 | 00:01:24:19 | 00:01:26:22 | **O** | Cali, Maske vor dem Mund |  | Max kommt immer. |
 | B02-008 | 019 | 00:01:29:14 | 00:01:32:10 | **P** | Pip, Profil | konform (Kontrolle be08d92) | Früher hat er mir die Tränke getragen. |
-| B02-009 | 019 | 00:01:33:00 | 00:01:34:14 | **P** | Pip, Profil | konform (Kontrolle be08d92) | *Früher.* |
+| B02-009 | 019 | 00:01:33:00 | 00:01:34:14 | **O** | Pip, Profil | Gedanke, ausgenommen (Koordination dad9fd1) | *Früher.* |
 | B02-010 | 020 | 00:01:35:10 | 00:01:38:07 | **O** | Schild verdeckt den Mund |  | *Grimm fragt nie was. Deshalb mag ich ihn.* |
 | B02-011 | 020 | 00:01:38:14 | 00:01:39:17 | **O** | Schild verdeckt den Mund |  | Hm. |
 | B02-012 | 021 | 00:01:40:14 | 00:01:43:17 | **F** | Figur am Hang, klein, seitlich |  | Cali kommt bestimmt zuerst. Wie immer. |
@@ -62,7 +62,7 @@ Grundregel der Serie (PRODUKTIONSPLAN.md Z. 15): Niemand spricht mit sichtbarem 
 | B06-001 | 056 | 00:04:42:08 | 00:04:44:07 | **O** | Fenja, ab 282,35 s Arm vor dem Mund | gelöst: Einsatz +0,43 s | Daneben! |
 | B06-002 | 057 | 00:04:45:17 | 00:04:48:02 | **O** | Figur im Gras versteckt |  | Ist es vorbei? |
 | B06-003 | 058 | 00:04:50:05 | 00:04:53:10 | **O** | Körper-Groß, kein Gesicht |  | Spritzer zählen nicht. Nur Treffer. |
-| B06-004 | 059 | 00:04:55:00 | 00:04:58:02 | **P** | Toni läuft, Profil – Zeile kursiv (Gedanke, Off) | konform: Gedanke | *Toni. Natürlich läuft er allein los.* |
+| B06-004 | 059 | 00:04:55:00 | 00:04:58:02 | **O** | Toni läuft, Profil – Zeile kursiv (Gedanke, Off) | Gedanke, ausgenommen (Koordination dad9fd1) | *Toni. Natürlich läuft er allein los.* |
 | B06-005 | 060 | 00:05:02:00 | 00:05:04:12 | **O** | Fenja abgewandt (3/4 von hinten) |  | Rechts! Der Goblin! |
 | B06-006 | 062 | 00:05:16:14 | 00:05:18:02 | **F** | Figur sehr klein, sitzend |  | Waaah! |
 | B06-007 | 063 | 00:05:21:12 | 00:05:24:07 | **P** | Toni, Halbnah im Profil | konform (Kontrolle be08d92) | Ich bin getroffen … |
@@ -73,7 +73,7 @@ Grundregel der Serie (PRODUKTIONSPLAN.md Z. 15): Niemand spricht mit sichtbarem 
 | B07-001 | 069 | 00:05:50:22 | 00:05:53:17 | **O** | Cali seitlich, Maske; hinten klein |  | Na los, Kleiner! Wirf! |
 | B07-002 | 070 | 00:05:55:02 | 00:05:57:17 | **O** | von hinten |  | *Wirf schon. Zeig’s mir.* |
 | B07-003 | 072 | 00:06:03:02 | 00:06:06:22 | **O** | Rückblende, beide von hinten |  | *Letzten Sommer hat er mir das Werfen beigebracht.* |
-| B07-004 | 074 | 00:06:13:12 | 00:06:15:07 | **P** | Max, Halbtotale – Zeile kursiv (Gedanke), Mund zu | konform: Gedanke | *Dann eben nicht.* |
+| B07-004 | 074 | 00:06:13:12 | 00:06:15:07 | **O** | Max, Halbtotale – Zeile kursiv (Gedanke), Mund zu | Gedanke, ausgenommen (Koordination dad9fd1) | *Dann eben nicht.* |
 | B07-005 | 076+077 | 00:06:26:14 | 00:06:29:08 | **O** | 076 ab 386,58 s: Max aus dem Bild, Grimm mit Toni im Profil (spricht nicht); läuft über den Schnitt in 077 (Totale) | gelöst: Einsatz später, Off über den Schnitt | Das war erst der Anfang! |
 | B07-006 | 077 | 00:06:29:13 | 00:06:33:03 | **F** | 077: Totale, Figuren klein – rückt nach (ab 389,54 s) | nachgerückt | *Er ist noch nicht so weit. Aber bald.* |
 | B07-007 | 078 | 00:06:33:18 | 00:06:37:14 | **F** | Figuren klein am Stamm |  | Du hattest ihn. Warum hast du nicht geworfen? |
