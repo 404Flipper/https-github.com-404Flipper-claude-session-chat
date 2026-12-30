@@ -61,7 +61,7 @@ REGIE = {
  'B05-002': ('Bild', 'kalt fokussiert · mittel · knapp'),
  'B05-003': ('Bild', 'spöttisch-provozierend, gerufen · laut · zügig'),
  'B05-004': ('Gedanke', 'Anerkennung, die er nicht laut sagt; Grinsen · leise, nah · ruhig'),
- 'B06-001': ('Off', 'triumphierend, frech · laut (gerufen) · kurz; Einsatz 0,4 s später, Arm vor dem Mund'),
+ 'B06-001': ('Off', 'triumphierend, frech, nah und direkt, kein Fernruf · laut (gerufen) · kurz; im Bild, Mund verdeckt (Arm), frei sprechen; Einsatz 0,4 s später'),
  'B06-002': ('Bild', 'ängstlich, gedämpft unter dem Rucksack · leise, gedämpft (unter Decke o. Ä. aufnehmen oder in der Mischung dämpfen) · zögernd'),
  'B06-003': ('Bild', 'trocken, stur · mittel · bedächtig, Punkt hinter jedem Satz'),
  'B06-004': ('Gedanke', 'Sorge hinter Spott · leise, nah · ruhig, „Natürlich“ seufzend'),

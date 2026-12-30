@@ -136,7 +136,7 @@ Die übrigen Zeilen mit Mund im Bild hat die Kontrolle im Bild als regelkonform 
 
 | ID | Einst. | Ein | Aus | Figur | Modus | Text | Regie | Fenster | Silben | Silben/s |
 |---|---|---|---|---|---|---|---|---|---|---|
-| B06-001 | 056 | 00:04:42:08 | 00:04:44:07 | Fenja | Off | Daneben! | triumphierend, frech · laut (gerufen) · kurz; Einsatz 0,4 s später, Arm vor dem Mund | 1.96 s | 3 | 1.5 |
+| B06-001 | 056 | 00:04:42:08 | 00:04:44:07 | Fenja | Off | Daneben! | triumphierend, frech, nah und direkt, kein Fernruf · laut (gerufen) · kurz; im Bild, Mund verdeckt (Arm), frei sprechen; Einsatz 0,4 s später | 1.96 s | 3 | 1.5 |
 | B06-002 | 057 | 00:04:45:17 | 00:04:48:02 | Pip | Bild | Ist es vorbei? | ängstlich, gedämpft unter dem Rucksack · leise, gedämpft (unter Decke o. Ä. aufnehmen oder in der Mischung dämpfen) · zögernd | 2.38 s | 4 | 1.7 |
 | B06-003 | 058 | 00:04:50:05 | 00:04:53:10 | Brökk | Bild | Spritzer zählen nicht. Nur Treffer. | trocken, stur · mittel · bedächtig, Punkt hinter jedem Satz | 3.21 s | 8 | 2.5 |
 | B06-004 | 059 | 00:04:55:00 | 00:04:58:02 | Max | Gedanke | Toni. Natürlich läuft er allein los. | Sorge hinter Spott · leise, nah · ruhig, „Natürlich“ seufzend | 3.08 s | 10 | 3.2 |
