@@ -1,50 +1,53 @@
 # Sprecherpaket Folge 1 · Teil 7: Technische Vorgaben für die Sprachaufnahme
 
-Entwurf der Musikabteilung (30.12.2026), zur Abstimmung mit dem Studio. Gilt für alle Sprecherinnen und Sprecher von Folge 1.
+Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt aus dem Entwurf der Musikabteilung (c0cd3f6) und dem Studio-Vorschlag
+(`TECHNIK-vorschlag-studio.md`, 0e485d1). Grundlage ist die Gesamtfassung v12 (5b67c0f). Noch offen: die Bestätigung des Studios zu Abschnitt 7.
 
-## 1. Dateiformat
-- **WAV, 48 kHz, 24 bit, mono.** Eine Datei je Zeile und Take. Gerne Broadcast-WAV mit Timecode, das ist aber keine Pflicht.
-- **Trocken:** keine Kompression, kein Begrenzer, kein EQ, keine Entrauschung, kein Hall. Ein Hochpass gegen Trittschall (≤ 80 Hz) ist erlaubt.
-- Am Anfang und Ende jeder Datei **0,5–1 s Ruhe**, keine Blenden, nichts abgeschnitten.
+## 1. Bild und Zeit
+- Bildrate **24 fps**, Timecode ab **00:00:00:00** (Bild 0 = erstes Bild des Prologs), nicht drop-frame.
+- Länge Folge 1: **10 516 Bilder = 438,167 s** (00:07:18:04). M&E-Stems (`06-me/`) haben dieselbe Länge und denselben Nullpunkt.
+- Bildvorlage (Studio): `F01_bildvorlage_v12_720p.mp4` mit eingebranntem Timecode, Zeilen-ID, Fortschrittsbalken der Zeile und Vorwarnung zwei Sekunden vorher;
+  je Block ein Ausschnitt, dessen Dateiname den Start-Timecode trägt. Zeilen-Timecodes: `F01_timecodes_v12.csv`.
 
-## 2. Dateinamen
-`F01_<Figur>_<ZeilenID>_T<Take>.wav`
-- `<Figur>`: Großbuchstaben, nur A–Z, ohne Umlaute und Leerzeichen: `CALI`, `MAX`, `BROEKK`, `GRIMM`, `SELIN`, `FENJA`, `PIP`, `TONI`. Weitere nach den Rollenprofilen (Teil 2).
-- `<ZeilenID>`: genau wie im Dialogbuch (Teil 1), z. B. `B03-012`.
-- `<Take>`: zweistellig, `T01`, `T02`, … Ein verworfener Take wird nicht gelöscht, nur in der Takeliste (Teil 4) nicht angekreuzt.
-- Beispiel: `F01_CALI_B03-012_T02.wav`
-- **Wildtracks:** `F01_<Figur>_WILD-<Art>_T<Take>.wav` mit `<Art>` = `ANSTRENGUNG`, `LACHEN`, `SCHREI`, `ATMEN`, `KAMPF`, `UEBERRASCHUNG`, `SCHMERZ`.
-  Je Art mindestens drei unterschiedliche Takes, auch kurz und leise.
-- **Raumton:** je Sitzung und Raum 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_<Sitzung>_T01.wav`. Als `<Sitzung>` eine laufende Nummer,
-  kein Name und kein Datum mit Personenbezug.
+## 2. Dateiformat
+- **WAV, 48 kHz / 24 bit, mono**, trocken: kein Hall, keine Kompression, kein Begrenzer, kein EQ, keine Entrauschung. Ein Hochpass gegen Trittschall (≤ 80 Hz) ist erlaubt.
+- Je Datei eine Zeile und ein Take. **0,5 s Vorlauf und 0,5 s Nachlauf** Stille, keine Blenden, nichts abgeschnitten.
 
-## 3. Pegel
-- **Spitzen −10 … −6 dBFS**, Mittel (RMS) der Sprache etwa **−24 … −18 dBFS**. Niemals 0 dBFS, kein Clipping.
-- **Schreie und Wildtracks:** Abstand zum Mikrofon vergrößern statt die Vorverstärkung zu senken; Spitzen ≤ −3 dBFS.
-- **Rauschboden ≤ −60 dBFS**, keine Lüftung, kein Brummen, keine Computergeräusche hörbar.
+## 3. Dateinamen
+- `F01_<Figur>_<ZeilenID>_T<Take>.wav`, z. B. `F01_Fenja_B03-004_T02.wav`.
+  - `<Figur>` ohne Umlaute und Leerzeichen, wie in den Rollenprofilen (Teil 2): `Cali`, `Max`, `Broekk`, `Grimm`, `Selin`, `Fenja`, `Pip`, `Toni`.
+  - `<ZeilenID>` genau wie im Dialogbuch (Teil 1).
+  - `<Take>` zweistellig: `T01`, `T02`, … Verworfene Takes nicht löschen, nur in der Takeliste (Teil 4) nicht ankreuzen.
+- **Wildtracks:** `F01_<Figur>_WILD_<Art>_T<Take>.wav`, Arten: `Anstrengung` (Werfen, Heben), `Treffer` (Aufprall), `Lachen`, `Schrecken`, `Weinen` (Toni),
+  `Atmen` (nach Laufen), `Schrei`. Je Art mindestens drei unterschiedliche Takes, auch kurz und leise.
+- **Raumton:** je Sitzung und Raum 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_Raumton_S<Nr>_T01.wav` mit laufender Sitzungsnummer.
+
+## 4. Pegel
+- Spitze etwa **−12 dBFS**, laute Rufe und Schreie nicht über **−6 dBFS**. Bei Rufen den Abstand zum Mikrofon vergrößern, statt leiser zu sprechen.
+- Grundrauschen **unter −60 dBFS**: keine Lüftung, kein Brummen, keine Rechnergeräusche hörbar.
 - Die Vorverstärkung bleibt für eine Figur über die ganze Sitzung gleich, damit die Takes zueinander passen.
 
-## 4. Raum und Mikrofon
+## 5. Raum und Mikrofon
 - Trockener Raum (Nachhallzeit ≤ 0,3 s), keine hörbaren Reflexionen.
-- Großmembran-Kondensator- oder Sprechermikrofon, Niere, **15–25 cm** Abstand, Poppschutz, leicht seitlich besprechen.
-- Gleiches Mikrofon, gleicher Abstand und gleicher Raum für eine Figur in allen Sitzungen.
-- **Off-Stimmen** (Erzählung, Gedanken) etwas näher und intimer (≈ 15 cm); **Bildstimmen** (Mund sichtbar) natürlich (≈ 25 cm). Welche Zeile was ist, steht im Dialogbuch (on/off).
+- Großmembran-Kondensator- oder Sprechermikrofon, Niere, Poppschutz, leicht seitlich besprechen.
+- Abstand **gleichbleibend etwa 20–30 cm**. Gleiches Mikrofon, gleicher Abstand und gleicher Raum für eine Figur in allen Sitzungen.
 
-## 5. Atmer, Geräusche, Synchronität
-- **Atmer bleiben drin.** Nicht wegdrücken und nicht schneiden. Sie werden in der Mischung gesetzt.
-- Mundgeräusche, Schmatzen oder Kleidungsrascheln möglichst vermeiden, bei Bedarf den Take wiederholen.
-- Zwischen zwei Takes mindestens 2 s Ruhe.
-- **Lippensynchrone Zeilen** (Mund sichtbar, siehe Teil 5) zur Bildvorlage mit eingebranntem Timecode sprechen; Länge möglichst ±0,2 s am Untertitel.
-  Off-Zeilen dürfen freier im Timing sein. Satzanfang und -ende dürfen das Bild aber nicht über einen Schnitt hinaus überziehen.
+## 6. Atmer, Geräusche, Anlegen im Bild
+- **Atmer bleiben drin**, das Studio schneidet. Mundgeräusche und Kleidungsrascheln vermeiden, bei Bedarf den Take wiederholen. Zwischen zwei Takes mindestens 2 s Ruhe.
+- Ein-Timecode der Zeile = Sollbeginn des ersten Lauts. Die Untertitelzeit ist die obere Grenze: Die Zeile darf kürzer sein, nicht länger.
+- Zeilen der Kategorie **L** (Mund sichtbar, `F01_mund_sichtbar_v12.md`): Länge und Betonungen nah an der Untertitelzeit. Bei **F** und **O** frei innerhalb der Zeit.
+- Abhören über geschlossene Kopfhörer: Die M&E-Gesamtmischung (`06-me/F01_ME_gesamt.flac`) läuft zur Orientierung etwa 10 dB leiser als die eigene Stimme und darf nicht ins Mikrofon übersprechen.
 
-## 6. Abhören
-- Geschlossene Kopfhörer. Die M&E-Gesamtmischung (`06-me/F01_ME_gesamt.flac`) läuft zur Orientierung etwa 10 dB leiser als die eigene Stimme. Sie darf nicht ins Mikrofon übersprechen.
-- Kein Klick und kein Vorzähler auf der Aufnahmespur.
+## 7. Endmischung (Studio), Pegelvorgabe
+- Gesamtmischung **−16 LUFS ± 1**, True Peak **≤ −1 dBTP**, keine Satzlücken in Musik und Atmo (Entscheidung Sir 26.12.).
+- **Sprache etwa 4–5 LU über der M&E** (Sprache allein gemessen, Gate nach EBU R128), Hausregel: Die Stimme liegt in jedem Satz im Sprachband 300–3400 Hz
+  **mindestens 10 dB über dem ganzen Bett** (Musik + Atmo + Effekte).
+  - Gemessen an der Prolog-Probe mit Platzhalterstimmen, die diese Regel erfüllt (10,7–18,6 dB): Sprache −13,5 LUFS, Bett −18,4 LUFS, Summe −15,3 LUFS.
+  - **Korrektur:** Ein Dialogpegel von −23 bis −20 LUFS (Studio-Vorschlag) bzw. −17 bis −18 LUFS (erster Entwurf der Musikabteilung) liegt bei einer M&E von
+    −16 LUFS unter oder auf Höhe des Betts. Die Sprache wäre dann nicht mehr verständlich.
+- Vorgehen: Sprache gegen die M&E wie geliefert anlegen (Verhältnis oben), dann die Summe gemeinsam auf −16 LUFS bringen, ohne die M&E neu zu mischen.
+  Reicht der Abstand in einem Satz nicht, wird die Musik in diesem Abschnitt fest im Sprachband abgesenkt (wie im Prolog). Die Stimme wird dafür nicht lauter gemacht.
 
-## 7. Lieferung
-- Ordner je Figur: `F01_<Figur>/`, darin alle Takes, Wildtracks und der Raumton der Sitzung.
-- Dazu die angekreuzte Takeliste (Teil 4) als CSV.
-- **Keine persönlichen Daten** von Sprecherinnen und Sprechern in Dateinamen, Metadaten oder Ordnernamen. Namen stehen nur im Vertrag, nicht im Projekt.
-
-## 8. Weiterverarbeitung (Hinweis für die Mischung, nicht für das Aufnahmestudio)
-Zielwerte und die Hausregel „Stimme ≥ 10 dB über dem Bett im Sprachband“ stehen in `06-me/LIESMICH.md`.
+## 8. Lieferung
+- Ordner je Figur: `F01_<Figur>/`, darin alle Takes, Wildtracks und der Raumton der Sitzung; dazu die angekreuzte Takeliste (Teil 4) als CSV.
+- **Keine persönlichen Daten** von Sprecherinnen und Sprechern in Dateinamen, Metadaten oder Ordnernamen.
