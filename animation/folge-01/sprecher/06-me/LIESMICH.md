@@ -31,7 +31,7 @@ Das Prolog-Neurendern ist bitgleich mit Runde 12 (neu codiert ergibt es dasselbe
 - Zusammensetzen: `animation/musik/werkzeuge/me_stems_gesamt.py`.
 
 ## Pegelvorgabe für die Sprachaufnahme und die Endmischung
-- **Aufnahme:** siehe `../07-technische-vorgaben.md` (Spitzen −10 … −6 dBFS, Mittel um −20 dBFS, nichts begrenzt).
+- **Aufnahme:** siehe `../07-technische-vorgaben.md` (Spitze etwa −12 dBFS, Rufe höchstens −6 dBFS, nichts begrenzt).
 - **Endmischung (Ziel):** Gesamtprogramm **−16 LUFS ± 1**, True Peak **≤ −1 dBTP**. Die Sprache liegt **etwa 4–5 LU über der M&E** (Sprache allein gemessen).
   Gemessen an der Prolog-Probe mit Platzhalterstimmen: Sprache −13,5 LUFS, Bett −18,4 LUFS, Summe −15,3 LUFS. Danach wird die Summe gemeinsam auf −16 LUFS gebracht,
   ohne die M&E neu zu mischen. (Korrigiert am 30.12.: Mein erster Entwurf nannte −17 … −18 LUFS Dialogpegel; das ist zu leise, siehe `../07-technische-vorgaben.md`, Abschnitt 7.)
