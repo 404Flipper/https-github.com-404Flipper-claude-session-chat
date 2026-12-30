@@ -13,7 +13,7 @@ Einstellungen, die später mit Gemini eine neu gezeichnete Pose bekommen sollen,
 
 - Serienregeln aus `animation/SERIENREGELN-entscheidungen.md`: Das Aussehen richtet sich nach dem Sheet, das Handeln nach der Regel.
 - Synchro-Regel: Niemand spricht mit sichtbarem Mund. Sprecher erscheinen von hinten, im Profil oder verdeckt. Max spricht nur von hinten, hinter dem Schild oder klein im Hintergrund.
-  **Nachtrag (Entscheidung Sir, 30.12.2026):** In der Endfassung bewegen sich die Münder der Figuren, die im Bild sprechen; die Mundbewegung wird dann nach den echten Sprachaufnahmen angelegt. Bis dahin bleiben alle Münder geschlossen, es wird nichts neu erzeugt.
+  **Nachtrag (Entscheidung Sir, 30.12.2026):** In der Endfassung bewegen sich die Münder der Figuren, die im Bild sprechen; die Mundbewegung wird dann nach den echten Sprachaufnahmen angelegt. Das gilt auch für Max (Entscheidung Sir, 30.12.2026). Bis dahin bleiben alle Münder geschlossen, und die Max-Regel gilt weiter; es wird nichts neu erzeugt.
 - Konturregeln aus der Prüfung v6-konturen: Alpha 2–4 px einziehen, Farbwerte transparenter Pixel ausfüllen, kein Lichtsaum an Kontaktflächen, Kanten ≤ 2 px mit Tuschelinie, keine flachen Oval-Partikel.
 - Bewegung in Einsen und Zweien wie im Prolog (Figuren 12 Bilder/s, Kamera 24 Bilder/s). Keine Figur durchquert in weniger als 0,5 s das halbe Bild ohne Speedlines.
 - Lichtstufe: Folge 1 spielt am späten Nachmittag. Der Prolog ist golden, ab Teil B ist das Licht warm-neutral, ab Teil E wird es goldener und Richtung Abend.
