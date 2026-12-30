@@ -71,7 +71,7 @@ Grundregel der Serie (PRODUKTIONSPLAN.md Z. 15): Niemand spricht mit sichtbarem 
 | B07-002 | 070 | 00:05:55:02 | 00:05:57:17 | **O** | von hinten |  | *Wirf schon. Zeig’s mir.* |
 | B07-003 | 072 | 00:06:03:02 | 00:06:06:22 | **O** | Rückblende, beide von hinten |  | *Letzten Sommer hat er mir das Werfen beigebracht.* |
 | B07-004 | 074 | 00:06:13:12 | 00:06:15:07 | **P** | Max, Halbtotale – Zeile kursiv (Gedanke), Mund zu | konform: Gedanke | *Dann eben nicht.* |
-| B07-005 | 076+077 | 00:06:26:13 | 00:06:29:08 | **O** | 076 ab 386,5 s: Max aus dem Bild, Grimm mit Toni im Profil (spricht nicht); läuft über den Schnitt in 077 (Totale) | gelöst: Einsatz später, Off über den Schnitt | Das war erst der Anfang! |
+| B07-005 | 076+077 | 00:06:26:14 | 00:06:29:08 | **O** | 076 ab 386,58 s: Max aus dem Bild, Grimm mit Toni im Profil (spricht nicht); läuft über den Schnitt in 077 (Totale) | gelöst: Einsatz später, Off über den Schnitt | Das war erst der Anfang! |
 | B07-006 | 077 | 00:06:29:13 | 00:06:33:03 | **F** | 077: Totale, Figuren klein – rückt nach (ab 389,54 s) | nachgerückt | *Er ist noch nicht so weit. Aber bald.* |
 | B07-007 | 078 | 00:06:33:18 | 00:06:37:14 | **F** | Figuren klein am Stamm |  | Du hattest ihn. Warum hast du nicht geworfen? |
 | B07-008 | 079 | 00:06:39:18 | 00:06:42:09 | **O** | Cali klein, seitlich |  | … Der Wind war falsch. |
