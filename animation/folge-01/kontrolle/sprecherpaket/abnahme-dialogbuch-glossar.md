@@ -1,0 +1,33 @@
+# Abnahme Teil 1 (Dialogbuch) und Teil 3 (Aussprache-Glossar) – ElevenLabs 20a5e05
+
+Eigenständig nachgerechnet gegen `kontrolle/sprecherpaket/referenz-untertitel-v12.csv` (aus den Block-`zeiten.json` von v12).
+
+| Punkt | Prüfung | Ergebnis |
+|---|---|---|
+| D1 | 66/66 Zeilen, Text wortgleich | ok, 0 Abweichungen |
+| D2 | Ein/Aus ±2 Bilder, TC = Sekunden | ok, 0 Abweichungen (Prolog-Aus ohne Referenz, plausibel) |
+| D3 | IDs eindeutig, Schema | ok |
+| D4 | Figur je Zeile | ok; Max 24, Cali 16, Fenja 8, Pip 6, Brökk 5, Toni 4, Grimm 2, Selin 1 |
+| D5 | Off der Referenz ↔ Modus Off/Gedanke/Erzähler | ok |
+| D6 | Silben/s ≤ 6, Sprechlänge ≤ Fenster | ok, Maximum 4,2 (P00-005), keine Zeile länger als ihr Fenster |
+| G1 | Alle Eigennamen im Glossar | ok; übrige Wörter sind Allgemeinwortschatz |
+| G2 | Offene Ausspracheentscheidungen markiert | ok: Cali (KAA-li / Callie), Selin (stimmhaftes / scharfes S) → Sir über Koordination |
+| X1 | Keine personenbezogenen Daten | ok; Probestimmen nur als „Piper-Frauen-/Männerstimme“ beschrieben, keine Modell- oder Sprechernamen |
+
+## Abgleich mit der Mundliste (be08d92)
+
+| Zeile | Einst. | Dialogbuch jetzt | Soll nach Mundliste |
+|---|---|---|---|
+| B06-004 | 059 | Max · Gedanke | Gedanke/Off – **ok** |
+| B07-004 | 074 | Max · Gedanke | Gedanke, Mund bleibt zu – **ok** |
+| B01-002 | 007 | Max · Bild · P | Gedanke (oder auf 008) – **nachziehen** |
+| B04-001 | 034 | Brökk · Bild · P | Off-Ruf am Ende 033 – **nachziehen** (ein_tc ändert sich) |
+| B06-001 | 056 | Fenja · Bild · P | Bild, Einsatz ≥ 282,3 s – **nachziehen** (ein_tc +0,4 s) |
+| B06-010 | 067 | Grimm · Bild · P | Off am Ende 066 – **nachziehen**, sonst Sir |
+| B07-005 | 076 | Max · Bild · P | Off ab ≈ 386,3 s über den Schnitt in 077 – **nachziehen** (ein_tc, ggf. Nachbarzeile in 077) |
+
+Bildlage „P“ darf nach Umsetzung bei keiner Zeile mehr stehen.
+
+## Urteil
+Teil 1 und Teil 3 **inhaltlich freigegeben**. Endabnahme Teil 1 nach Einarbeitung der fünf Mundlisten-Änderungen. Die geänderten Zeitcodes prüfe ich erneut auf ±2 Bilder gegen den neuen Schnitt.
+STIMMCHARAKTER-probestimmen.md (Beitrag zu Teil 2) gesichtet: sachlich, keine Freigabe für Stimmerzeugung unterstellt, Platzhalter bleiben intern – passt.
