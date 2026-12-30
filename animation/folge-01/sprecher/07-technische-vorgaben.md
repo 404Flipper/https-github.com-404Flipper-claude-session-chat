@@ -1,7 +1,7 @@
 # Sprecherpaket Folge 1 · Teil 7: Technische Vorgaben für die Sprachaufnahme
 
 Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt aus dem Entwurf der Musikabteilung (c0cd3f6) und dem Studio-Vorschlag
-(`TECHNIK-vorschlag-studio.md`, 0e485d1). Grundlage ist die Gesamtfassung v12 (5b67c0f), Zeilen-Timecodes nach `F01_timecodes_v12.csv` in 35924fd (claude/beerenkrieg-studio). Studio-Korrekturen vom 30.12. eingearbeitet (keine Lippensynchronität, Schnitt-Ausnahme, Dialogpegel).
+(`TECHNIK-vorschlag-studio.md`, 0e485d1). Grundlage ist die Gesamtfassung v12 (5b67c0f), Zeilen-Timecodes nach `F01_timecodes_v12.csv` in 35924fd (claude/beerenkrieg-studio). Studio-Korrekturen vom 30.12. eingearbeitet (keine Lippensynchronität, Schnitt-Ausnahme, Dialogpegel). **Vom Studio und der Musikabteilung gemeinsam festgelegt (30.12.).**
 
 ## 1. Bild und Zeit
 - Bildrate **24 fps**, Timecode ab **00:00:00:00** (Bild 0 = erstes Bild des Prologs), nicht drop-frame.
@@ -51,8 +51,8 @@ Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt 
     −16 LUFS unter oder auf Höhe des Betts. Die Sprache wäre dann nicht mehr verständlich.
 - Vorgehen: Die M&E bleibt wie geliefert. Der Abstand von ≥ 10 dB im Sprachband wird **über den Pegel der Stimme** hergestellt, nicht durch Absenken von Musik
   oder Atmo unter den Sätzen (Entscheidung Sir 26.12.: keine Satzlücken). Danach die Summe gemeinsam auf −16 LUFS ±1 bringen.
-  Reicht der Abstand in einem ganzen Abschnitt trotzdem nicht, kann die Musikabteilung auf Anfrage die Musik dieses Abschnitts fest im Sprachband ausdünnen
-  (wie im Prolog: an den Musikabschnitt gebunden, nicht an die Sätze). Das entscheiden Studio und Sir.
+  Reicht der Abstand nicht, wird **zuerst die Stimme angehoben** (innerhalb TP ≤ −1 dBTP). Eine feste Sprachband-Korrektur der Musik ist nur erlaubt,
+  wenn sie **für den ganzen Block gleich bleibt** (wie im Prolog), nicht nur unter einzelnen Sätzen. Sonst entscheidet Sir.
 
 ## 8. Lieferung
 - Ordner je Figur: `F01_<FIGUR>/`, darin alle Takes, Wildtracks und der Raumton der Sitzung; dazu die angekreuzte Takeliste (Teil 4) als CSV.

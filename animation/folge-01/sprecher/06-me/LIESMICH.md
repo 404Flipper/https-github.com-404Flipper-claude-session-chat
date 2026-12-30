@@ -31,13 +31,13 @@ Das Prolog-Neurendern ist bitgleich mit Runde 12 (neu codiert ergibt es dasselbe
 - Zusammensetzen: `animation/musik/werkzeuge/me_stems_gesamt.py`.
 
 ## Pegelvorgabe für die Sprachaufnahme und die Endmischung
-- **Aufnahme:** siehe `../07-technische-vorgaben.md` (Spitzen −10 … −6 dBFS, Mittel um −20 dBFS, nichts begrenzt).
-- **Endmischung (Ziel):** Gesamtprogramm **−16 LUFS ± 1**, True Peak **≤ −1 dBTP**. Dialog-Lautheit (nur Sprache gemessen) um **−17 … −18 LUFS**.
-  Die M&E bleibt wie geliefert bei −16,1 LUFS; mit der Sprache steigt das Programm. Danach wird die Summe um etwa 2–3 dB auf −16 LUFS zurückgenommen, M&E und
-  Sprache gemeinsam, ohne neues Mischen der M&E.
+- **Aufnahme:** siehe `../07-technische-vorgaben.md` (Spitze etwa −12 dBFS, Rufe höchstens −6 dBFS, nichts begrenzt).
+- **Endmischung (Ziel):** Gesamtprogramm **−16 LUFS ± 1**, True Peak **≤ −1 dBTP**. Die Sprache liegt **etwa 4–5 LU über der M&E** (Sprache allein gemessen).
+  Gemessen an der Prolog-Probe mit Platzhalterstimmen: Sprache −13,5 LUFS, Bett −18,4 LUFS, Summe −15,3 LUFS. Danach wird die Summe gemeinsam auf −16 LUFS gebracht,
+  ohne die M&E neu zu mischen. (Korrigiert am 30.12.: Mein erster Entwurf nannte −17 … −18 LUFS Dialogpegel; das ist zu leise, siehe `../07-technische-vorgaben.md`, Abschnitt 7.)
 - **Hausregel Sprachverständlichkeit:** In jedem Satz liegt die Stimme im Sprachband 300–3400 Hz **mindestens 10 dB über dem ganzen Bett** (Musik + Atmo + Effekte).
-  Satzlücken gibt es nicht mehr (Serienregel 26.12.). Reicht der Abstand nicht, wird die Musik in diesem Abschnitt fest im Sprachband abgesenkt
-  (so im Prolog gelöst). Die Stimme wird dafür nicht lauter gemacht.
+  Satzlücken gibt es nicht mehr (Serienregel 26.12.): Reicht der Abstand nicht, wird zuerst die Stimme angehoben (TP ≤ −1). Eine feste Sprachband-Korrektur
+  der Musik nur, wenn sie für den ganzen Block gleich bleibt (wie im Prolog); sonst entscheidet Sir (siehe `../07-technische-vorgaben.md`, Abschnitt 7).
 - **Kopfhörer im Studio:** Sprecher hören die M&E-Gesamtmischung zur Orientierung etwa 10 dB leiser als die eigene Stimme, über geschlossene Kopfhörer,
   damit nichts ins Mikrofon übersprechen kann.
 
