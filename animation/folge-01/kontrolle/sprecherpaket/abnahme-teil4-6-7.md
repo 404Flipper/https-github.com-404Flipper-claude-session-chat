@@ -1,0 +1,33 @@
+# Abnahme Sprecherpaket F01 – Teil 4 (Takelisten), Prüfung Teil 6 (M&E) und Teil 7 (Technik)
+
+Stand: Sammelbranch claude/charming-darwin-3h2ryu d483c83; Stems Musik c0cd3f6. Dialogbuch im Paket = ElevenLabs 4711472 (bytegleich).
+
+## Teil 4 – Takelisten (Koordination): **abgenommen**
+Programmatisch gegen das Dialogbuch geprüft:
+- 66/66 Zeilen genau einmal, keine fremde Zeile, jede in der Liste ihrer Figur (BROEKK ohne Umlaut).
+- TC Ein/Aus, Fenster, Modus und Text je Zeile identisch mit dem Dialogbuch; keine negative Reserve.
+- Take-Regel eingehalten: 3 Takes bei Reserve ≥ 0,5 s, 4 bei < 0,5 s (je eine Zeile bei Max und Pip).
+- Keine personenbezogenen Daten.
+
+Abstimmung mit Teil 7 nötig (kein Fehler in Teil 4 selbst):
+1. Wildtrack-Arten: Takelisten nennen „Atmer, Anstrengung, Lacher, Treffer-Reaktion“, Teil 7 nennt ANSTRENGUNG, LACHEN, SCHREI, ATMEN, KAMPF, UEBERRASCHUNG, SCHMERZ. Bitte eine Liste und die Dateinamen-Kürzel aus Teil 7 in die Takelisten übernehmen.
+2. Teil 7 verlangt „angekreuzte Takeliste als CSV“, geliefert werden Markdown-Listen. Entweder CSV mitliefern oder Teil 7 auf Markdown ändern.
+3. Raumton (Teil 7, Abschnitt 2) in den Takelisten als letzte Position je Sitzung aufführen.
+
+## Teil 6 – M&E (Musik): **technisch in Ordnung**, mit Vorbehalt Sir-Entscheidungen
+Eigene Messung der fünf FLAC-Stems (c0cd3f6):
+- Alle 48 kHz / 24 bit / Stereo, 438,167 s = 10 516 Bilder.
+- LUFS / TP: gesamt −16,1 / −2,4 · musik −17,0 / −1,7 · atmo −18,8 / −5,4 · effekte −15,5 / −2,1 · rest −31,7 / −9,1 – deckt sich mit me-messung.json.
+- Musik + Atmo + Effekte + Rest = Gesamt, größte Abweichung 3,6·10⁻⁷.
+- Gegen den Ton von v12: Versatz 0 Samples, Restdifferenz −16,8 dB (AAC-Codierung von v12).
+- Stimmenfreiheit Prolog: Gesamt gegen R12-Vorschau ohne Stimmen im Sprachband je 0,5 s höchstens +0,3 dB – keine Platzhalterstimme in der M&E.
+- F01_ME_einstellungen.csv: 95 Einstellungen, lückenlos bis 438,167 s.
+
+Vorbehalt: Die M&E ist der **bisherige Ton von v12 mit Prolog R12**. Offen bei Sir: Prolog R13/R14 und ElevenLabs-Ton (v5) gegen bisherigen Ton. Nach Sirs Wahl müssen die Stems neu gerechnet und erneut geprüft werden.
+
+## Teil 7 – Technische Vorgaben (Entwurf Musik): **zurück zur Überarbeitung**
+Format, Dateinamen, Pegel, Raum und Datenschutz sind gut. Zwei Stellen widersprechen der Serienregel bzw. dem Dialogbuch:
+1. Abschnitt 4: „Bildstimmen (Mund sichtbar)“ und „steht im Dialogbuch (on/off)“ – in der Serie ist nie ein Mund sichtbar. Ersetzen durch: „Bildzeilen (Figur im Bild, Mund verdeckt/Profil/abgewandt) natürlich ≈ 25 cm; Modus laut Dialogbuch (Bild / Off / Gedanke / Erzähler)“.
+2. Abschnitt 5: „Lippensynchrone Zeilen (Mund sichtbar …)“ streichen. Ersetzen durch: „Keine Lippensynchronität. Alle Zeilen liegen im Timing-Fenster des Dialogbuchs; Bildzeilen möglichst ±0,2 s am Fenster.“
+3. Abschnitt 5: „nicht über einen Schnitt hinaus“ – Ausnahme ergänzen: Zeilen, die das Dialogbuch ausdrücklich über einen Schnitt führt (B07-005, 076→077).
+4. Wildtrack-Arten und Lieferformat der Takeliste mit Teil 4 abgleichen (siehe oben).
