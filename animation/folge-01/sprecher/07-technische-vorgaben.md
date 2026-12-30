@@ -1,7 +1,7 @@
 # Sprecherpaket Folge 1 · Teil 7: Technische Vorgaben für die Sprachaufnahme
 
 Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt aus dem Entwurf der Musikabteilung (c0cd3f6) und dem Studio-Vorschlag
-(`TECHNIK-vorschlag-studio.md`, 0e485d1). Grundlage ist die Gesamtfassung v12 (5b67c0f), Zeilen-Timecodes nach `F01_timecodes_v12.csv` in 35924fd (claude/beerenkrieg-studio). Studio-Korrekturen vom 30.12. eingearbeitet (keine Lippensynchronität, Schnitt-Ausnahme, Dialogpegel). **Vom Studio und der Musikabteilung gemeinsam festgelegt (30.12.).**
+(`TECHNIK-vorschlag-studio.md`, 0e485d1). Grundlage ist die Gesamtfassung v12 (5b67c0f), Zeilen-Timecodes nach `F01_timecodes_v12.csv` in 35924fd (claude/beerenkrieg-studio). Studio-Korrekturen vom 30.12. eingearbeitet (Timing statt Lippensynchronität, Mundanimation für Kategorie P in der Endfassung, Schnitt-Ausnahme, Dialogpegel). **Vom Studio und der Musikabteilung gemeinsam festgelegt (30.12.).**
 
 ## 1. Bild und Zeit
 - Bildrate **24 fps**, Timecode ab **00:00:00:00** (Bild 0 = erstes Bild des Prologs), nicht drop-frame.
@@ -39,10 +39,10 @@ Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt 
 
 ## 6. Atmer, Geräusche, Anlegen im Bild
 - **Atmer bleiben drin**, das Studio schneidet. Mundgeräusche und Kleidungsrascheln vermeiden, bei Bedarf den Take wiederholen. Zwischen zwei Takes mindestens 2 s Ruhe.
-- **Es gibt keine lippensynchronen Zeilen.** Grundregel der Serie: Niemand spricht mit sichtbarem Mund, die Münder bleiben zu (PRODUKTIONSPLAN, Z. 15).
-  Die Kategorie P in Teil 5 heißt „Prüffall Synchro-Regel“; alle 11 Fälle sind regelkonform.
-- **Keine Lippensynchronität.** Alle Zeilen werden im Timing-Fenster gesprochen: Zeilenbalken der Bildvorlage; Ein-Timecode der Zeile = Sollbeginn des ersten Lauts;
-  **Bild-Zeilen ±0,2 s** am Untertitel, Off, Gedanke und Erzähler frei innerhalb des Fensters; **nie länger** als der Untertitel.
+- **Alle Zeilen nach Timing.** Jede Zeile wird im Timing-Fenster gesprochen: Zeilenbalken der Bildvorlage; Ein-Timecode der Zeile = Sollbeginn des ersten Lauts;
+  Off, Gedanke und Erzähler frei innerhalb des Fensters; **nie länger** als der Untertitel.
+- **Mund im Bild (Kategorie P in Teil 5, 11 Zeilen):** In der jetzigen Fassung bleiben die Münder zu. **In der Endfassung bekommen diese Zeilen Mundanimation** (Entscheidung Sir, 30.12.).
+  Deshalb dort Länge und Betonung **eng am Untertitel (±0,2 s)**; dasselbe gilt für alle Bild-Zeilen. Eine eigene Lippensynchron-Aufnahme ist nicht nötig, die Animation folgt dem gewählten Take.
 - Eine Zeile läuft nicht über einen Schnitt, **außer** sie ist im Dialogbuch über zwei Einstellungen angelegt (z. B. B07-005 „Das war erst der Anfang!“, Einstellung „076+077“).
 - Abhören über geschlossene Kopfhörer: Die M&E-Gesamtmischung (`06-me/F01_ME_gesamt.flac`) läuft zur Orientierung etwa 10 dB leiser als die eigene Stimme und darf nicht ins Mikrofon übersprechen.
 
