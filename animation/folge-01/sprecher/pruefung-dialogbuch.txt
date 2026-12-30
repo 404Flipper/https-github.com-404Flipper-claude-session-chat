@@ -1,0 +1,7 @@
+Prüfung Dialogbuch v12: 66 Zeilen
+D1 Text wortgleich zur Referenz: ok
+D2 Ein-Zeit gegen Referenz (±2 Bilder, Referenz auf 0,1 s gerundet) und TC/Bildnummer: ok
+D3 IDs eindeutig, Schema: ok
+D4 Figur je Zeile aus Referenz übernommen: ok
+D5 Modus gegen Off der Referenz: ok; Prüffälle Bildlage P: 16
+D6 Silben/s ≤ 6: ok; Maximum 4.2 (P00-005)

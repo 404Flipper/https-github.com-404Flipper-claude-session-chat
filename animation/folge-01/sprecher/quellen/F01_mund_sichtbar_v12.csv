@@ -1,0 +1,67 @@
+zeilen_id,einstellung,ein_tc,aus_tc,kategorie,synchro,im_bild,kursiv,text
+P00-001,P01,00:00:01:05,00:00:03:08,O,Off/verdeckt – frei,keine Figur (Baum),ja,Das ist der Alte Baum.
+P00-002,P02,00:00:06:19,00:00:09:04,O,Off/verdeckt – frei,keine Figur (Zweige),ja,"Wer ihn hält, hat Munition."
+P00-003,P03,00:00:12:07,00:00:14:13,O,Off/verdeckt – frei,keine Figur (Feld),ja,"Wer ihn verliert, hat nichts."
+P00-004,P04,00:00:17:22,00:00:20:12,O,Off/verdeckt – frei,"Kapuzenfigur auf Stein, Gesicht verdeckt",ja,Früher gab es nur eine Armee.
+P00-005,P05,00:00:22:16,00:00:26:11,O,Off/verdeckt – frei,Silhouette von hinten,ja,Meine Armee. Und mein kleiner Bruder war der Beste darin.
+B01-001,006,00:00:27:14,00:00:30:14,O,Off/verdeckt – frei,nur Hand mit Beere,nein,Dann ist er gegangen. Einfach so.
+B01-002,007,00:00:32:17,00:00:35:05,P,Prüffall Synchro-Regel,"Goblin mit Kriegsbemalung, Halbnah im Profil, Mund im Bild",nein,Einer musste ja gehen.
+B01-003,008,00:00:39:19,00:00:41:17,O,Off/verdeckt – frei,"Augen-Groß, Mund außerhalb",nein,Jetzt ist er der Feind.
+B01-004,009,00:00:43:17,00:00:45:19,O,Off/verdeckt – frei,"Augen-Groß, Mund außerhalb",nein,Jetzt bin ich der Feind.
+B02-001,011,00:00:50:19,00:00:53:19,P,Prüffall Synchro-Regel,"Rotbart am Kessel, Halbtotale, Gesicht frontal-seitlich",nein,Zweiundvierzig Schuss. Alle reif.
+B02-002,012,00:00:56:14,00:00:59:22,O,Off/verdeckt – frei,"Gürtel-Groß, kein Gesicht",nein,Sechs Büschel. Mehr gab die Hecke nicht her.
+B02-003,013,00:01:01:14,00:01:04:05,P,Prüffall Synchro-Regel,"Junge mit Trank, Profil",nein,Heiltränke sind auch fertig!
+B02-004,014,00:01:06:14,00:01:09:10,F,Figur klein/fern – lose Synchro,"Figur auf Fels, sehr klein",nein,"Drei Fallen, Chef! Drei Stück!"
+B02-005,015,00:01:12:00,00:01:13:10,O,Off/verdeckt – frei,von hinten,nein,Mhm.
+B02-006,017,00:01:19:17,00:01:22:14,P,Prüffall Synchro-Regel,"Junge mit Rucksack, Profil",nein,Cali? Kommt Max heute auch?
+B02-007,018,00:01:24:19,00:01:26:22,O,Off/verdeckt – frei,"Kapuzenfigur, Maske vor dem Mund",nein,Max kommt immer.
+B02-008,019,00:01:29:14,00:01:32:10,P,Prüffall Synchro-Regel,"Junge mit Rucksack, Profil",nein,Früher hat er mir die Tränke getragen.
+B02-009,019,00:01:33:00,00:01:34:14,P,Prüffall Synchro-Regel,"Junge mit Rucksack, Profil",ja,Früher.
+B02-010,020,00:01:35:10,00:01:38:07,O,Off/verdeckt – frei,Schild verdeckt den Mund,ja,Grimm fragt nie was. Deshalb mag ich ihn.
+B02-011,020,00:01:38:14,00:01:39:17,O,Off/verdeckt – frei,Schild verdeckt den Mund,nein,Hm.
+B02-012,021,00:01:40:14,00:01:43:17,F,Figur klein/fern – lose Synchro,"Figur am Hang, klein, seitlich",nein,Cali kommt bestimmt zuerst. Wie immer.
+B02-013,022,00:01:45:14,00:01:49:00,O,Off/verdeckt – frei,"vorn von hinten, hinten klein",nein,Soll er ruhig. Der Kleine hat eh schon Angst.
+B03-001,023,00:01:50:19,00:01:54:05,O,Off/verdeckt – frei,Sandzeichnung,ja,Grimm vorn. Toni über den Hang.
+B03-002,024,00:01:56:10,00:01:58:10,O,Off/verdeckt – frei,Sandzeichnung,ja,Und Selin …
+B03-003,027,00:02:10:02,00:02:12:14,O,Off/verdeckt – frei,von hinten,nein,Donnersippe! Zum Baum!
+B03-004,028,00:02:18:00,00:02:19:14,P,Prüffall Synchro-Regel,"Fuchsmädchen, Sprung, am Ende Hand am Mund (Ruf)",nein,Sie kommen!
+B03-005,029,00:02:21:17,00:02:24:22,F,Figur klein/fern – lose Synchro,"vorn Kapuze von hinten, Fuchsmädchen klein",nein,Die Donnersippe. Zum Baum.
+B03-006,030,00:02:27:19,00:02:30:10,O,Off/verdeckt – frei,"Kapuzenfigur, Maske vor dem Mund",nein,Dann sind wir zuerst da.
+B03-007,031,00:02:32:14,00:02:35:14,P,Prüffall Synchro-Regel,Fuchsmädchen im Profil,nein,Gegen Max? Auf offenem Feld?
+B03-008,032,00:02:38:00,00:02:40:07,O,Off/verdeckt – frei,"Kapuzenfigur im Profil, Maske/Kapuze – bitte prüfen",nein,Gerade gegen Max.
+B04-001,034,00:02:43:10,00:02:44:19,P,Prüffall Synchro-Regel,"Rotbart mit Kessel, Halbtotale im Gehen (Dreier-Clip)",nein,Abmarsch.
+B04-002,035,00:02:48:02,00:02:50:17,F,Figur klein/fern – lose Synchro,"Totale, Figuren klein",ja,Vier gegen vier. Gerecht.
+B04-003,037,00:02:57:07,00:02:59:10,P,Prüffall Synchro-Regel,"Junge läuft, Profil (Dreier-Clip)",nein,Wartet auf mich!
+B04-004,038,00:03:03:17,00:03:05:02,F,Figur klein/fern – lose Synchro,"Gruppe am Baum, klein",ja,Erster.
+B04-005,039,00:03:07:05,00:03:10:02,O,Off/verdeckt – frei,Hand/Beutel-Groß,ja,Sieben Beeren. Sieben Treffer.
+B04-006,040,00:03:12:02,00:03:15:17,F,Figur klein/fern – lose Synchro,"Figur am Stamm, klein",nein,"Der Kessel bleibt hier. Wer was braucht, fragt."
+B04-007,041,00:03:17:02,00:03:21:22,O,Off/verdeckt – frei,von hinten,nein,Fenja links am Stamm. Brökk am Kessel. Pip hinter die Wurzeln.
+B04-008,042,00:03:23:02,00:03:25:17,O,Off/verdeckt – frei,Fuchsmädchen abgewandt (3/4 von hinten),nein,Mich trifft sowieso keiner.
+B04-009,043,00:03:27:02,00:03:30:22,F,Figur klein/fern – lose Synchro,"Totale, Figuren klein",ja,Er war schneller. Natürlich war er schneller.
+B05-001,045,00:03:43:17,00:03:46:22,O,Off/verdeckt – frei,Fuchsmädchen abgewandt (3/4 von hinten),nein,Nur drei. Wo ist die Dunkelelfe?
+B05-002,046,00:03:48:07,00:03:50:17,O,Off/verdeckt – frei,"Kapuzenfigur seitlich, Maske",nein,Egal. Erst Max.
+B05-003,051,00:04:13:19,00:04:16:22,O,Off/verdeckt – frei,Schild verdeckt den Mund,nein,"Ein Wurf, ein Treffer? Von wegen!"
+B05-004,052,00:04:17:22,00:04:21:02,O,Off/verdeckt – frei,Schild verdeckt den Mund,ja,"Guter Wurf, Kleiner. Aber nicht gut genug."
+B06-001,056,00:04:41:22,00:04:43:22,P,Prüffall Synchro-Regel,"Fuchsmädchen, Halbtotale, Mund sichtbar (Dreier-Clip)",nein,Daneben!
+B06-002,057,00:04:45:17,00:04:48:02,O,Off/verdeckt – frei,Figur im Gras versteckt,nein,Ist es vorbei?
+B06-003,058,00:04:50:05,00:04:53:10,O,Off/verdeckt – frei,"Körper-Groß, kein Gesicht",nein,Spritzer zählen nicht. Nur Treffer.
+B06-004,059,00:04:55:00,00:04:58:02,P,Prüffall Synchro-Regel,"Goblin mit Brille läuft, Profil (Dreier-Clip) – Zeile kursiv, Sprecher evtl. Off",ja,Toni. Natürlich läuft er allein los.
+B06-005,060,00:05:02:00,00:05:04:12,O,Off/verdeckt – frei,Fuchsmädchen abgewandt (3/4 von hinten),nein,Rechts! Der Goblin!
+B06-006,062,00:05:16:14,00:05:18:02,F,Figur klein/fern – lose Synchro,"Figur sehr klein, sitzend",nein,Waaah!
+B06-007,063,00:05:21:12,00:05:24:07,P,Prüffall Synchro-Regel,"Goblin mit Brille, Halbnah im Profil",nein,Ich bin getroffen …
+B06-008,064,00:05:26:12,00:05:28:17,O,Off/verdeckt – frei,Junge abgewandt (3/4 von hinten),nein,Er weint ja.
+B06-009,065,00:05:31:02,00:05:33:22,O,Off/verdeckt – frei,"Augen-Groß, Mund außerhalb",nein,Die Tränke sind für die Wacht. Regel.
+B06-010,067,00:05:41:12,00:05:43:07,P,Prüffall Synchro-Regel,"Bärenkapuze trägt Goblin, beide Gesichter sichtbar (Dreier-Clip)",nein,Ich hab dich.
+B06-011,068,00:05:45:02,00:05:48:22,O,Off/verdeckt – frei,"vorn von hinten, hinten klein",ja,Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen.
+B07-001,069,00:05:50:22,00:05:53:17,O,Off/verdeckt – frei,"Kapuzenfigur seitlich, Maske; hinten klein",nein,"Na los, Kleiner! Wirf!"
+B07-002,070,00:05:55:02,00:05:57:17,O,Off/verdeckt – frei,von hinten,ja,Wirf schon. Zeig’s mir.
+B07-003,072,00:06:03:02,00:06:06:22,O,Off/verdeckt – frei,"Rückblende, beide von hinten",ja,Letzten Sommer hat er mir das Werfen beigebracht.
+B07-004,074,00:06:13:12,00:06:15:07,P,Prüffall Synchro-Regel,"Goblin mit Kriegsbemalung, Halbtotale (Dreier-Clip) – Zeile kursiv",ja,Dann eben nicht.
+B07-005,076,00:06:22:18,00:06:25:14,P,Prüffall Synchro-Regel,"Bärenkapuze und Goblin, Halbtotale im Profil (Dreier-Clip)",nein,Das war erst der Anfang!
+B07-006,077,00:06:28:18,00:06:32:09,F,Figur klein/fern – lose Synchro,"Totale, Figuren klein",ja,Er ist noch nicht so weit. Aber bald.
+B07-007,078,00:06:33:18,00:06:37:14,F,Figur klein/fern – lose Synchro,Figuren klein am Stamm,nein,Du hattest ihn. Warum hast du nicht geworfen?
+B07-008,079,00:06:39:18,00:06:42:09,O,Off/verdeckt – frei,"Kapuzenfigur klein, seitlich",nein,… Der Wind war falsch.
+B08-001,082,00:06:52:18,00:06:56:09,F,Figur klein/fern – lose Synchro,"Figur auf Felsen, klein",nein,Meine Fallen hab ich nicht mal benutzt.
+B08-002,083,00:06:57:18,00:06:59:18,O,Off/verdeckt – frei,"vorn von hinten, oben klein",nein,Die brauchen wir noch.
+B08-003,083,00:07:00:04,00:07:02:18,O,Off/verdeckt – frei,"vorn von hinten, oben klein",ja,Sag’s ihm einfach. Gut gemacht.
+B08-004,084,00:07:03:18,00:07:07:14,F,Figur klein/fern – lose Synchro,"Totale, Gruppe klein",ja,Wir halten den Baum. Heute gehört er uns.
