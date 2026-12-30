@@ -23,3 +23,9 @@ Urteil: **Teil 5 abgenommen** (Zeitcodes und Bildvorlage), Tontausch als Auflage
 - Bildvorlage-Ton gegen v13: Versatz 0, Korrelation 0,992; Prolog ohne Stimmen (Sprachband max. +0,7 dB gegen R14-Vorschau); keine Satzlücke (leisestes 0,5-s-Fenster nur ganz am Anfang).
 - Lautheit: 720p −16,3 LUFS / −2,4 dBTP, Bildvorlage −16,4 / −2,1 – bestätigt.
 **v13 und Bildvorlage abgenommen.** Teil 6 (M&E) muss nach Neuberechnung denselben Ton ohne Stimmen liefern; Abgleich mit der Bildvorlage bei der M&E-Prüfung.
+
+## Nachtrag 2: Studio 5bdc1d5 – M&E-Summe be4a5f8 eingesetzt – **abgenommen**
+- Bild unverändert (MD5 720p c49ee019…, Bildvorlage 666c977a… wie 0762862).
+- Ton gegen F01_ME_gesamt.flac (be4a5f8): 720p Versatz 0, −0,10 dB, Korrelation 0,998 (AAC 320k); Bildvorlage Versatz 0, −0,22 dB, Korrelation 0,989 (AAC 192k); Ausschnitt B06 ebenso, an der Episodenzeit 00:04:40:12 deckungsgleich.
+- Restabweichung nur Codec; die verlustfreie Referenz für die Mischung ist F01_ME_gesamt.flac.
+**Sprecherpaket Folge 1 vollständig abgenommen.**
