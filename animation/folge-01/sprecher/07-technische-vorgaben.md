@@ -41,7 +41,7 @@ Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt 
 - **Atmer bleiben drin**, das Studio schneidet. Mundgeräusche und Kleidungsrascheln vermeiden, bei Bedarf den Take wiederholen. Zwischen zwei Takes mindestens 2 s Ruhe.
 - **Alle Zeilen nach Timing.** Jede Zeile wird im Timing-Fenster gesprochen: Zeilenbalken der Bildvorlage; Ein-Timecode der Zeile = Sollbeginn des ersten Lauts; **nie länger** als der Untertitel.
 - **Die Münder sind in der Bildvorlage geschlossen. In der Endfassung werden sie nach den Aufnahmen animiert** (Entscheidung Sir, 30.12.; PRODUKTIONSPLAN/SERIENREGELN 991e2bd).
-  Deshalb **Bild-Zeilen eng am Untertitel (±0,2 s) und deutlich artikuliert**, besonders die 11 Zeilen der Kategorie P (Mund im Bild, Teil 5); **Off, Gedanke und Erzähler bleiben frei im Fenster.**
+  Deshalb **Bild-Zeilen eng am Untertitel (±0,2 s) und deutlich artikuliert**, besonders die 8 Zeilen der Kategorie P mit Modus Bild (Teil 5; die übrigen drei P-Zeilen sind Gedanke oder Off und bekommen keine Mundanimation); **Off, Gedanke und Erzähler bleiben frei im Fenster.**
   Eine eigene Lippensynchron-Aufnahme ist nicht nötig, die Animation folgt dem gewählten Take.
 - Eine Zeile läuft nicht über einen Schnitt, **außer** sie ist im Dialogbuch über zwei Einstellungen angelegt (z. B. B07-005 „Das war erst der Anfang!“, Einstellung „076+077“).
 - Abhören über geschlossene Kopfhörer: Die M&E-Gesamtmischung (`06-me/F01_ME_gesamt.flac`) läuft zur Orientierung etwa 10 dB leiser als die eigene Stimme und darf nicht ins Mikrofon übersprechen.
