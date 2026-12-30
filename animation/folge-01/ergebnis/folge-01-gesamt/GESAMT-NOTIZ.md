@@ -1,4 +1,18 @@
-# Beerenkrieg – Folge 1, Gesamtfassung (v12: 16 Dreier-Clips mit 90er-Filter, Leitmotive, Folge 7:18,2)
+# Beerenkrieg – Folge 1, Gesamtfassung (v13: Untertitel nach Synchro-Regel, Grundlage Sprecherpaket, Folge 7:18,2)
+
+**v13 (30.12.)** – nur Untertitel geändert, Bild und Ton wie v12
+- Lösungen der Kontrolle zur Synchro-Regel (be08d92), ohne neues Bild:
+  - 007 „Einer musste ja gehen.“ kursiv (Gedanke).
+  - „Abmarsch.“ aus 034 nach 033 (Off-Ruf, 00:02:41:12).
+  - 056 „Daneben!“ ab 282,35 s (Arm vor dem Mund).
+  - „Ich hab dich.“ aus 067 nach 066 (Off, 00:05:37:14).
+  - 076 „Das war erst der Anfang!“ ab Bild 9278 (386,583 s), Off über den Schnitt in 077; die 077-Zeile rückt nach (00:06:29:13).
+- Fassungen: Prolog v11 (Ton R12) · B01 v6 · B02 v5 · B03 v6 · B04 v5 · B05 v8 · B06 v9 · B07 v7 · B08 v5.
+- Bildzählung wie v12: 10 516 Bilder = 438,17 s; Teil 1 5088, Teil 2 5428, 720p 10 516.
+- Messung: Master −16,1 LUFS / −2,2 dBTP; Teil 1 −16,1 / −2,2; Teil 2 −16,3 / −2,9; 720p −16,5 / −2,4.
+- Sprecherpaket: Timecodes `sprecher/F01_timecodes_v12.csv` (Stand v13), Bildvorlage `sprecher/bildvorlage/` (H.264 720p, Timecode, Zeilen-ID, Zeilenbalken, Vorwarnung 2 s; Ausschnitte je Block mit Start-TC im Namen).
+
+## v12
 
 **v12 (28.12.)**
 - **Bild-zu-Video:** alle 16 freien Dreier-Clips nach der Freigabeliste der Kontrolle (a382100): 028, 034, 036, 037, 044b, 050a, 053, 056, 059, 059a, 061, 067, 074, 075, 075a, 076. 062 bleibt Werkstatt.
