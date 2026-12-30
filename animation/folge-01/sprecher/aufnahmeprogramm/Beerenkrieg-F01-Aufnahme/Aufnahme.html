@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beerenkrieg · Folge 1 · Sprachaufnahme</title>
+<style>
+:root{--bg:#16141a;--panel:#211e27;--line:#36313f;--text:#ece8f1;--dim:#a49cb0;--acc:#e0a43a;--ok:#5fbf77;--warn:#e7c04a;--bad:#e5604f;--rec:#e23b3b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{background:#2d2935;border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc)}
+button:disabled{opacity:.4;cursor:default}
+button.gross{font-size:16px;padding:10px 18px}
+button.rec{background:#5a1d1d;border-color:#8a2a2a}
+button.rec.an{background:var(--rec);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.6}}
+select,input[type=text],input[type=number]{background:#2a2631;border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+input[type=number]{width:70px}
+header{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.02em}
+header .status{margin-left:auto;color:var(--dim);font-size:13px}
+#app{display:grid;grid-template-columns:330px 1fr;height:calc(100% - 49px)}
+aside{border-right:1px solid var(--line);overflow:auto;background:var(--panel)}
+aside h3{margin:14px 14px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.pos{padding:7px 14px;border-left:3px solid transparent;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+.pos:hover{background:#2a2631}
+.pos.aktiv{background:#332d3d;border-left-color:var(--acc)}
+.pos .id{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--dim)}
+.pos .txt{grid-column:1/3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pos .zahl{font-size:12px;color:var(--dim)}
+.pos .zahl.ok{color:var(--ok)}
+main{overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.einr{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.einr label{display:flex;gap:6px;align-items:center;color:var(--dim)}
+.einr label b{color:var(--text);font-weight:500}
+details.einr{display:block}
+details.einr summary{cursor:pointer;color:var(--dim)}
+details.einr .reihe{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:10px}
+#buehne{position:relative;background:#000;border-radius:8px;overflow:hidden;aspect-ratio:16/9;max-height:52vh;align-self:center;width:100%;max-width:calc(52vh*16/9)}
+#buehne video{width:100%;height:100%;object-fit:contain;display:block}
+#ohneBild{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#666;font-size:15px;text-align:center;padding:20px}
+#tc{position:absolute;top:8px;right:10px;font:600 18px ui-monospace,Consolas,monospace;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:4px}
+#countdown{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 120px system-ui;color:rgba(255,255,255,.85);text-shadow:0 0 30px #000;pointer-events:none}
+#recMarke{position:absolute;top:8px;left:10px;background:var(--rec);color:#fff;font-weight:700;padding:2px 10px;border-radius:4px;display:none}
+#fenster{height:16px;background:#2a2631;border-radius:8px;position:relative;overflow:hidden}
+#fenster .zone{position:absolute;top:0;bottom:0;background:rgba(95,191,119,.35);border-left:2px solid var(--ok);border-right:2px solid var(--ok)}
+#fenster .kopf{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--acc)}
+#zeile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+#zeile .kopfzeile{display:flex;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:13px;margin-bottom:6px}
+#zeile .kopfzeile .modus{color:var(--acc);font-weight:600}
+#zeile .text{font-size:26px;line-height:1.3;margin:4px 0 8px}
+#zeile .text.kursiv{font-style:italic}
+#zeile .regie{color:var(--dim)}
+#zeile .aussprache{margin-top:6px;font-size:13px;color:var(--warn)}
+.steuer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.steuer .hinweis{color:var(--dim);font-size:12px}
+#meter{flex:1;min-width:220px;height:14px;background:#2a2631;border-radius:7px;position:relative;overflow:hidden}
+#meter .balken{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--ok) 0 70%,var(--warn) 70% 85%,var(--bad) 85%)}
+#meter .mark{position:absolute;top:0;bottom:0;width:1px;background:#fff8}
+#meterTxt{font:12px ui-monospace,Consolas,monospace;color:var(--dim);width:110px;text-align:right}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-size:13px;vertical-align:middle}
+th{color:var(--dim);font-weight:500}
+td.mono{font-family:ui-monospace,Consolas,monospace}
+.flag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:12px;margin:1px 2px 1px 0}
+.flag.ok{background:#1f3a27;color:var(--ok)}
+.flag.warn{background:#3d3418;color:var(--warn)}
+.flag.bad{background:#41201c;color:var(--bad)}
+td input[type=text]{width:100%}
+.leer{color:var(--dim);font-style:italic}
+#meldung{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#2d2935;border:1px solid var(--acc);padding:8px 16px;border-radius:8px;display:none;max-width:80%}
+kbd{background:#2a2631;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Beerenkrieg · Folge 1 · Sprachaufnahme</h1>
+  <span class="status" id="kopfStatus">Mikrofon aus</span>
+</header>
+<div id="app">
+  <aside>
+    <div style="padding:12px 14px 0">
+      <label style="color:var(--dim)">Figur<br>
+        <select id="figur" style="width:100%;margin-top:4px"></select>
+      </label>
+    </div>
+    <h3>Zeilen</h3><div id="listeZeilen"></div>
+    <h3>Wildtracks</h3><div id="listeWild"></div>
+    <h3>Raumton</h3><div id="listeRaum"></div>
+    <div style="height:20px"></div>
+  </aside>
+  <main>
+    <div class="einr">
+      <button id="btnMik" class="gross">Mikrofon einschalten</button>
+      <label>Mikrofon <select id="mikWahl"><option>–</option></select></label>
+      <button id="btnOrdner">Aufnahmeordner wählen</button>
+      <label><b id="ordnerTxt">kein Ordner: Dateien werden heruntergeladen</b></label>
+    </div>
+    <details class="einr" id="einrMedien">
+      <summary>Bildvorlage, M&amp;E-Ton und Einstellungen</summary>
+      <div class="reihe">
+        <label>Bildvorlage (ein oder mehrere MP4) <input type="file" id="dateiVideo" accept="video/*" multiple></label>
+        <label>M&amp;E-Ton (F01_ME_gesamt) <input type="file" id="dateiME" accept="audio/*,.flac,.wav"></label>
+      </div>
+      <div class="reihe">
+        <label>Lautstärke Bildvorlage <input type="range" id="volVideo" min="0" max="1" step="0.05" value="0.5"></label>
+        <label>Lautstärke M&amp;E <input type="range" id="volME" min="0" max="1" step="0.05" value="0.35"></label>
+        <label>Vorlauf vor der Zeile (s) <input type="number" id="vorlauf" min="1" max="15" step="0.5" value="4"></label>
+        <label>Latenzausgleich (ms) <input type="number" id="latenz" min="-500" max="500" step="5" value="0"></label>
+        <label>Sitzung Nr. <input type="number" id="sitzung" min="1" max="99" step="1" value="1"></label>
+      </div>
+      <div class="reihe">
+        <label>Neueres Dialogbuch laden (CSV) <input type="file" id="dateiDialog" accept=".csv,text/csv"></label>
+        <span class="hinweis" id="dialogStand" style="color:var(--dim)"></span>
+      </div>
+    </details>
+
+    <div id="buehne">
+      <video id="video" playsinline preload="auto"></video>
+      <div id="ohneBild">Keine Bildvorlage geladen.<br>Die Zeit läuft trotzdem mit, mit Countdown und Zeitbalken.</div>
+      <div id="tc">00:00:00:00</div>
+      <div id="recMarke">● AUFNAHME</div>
+      <div id="countdown"></div>
+    </div>
+    <div id="fenster"><div class="zone"></div><div class="kopf"></div></div>
+
+    <div id="zeile"></div>
+
+    <div class="steuer">
+      <button id="btnProbe" class="gross">▶ Probe</button>
+      <button id="btnRec" class="gross rec">● Aufnahme</button>
+      <button id="btnStopp" class="gross" disabled>■ Stopp</button>
+      <div id="meter"><div class="balken"></div></div>
+      <span id="meterTxt">– dBFS</span>
+    </div>
+    <div class="steuer"><span class="hinweis">Tasten: <kbd>R</kbd> Aufnahme · <kbd>Leertaste</kbd> Probe/Stopp · <kbd>P</kbd> letzten Take anhören · <kbd>↑</kbd><kbd>↓</kbd> Zeile wechseln · geschlossene Kopfhörer tragen</span></div>
+
+    <div class="einr" style="display:block">
+      <table>
+        <thead><tr><th>Take</th><th>Datei</th><th>Länge</th><th>Spitze</th><th>Timing</th><th>Prüfung</th><th></th><th>Gewählt</th><th style="width:28%">Notiz</th></tr></thead>
+        <tbody id="takes"></tbody>
+      </table>
+    </div>
+    <div class="steuer">
+      <button id="btnListe">Takeliste speichern (CSV)</button>
+      <span class="hinweis">Die angekreuzte Takeliste <b>F01_takeliste_&lt;FIGUR&gt;.csv</b> geht mit den WAV-Dateien zurück ans Studio. Mit gewähltem Ordner wird sie automatisch mitgeschrieben.</span>
+    </div>
+  </main>
+</div>
+<div id="meldung"></div>
+
+<script>
+"use strict";
+// ---------- Daten (vom Bauskript eingesetzt) ----------
+const DIALOGBUCH_EINGEBAUT = [{"zeilen_id": "P00-001", "einstellung": "P01", "ein_tc": "00:00:01:05", "aus_tc": "00:00:03:08", "figur": "Cali", "modus": "Erzähler", "text": "Das ist der Alte Baum.", "regie": "ruhig, sachlich, wie ein Geheimnis eröffnen · leise bis mittel · langsam, Punkt nach „Baum“ halten", "fenster_s": "2.125"}, {"zeilen_id": "P00-002", "einstellung": "P02", "ein_tc": "00:00:06:19", "aus_tc": "00:00:09:04", "figur": "Max", "modus": "Erzähler", "text": "Wer ihn hält, hat Munition.", "regie": "rückblickend, selbstsicher, kein Kommandoton · mittel · ruhig", "fenster_s": "2.375"}, {"zeilen_id": "P00-003", "einstellung": "P03", "ein_tc": "00:00:12:07", "aus_tc": "00:00:14:13", "figur": "Cali", "modus": "Erzähler", "text": "Wer ihn verliert, hat nichts.", "regie": "nüchtern, leise Bitterkeit · leise · langsam, „nichts“ fallen lassen", "fenster_s": "2.250"}, {"zeilen_id": "P00-004", "einstellung": "P04", "ein_tc": "00:00:17:22", "aus_tc": "00:00:20:12", "figur": "Cali", "modus": "Erzähler", "text": "Früher gab es nur eine Armee.", "regie": "erinnernd, ein Hauch Wehmut auf „Früher“ · leise · langsam", "fenster_s": "2.583"}, {"zeilen_id": "P00-005", "einstellung": "P05", "ein_tc": "00:00:22:16", "aus_tc": "00:00:26:11", "figur": "Max", "modus": "Erzähler", "text": "Meine Armee. Und mein kleiner Bruder war der Beste darin.", "regie": "Stolz mit Rest Wehmut, kleine Pause nach „Meine Armee.“ · mittel · ruhig, zweiter Satz wärmer", "fenster_s": "3.792"}, {"zeilen_id": "B01-001", "einstellung": "006", "ein_tc": "00:00:27:14", "aus_tc": "00:00:30:14", "figur": "Cali", "modus": "Bild", "text": "Dann ist er gegangen. Einfach so.", "regie": "verletzt, aber beherrscht; Gegenschnitt-Monolog zu Max (getrennte Orte) · leise · langsam, „Einfach so.“ nachgeschoben; im Bild nur Calis Hand", "fenster_s": "3.000"}, {"zeilen_id": "B01-002", "einstellung": "007", "ein_tc": "00:00:32:17", "aus_tc": "00:00:35:05", "figur": "Max", "modus": "Gedanke", "text": "Einer musste ja gehen.", "regie": "trotzig-gleichgültig gespielt, darunter schlechtes Gewissen · leise, nah · ruhig; Max im Bild, Mund zu (Abnahme Mundliste: Gedanke)", "fenster_s": "2.500"}, {"zeilen_id": "B01-003", "einstellung": "008", "ein_tc": "00:00:39:19", "aus_tc": "00:00:41:17", "figur": "Cali", "modus": "Bild", "text": "Jetzt ist er der Feind.", "regie": "kalt entschlossen, Wut unterdrückt · leise · langsam, jedes Wort gesetzt", "fenster_s": "1.917"}, {"zeilen_id": "B01-004", "einstellung": "009", "ein_tc": "00:00:43:17", "aus_tc": "00:00:45:19", "figur": "Max", "modus": "Bild", "text": "Jetzt bin ich der Feind.", "regie": "Antwort auf Cali, halb Trotz, halb Grinsen · leise · langsam, Spiegel zu B01-003", "fenster_s": "2.083"}, {"zeilen_id": "B02-001", "einstellung": "011", "ein_tc": "00:00:50:19", "aus_tc": "00:00:53:19", "figur": "Brökk", "modus": "Bild", "text": "Zweiundvierzig Schuss. Alle reif.", "regie": "zufrieden, nüchtern, zählt wie ein Buchhalter · mittel · bedächtig, Punkt hinter jedem Satz", "fenster_s": "3.000"}, {"zeilen_id": "B02-002", "einstellung": "012", "ein_tc": "00:00:56:14", "aus_tc": "00:00:59:22", "figur": "Max", "modus": "Bild", "text": "Sechs Büschel. Mehr gab die Hecke nicht her.", "regie": "unzufrieden, knapp, Anführer-Ernst · mittel · zügig", "fenster_s": "3.333"}, {"zeilen_id": "B02-003", "einstellung": "013", "ein_tc": "00:01:01:14", "aus_tc": "00:01:04:05", "figur": "Pip", "modus": "Bild", "text": "Heiltränke sind auch fertig!", "regie": "stolz, strahlend · mittel bis laut · eifrig-schnell", "fenster_s": "2.625"}, {"zeilen_id": "B02-004", "einstellung": "014", "ein_tc": "00:01:06:14", "aus_tc": "00:01:09:10", "figur": "Toni", "modus": "Bild", "text": "Drei Fallen, Chef! Drei Stück!", "regie": "begeistert, kaum zu bremsen, will Max beeindrucken · laut · schnell, „Drei Stück!“ hinterhergerufen", "fenster_s": "2.833"}, {"zeilen_id": "B02-005", "einstellung": "015", "ein_tc": "00:01:12:00", "aus_tc": "00:01:13:10", "figur": "Max", "modus": "Bild", "text": "Mhm.", "regie": "beiläufige Bestätigung, nicht beeindruckt · leise · kurz, geschlossener Mund („Mhm“)", "fenster_s": "1.417"}, {"zeilen_id": "B02-006", "einstellung": "017", "ein_tc": "00:01:19:17", "aus_tc": "00:01:22:14", "figur": "Pip", "modus": "Bild", "text": "Cali? Kommt Max heute auch?", "regie": "hoffnungsvoll, etwas schüchtern · leise bis mittel · zögernd, Pause nach „Cali?“", "fenster_s": "2.875"}, {"zeilen_id": "B02-007", "einstellung": "018", "ein_tc": "00:01:24:19", "aus_tc": "00:01:26:22", "figur": "Cali", "modus": "Bild", "text": "Max kommt immer.", "regie": "ruhige Gewissheit, kein Lob · mittel · knapp; Cali steht im Bild, Mund im Kapuzenschatten", "fenster_s": "2.125"}, {"zeilen_id": "B02-008", "einstellung": "019", "ein_tc": "00:01:29:14", "aus_tc": "00:01:32:10", "figur": "Pip", "modus": "Bild", "text": "Früher hat er mir die Tränke getragen.", "regie": "leise traurig, vermisst den alten Max · leise · langsam", "fenster_s": "2.833"}, {"zeilen_id": "B02-009", "einstellung": "019", "ein_tc": "00:01:33:00", "aus_tc": "00:01:34:14", "figur": "Cali", "modus": "Off", "text": "Früher.", "regie": "ein Wort, abschließend, leise Bitterkeit · leise · kurz, kein Nachdruck", "fenster_s": "1.583"}, {"zeilen_id": "B02-010", "einstellung": "020", "ein_tc": "00:01:35:10", "aus_tc": "00:01:38:07", "figur": "Max", "modus": "Gedanke", "text": "Grimm fragt nie was. Deshalb mag ich ihn.", "regie": "warm, fast zärtlich über Grimm · leise, nah · ruhig", "fenster_s": "2.875"}, {"zeilen_id": "B02-011", "einstellung": "020", "ein_tc": "00:01:38:14", "aus_tc": "00:01:39:17", "figur": "Grimm", "modus": "Bild", "text": "Hm.", "regie": "brummige Zustimmung, freundlich · leise · kurz, geschlossener Mund („Hm“)", "fenster_s": "1.125"}, {"zeilen_id": "B02-012", "einstellung": "021", "ein_tc": "00:01:40:14", "aus_tc": "00:01:43:17", "figur": "Selin", "modus": "Bild", "text": "Cali kommt bestimmt zuerst. Wie immer.", "regie": "kühl-amüsiert, wissend · leise, gedämpft durch Schal · ruhig", "fenster_s": "3.125"}, {"zeilen_id": "B02-013", "einstellung": "022", "ein_tc": "00:01:45:14", "aus_tc": "00:01:49:00", "figur": "Max", "modus": "Bild", "text": "Soll er ruhig. Der Kleine hat eh schon Angst.", "regie": "lässig-großspurig, will vor Selin cool wirken · mittel · zügig, „Der Kleine“ mit Spott", "fenster_s": "3.417"}, {"zeilen_id": "B03-001", "einstellung": "023", "ein_tc": "00:01:50:19", "aus_tc": "00:01:54:05", "figur": "Max", "modus": "Off", "text": "Grimm vorn. Toni über den Hang.", "regie": "Plan erklären, konzentriert, Anführer · mittel · zügig, sachlich", "fenster_s": "3.417"}, {"zeilen_id": "B03-002", "einstellung": "024", "ein_tc": "00:01:56:10", "aus_tc": "00:01:58:10", "figur": "Max", "modus": "Off", "text": "Und Selin …", "regie": "verschwörerisch, bricht ab · leise · langsamer werdend, Satz offen lassen", "fenster_s": "2.000"}, {"zeilen_id": "B03-003", "einstellung": "027", "ein_tc": "00:02:10:02", "aus_tc": "00:02:12:14", "figur": "Max", "modus": "Bild", "text": "Donnersippe! Zum Baum!", "regie": "Schlachtruf, voll und mitreißend, Kind mit großem Pathos · laut (gerufen) · kräftig, kurz", "fenster_s": "2.500"}, {"zeilen_id": "B03-004", "einstellung": "028", "ein_tc": "00:02:18:00", "aus_tc": "00:02:19:14", "figur": "Fenja", "modus": "Bild", "text": "Sie kommen!", "regie": "Alarmruf im Sprung, atemlos · laut (gerufen) · schnell", "fenster_s": "1.583"}, {"zeilen_id": "B03-005", "einstellung": "029", "ein_tc": "00:02:21:17", "aus_tc": "00:02:24:22", "figur": "Fenja", "modus": "Bild", "text": "Die Donnersippe. Zum Baum.", "regie": "Meldung an Cali, wach, noch außer Atem · mittel · zügig", "fenster_s": "3.208"}, {"zeilen_id": "B03-006", "einstellung": "030", "ein_tc": "00:02:27:19", "aus_tc": "00:02:30:10", "figur": "Cali", "modus": "Bild", "text": "Dann sind wir zuerst da.", "regie": "entschlossen, ruhig · mittel · knapp", "fenster_s": "2.625"}, {"zeilen_id": "B03-007", "einstellung": "031", "ein_tc": "00:02:32:14", "aus_tc": "00:02:35:14", "figur": "Fenja", "modus": "Bild", "text": "Gegen Max? Auf offenem Feld?", "regie": "skeptisch, frech · mittel · zügig, zwei Fragen", "fenster_s": "3.000"}, {"zeilen_id": "B03-008", "einstellung": "032", "ein_tc": "00:02:38:00", "aus_tc": "00:02:40:07", "figur": "Cali", "modus": "Bild", "text": "Gerade gegen Max.", "regie": "trotzig, fest · mittel · knapp, Betonung auf „Gerade“", "fenster_s": "2.292"}, {"zeilen_id": "B04-001", "einstellung": "033", "ein_tc": "00:02:41:12", "aus_tc": "00:02:42:22", "figur": "Brökk", "modus": "Off", "text": "Abmarsch.", "regie": "trocken, gemütlich-entschlossen, Ruf an die Gruppe · mittel · ein Wort, ruhig; wird als Off-Ruf ans Ende von 033 vorgezogen", "fenster_s": "1.417"}, {"zeilen_id": "B04-002", "einstellung": "035", "ein_tc": "00:02:48:02", "aus_tc": "00:02:50:17", "figur": "Max", "modus": "Gedanke", "text": "Vier gegen vier. Gerecht.", "regie": "zufrieden, fair-spielerisch · leise, nah · ruhig", "fenster_s": "2.625"}, {"zeilen_id": "B04-003", "einstellung": "037", "ein_tc": "00:02:57:07", "aus_tc": "00:02:59:10", "figur": "Pip", "modus": "Bild", "text": "Wartet auf mich!", "regie": "außer Atem, ängstlich zurückgelassen · laut (gerufen) · im Lauf, hechelnd", "fenster_s": "2.125"}, {"zeilen_id": "B04-004", "einstellung": "038", "ein_tc": "00:03:03:17", "aus_tc": "00:03:05:02", "figur": "Cali", "modus": "Off", "text": "Erster.", "regie": "leiser Triumph · leise · ein Wort, kurz", "fenster_s": "1.375"}, {"zeilen_id": "B04-005", "einstellung": "039", "ein_tc": "00:03:07:05", "aus_tc": "00:03:10:02", "figur": "Cali", "modus": "Gedanke", "text": "Sieben Beeren. Sieben Treffer.", "regie": "konzentriert, kühl zählend · leise, nah · langsam, Parallelbau betonen", "fenster_s": "2.875"}, {"zeilen_id": "B04-006", "einstellung": "040", "ein_tc": "00:03:12:02", "aus_tc": "00:03:15:17", "figur": "Brökk", "modus": "Bild", "text": "Der Kessel bleibt hier. Wer was braucht, fragt.", "regie": "streng, Regelmensch · mittel · bedächtig", "fenster_s": "3.625"}, {"zeilen_id": "B04-007", "einstellung": "041", "ein_tc": "00:03:17:02", "aus_tc": "00:03:21:22", "figur": "Cali", "modus": "Bild", "text": "Fenja links am Stamm. Brökk am Kessel. Pip hinter die Wurzeln.", "regie": "Posten verteilen, ruhig und klar · mittel · zügig, drei kurze Befehle", "fenster_s": "4.833"}, {"zeilen_id": "B04-008", "einstellung": "042", "ein_tc": "00:03:23:02", "aus_tc": "00:03:25:17", "figur": "Fenja", "modus": "Bild", "text": "Mich trifft sowieso keiner.", "regie": "grinsend, angeberisch-lässig · mittel · locker", "fenster_s": "2.625"}, {"zeilen_id": "B04-009", "einstellung": "043", "ein_tc": "00:03:27:02", "aus_tc": "00:03:30:22", "figur": "Max", "modus": "Gedanke", "text": "Er war schneller. Natürlich war er schneller.", "regie": "ärgerlich und heimlich stolz auf Cali · leise, nah · langsam, „Natürlich“ seufzend", "fenster_s": "3.833"}, {"zeilen_id": "B05-001", "einstellung": "045", "ein_tc": "00:03:43:17", "aus_tc": "00:03:46:22", "figur": "Fenja", "modus": "Bild", "text": "Nur drei. Wo ist die Dunkelelfe?", "regie": "misstrauisch, Ohren gespitzt · leise bis mittel · zügig, Frage offen", "fenster_s": "3.208"}, {"zeilen_id": "B05-002", "einstellung": "046", "ein_tc": "00:03:48:07", "aus_tc": "00:03:50:17", "figur": "Cali", "modus": "Bild", "text": "Egal. Erst Max.", "regie": "kalt fokussiert · mittel · knapp", "fenster_s": "2.417"}, {"zeilen_id": "B05-003", "einstellung": "051", "ein_tc": "00:04:13:19", "aus_tc": "00:04:16:22", "figur": "Max", "modus": "Bild", "text": "Ein Wurf, ein Treffer? Von wegen!", "regie": "spöttisch-provozierend, gerufen · laut · zügig", "fenster_s": "3.125"}, {"zeilen_id": "B05-004", "einstellung": "052", "ein_tc": "00:04:17:22", "aus_tc": "00:04:21:02", "figur": "Max", "modus": "Gedanke", "text": "Guter Wurf, Kleiner. Aber nicht gut genug.", "regie": "Anerkennung, die er nicht laut sagt; Grinsen · leise, nah · ruhig", "fenster_s": "3.167"}, {"zeilen_id": "B06-001", "einstellung": "056", "ein_tc": "00:04:42:08", "aus_tc": "00:04:44:07", "figur": "Fenja", "modus": "Off", "text": "Daneben!", "regie": "triumphierend, frech, nah und direkt, kein Fernruf · laut (gerufen) · kurz; im Bild, Mund verdeckt (Arm), frei sprechen; Einsatz 0,4 s später", "fenster_s": "1.958"}, {"zeilen_id": "B06-002", "einstellung": "057", "ein_tc": "00:04:45:17", "aus_tc": "00:04:48:02", "figur": "Pip", "modus": "Bild", "text": "Ist es vorbei?", "regie": "ängstlich, gedämpft unter dem Rucksack · leise, gedämpft (unter Decke o. Ä. aufnehmen oder in der Mischung dämpfen) · zögernd", "fenster_s": "2.375"}, {"zeilen_id": "B06-003", "einstellung": "058", "ein_tc": "00:04:50:05", "aus_tc": "00:04:53:10", "figur": "Brökk", "modus": "Bild", "text": "Spritzer zählen nicht. Nur Treffer.", "regie": "trocken, stur · mittel · bedächtig, Punkt hinter jedem Satz", "fenster_s": "3.208"}, {"zeilen_id": "B06-004", "einstellung": "059", "ein_tc": "00:04:55:00", "aus_tc": "00:04:58:02", "figur": "Max", "modus": "Gedanke", "text": "Toni. Natürlich läuft er allein los.", "regie": "Sorge hinter Spott · leise, nah · ruhig, „Natürlich“ seufzend", "fenster_s": "3.083"}, {"zeilen_id": "B06-005", "einstellung": "060", "ein_tc": "00:05:02:00", "aus_tc": "00:05:04:12", "figur": "Fenja", "modus": "Bild", "text": "Rechts! Der Goblin!", "regie": "Warnruf, dringend · laut (gerufen) · schnell", "fenster_s": "2.500"}, {"zeilen_id": "B06-006", "einstellung": "062", "ein_tc": "00:05:16:14", "aus_tc": "00:05:18:02", "figur": "Toni", "modus": "Bild", "text": "Waaah!", "regie": "Schreck beim Treffer und Sturz · laut · kurz, abfallend", "fenster_s": "1.500"}, {"zeilen_id": "B06-007", "einstellung": "063", "ein_tc": "00:05:21:12", "aus_tc": "00:05:24:07", "figur": "Toni", "modus": "Bild", "text": "Ich bin getroffen …", "regie": "weinerlich, kleinlaut, tut dramatisch · leise · langsam, verklingend", "fenster_s": "2.792"}, {"zeilen_id": "B06-008", "einstellung": "064", "ein_tc": "00:05:26:12", "aus_tc": "00:05:28:17", "figur": "Pip", "modus": "Bild", "text": "Er weint ja.", "regie": "erschrocken-mitfühlend, flüsternd · leise · zögernd", "fenster_s": "2.208"}, {"zeilen_id": "B06-009", "einstellung": "065", "ein_tc": "00:05:31:02", "aus_tc": "00:05:33:22", "figur": "Brökk", "modus": "Bild", "text": "Die Tränke sind für die Wacht. Regel.", "regie": "streng, endgültig, unsicher darunter · mittel · bedächtig, „Regel.“ als Schlusspunkt", "fenster_s": "2.833"}, {"zeilen_id": "B06-010", "einstellung": "066", "ein_tc": "00:05:37:14", "aus_tc": "00:05:39:10", "figur": "Grimm", "modus": "Off", "text": "Ich hab dich.", "regie": "sanft, beschützend · leise · langsam; Off am Ende von 066, Grimm erreicht Toni außerhalb des Bildes; 067 stumm", "fenster_s": "1.833"}, {"zeilen_id": "B06-011", "einstellung": "068", "ein_tc": "00:05:45:02", "aus_tc": "00:05:48:22", "figur": "Max", "modus": "Gedanke", "text": "Drei Fallen hat er gebaut. Ich hab nicht mal hingesehen.", "regie": "Schuldgefühl, ehrlich · leise, nah · langsam, mit Pause zwischen den Sätzen", "fenster_s": "3.833"}, {"zeilen_id": "B07-001", "einstellung": "069", "ein_tc": "00:05:50:22", "aus_tc": "00:05:53:17", "figur": "Max", "modus": "Bild", "text": "Na los, Kleiner! Wirf!", "regie": "Herausforderung, Arme offen, halb Spott, halb Hoffnung · laut (gerufen über die Wiese) · kräftig", "fenster_s": "2.792"}, {"zeilen_id": "B07-002", "einstellung": "070", "ein_tc": "00:05:55:02", "aus_tc": "00:05:57:17", "figur": "Max", "modus": "Gedanke", "text": "Wirf schon. Zeig’s mir.", "regie": "drängend, bittend, fast flüsternd · leise, nah · ruhig", "fenster_s": "2.625"}, {"zeilen_id": "B07-003", "einstellung": "072", "ein_tc": "00:06:03:02", "aus_tc": "00:06:06:22", "figur": "Cali", "modus": "Gedanke", "text": "Letzten Sommer hat er mir das Werfen beigebracht.", "regie": "Erinnerung, weich, verwaschen wie das Bild · leise, nah · langsam", "fenster_s": "3.833"}, {"zeilen_id": "B07-004", "einstellung": "074", "ein_tc": "00:06:13:12", "aus_tc": "00:06:15:07", "figur": "Max", "modus": "Gedanke", "text": "Dann eben nicht.", "regie": "enttäuscht, überspielt mit Grinsen · leise, nah · kurz; im Bild grinst Max mit geschlossenem Mund, Synchro-Prüffall (siehe Hinweise)", "fenster_s": "1.792"}, {"zeilen_id": "B07-005", "einstellung": "076+077", "ein_tc": "00:06:26:14", "aus_tc": "00:06:29:08", "figur": "Max", "modus": "Off", "text": "Das war erst der Anfang!", "regie": "großspurig, Abschiedsruf über die Schulter · laut (gerufen) · kräftig; setzt ein, wenn Max aus dem Bild ist, Off über den Schnitt 076/077", "fenster_s": "2.750"}, {"zeilen_id": "B07-006", "einstellung": "077", "ein_tc": "00:06:29:13", "aus_tc": "00:06:33:03", "figur": "Max", "modus": "Gedanke", "text": "Er ist noch nicht so weit. Aber bald.", "regie": "ruhige Zuversicht, Bruderstolz · leise, nah · langsam, „Aber bald.“ mit kleinem Lächeln", "fenster_s": "3.583"}, {"zeilen_id": "B07-007", "einstellung": "078", "ein_tc": "00:06:33:18", "aus_tc": "00:06:37:14", "figur": "Fenja", "modus": "Bild", "text": "Du hattest ihn. Warum hast du nicht geworfen?", "regie": "leise, ernst, keine Anklage · leise · ruhig", "fenster_s": "3.833"}, {"zeilen_id": "B07-008", "einstellung": "079", "ein_tc": "00:06:39:18", "aus_tc": "00:06:42:09", "figur": "Cali", "modus": "Bild", "text": "… Der Wind war falsch.", "regie": "Ausrede, kaum hörbar unsicher, nach kurzer Pause · leise · langsam, Atem vor „Der“", "fenster_s": "2.625"}, {"zeilen_id": "B08-001", "einstellung": "082", "ein_tc": "00:06:52:18", "aus_tc": "00:06:56:09", "figur": "Toni", "modus": "Bild", "text": "Meine Fallen hab ich nicht mal benutzt.", "regie": "enttäuscht, kleinlaut · leise · langsam", "fenster_s": "3.625"}, {"zeilen_id": "B08-002", "einstellung": "083", "ein_tc": "00:06:57:18", "aus_tc": "00:06:59:18", "figur": "Max", "modus": "Bild", "text": "Die brauchen wir noch.", "regie": "beiläufig-trocken, verschweigt das Lob · mittel · knapp; Max von hinten, halb gedreht", "fenster_s": "2.000"}, {"zeilen_id": "B08-003", "einstellung": "083", "ein_tc": "00:07:00:04", "aus_tc": "00:07:02:18", "figur": "Max", "modus": "Gedanke", "text": "Sag’s ihm einfach. Gut gemacht.", "regie": "ärgert sich über sich selbst, weich · leise, nah · ruhig, „Gut gemacht.“ fast zärtlich", "fenster_s": "2.583"}, {"zeilen_id": "B08-004", "einstellung": "084", "ein_tc": "00:07:03:18", "aus_tc": "00:07:07:14", "figur": "Cali", "modus": "Gedanke", "text": "Wir halten den Baum. Heute gehört er uns.", "regie": "ruhiger Stolz, Abschluss der Folge · leise bis mittel, nah · langsam, getragen", "fenster_s": "3.833"}];
+const DIALOGBUCH_STAND = "F01_dialogbuch_v12.csv (66 Zeilen, 9a9bb7c 2026-12-30)";
+const AUSSPRACHE = [["Max", "[maks]", "MAKS"], ["Cali", "[ˈkaːli]", "KAA-li"], ["Toni", "[ˈtoːni]", "TOO-ni"], ["Grimm", "[ɡʁɪm]", "GRIMM"], ["Selin", "[zeˈliːn]", "se-LIIN"], ["Fenja", "[ˈfɛnja]", "FEN-ja"], ["Pip", "[pɪp]", "PIPP"], ["Brökk", "[bʁœk]", "BRÖKK"], ["Beerenkrieg", "[ˈbeːʁənˌkʁiːk]", "BEE-ren-kriek"], ["Wacht vom Hain", "[ˈvaxt fɔm ˈhaɪ̯n]", "WACHT fom HAIN"], ["Donnersippe", "[ˈdɔnɐˌzɪpə]", "DON-ner-sip-pe"], ["Donnerfelsen", "[ˈdɔnɐˌfɛlzn̩]", "DON-ner-fel-sen"], ["Alter Baum / Alte Eberesche", "[ˈaltɐ ˈbaʊ̯m] / [ˈaltə ˈʔeːbɐˌʔɛʃə]", "AL-ter BAUM / AL-te EE-ber-esch-e"], ["Niemandsland", "[ˈniːmantsˌlant]", "NIE-mants-lant"], ["Hain", "[haɪ̯n]", "HAIN"], ["Dunkelelfe", "[ˈdʊŋkl̩ˌʔɛlfə]", "DUN-kel-elf-e"], ["Goblin", "[ˈɡɔblɪn]", "GOB-lin"], ["Heiltränke", "[ˈhaɪ̯lˌtʁɛŋkə]", "HAIL-tren-ke"], ["Büschel", "[ˈbʏʃl̩]", "BÜ-schel"], ["Munition", "[muniˈtsi̯oːn]", "mu-ni-TSJOON"], ["Armee", "[aʁˈmeː]", "ar-MEE"], ["Zweiundvierzig", "[ˈtsvaɪ̯ʔʊntˌfɪʁtsɪç]", "TSWAI-unt-fir-tsich"], ["Kessel", "[ˈkɛsl̩]", "KES-sel"], ["Chef", "[ʃɛf]", "SCHEFF"], ["Kleiner", "[ˈklaɪ̯nɐ]", "KLAI-ner"], ["Mhm.", "[mˈhm̩]", "m-HMM"], ["Hm.", "[hm̩]", "HMM"], ["Waaah!", "[vaːː]", "WAAAH"], ["Zeig’s", "[tsaɪ̯ks]", "TSAIKS"], ["Sag’s", "[zaːks]", "SAAKS"], ["hab", "[haːp]", "HAAP"]];
+
+const SR = 48000, FPS = 24;
+const VOR = 0.5, NACH = 0.5;           // Teil 7: 0,5 s Vorlauf/Nachlauf in der Datei
+const UEBERHANG = 1.0;                 // nach "Aus" wird noch 1 s weiter aufgenommen, damit nichts abgeschnitten wird
+const WILD_BASIS = ["ATMEN","ANSTRENGUNG","LACHEN","TREFFER","SCHRECKEN","SCHREI"];
+const $ = s => document.querySelector(s);
+
+// ---------- Hilfen ----------
+const tcZuSek = tc => { const [h,m,s,f] = tc.split(":").map(Number); return h*3600+m*60+s+f/FPS; };
+function sekZuTc(t){ if(!isFinite(t)||t<0) t=0; const fr=Math.round(t*FPS); const f=fr%FPS, s=Math.floor(fr/FPS)%60, m=Math.floor(fr/FPS/60)%60, h=Math.floor(fr/FPS/3600);
+  return [h,m,s,f].map(x=>String(x).padStart(2,"0")).join(":"); }
+const kurz = f => f.toUpperCase().replace(/Ö/g,"OE").replace(/Ä/g,"AE").replace(/Ü/g,"UE").replace(/ß/g,"SS").replace(/[^A-Z]/g,"");
+const db = x => x>0 ? 20*Math.log10(x) : -Infinity;
+const fmtDb = x => isFinite(x) ? x.toFixed(1) : "−∞";
+function meldung(t, ms=3500){ const m=$("#meldung"); m.textContent=t; m.style.display="block"; clearTimeout(meldung.t); meldung.t=setTimeout(()=>m.style.display="none", ms); }
+
+function csvParse(text){
+  const rows=[]; let row=[], f="", q=false;
+  for(let i=0;i<text.length;i++){ const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true; else if(c===','){row.push(f);f="";} else if(c==='\n'){row.push(f);rows.push(row);row=[];f="";} else if(c!=='\r') f+=c; }
+  if(f!==""||row.length){row.push(f);rows.push(row);}
+  const kopf=rows.shift(); return rows.filter(r=>r.length>1).map(r=>Object.fromEntries(kopf.map((k,i)=>[k.trim(),r[i]??""])));
+}
+const csvFeld = v => /[",\n]/.test(v) ? '"'+String(v).replace(/"/g,'""')+'"' : String(v);
+
+// ---------- Zustand ----------
+let dialog = DIALOGBUCH_EINGEBAUT.slice();
+let figur = null, pos = null;           // pos = {art:"zeile"|"wild"|"raum", key, ...}
+const speicher = JSON.parse(localStorage.getItem("bk_f01_aufnahme")||"{}");   // {FIGUR:{key:{takes:[...], gewaehlt:[], notiz:""}}}
+function speichern(){ localStorage.setItem("bk_f01_aufnahme", JSON.stringify(speicher)); }
+function eintrag(key){ const F=kurz(figur); speicher[F]??={}; return speicher[F][key] ??= {takes:[],gewaehlt:[],notiz:""}; }
+const audioSpeicher = new Map();       // Dateiname -> Float32Array (nur diese Sitzung)
+
+// ---------- Audio ----------
+let ctx=null, strom=null, quelle=null, knoten=null, workletOk=false;
+let blocke=[]; let sammeln=false; let spitzeLaufend=0;
+const WORKLET = `class Rec extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1024);this.n=0;this.f0=0;}
+process(inp){const c=inp[0]&&inp[0][0];if(!c)return true;if(this.n===0)this.f0=currentFrame;this.b.set(c,this.n);this.n+=c.length;
+if(this.n>=1024){this.port.postMessage({f0:this.f0,d:this.b.slice(0,this.n)});this.n=0;}return true;}}registerProcessor("rec",Rec);`;
+
+async function mikAn(geraet){
+  if(!ctx){ ctx = new AudioContext({sampleRate:SR, latencyHint:"interactive"});
+    for(const url of ["data:text/javascript;charset=utf-8,"+encodeURIComponent(WORKLET), URL.createObjectURL(new Blob([WORKLET],{type:"text/javascript"}))]){
+      try{ await ctx.audioWorklet.addModule(url); workletOk=true; break; }catch(e){} } }
+  if(strom) strom.getTracks().forEach(t=>t.stop());
+  strom = await navigator.mediaDevices.getUserMedia({audio:{deviceId:geraet?{exact:geraet}:undefined, channelCount:1,
+    echoCancellation:false, noiseSuppression:false, autoGainControl:false, sampleRate:SR}});
+  if(quelle) quelle.disconnect();
+  quelle = ctx.createMediaStreamSource(strom);
+  if(!knoten){
+    const annehmen = (f0,d) => { let pk=0; for(let i=0;i<d.length;i++){const a=Math.abs(d[i]); if(a>pk)pk=a;}
+      spitzeLaufend=Math.max(pk, spitzeLaufend*0.85); if(sammeln) blocke.push({f0,d}); };
+    const stumm = ctx.createGain(); stumm.gain.value=0; stumm.connect(ctx.destination);
+    if(workletOk){ knoten = new AudioWorkletNode(ctx,"rec",{numberOfInputs:1,numberOfOutputs:1,channelCount:1,channelCountMode:"explicit"});
+      knoten.port.onmessage = e => annehmen(e.data.f0, e.data.d); }
+    else { // Rückfallweg (z. B. Chrome beim Öffnen per Doppelklick): ScriptProcessor, Bildzeit aus playbackTime
+      knoten = ctx.createScriptProcessor(1024,1,1);
+      knoten.onaudioprocess = e => annehmen(Math.round(e.playbackTime*SR) - 1024, e.inputBuffer.getChannelData(0).slice()); }
+    knoten.connect(stumm); }
+  quelle.connect(knoten);
+  await ctx.resume();
+  const geraete = (await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audioinput");
+  const akt = strom.getAudioTracks()[0].getSettings().deviceId;
+  $("#mikWahl").innerHTML = geraete.map(d=>`<option value="${d.deviceId}" ${d.deviceId===akt?"selected":""}>${d.label||"Mikrofon"}</option>`).join("");
+  $("#btnMik").textContent="Mikrofon an ✓"; $("#btnMik").disabled=true;
+  $("#kopfStatus").textContent = `Mikrofon an · ${ctx.sampleRate} Hz · mono`;
+  if(ctx.sampleRate!==SR) meldung("Achtung: Die Soundkarte läuft nicht mit 48 kHz. Bitte im System auf 48 kHz stellen.", 8000);
+}
+$("#btnMik").onclick = () => mikAn().catch(e=>meldung("Mikrofon nicht verfügbar: "+e.message, 8000));
+$("#mikWahl").onchange = e => { e.target.blur(); mikAn(e.target.value).catch(err=>meldung(err.message)); };
+
+function ausschneiden(f0, f1){ // Samples [f0,f1) aus den gesammelten Blöcken
+  const n=Math.max(0,Math.round(f1-f0)), out=new Float32Array(n);
+  for(const b of blocke){ const s=b.f0-Math.round(f0); for(let i=0;i<b.d.length;i++){ const j=s+i; if(j>=0&&j<n) out[j]=b.d[i]; } }
+  return out;
+}
+function wav24(x){
+  const n=x.length, buf=new ArrayBuffer(44+n*3), v=new DataView(buf); let o=0;
+  const str=s=>{for(const c of s) v.setUint8(o++,c.charCodeAt(0));}, u32=a=>{v.setUint32(o,a,true);o+=4}, u16=a=>{v.setUint16(o,a,true);o+=2};
+  str("RIFF");u32(36+n*3);str("WAVE");str("fmt ");u32(16);u16(1);u16(1);u32(SR);u32(SR*3);u16(3);u16(24);str("data");u32(n*3);
+  for(let i=0;i<n;i++){ const s=Math.max(-1,Math.min(1,x[i])); const k=Math.round(s<0?s*8388608:s*8388607);
+    v.setUint8(o++,k&255); v.setUint8(o++,(k>>8)&255); v.setUint8(o++,(k>>16)&255); }
+  return new Blob([buf],{type:"audio/wav"});
+}
+
+// ---------- Ordner (File System Access, sonst Download) ----------
+let ordner=null;
+const idb = () => new Promise((ok,err)=>{ const r=indexedDB.open("bk_f01",1); r.onupgradeneeded=()=>r.result.createObjectStore("h"); r.onsuccess=()=>ok(r.result); r.onerror=err; });
+async function idbSet(k,v){ const d=await idb(); return new Promise(ok=>{const t=d.transaction("h","readwrite"); t.objectStore("h").put(v,k); t.oncomplete=ok;}); }
+async function idbGet(k){ const d=await idb(); return new Promise(ok=>{const r=d.transaction("h").objectStore("h").get(k); r.onsuccess=()=>ok(r.result); r.onerror=()=>ok(null);}); }
+if(!window.showDirectoryPicker){ $("#btnOrdner").disabled=true; $("#ordnerTxt").textContent="Dieser Browser kann keinen Ordner wählen: Dateien werden heruntergeladen (Chrome oder Edge empfohlen)"; }
+let ordnerAlt=null;
+$("#btnOrdner").onclick = async () => {
+  try{
+    if(ordnerAlt && !ordner){ if(await ordnerAlt.requestPermission({mode:"readwrite"})==="granted"){ ordner=ordnerAlt; ordnerAlt=null; ordnerAnzeigen(); return; } }
+    const h = await showDirectoryPicker({id:"bk_f01",mode:"readwrite"});
+    if(await h.requestPermission({mode:"readwrite"})!=="granted") return;
+    ordner=h; ordnerAlt=null; await idbSet("ordner",h); ordnerAnzeigen();
+  }catch(e){ if(e.name!=="AbortError") meldung(e.message); }
+};
+function ordnerAnzeigen(){ $("#ordnerTxt").textContent = ordner ? `Ordner: ${ordner.name} / F01_${figur?kurz(figur):"<FIGUR>"}/` : "kein Ordner: Dateien werden heruntergeladen"; $("#btnOrdner").textContent = ordner ? "Ordner ändern" : "Aufnahmeordner wählen"; }
+(async()=>{ try{ if(!window.showDirectoryPicker) return; const h=await idbGet("ordner"); if(!h) return;
+  if(await h.queryPermission({mode:"readwrite"})==="granted"){ ordner=h; ordnerAnzeigen(); }
+  else { ordnerAlt=h; $("#btnOrdner").textContent="Ordner wieder freigeben"; $("#ordnerTxt").textContent=`zuletzt: ${h.name} (ein Klick zur Freigabe)`; } }catch(e){} })();
+
+async function figurOrdner(){ return ordner.getDirectoryHandle(`F01_${kurz(figur)}`,{create:true}); }
+async function dateiSchreiben(name, blob){
+  if(ordner){ try{ const d=await figurOrdner(); const fh=await d.getFileHandle(name,{create:true}); const w=await fh.createWritable(); await w.write(blob); await w.close(); return true; }
+    catch(e){ meldung("Schreiben fehlgeschlagen ("+e.message+"), lade stattdessen herunter."); } }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  return false;
+}
+async function dateiLesen(name){ if(!ordner) return null; try{ const d=await figurOrdner(); const f=await (await d.getFileHandle(name)).getFile(); return await f.arrayBuffer(); }catch(e){ return null; } }
+
+// ---------- Medien ----------
+const video=$("#video"); let clips=[]; let me=null;
+$("#dateiVideo").onchange = async e => {
+  clips=[]; for(const f of e.target.files){ const m=f.name.match(/(\d{2})[-_.:](\d{2})[-_.:](\d{2})[-_.:](\d{2})(?!.*\d{2}[-_.:]\d{2}[-_.:]\d{2}[-_.:]\d{2})/);
+    const start = m ? tcZuSek(m.slice(1).join(":")) : 0; const url=URL.createObjectURL(f);
+    const dauer = await new Promise(ok=>{ const v=document.createElement("video"); v.preload="metadata"; v.onloadedmetadata=()=>ok(v.duration); v.onerror=()=>ok(0); v.src=url; });
+    clips.push({name:f.name,url,start,dauer}); }
+  clips.sort((a,b)=>a.start-b.start);
+  $("#ohneBild").style.display = clips.length?"none":"flex";
+  meldung(clips.map(c=>`${c.name}: ab ${sekZuTc(c.start)}, ${c.dauer.toFixed(1)} s`).join(" · "), 6000);
+  if(pos) zeigeStandbild();
+};
+$("#dateiME").onchange = e => { const f=e.target.files[0]; if(!f) return; me=new Audio(URL.createObjectURL(f)); me.preload="auto"; me.volume=+$("#volME").value; meldung("M&E geladen: "+f.name); };
+$("#volME").oninput = e => { if(me) me.volume=+e.target.value; };
+$("#volVideo").oninput = e => { video.volume=+e.target.value; };
+video.volume=+$("#volVideo").value;
+$("#dateiDialog").onchange = async e => { const f=e.target.files[0]; if(!f) return; const neu=csvParse(await f.text());
+  if(!neu.length||!("zeilen_id" in neu[0])||!("ein_tc" in neu[0])){ meldung("Das ist kein Dialogbuch (Spalten zeilen_id, ein_tc … fehlen)."); return; }
+  dialog=neu; $("#dialogStand").textContent="geladen: "+f.name; figurenFuellen(); meldung(`${neu.length} Zeilen geladen.`); };
+$("#dialogStand").textContent = "eingebaut: "+DIALOGBUCH_STAND;
+
+function clipFuer(t0,t1){ return clips.find(c=>c.start<=t0+0.001 && c.start+c.dauer>=t1-0.05) || clips.find(c=>c.start<=t0 && c.start+c.dauer>t0) || null; }
+function zeigeStandbild(){ if(!pos||pos.art!=="zeile") return; const c=clipFuer(pos.ein,pos.ein); if(!c) return; if(video.src!==c.url) video.src=c.url; video.currentTime=pos.ein-c.start; }
+
+// ---------- Zeitgeber ----------
+// Liefert die Episodenzeit (s). Mit Bild: Video; ohne Bild, mit M&E: M&E; sonst die Uhr des AudioContext.
+let lauf=null; // {modus, clip, t0, c0, ende, aufnahme, onEnde}
+function zeitJetzt(){ if(!lauf) return null;
+  if(lauf.modus==="video") return lauf.clip.start + video.currentTime;
+  if(lauf.modus==="me") return me.currentTime;
+  return lauf.t0 + (ctx.currentTime - lauf.c0); }
+
+async function starte(t0, ende, aufnahme){
+  if(!ctx){ try{ await mikAn(); }catch(e){ meldung("Bitte zuerst das Mikrofon einschalten."); return; } }
+  await ctx.resume();
+  const c = clipFuer(Math.max(0,t0), ende);
+  const meOk = me && isFinite(me.duration) && me.duration >= ende - 0.2;
+  lauf = {t0:Math.max(0,t0), ende, aufnahme, paare:[], pos};
+  if(c){ lauf.modus="video"; lauf.clip=c; if(video.src!==c.url){ video.src=c.url; await new Promise(ok=>video.onloadeddata=ok); }
+    video.currentTime = lauf.t0-c.start; await new Promise(ok=>{ video.onseeked=ok; });
+    if(meOk){ me.currentTime=lauf.t0; me.play(); } await video.play(); }
+  else if(meOk){ lauf.modus="me"; me.currentTime=lauf.t0; await new Promise(ok=>{ me.onseeked=ok; }); await me.play(); }
+  else { lauf.modus="uhr"; lauf.c0=ctx.currentTime; }
+  if(aufnahme){ blocke=[]; sammeln=true; $("#recMarke").style.display="block"; $("#btnRec").classList.add("an"); }
+  $("#btnStopp").disabled=false; $("#btnRec").disabled=true; $("#btnProbe").disabled=true;
+  requestAnimationFrame(tick);
+}
+function tick(){
+  if(!lauf) return;
+  const t=zeitJetzt();
+  if(lauf.aufnahme && t>lauf.t0+0.05) lauf.paare.push(ctx.currentTime - t);   // Abbildung Episodenzeit -> Audiozeit
+  if(lauf.modus==="video" && me && !me.paused && Math.abs(me.currentTime-t)>0.08) me.currentTime=t;
+  anzeigen(t);
+  if(t>=lauf.ende || (lauf.modus==="video" && video.ended) || (lauf.modus==="me" && me.ended)) { stoppe(); return; }
+  requestAnimationFrame(tick);
+}
+async function stoppe(){
+  if(!lauf) return; const l=lauf; lauf=null;
+  const tEnde = (l.modus==="uhr") ? l.t0+(ctx.currentTime-l.c0) : (l.modus==="video" ? l.clip.start+video.currentTime : me.currentTime);
+  video.pause(); if(me) me.pause();
+  $("#recMarke").style.display="none"; $("#btnRec").classList.remove("an"); $("#countdown").textContent="";
+  $("#btnStopp").disabled=true; $("#btnRec").disabled=false; $("#btnProbe").disabled=false;
+  if(l.aufnahme){ await new Promise(r=>setTimeout(r,250)); sammeln=false; await takeAbschliessen(l, Math.min(tEnde,l.ende)); }
+}
+
+function anzeigen(t){
+  $("#tc").textContent = sekZuTc(t);
+  if(pos && pos.art==="zeile"){
+    const bis = pos.ein - t; const cd=$("#countdown");
+    cd.textContent = (bis>0 && bis<=3.0) ? Math.ceil(bis) : "";
+    const a=pos.ein-VOR-+$("#vorlauf").value, b=pos.aus+UEBERHANG, w=b-a;
+    $("#fenster .kopf").style.left = (100*Math.min(1,Math.max(0,(t-a)/w)))+"%";
+  }
+}
+setInterval(()=>{ const v=Math.min(1,spitzeLaufend); const d=db(v); const p=isFinite(d)?Math.max(0,(d+60)/60):0;
+  $("#meter .balken").style.width=(100*p)+"%"; $("#meterTxt").textContent = ctx ? fmtDb(d)+" dBFS" : "– dBFS"; }, 50);
+(()=>{ const m=$("#meter"); for(const d of [-12,-6]){ const e=document.createElement("div"); e.className="mark"; e.style.left=(100*(d+60)/60)+"%"; e.title=d+" dBFS"; m.appendChild(e);} })();
+
+// ---------- Takes ----------
+function analysiere(x, tStart){
+  let pk=0; for(const s of x){ const a=Math.abs(s); if(a>pk) pk=a; }
+  const W=Math.round(SR*0.01), r=[]; for(let i=0;i+W<=x.length;i+=W){ let s=0; for(let j=i;j<i+W;j++) s+=x[j]*x[j]; r.push(Math.sqrt(s/W)); }
+  const sort=[...r].sort((a,b)=>a-b); const boden=sort[Math.floor(sort.length*0.1)]||0;
+  const schwelle=Math.max(boden*5.6, 10**(-45/20));          // 15 dB über dem Grundrauschen, mind. −45 dBFS
+  let erst=-1, letzt=-1; r.forEach((v,i)=>{ if(v>schwelle){ if(erst<0) erst=i; letzt=i; } });
+  return {spitze:db(pk), boden:db(boden), einsatz: erst<0?null: tStart+erst*0.01, ende: letzt<0?null: tStart+(letzt+1)*0.01};
+}
+function pruefe(take){
+  const f=[]; const z = take.zeile;
+  if(take.spitze>-1) f.push(["bad","übersteuert"]); else if(take.spitze>-6) f.push(["bad","über −6 dBFS"]);
+  else if(take.spitze<-30) f.push(["warn","sehr leise"]); else f.push(["ok","Pegel ok"]);
+  if(take.art==="raum"){ f.length=0; f.push(take.spitze>-40?["warn","Geräusch im Raumton"]:["ok","Raumton ruhig"]); f.push(take.boden<-60?["ok",`Rauschen ${fmtDb(take.boden)} dBFS`]:["bad",`Rauschen ${fmtDb(take.boden)} dBFS (Soll < −60)`]); return f; }
+  if(z){
+    if(take.einsatz==null){ f.push(["bad","keine Stimme erkannt"]); return f; }
+    const de=take.einsatz-z.ein, da=take.ende-z.aus;
+    if(z.modus==="Bild"){ if(Math.abs(de)>0.2) f.push(["warn",`Einsatz ${de>0?"+":""}${de.toFixed(2)} s (Soll ±0,2)`]); else f.push(["ok","Einsatz im Soll"]); }
+    else if(de<-0.05) f.push(["warn","beginnt vor dem Fenster"]);
+    if(da>0.05) f.push(["bad",`${da.toFixed(2)} s länger als der Untertitel`]); else f.push(["ok","im Fenster"]);
+    if(take.abgebrochen) f.push(["warn","vorzeitig gestoppt"]);
+  }
+  return f;
+}
+function naechsterTake(e){ return e.takes.length ? Math.max(...e.takes.map(t=>t.nr))+1 : 1; }
+
+async function takeAbschliessen(l, tEnde){
+  const pos=l.pos, e=eintrag(pos.key), F=kurz(figur);
+  const sitz=String(+$("#sitzung").value).padStart(2,"0");
+  const nr = pos.art==="raum" ? e.takes.filter(t=>t.datei.includes(`_S${sitz}_`)).length+1 : naechsterTake(e);
+  let off = l.paare.length ? l.paare.slice().sort((a,b)=>a-b)[l.paare.length>>1] : 0;   // Median: Audiozeit − Episodenzeit
+  off -= (+$("#latenz").value)/1000;
+  let a, b, name, zeile=null;
+  if(pos.art==="zeile"){ zeile=pos.z; a=zeile.ein-VOR; b=Math.max(Math.min(tEnde, zeile.aus+UEBERHANG), a+0.5); name=`F01_${F}_${zeile.id}_T${String(nr).padStart(2,"0")}.wav`; }
+  else if(pos.art==="wild"){ a=l.t0+0.15; b=tEnde; name=`F01_${F}_WILD_${pos.wild}_T${String(nr).padStart(2,"0")}.wav`; }
+  else { a=l.t0+0.15; b=tEnde; name=`F01_RAUMTON_S${sitz}_T${String(nr).padStart(2,"0")}.wav`; }
+  const x = ausschneiden((a+off)*SR, (b+off)*SR);
+  if(x.length < SR*0.3){ meldung("Zu kurz, nichts gespeichert."); return; }
+  const an = analysiere(x, a);
+  const take = {nr, datei:name, laenge:x.length/SR, spitze:an.spitze, boden:an.boden, einsatz:an.einsatz, ende:an.ende, abgebrochen: pos.art==="zeile" && tEnde < zeile.aus, art:pos.art, zeit:new Date().toISOString().slice(0,16).replace("T"," ")};
+  audioSpeicher.set(name, x);
+  const aufPlatte = await dateiSchreiben(name, wav24(x));
+  e.takes.push(take); speichern(); takesZeigen(); listeAktualisieren();
+  if(ordner) takelisteSchreiben(true);
+  meldung(`${name} ${aufPlatte?"gespeichert":"heruntergeladen"} · Spitze ${fmtDb(an.spitze)} dBFS`);
+}
+
+let abspieler=null;
+async function abspielen(name){
+  if(abspieler){ try{abspieler.stop();}catch(e){} abspieler=null; }
+  if(!ctx){ ctx=new AudioContext({sampleRate:SR}); }
+  let x=audioSpeicher.get(name), buf;
+  if(x){ buf=ctx.createBuffer(1,x.length,SR); buf.copyToChannel(x,0); }
+  else { const ab=await dateiLesen(name); if(!ab){ meldung("Datei nur im Aufnahmeordner vorhanden. Bitte den Ordner freigeben."); return; } buf=await ctx.decodeAudioData(ab); }
+  const s=ctx.createBufferSource(); s.buffer=buf; s.connect(ctx.destination); s.start(); abspieler=s;
+}
+
+function takesZeigen(){
+  const tb=$("#takes"); if(!pos){ tb.innerHTML=""; return; }
+  const e=eintrag(pos.key);
+  if(!e.takes.length){ tb.innerHTML=`<tr><td colspan="9" class="leer">Noch keine Takes. ${pos.art==="zeile"?"Mindestens drei Takes je Zeile.":""}</td></tr>`; return; }
+  tb.innerHTML = e.takes.map(t=>{ t.zeile = pos.art==="zeile" ? pos.z : null;
+    const fl = pruefe(t).map(([k,s])=>`<span class="flag ${k}">${s}</span>`).join("");
+    const tim = (t.art==="zeile" && t.einsatz!=null) ? `${sekZuTc(t.einsatz)} – ${sekZuTc(t.ende)}` : "";
+    delete t.zeile;
+    return `<tr><td class="mono">T${String(t.nr).padStart(2,"0")}</td><td class="mono" style="font-size:12px">${t.datei}</td><td>${t.laenge.toFixed(1)} s</td><td>${fmtDb(t.spitze)}</td><td class="mono" style="font-size:12px">${tim}</td><td>${fl}</td>
+      <td><button data-play="${t.datei}">▶</button></td><td><input type="checkbox" data-wahl="${t.nr}" ${e.gewaehlt.includes(t.nr)?"checked":""}></td>
+      <td>${t===e.takes[0]?`<input type="text" id="notiz" value="${(e.notiz||"").replace(/"/g,"&quot;")}" placeholder="Notiz zur Zeile">`:""}</td></tr>`; }).join("");
+  tb.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>abspielen(b.dataset.play));
+  tb.querySelectorAll("[data-wahl]").forEach(c=>c.onchange=()=>{ const n=+c.dataset.wahl;
+    e.gewaehlt = c.checked ? [...new Set([...e.gewaehlt,n])].sort((a,b)=>a-b) : e.gewaehlt.filter(x=>x!==n);
+    speichern(); listeAktualisieren(); if(ordner) takelisteSchreiben(true); });
+  const no=$("#notiz"); if(no) no.onchange=()=>{ e.notiz=no.value; speichern(); if(ordner) takelisteSchreiben(true); };
+}
+
+// ---------- Takeliste ----------
+function takelisteCsv(){
+  const F=kurz(figur), E=speicher[F]||{}, T=nrs=>nrs.map(n=>"T"+String(n).padStart(2,"0")).join(" ");
+  const zeilen=[["zeilen_id","ein_tc","aus_tc","modus","text","takes","gewaehlt","notiz"]];
+  for(const z of zeilenDerFigur()){ const e=E[z.id]||{takes:[],gewaehlt:[],notiz:""}; zeilen.push([z.id,z.ein_tc,z.aus_tc,z.modus,z.text,T(e.takes.map(t=>t.nr)),T(e.gewaehlt),e.notiz||""]); }
+  for(const w of wildArten()){ const e=E["WILD_"+w]||{takes:[],gewaehlt:[],notiz:""}; zeilen.push(["WILD_"+w,"","","Wildtrack","",T(e.takes.map(t=>t.nr)),T(e.gewaehlt),e.notiz||""]); }
+  const r=E["RAUMTON"]||{takes:[],gewaehlt:[],notiz:""}; zeilen.push(["RAUMTON","","","Raumton","30 s Stille je Sitzung", r.takes.map(t=>t.datei.replace(/^F01_RAUMTON_|\.wav$/g,"")).join(" "), T(r.gewaehlt), r.notiz||""]);
+  return "\ufeff"+zeilen.map(z=>z.map(csvFeld).join(",")).join("\r\n")+"\r\n";
+}
+async function takelisteSchreiben(still){
+  if(!figur) return; const name=`F01_takeliste_${kurz(figur)}.csv`;
+  const ok = await dateiSchreiben(name, new Blob([takelisteCsv()],{type:"text/csv"}));
+  if(!still) meldung(name+(ok?" gespeichert":" heruntergeladen"));
+}
+$("#btnListe").onclick = () => takelisteSchreiben(false);
+
+// ---------- Liste und Auswahl ----------
+const zeilenDerFigur = () => dialog.filter(z=>z.figur===figur).map(z=>({...z, id:z.zeilen_id, ein:tcZuSek(z.ein_tc), aus:tcZuSek(z.aus_tc)})).sort((a,b)=>a.ein-b.ein);
+const wildArten = () => WILD_BASIS.concat(figur==="Toni"?["WEINEN"]:[]);
+function figurenFuellen(){
+  const zahl={}; dialog.forEach(z=>zahl[z.figur]=(zahl[z.figur]||0)+1);
+  const figs=Object.keys(zahl).sort((a,b)=>zahl[b]-zahl[a]);
+  const alt=localStorage.getItem("bk_f01_figur");
+  $("#figur").innerHTML = `<option value="">– bitte wählen –</option>` + figs.map(f=>`<option ${f===alt?"selected":""}>${f}</option>`).join("");
+  figurWaehlen($("#figur").value||null);
+}
+$("#figur").onchange = e => { figurWaehlen(e.target.value||null); e.target.blur(); };
+function figurWaehlen(f){ figur=f; pos=null; if(f) localStorage.setItem("bk_f01_figur",f); listeAktualisieren(); ordnerAnzeigen();
+  const z=f?zeilenDerFigur():[]; if(z.length) waehle({art:"zeile",key:z[0].id,z:z[0],ein:z[0].ein,aus:z[0].aus}); else { $("#zeile").innerHTML=`<div class="leer">Bitte oben links die eigene Figur wählen.</div>`; takesZeigen(); } }
+function alleEintraege(){ if(!figur) return []; return [...zeilenDerFigur().map(z=>({art:"zeile",key:z.id,z,ein:z.ein,aus:z.aus})), ...wildArten().map(w=>({art:"wild",key:"WILD_"+w,wild:w})), {art:"raum",key:"RAUMTON"}]; }
+function listeAktualisieren(){
+  const F=figur?kurz(figur):null, E=(F&&speicher[F])||{};
+  const html = p => { const e=E[p.key]||{takes:[],gewaehlt:[]}; const n=e.takes.length, g=e.gewaehlt.length;
+    const titel = p.art==="zeile" ? `${p.z.id} · ${p.z.ein_tc.slice(3)}` : (p.art==="wild" ? `WILD_${p.wild}` : "RAUMTON");
+    const txt = p.art==="zeile" ? p.z.text : (p.art==="wild" ? "mind. 3 unterschiedliche Takes" : "30 s Stille, Mikrofon offen, Sprechposition");
+    return `<div class="pos ${pos&&pos.key===p.key?"aktiv":""}" data-key="${p.key}"><span class="id">${titel}${p.art==="zeile"?" · "+p.z.modus:""}</span><span class="zahl ${g?"ok":""}">${n} Take${n===1?"":"s"}${g?" · ✓":""}</span><span class="txt">${txt}</span></div>`; };
+  const all=alleEintraege();
+  $("#listeZeilen").innerHTML = all.filter(p=>p.art==="zeile").map(html).join("") || `<div class="pos leer">–</div>`;
+  $("#listeWild").innerHTML = all.filter(p=>p.art==="wild").map(html).join("");
+  $("#listeRaum").innerHTML = all.filter(p=>p.art==="raum").map(html).join("");
+  document.querySelectorAll(".pos[data-key]").forEach(d=>d.onclick=()=>waehle(all.find(p=>p.key===d.dataset.key)));
+}
+function waehle(p){
+  if(lauf) return; pos=p; listeAktualisieren(); takesZeigen();
+  const box=$("#zeile"), zone=$("#fenster .zone");
+  if(p.art==="zeile"){ const z=p.z, kursiv=z.modus!=="Bild"&&z.modus!=="Off";
+    const abst = (z.modus==="Gedanke"||z.modus==="Erzähler") ? "≈ 15 cm, etwas intimer" : "≈ 25 cm, natürlich";
+    const tipps = AUSSPRACHE.filter(a=>z.text.toLowerCase().includes(a[0].toLowerCase())||a[0]===figur).map(a=>`${a[0]}: ${a[2]} ${a[1]}`).join(" · ");
+    box.innerHTML = `<div class="kopfzeile"><span class="modus">${z.modus}</span><span>${z.id} · Einst. ${z.einstellung}</span><span>${z.ein_tc} – ${z.aus_tc} (${(+z.fenster_s).toFixed(2)} s)</span><span>Mikrofon ${abst}</span>${z.modus==="Bild"?"<span>Einsatz ±0,2 s</span>":"<span>frei im Fenster</span>"}</div>
+      <div class="text ${kursiv?"kursiv":""}">${z.text}</div><div class="regie">${z.regie||""}</div>${tipps?`<div class="aussprache">Aussprache: ${tipps}</div>`:""}`;
+    const a=z.ein-VOR-+$("#vorlauf").value, b=z.aus+UEBERHANG, w=b-a;
+    zone.style.display="block"; zone.style.left=(100*(z.ein-a)/w)+"%"; zone.style.width=(100*(z.aus-z.ein)/w)+"%"; $("#fenster .kopf").style.left="0";
+    $("#tc").textContent=z.ein_tc; zeigeStandbild();
+    $("#btnProbe").style.display=""; $("#btnRec").textContent="● Aufnahme";
+  } else if(p.art==="wild"){
+    box.innerHTML = `<div class="kopfzeile"><span class="modus">Wildtrack</span><span>${figur}</span><span>Mikrofon ≈ 25 cm, bei Schreien weiter weg</span></div><div class="text">WILD_${p.wild}</div>
+      <div class="regie">Frei aufnehmen: <b>● Aufnahme</b>, dann spielen, dann <b>■ Stopp</b>. Mindestens drei unterschiedliche Takes, auch kurz und leise. Ein Take kann mehrere Laute enthalten.</div>`;
+    zone.style.display="none"; $("#btnProbe").style.display="none"; $("#btnRec").textContent="● Aufnahme (frei)";
+  } else {
+    box.innerHTML = `<div class="kopfzeile"><span class="modus">Raumton</span><span>Sitzung ${$("#sitzung").value}</span></div><div class="text">30 Sekunden Stille</div>
+      <div class="regie">In Sprechposition bleiben, nicht bewegen, nicht atmen hörbar. Läuft 30 s und stoppt von selbst. Letzte Position jeder Sitzung.</div>`;
+    zone.style.display="none"; $("#btnProbe").style.display="none"; $("#btnRec").textContent="● Raumton (30 s)";
+  }
+}
+
+// ---------- Bedienung ----------
+function probe(){ if(!pos||pos.art!=="zeile"||lauf) return; const z=pos.z; starte(z.ein-VOR-+$("#vorlauf").value, z.aus+UEBERHANG, false); }
+function aufnahme(){ if(!pos||lauf) return;
+  if(!strom){ meldung("Bitte zuerst das Mikrofon einschalten."); return; }
+  if(pos.art==="zeile"){ const z=pos.z; starte(z.ein-VOR-+$("#vorlauf").value, z.aus+UEBERHANG, true); }
+  else if(pos.art==="wild"){ lauf=null; starteFrei(Infinity); }
+  else starteFrei(30+0.3);
+}
+async function starteFrei(dauer){ // Wildtrack und Raumton: Uhr des AudioContext, keine Bildvorlage
+  await ctx.resume(); lauf={modus:"uhr", t0:0, c0:ctx.currentTime, ende:dauer, aufnahme:true, paare:[], pos};
+  blocke=[]; sammeln=true; $("#recMarke").style.display="block"; $("#btnRec").classList.add("an");
+  $("#btnStopp").disabled=false; $("#btnRec").disabled=true; $("#btnProbe").disabled=true; requestAnimationFrame(tick);
+}
+async function stoppKnopf(){ if(!lauf) return;
+  if(lauf.aufnahme && lauf.modus==="uhr" && pos.art!=="zeile"){ lauf.ende = zeitJetzt()+NACH; return; } // 0,5 s Nachlauf, dann Ende über tick
+  stoppe(); }
+$("#btnProbe").onclick=probe; $("#btnRec").onclick=aufnahme; $("#btnStopp").onclick=stoppKnopf;
+document.addEventListener("keydown", e=>{
+  if(e.target.matches("input[type=text],input[type=number]")) return;
+  if(e.target.matches("select") && (e.key==="ArrowDown"||e.key==="ArrowUp")) return;
+  if(e.key==="r"||e.key==="R"){ e.preventDefault(); aufnahme(); }
+  else if(e.key===" "){ e.preventDefault(); lauf ? stoppKnopf() : probe(); }
+  else if(e.key==="Escape"){ stoppKnopf(); }
+  else if(e.key==="p"||e.key==="P"){ const t=pos&&eintrag(pos.key).takes.slice(-1)[0]; if(t) abspielen(t.datei); }
+  else if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); const all=alleEintraege(); const i=all.findIndex(p=>p.key===pos?.key); const n=all[i+(e.key==="ArrowDown"?1:-1)]; if(n) waehle(n); }
+});
+$("#vorlauf").onchange = () => pos && waehle(pos);
+figurenFuellen();
+</script>
+</body>
+</html>

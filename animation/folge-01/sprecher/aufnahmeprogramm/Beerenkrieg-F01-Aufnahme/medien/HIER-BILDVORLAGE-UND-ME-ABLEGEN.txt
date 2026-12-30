@@ -1,0 +1,2 @@
+In diesen Ordner gehören die Bildvorlage (F01_bildvorlage_*.mp4 bzw. die Block-Ausschnitte) und der M&E-Ton (F01_ME_gesamt.flac).
+Beides kommt vom Studio. Im Programm unter „Bildvorlage, M&E-Ton und Einstellungen“ auswählen.

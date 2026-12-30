@@ -1,0 +1,79 @@
+BEERENKRIEG · FOLGE 1 · AUFNAHMEPROGRAMM
+=========================================
+
+Mit diesem Programm sprechen Sie Ihre Zeilen zur Bildvorlage und speichern jeden Take
+direkt im richtigen Format (WAV, 48 kHz, 24 bit, mono) und mit dem richtigen Dateinamen.
+Es läuft vollständig auf Ihrem Rechner, ohne Internet und ohne Installation.
+
+
+1. EINRICHTEN (einmalig)
+------------------------
+- ZIP-Datei entpacken, z. B. auf den Schreibtisch.
+- Bildvorlage und M&E-Ton vom Studio in den Ordner "medien" legen.
+- Browser: Google Chrome oder Microsoft Edge (aktuelle Version).
+  Firefox und Safari können keinen Aufnahmeordner wählen; dort werden die Dateien
+  stattdessen einzeln in den Download-Ordner geladen.
+- Soundkarte bzw. Audio-Interface im System auf 48 kHz stellen.
+- Geschlossene Kopfhörer anschließen. Ohne Kopfhörer spricht der Ton der Vorlage ins Mikrofon.
+
+
+2. STARTEN
+----------
+- "Aufnahme.html" mit Chrome oder Edge öffnen
+  (Rechtsklick > Öffnen mit > Google Chrome / Microsoft Edge).
+- "Mikrofon einschalten" klicken und den Zugriff erlauben. Dann das richtige Mikrofon wählen.
+- "Aufnahmeordner wählen" klicken, einen leeren Ordner wählen und "Änderungen zulassen".
+  Das Programm legt darin den Ordner F01_<FIGUR> an (z. B. F01_FENJA) und speichert dort
+  alle Takes und die Takeliste. Beim nächsten Start genügt ein Klick zur Freigabe.
+- Unter "Bildvorlage, M&E-Ton und Einstellungen" die Dateien aus "medien" wählen.
+  Ohne Bildvorlage läuft die Zeit trotzdem mit Countdown und Zeitbalken mit; so kann man schon proben.
+- Links oben die eigene Figur wählen.
+
+
+3. AUFNEHMEN
+------------
+- Links eine Zeile wählen. Oben stehen Text, Regie, Modus und Mikrofonabstand:
+    Bild / Off .............. ca. 25 cm, natürlich
+    Gedanke / Erzähler ...... ca. 15 cm, etwas intimer
+- "Probe" (Leertaste) spielt die Stelle ohne Aufnahme ab.
+- "Aufnahme" (Taste R) spielt die Stelle mit einigen Sekunden Vorlauf ab und nimmt auf.
+  Ein Countdown 3-2-1 zählt bis zum Einsatz. Der grüne Bereich im Balken ist das Zeitfenster
+  des Untertitels. Die Aufnahme endet von selbst kurz nach dem Fenster.
+- Es gibt keine Lippensynchronität. Die Zeile muss nur ins Fenster passen:
+    Bild-Zeilen: Einsatz auf den Untertitel, +/- 0,2 s
+    Off, Gedanke, Erzähler: frei im Fenster
+    Nie länger als der Untertitel.
+- Nach jedem Take prüft das Programm Pegel und Timing und zeigt das Ergebnis farbig an.
+  Taste P spielt den letzten Take ab.
+- Mindestens drei Takes je Zeile. Die besten Takes in der Spalte "Gewählt" ankreuzen.
+  Verworfene Takes nicht löschen.
+
+Pegel: Spitzen um -12 dBFS, laute Rufe nicht über -6 dBFS (Markierungen im Pegelbalken).
+Die Vorverstärkung für eine Figur während der ganzen Sitzung nicht verändern.
+
+
+4. WILDTRACKS UND RAUMTON
+-------------------------
+- Wildtracks (ATMEN, ANSTRENGUNG, LACHEN, TREFFER, SCHRECKEN, SCHREI, bei Toni WEINEN):
+  Aufnahme starten, spielen, Stopp. Je Art mindestens drei unterschiedliche Takes.
+- Raumton: als letzte Position jeder Sitzung. 30 s Stille in Sprechposition, stoppt von selbst.
+  Vorher unter "Einstellungen" die Sitzungsnummer eintragen.
+
+
+5. ZURÜCKSCHICKEN
+-----------------
+- Den ganzen Ordner F01_<FIGUR> ans Studio schicken: alle WAV-Dateien und die Takeliste
+  F01_takeliste_<FIGUR>.csv (wird automatisch mitgeschrieben; sonst "Takeliste speichern").
+- Ohne Aufnahmeordner liegen die Dateien im Download-Ordner; dann bitte selbst in einen
+  Ordner F01_<FIGUR> legen.
+- Keine persönlichen Daten in Datei- oder Ordnernamen.
+
+
+6. HINWEISE
+-----------
+- Stimmt der Einsatz in der Prüfung immer um denselben Betrag nicht (z. B. immer +0,10 s),
+  obwohl Sie pünktlich gesprochen haben, den Wert unter "Latenzausgleich" eintragen (z. B. 100).
+- Kommt ein neueres Dialogbuch vom Studio (F01_dialogbuch_*.csv), kann es unter
+  "Einstellungen" geladen werden. Die eingebaute Fassung steht daneben.
+- Die Takeliste und die Auswahl merkt sich der Browser. Die Audiodateien liegen nur im
+  Aufnahmeordner.
