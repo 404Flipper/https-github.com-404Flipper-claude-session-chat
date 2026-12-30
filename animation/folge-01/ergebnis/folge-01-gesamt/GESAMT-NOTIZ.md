@@ -2,7 +2,8 @@
 
 **v13 (30.12.)** – Untertitel nach Synchro-Regel; Ton neu nach Sirs Entscheidungen vom 30.12.
 - **Ton:** Prolog = Musik **Runde 14** (Musikabteilung dc3959c), unverändert, ohne Limiter. Blöcke 1–8 = **ElevenLabs-Ton Fassung 5** (5634a21, auf v12-Zeiten; v13 hat dasselbe Bild), unverändert ab 27,0 s übernommen. Keine Satzlücken. Bild `-c:v copy` aus dem v13-Lauf.
-- **Messung (AAC 320k):** Teil 1 −16,8 LUFS / −2,4 dBTP · Teil 2 −15,9 / −4,1 · 720p −16,3 / −2,4 · Master-WAV −16,3 / −2,0. Bildvorlage (AAC 192k) −16,4 / −2,1.
+- **Tonspur = M&E-Summe der Musikabteilung** `sprecher/06-me/F01_ME_gesamt.flac` (be4a5f8, 24 bit, 438,167 s), 1:1 eingesetzt, damit Bildvorlage, Gesamtfassung und M&E denselben Ton tragen. Gegenprobe zu meiner eigenen Montage: Versatz 0, Korrelation 0,988 (Prolog) / 0,997 (Blöcke).
+- **Messung (AAC 320k):** Teil 1 −16,7 LUFS / −2,4 dBTP · Teil 2 −16,0 / −4,5 · 720p −16,3 / −2,4 · M&E-Summe −16,2 / −2,4. Bildvorlage (AAC 192k) −16,4 / −2,3.
 - Lösungen der Kontrolle zur Synchro-Regel (be08d92), ohne neues Bild:
   - 007 „Einer musste ja gehen.“ kursiv (Gedanke).
   - „Abmarsch.“ aus 034 nach 033 (Off-Ruf, 00:02:41:12).
