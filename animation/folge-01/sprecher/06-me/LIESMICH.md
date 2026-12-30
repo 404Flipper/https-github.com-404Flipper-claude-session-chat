@@ -36,8 +36,8 @@ Das Prolog-Neurendern ist bitgleich mit Runde 12 (neu codiert ergibt es dasselbe
   Gemessen an der Prolog-Probe mit Platzhalterstimmen: Sprache −13,5 LUFS, Bett −18,4 LUFS, Summe −15,3 LUFS. Danach wird die Summe gemeinsam auf −16 LUFS gebracht,
   ohne die M&E neu zu mischen. (Korrigiert am 30.12.: Mein erster Entwurf nannte −17 … −18 LUFS Dialogpegel; das ist zu leise, siehe `../07-technische-vorgaben.md`, Abschnitt 7.)
 - **Hausregel Sprachverständlichkeit:** In jedem Satz liegt die Stimme im Sprachband 300–3400 Hz **mindestens 10 dB über dem ganzen Bett** (Musik + Atmo + Effekte).
-  Satzlücken gibt es nicht mehr (Serienregel 26.12.). Reicht der Abstand nicht, wird die Musik in diesem Abschnitt fest im Sprachband abgesenkt
-  (so im Prolog gelöst). Die Stimme wird dafür nicht lauter gemacht.
+  Satzlücken gibt es nicht mehr (Serienregel 26.12.): Der Abstand wird über den Pegel der Stimme hergestellt. Reicht er in einem ganzen Abschnitt nicht,
+  kann die Musikabteilung die Musik dieses Abschnitts fest im Sprachband ausdünnen (wie im Prolog, an den Musikabschnitt gebunden, nicht an die Sätze).
 - **Kopfhörer im Studio:** Sprecher hören die M&E-Gesamtmischung zur Orientierung etwa 10 dB leiser als die eigene Stimme, über geschlossene Kopfhörer,
   damit nichts ins Mikrofon übersprechen kann.
 

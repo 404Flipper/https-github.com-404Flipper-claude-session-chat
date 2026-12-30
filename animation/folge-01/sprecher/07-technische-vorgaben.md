@@ -1,13 +1,13 @@
 # Sprecherpaket Folge 1 · Teil 7: Technische Vorgaben für die Sprachaufnahme
 
 Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt aus dem Entwurf der Musikabteilung (c0cd3f6) und dem Studio-Vorschlag
-(`TECHNIK-vorschlag-studio.md`, 0e485d1). Grundlage ist die Gesamtfassung v12 (5b67c0f). Noch offen: die Bestätigung des Studios zu Abschnitt 7.
+(`TECHNIK-vorschlag-studio.md`, 0e485d1). Grundlage ist die Gesamtfassung v12 (5b67c0f), Zeilen-Timecodes nach `F01_timecodes_v12.csv` in 35924fd (claude/beerenkrieg-studio). Studio-Korrekturen vom 30.12. eingearbeitet (keine Lippensynchronität, Schnitt-Ausnahme, Dialogpegel).
 
 ## 1. Bild und Zeit
 - Bildrate **24 fps**, Timecode ab **00:00:00:00** (Bild 0 = erstes Bild des Prologs), nicht drop-frame.
 - Länge Folge 1: **10 516 Bilder = 438,167 s** (00:07:18:04). M&E-Stems (`06-me/`) haben dieselbe Länge und denselben Nullpunkt.
 - Bildvorlage (Studio): `F01_bildvorlage_v12_720p.mp4` mit eingebranntem Timecode, Zeilen-ID, Fortschrittsbalken der Zeile und Vorwarnung zwei Sekunden vorher;
-  je Block ein Ausschnitt, dessen Dateiname den Start-Timecode trägt. Zeilen-Timecodes: `F01_timecodes_v12.csv`.
+  je Block ein Ausschnitt, dessen Dateiname den Start-Timecode trägt. Zeilen-Timecodes: `F01_timecodes_v12.csv` (Stand 35924fd; seit v12 verschoben: B01-002, B04-001, B06-001, B06-010, B07-005, B07-006). Am Ton ändert sich dadurch nichts, die M&E-Stems passen unverändert.
 
 ## 2. Dateiformat
 - **WAV, 48 kHz / 24 bit, mono**, trocken: kein Hall, keine Kompression, kein Begrenzer, kein EQ, keine Entrauschung. Ein Hochpass gegen Trittschall (≤ 80 Hz) ist erlaubt.
@@ -30,12 +30,16 @@ Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt 
 ## 5. Raum und Mikrofon
 - Trockener Raum (Nachhallzeit ≤ 0,3 s), keine hörbaren Reflexionen.
 - Großmembran-Kondensator- oder Sprechermikrofon, Niere, Poppschutz, leicht seitlich besprechen.
-- Abstand **gleichbleibend etwa 20–30 cm**. Gleiches Mikrofon, gleicher Abstand und gleicher Raum für eine Figur in allen Sitzungen.
+- Abstand: **Szenenstimmen** (Figur in der Szene, auch verdeckt oder von hinten) **≈ 25 cm**; **Gedanken und Erzählung** (im Dialogbuch kursiv) **≈ 15 cm**, etwas intimer.
+  Gleiches Mikrofon, gleicher Abstand je Zeilenart und gleicher Raum für eine Figur in allen Sitzungen.
 
 ## 6. Atmer, Geräusche, Anlegen im Bild
 - **Atmer bleiben drin**, das Studio schneidet. Mundgeräusche und Kleidungsrascheln vermeiden, bei Bedarf den Take wiederholen. Zwischen zwei Takes mindestens 2 s Ruhe.
-- Ein-Timecode der Zeile = Sollbeginn des ersten Lauts. Die Untertitelzeit ist die obere Grenze: Die Zeile darf kürzer sein, nicht länger.
-- Zeilen der Kategorie **L** (Mund sichtbar, `F01_mund_sichtbar_v12.md`): Länge und Betonungen nah an der Untertitelzeit. Bei **F** und **O** frei innerhalb der Zeit.
+- **Es gibt keine lippensynchronen Zeilen.** Grundregel der Serie: Niemand spricht mit sichtbarem Mund, die Münder bleiben zu (PRODUKTIONSPLAN, Z. 15).
+  Die Kategorie P in Teil 5 heißt „Prüffall Synchro-Regel“; alle 11 Fälle sind regelkonform.
+- **Alle Zeilen werden nach Timing gesprochen:** Zeilenbalken der Bildvorlage; Ein-Timecode der Zeile = Sollbeginn des ersten Lauts; Länge möglichst ±0,2 s am Untertitel,
+  **nicht länger** als der Untertitel.
+- Eine Zeile läuft nicht über einen Schnitt, **außer** sie ist im Dialogbuch über zwei Einstellungen angelegt (z. B. B07-005 „Das war erst der Anfang!“, Einstellung „076+077“).
 - Abhören über geschlossene Kopfhörer: Die M&E-Gesamtmischung (`06-me/F01_ME_gesamt.flac`) läuft zur Orientierung etwa 10 dB leiser als die eigene Stimme und darf nicht ins Mikrofon übersprechen.
 
 ## 7. Endmischung (Studio), Pegelvorgabe
@@ -45,8 +49,10 @@ Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt 
   - Gemessen an der Prolog-Probe mit Platzhalterstimmen, die diese Regel erfüllt (10,7–18,6 dB): Sprache −13,5 LUFS, Bett −18,4 LUFS, Summe −15,3 LUFS.
   - **Korrektur:** Ein Dialogpegel von −23 bis −20 LUFS (Studio-Vorschlag) bzw. −17 bis −18 LUFS (erster Entwurf der Musikabteilung) liegt bei einer M&E von
     −16 LUFS unter oder auf Höhe des Betts. Die Sprache wäre dann nicht mehr verständlich.
-- Vorgehen: Sprache gegen die M&E wie geliefert anlegen (Verhältnis oben), dann die Summe gemeinsam auf −16 LUFS bringen, ohne die M&E neu zu mischen.
-  Reicht der Abstand in einem Satz nicht, wird die Musik in diesem Abschnitt fest im Sprachband abgesenkt (wie im Prolog). Die Stimme wird dafür nicht lauter gemacht.
+- Vorgehen: Die M&E bleibt wie geliefert. Der Abstand von ≥ 10 dB im Sprachband wird **über den Pegel der Stimme** hergestellt, nicht durch Absenken von Musik
+  oder Atmo unter den Sätzen (Entscheidung Sir 26.12.: keine Satzlücken). Danach die Summe gemeinsam auf −16 LUFS ±1 bringen.
+  Reicht der Abstand in einem ganzen Abschnitt trotzdem nicht, kann die Musikabteilung auf Anfrage die Musik dieses Abschnitts fest im Sprachband ausdünnen
+  (wie im Prolog: an den Musikabschnitt gebunden, nicht an die Sätze). Das entscheiden Studio und Sir.
 
 ## 8. Lieferung
 - Ordner je Figur: `F01_<Figur>/`, darin alle Takes, Wildtracks und der Raumton der Sitzung; dazu die angekreuzte Takeliste (Teil 4) als CSV.
