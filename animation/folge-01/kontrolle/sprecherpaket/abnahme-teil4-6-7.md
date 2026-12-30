@@ -70,3 +70,6 @@ Teil 1 führt Off, Teil 5 (Studio 00e992d) Gedanke. Es gilt **Off**: PRODUKTIONS
 - Studio tauscht die M&E-Summe 1:1 in die Bildvorlage; diesen Commit prüfe ich auf Bitgleichheit nach.
 
 **Damit Sprecherpaket Teil 8: alle Teile 1–7 abgenommen.** Benennung v13 (Tonstand R14 + EL5 in der GESAMT-NOTIZ) ist für die Kontrolle in Ordnung.
+
+## Nachtrag 7: Teil 6 auf Musik 3e8f4b3 – **abgenommen**
+Gegen be4a5f8: Prolog samplegleich (Abweichung 0), Blöcke exakt um 48 Samples (1 ms) früher (Abweichung 0 bei Verschiebung 48), Länge 21 032 000 Samples, −16,2 LUFS / −2,4 dBTP. Die 1 ms gleicht die Begrenzer-Vorausschau aus und ist für Sprecher und Bild unerheblich (< 1/40 Bild). Bildvorlage-Tausch auf 3e8f4b3 prüfe ich nach Meldung des Studios.
