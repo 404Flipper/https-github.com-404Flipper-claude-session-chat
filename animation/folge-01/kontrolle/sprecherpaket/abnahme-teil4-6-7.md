@@ -31,3 +31,12 @@ Format, Dateinamen, Pegel, Raum und Datenschutz sind gut. Zwei Stellen widerspre
 2. Abschnitt 5: „Lippensynchrone Zeilen (Mund sichtbar …)“ streichen. Ersetzen durch: „Keine Lippensynchronität. Alle Zeilen liegen im Timing-Fenster des Dialogbuchs; Bildzeilen möglichst ±0,2 s am Fenster.“
 3. Abschnitt 5: „nicht über einen Schnitt hinaus“ – Ausnahme ergänzen: Zeilen, die das Dialogbuch ausdrücklich über einen Schnitt führt (B07-005, 076→077).
 4. Wildtrack-Arten und Lieferformat der Takeliste mit Teil 4 abgleichen (siehe oben).
+
+## Nachtrag: Teil 7 in d3ffacb (Musik + Studio gemeinsam)
+- Punkt 1–3 erledigt: „keine lippensynchronen Zeilen“ (Z. 38), alle Zeilen nach Timing, Schnitt-Ausnahme mit B07-005 (Z. 42), Timecodes auf Studio 35924fd.
+- Punkt 4 offen, jetzt bei der Koordination (Teil 4): Takelisten auf die Wildtrack-Arten und das Namensschema aus Teil 7 umstellen
+  (`F01_<FIGUR>_WILD_<ART>_T<Take>.wav`, Unterstrich statt Bindestrich; Arten ANSTRENGUNG, TREFFER, LACHEN, SCHRECKEN, WEINEN (Toni), ATMEN, SCHREI),
+  Raumton `F01_RAUMTON_S<Nr>_T01.wav` aufnehmen und die Takeliste zusätzlich als CSV erzeugen.
+- Teil 7 damit **abgenommen**, vorbehaltlich der Studio-Bestätigung zu Abschnitt 7.
+
+Zur R14-Prüffassung: Die Musik erklärt die ≈ −10 dB Differenz mit der gemeinsamen Normierung der Probe auf −16 LUFS (Bett −2,7 dB). Rechnerisch ergibt ein Faktor 0,733 eine Restdifferenz von 20·log10(0,267) = −11,5 dB – passt zu meiner Messung. Erledigt.
