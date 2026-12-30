@@ -14,13 +14,13 @@ Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt 
 - Je Datei eine Zeile und ein Take. **0,5 s Vorlauf und 0,5 s Nachlauf** Stille, keine Blenden, nichts abgeschnitten.
 
 ## 3. Dateinamen
-- `F01_<Figur>_<ZeilenID>_T<Take>.wav`, z. B. `F01_Fenja_B03-004_T02.wav`.
-  - `<Figur>` ohne Umlaute und Leerzeichen, wie in den Rollenprofilen (Teil 2): `Cali`, `Max`, `Broekk`, `Grimm`, `Selin`, `Fenja`, `Pip`, `Toni`.
+- `F01_<Figur>_<ZeilenID>_T<Take>.wav`, z. B. `F01_FENJA_B03-004_T02.wav`.
+  - `<Figur>` in Großbuchstaben A–Z, ohne Umlaute und Leerzeichen: `CALI`, `MAX`, `BROEKK`, `GRIMM`, `SELIN`, `FENJA`, `PIP`, `TONI` (vom Studio bestätigt). Weitere nach den Rollenprofilen (Teil 2).
   - `<ZeilenID>` genau wie im Dialogbuch (Teil 1).
   - `<Take>` zweistellig: `T01`, `T02`, … Verworfene Takes nicht löschen, nur in der Takeliste (Teil 4) nicht ankreuzen.
-- **Wildtracks:** `F01_<Figur>_WILD_<Art>_T<Take>.wav`, Arten: `Anstrengung` (Werfen, Heben), `Treffer` (Aufprall), `Lachen`, `Schrecken`, `Weinen` (Toni),
-  `Atmen` (nach Laufen), `Schrei`. Je Art mindestens drei unterschiedliche Takes, auch kurz und leise.
-- **Raumton:** je Sitzung und Raum 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_Raumton_S<Nr>_T01.wav` mit laufender Sitzungsnummer.
+- **Wildtracks:** `F01_<Figur>_WILD_<Art>_T<Take>.wav`, Arten: `ANSTRENGUNG` (Werfen, Heben), `TREFFER` (Aufprall), `LACHEN`, `SCHRECKEN`, `WEINEN` (Toni),
+  `ATMEN` (nach Laufen), `SCHREI`. Beispiel: `F01_TONI_WILD_WEINEN_T03.wav`. Je Art mindestens drei unterschiedliche Takes, auch kurz und leise.
+- **Raumton:** je Sitzung und Raum 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav` mit laufender Sitzungsnummer.
 
 ## 4. Pegel
 - Spitze etwa **−12 dBFS**, laute Rufe und Schreie nicht über **−6 dBFS**. Bei Rufen den Abstand zum Mikrofon vergrößern, statt leiser zu sprechen.
@@ -55,5 +55,5 @@ Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt 
   (wie im Prolog: an den Musikabschnitt gebunden, nicht an die Sätze). Das entscheiden Studio und Sir.
 
 ## 8. Lieferung
-- Ordner je Figur: `F01_<Figur>/`, darin alle Takes, Wildtracks und der Raumton der Sitzung; dazu die angekreuzte Takeliste (Teil 4) als CSV.
+- Ordner je Figur: `F01_<FIGUR>/`, darin alle Takes, Wildtracks und der Raumton der Sitzung; dazu die angekreuzte Takeliste (Teil 4) als CSV.
 - **Keine persönlichen Daten** von Sprecherinnen und Sprechern in Dateinamen, Metadaten oder Ordnernamen.
