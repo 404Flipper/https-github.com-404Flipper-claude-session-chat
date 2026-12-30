@@ -1,0 +1,13 @@
+zeilen_id,ein_tc,aus_tc,modus,text,takes,gewaehlt,notiz
+B02-001,00:00:50:19,00:00:53:19,Bild,Zweiundvierzig Schuss. Alle reif.,T01 T02 T03,,
+B04-001,00:02:41:12,00:02:42:22,Off,Abmarsch.,T01 T02 T03,,
+B04-006,00:03:12:02,00:03:15:17,Bild,"Der Kessel bleibt hier. Wer was braucht, fragt.",T01 T02 T03,,
+B06-003,00:04:50:05,00:04:53:10,Bild,Spritzer zählen nicht. Nur Treffer.,T01 T02 T03,,
+B06-009,00:05:31:02,00:05:33:22,Bild,Die Tränke sind für die Wacht. Regel.,T01 T02 T03,,
+WILD_ANSTRENGUNG,,,Wildtrack,,T01 T02 T03,,
+WILD_TREFFER,,,Wildtrack,,T01 T02 T03,,
+WILD_LACHEN,,,Wildtrack,,T01 T02 T03,,
+WILD_SCHRECKEN,,,Wildtrack,,T01 T02 T03,,
+WILD_ATMEN,,,Wildtrack,,T01 T02 T03,,
+WILD_SCHREI,,,Wildtrack,,T01 T02 T03,,
+RAUMTON,,,Raumton,30 s Stille je Sitzung,T01,,

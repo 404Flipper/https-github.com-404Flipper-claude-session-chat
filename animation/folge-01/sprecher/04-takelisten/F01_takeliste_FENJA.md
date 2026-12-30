@@ -13,4 +13,19 @@
 | 7 | B06-005 | 00:05:02:00 | 00:05:04:12 | 2.50 | 0.9 | +1.6 | Bild | Rechts! Der Goblin! | Warnruf, dringend · laut (gerufen) · schnell | T01 T02 T03 |  |  |
 | 8 | B07-007 | 00:06:33:18 | 00:06:37:14 | 3.83 | 2.7 | +1.1 | Bild | Du hattest ihn. Warum hast du nicht geworfen? | leise, ernst, keine Anklage · leise · ruhig | T01 T02 T03 |  |  |
 
-**Wildtracks danach:** Atmer, Anstrengung (Wurf, Laufen), Lacher, Treffer-Reaktion, je 3 Takes, `F01_FENJA_WILD-<Art>_T<Take>.wav`.
+## Wildtracks (nach den Zeilen)
+
+Arten laut Teil 7, je Art mindestens 3 unterschiedliche Takes, auch kurz und leise.
+
+| Art | Dateiname | Takes | Gewählt | Notiz |
+|---|---|---|---|---|
+| ANSTRENGUNG | `F01_FENJA_WILD_ANSTRENGUNG_T<Take>.wav` | T01 T02 T03 |  |  |
+| TREFFER | `F01_FENJA_WILD_TREFFER_T<Take>.wav` | T01 T02 T03 |  |  |
+| LACHEN | `F01_FENJA_WILD_LACHEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHRECKEN | `F01_FENJA_WILD_SCHRECKEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| ATMEN | `F01_FENJA_WILD_ATMEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHREI | `F01_FENJA_WILD_SCHREI_T<Take>.wav` | T01 T02 T03 |  |  |
+
+## Raumton
+
+Je Sitzung 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav`.

@@ -10,4 +10,19 @@
 | 4 | B06-003 | 00:04:50:05 | 00:04:53:10 | 3.21 | 1.8 | +1.4 | Bild | Spritzer zählen nicht. Nur Treffer. | trocken, stur · mittel · bedächtig, Punkt hinter jedem Satz | T01 T02 T03 |  |  |
 | 5 | B06-009 | 00:05:31:02 | 00:05:33:22 | 2.83 | 2.0 | +0.8 | Bild | Die Tränke sind für die Wacht. Regel. | streng, endgültig, unsicher darunter · mittel · bedächtig, „Regel.“ als Schlusspunkt | T01 T02 T03 |  |  |
 
-**Wildtracks danach:** Atmer, Anstrengung (Wurf, Laufen), Lacher, Treffer-Reaktion, je 3 Takes, `F01_BROEKK_WILD-<Art>_T<Take>.wav`.
+## Wildtracks (nach den Zeilen)
+
+Arten laut Teil 7, je Art mindestens 3 unterschiedliche Takes, auch kurz und leise.
+
+| Art | Dateiname | Takes | Gewählt | Notiz |
+|---|---|---|---|---|
+| ANSTRENGUNG | `F01_BROEKK_WILD_ANSTRENGUNG_T<Take>.wav` | T01 T02 T03 |  |  |
+| TREFFER | `F01_BROEKK_WILD_TREFFER_T<Take>.wav` | T01 T02 T03 |  |  |
+| LACHEN | `F01_BROEKK_WILD_LACHEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHRECKEN | `F01_BROEKK_WILD_SCHRECKEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| ATMEN | `F01_BROEKK_WILD_ATMEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHREI | `F01_BROEKK_WILD_SCHREI_T<Take>.wav` | T01 T02 T03 |  |  |
+
+## Raumton
+
+Je Sitzung 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav`.

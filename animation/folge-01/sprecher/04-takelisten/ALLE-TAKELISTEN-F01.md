@@ -3,6 +3,7 @@
 Erzeugt mit `takelisten.py` aus `F01_dialogbuch_v12.csv`. Reihenfolge der Aufnahme: nach Figur, innerhalb der Figur chronologisch.
 Je Zeile mindestens **3 Takes**: T01 nach Regie, T02 Variante (etwas mehr/weniger), T03 Sicherheit. Bei Zeilen mit enger Zeitreserve (< 0,5 s) zusätzlich T04 knapper gesprochen.
 Dateiname: `F01_<FIGUR>_<ZeilenID>_T<Take>.wav` (siehe `07-technische-vorgaben.md`). Kein Lippensync: Timing nach Bildvorlage, Spiel frei.
+Zur Lieferung (Teil 7) geht je Figur die angekreuzte CSV `F01_takeliste_<FIGUR>.csv` zurück; die Markdown-Listen sind zum Lesen.
 
 | Figur | Zeilen | Sprechzeit gesamt (s) | davon Off/Gedanke/Erzähler | Liste |
 |---|---|---|---|---|
@@ -48,7 +49,22 @@ Dateiname: `F01_<FIGUR>_<ZeilenID>_T<Take>.wav` (siehe `07-technische-vorgaben.m
 | 23 | B08-002 | 00:06:57:18 | 00:06:59:18 | 2.00 | 1.1 | +0.9 | Bild | Die brauchen wir noch. | beiläufig-trocken, verschweigt das Lob · mittel · knapp; Max von hinten, halb gedreht | T01 T02 T03 |  |  |
 | 24 | B08-003 | 00:07:00:04 | 00:07:02:18 | 2.58 | 1.6 | +1.0 | Gedanke | Sag’s ihm einfach. Gut gemacht. | ärgert sich über sich selbst, weich · leise, nah · ruhig, „Gut gemacht.“ fast zärtlich | T01 T02 T03 |  |  |
 
-**Wildtracks danach:** Atmer, Anstrengung (Wurf, Laufen), Lacher, Treffer-Reaktion, je 3 Takes, `F01_MAX_WILD-<Art>_T<Take>.wav`.
+### Wildtracks (nach den Zeilen)
+
+Arten laut Teil 7, je Art mindestens 3 unterschiedliche Takes, auch kurz und leise.
+
+| Art | Dateiname | Takes | Gewählt | Notiz |
+|---|---|---|---|---|
+| ANSTRENGUNG | `F01_MAX_WILD_ANSTRENGUNG_T<Take>.wav` | T01 T02 T03 |  |  |
+| TREFFER | `F01_MAX_WILD_TREFFER_T<Take>.wav` | T01 T02 T03 |  |  |
+| LACHEN | `F01_MAX_WILD_LACHEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHRECKEN | `F01_MAX_WILD_SCHRECKEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| ATMEN | `F01_MAX_WILD_ATMEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHREI | `F01_MAX_WILD_SCHREI_T<Take>.wav` | T01 T02 T03 |  |  |
+
+### Raumton
+
+Je Sitzung 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav`.
 
 ---
 
@@ -75,7 +91,22 @@ Dateiname: `F01_<FIGUR>_<ZeilenID>_T<Take>.wav` (siehe `07-technische-vorgaben.m
 | 15 | B07-008 | 00:06:39:18 | 00:06:42:09 | 2.62 | 0.9 | +1.7 | Bild | … Der Wind war falsch. | Ausrede, kaum hörbar unsicher, nach kurzer Pause · leise · langsam, Atem vor „Der“ | T01 T02 T03 |  |  |
 | 16 | B08-004 | 00:07:03:18 | 00:07:07:14 | 3.83 | 2.4 | +1.4 | Gedanke | Wir halten den Baum. Heute gehört er uns. | ruhiger Stolz, Abschluss der Folge · leise bis mittel, nah · langsam, getragen | T01 T02 T03 |  |  |
 
-**Wildtracks danach:** Atmer, Anstrengung (Wurf, Laufen), Lacher, Treffer-Reaktion, je 3 Takes, `F01_CALI_WILD-<Art>_T<Take>.wav`.
+### Wildtracks (nach den Zeilen)
+
+Arten laut Teil 7, je Art mindestens 3 unterschiedliche Takes, auch kurz und leise.
+
+| Art | Dateiname | Takes | Gewählt | Notiz |
+|---|---|---|---|---|
+| ANSTRENGUNG | `F01_CALI_WILD_ANSTRENGUNG_T<Take>.wav` | T01 T02 T03 |  |  |
+| TREFFER | `F01_CALI_WILD_TREFFER_T<Take>.wav` | T01 T02 T03 |  |  |
+| LACHEN | `F01_CALI_WILD_LACHEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHRECKEN | `F01_CALI_WILD_SCHRECKEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| ATMEN | `F01_CALI_WILD_ATMEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHREI | `F01_CALI_WILD_SCHREI_T<Take>.wav` | T01 T02 T03 |  |  |
+
+### Raumton
+
+Je Sitzung 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav`.
 
 ---
 
@@ -94,7 +125,22 @@ Dateiname: `F01_<FIGUR>_<ZeilenID>_T<Take>.wav` (siehe `07-technische-vorgaben.m
 | 7 | B06-005 | 00:05:02:00 | 00:05:04:12 | 2.50 | 0.9 | +1.6 | Bild | Rechts! Der Goblin! | Warnruf, dringend · laut (gerufen) · schnell | T01 T02 T03 |  |  |
 | 8 | B07-007 | 00:06:33:18 | 00:06:37:14 | 3.83 | 2.7 | +1.1 | Bild | Du hattest ihn. Warum hast du nicht geworfen? | leise, ernst, keine Anklage · leise · ruhig | T01 T02 T03 |  |  |
 
-**Wildtracks danach:** Atmer, Anstrengung (Wurf, Laufen), Lacher, Treffer-Reaktion, je 3 Takes, `F01_FENJA_WILD-<Art>_T<Take>.wav`.
+### Wildtracks (nach den Zeilen)
+
+Arten laut Teil 7, je Art mindestens 3 unterschiedliche Takes, auch kurz und leise.
+
+| Art | Dateiname | Takes | Gewählt | Notiz |
+|---|---|---|---|---|
+| ANSTRENGUNG | `F01_FENJA_WILD_ANSTRENGUNG_T<Take>.wav` | T01 T02 T03 |  |  |
+| TREFFER | `F01_FENJA_WILD_TREFFER_T<Take>.wav` | T01 T02 T03 |  |  |
+| LACHEN | `F01_FENJA_WILD_LACHEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHRECKEN | `F01_FENJA_WILD_SCHRECKEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| ATMEN | `F01_FENJA_WILD_ATMEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHREI | `F01_FENJA_WILD_SCHREI_T<Take>.wav` | T01 T02 T03 |  |  |
+
+### Raumton
+
+Je Sitzung 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav`.
 
 ---
 
@@ -111,7 +157,22 @@ Dateiname: `F01_<FIGUR>_<ZeilenID>_T<Take>.wav` (siehe `07-technische-vorgaben.m
 | 5 | B06-002 | 00:04:45:17 | 00:04:48:02 | 2.38 | 0.9 | +1.5 | Bild | Ist es vorbei? | ängstlich, gedämpft unter dem Rucksack · leise, gedämpft (unter Decke o. Ä. aufnehmen oder in der Mischung dämpfen) · zögernd | T01 T02 T03 |  |  |
 | 6 | B06-008 | 00:05:26:12 | 00:05:28:17 | 2.21 | 0.7 | +1.5 | Bild | Er weint ja. | erschrocken-mitfühlend, flüsternd · leise · zögernd | T01 T02 T03 |  |  |
 
-**Wildtracks danach:** Atmer, Anstrengung (Wurf, Laufen), Lacher, Treffer-Reaktion, je 3 Takes, `F01_PIP_WILD-<Art>_T<Take>.wav`.
+### Wildtracks (nach den Zeilen)
+
+Arten laut Teil 7, je Art mindestens 3 unterschiedliche Takes, auch kurz und leise.
+
+| Art | Dateiname | Takes | Gewählt | Notiz |
+|---|---|---|---|---|
+| ANSTRENGUNG | `F01_PIP_WILD_ANSTRENGUNG_T<Take>.wav` | T01 T02 T03 |  |  |
+| TREFFER | `F01_PIP_WILD_TREFFER_T<Take>.wav` | T01 T02 T03 |  |  |
+| LACHEN | `F01_PIP_WILD_LACHEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHRECKEN | `F01_PIP_WILD_SCHRECKEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| ATMEN | `F01_PIP_WILD_ATMEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHREI | `F01_PIP_WILD_SCHREI_T<Take>.wav` | T01 T02 T03 |  |  |
+
+### Raumton
+
+Je Sitzung 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav`.
 
 ---
 
@@ -127,7 +188,22 @@ Dateiname: `F01_<FIGUR>_<ZeilenID>_T<Take>.wav` (siehe `07-technische-vorgaben.m
 | 4 | B06-003 | 00:04:50:05 | 00:04:53:10 | 3.21 | 1.8 | +1.4 | Bild | Spritzer zählen nicht. Nur Treffer. | trocken, stur · mittel · bedächtig, Punkt hinter jedem Satz | T01 T02 T03 |  |  |
 | 5 | B06-009 | 00:05:31:02 | 00:05:33:22 | 2.83 | 2.0 | +0.8 | Bild | Die Tränke sind für die Wacht. Regel. | streng, endgültig, unsicher darunter · mittel · bedächtig, „Regel.“ als Schlusspunkt | T01 T02 T03 |  |  |
 
-**Wildtracks danach:** Atmer, Anstrengung (Wurf, Laufen), Lacher, Treffer-Reaktion, je 3 Takes, `F01_BROEKK_WILD-<Art>_T<Take>.wav`.
+### Wildtracks (nach den Zeilen)
+
+Arten laut Teil 7, je Art mindestens 3 unterschiedliche Takes, auch kurz und leise.
+
+| Art | Dateiname | Takes | Gewählt | Notiz |
+|---|---|---|---|---|
+| ANSTRENGUNG | `F01_BROEKK_WILD_ANSTRENGUNG_T<Take>.wav` | T01 T02 T03 |  |  |
+| TREFFER | `F01_BROEKK_WILD_TREFFER_T<Take>.wav` | T01 T02 T03 |  |  |
+| LACHEN | `F01_BROEKK_WILD_LACHEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHRECKEN | `F01_BROEKK_WILD_SCHRECKEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| ATMEN | `F01_BROEKK_WILD_ATMEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHREI | `F01_BROEKK_WILD_SCHREI_T<Take>.wav` | T01 T02 T03 |  |  |
+
+### Raumton
+
+Je Sitzung 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav`.
 
 ---
 
@@ -142,7 +218,23 @@ Dateiname: `F01_<FIGUR>_<ZeilenID>_T<Take>.wav` (siehe `07-technische-vorgaben.m
 | 3 | B06-007 | 00:05:21:12 | 00:05:24:07 | 2.79 | 1.1 | +1.7 | Bild | Ich bin getroffen … | weinerlich, kleinlaut, tut dramatisch · leise · langsam, verklingend | T01 T02 T03 |  |  |
 | 4 | B08-001 | 00:06:52:18 | 00:06:56:09 | 3.62 | 2.2 | +1.4 | Bild | Meine Fallen hab ich nicht mal benutzt. | enttäuscht, kleinlaut · leise · langsam | T01 T02 T03 |  |  |
 
-**Wildtracks danach:** Atmer, Anstrengung (Wurf, Laufen), Lacher, Treffer-Reaktion, je 3 Takes, `F01_TONI_WILD-<Art>_T<Take>.wav`.
+### Wildtracks (nach den Zeilen)
+
+Arten laut Teil 7, je Art mindestens 3 unterschiedliche Takes, auch kurz und leise.
+
+| Art | Dateiname | Takes | Gewählt | Notiz |
+|---|---|---|---|---|
+| ANSTRENGUNG | `F01_TONI_WILD_ANSTRENGUNG_T<Take>.wav` | T01 T02 T03 |  |  |
+| TREFFER | `F01_TONI_WILD_TREFFER_T<Take>.wav` | T01 T02 T03 |  |  |
+| LACHEN | `F01_TONI_WILD_LACHEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHRECKEN | `F01_TONI_WILD_SCHRECKEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| ATMEN | `F01_TONI_WILD_ATMEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHREI | `F01_TONI_WILD_SCHREI_T<Take>.wav` | T01 T02 T03 |  |  |
+| WEINEN | `F01_TONI_WILD_WEINEN_T<Take>.wav` | T01 T02 T03 |  |  |
+
+### Raumton
+
+Je Sitzung 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav`.
 
 ---
 
@@ -155,7 +247,22 @@ Dateiname: `F01_<FIGUR>_<ZeilenID>_T<Take>.wav` (siehe `07-technische-vorgaben.m
 | 1 | B02-011 | 00:01:38:14 | 00:01:39:17 | 1.12 | 0.2 | +0.9 | Bild | Hm. | brummige Zustimmung, freundlich · leise · kurz, geschlossener Mund („Hm“) | T01 T02 T03 |  |  |
 | 2 | B06-010 | 00:05:37:14 | 00:05:39:10 | 1.83 | 0.7 | +1.1 | Off | Ich hab dich. | sanft, beschützend · leise · langsam; Off am Ende von 066, Grimm erreicht Toni außerhalb des Bildes; 067 stumm | T01 T02 T03 |  |  |
 
-**Wildtracks danach:** Atmer, Anstrengung (Wurf, Laufen), Lacher, Treffer-Reaktion, je 3 Takes, `F01_GRIMM_WILD-<Art>_T<Take>.wav`.
+### Wildtracks (nach den Zeilen)
+
+Arten laut Teil 7, je Art mindestens 3 unterschiedliche Takes, auch kurz und leise.
+
+| Art | Dateiname | Takes | Gewählt | Notiz |
+|---|---|---|---|---|
+| ANSTRENGUNG | `F01_GRIMM_WILD_ANSTRENGUNG_T<Take>.wav` | T01 T02 T03 |  |  |
+| TREFFER | `F01_GRIMM_WILD_TREFFER_T<Take>.wav` | T01 T02 T03 |  |  |
+| LACHEN | `F01_GRIMM_WILD_LACHEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHRECKEN | `F01_GRIMM_WILD_SCHRECKEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| ATMEN | `F01_GRIMM_WILD_ATMEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHREI | `F01_GRIMM_WILD_SCHREI_T<Take>.wav` | T01 T02 T03 |  |  |
+
+### Raumton
+
+Je Sitzung 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav`.
 
 ---
 
@@ -167,4 +274,19 @@ Dateiname: `F01_<FIGUR>_<ZeilenID>_T<Take>.wav` (siehe `07-technische-vorgaben.m
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | B02-012 | 00:01:40:14 | 00:01:43:17 | 3.12 | 2.2 | +0.9 | Bild | Cali kommt bestimmt zuerst. Wie immer. | kühl-amüsiert, wissend · leise, gedämpft durch Schal · ruhig | T01 T02 T03 |  |  |
 
-**Wildtracks danach:** Atmer, Anstrengung (Wurf, Laufen), Lacher, Treffer-Reaktion, je 3 Takes, `F01_SELIN_WILD-<Art>_T<Take>.wav`.
+### Wildtracks (nach den Zeilen)
+
+Arten laut Teil 7, je Art mindestens 3 unterschiedliche Takes, auch kurz und leise.
+
+| Art | Dateiname | Takes | Gewählt | Notiz |
+|---|---|---|---|---|
+| ANSTRENGUNG | `F01_SELIN_WILD_ANSTRENGUNG_T<Take>.wav` | T01 T02 T03 |  |  |
+| TREFFER | `F01_SELIN_WILD_TREFFER_T<Take>.wav` | T01 T02 T03 |  |  |
+| LACHEN | `F01_SELIN_WILD_LACHEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHRECKEN | `F01_SELIN_WILD_SCHRECKEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| ATMEN | `F01_SELIN_WILD_ATMEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHREI | `F01_SELIN_WILD_SCHREI_T<Take>.wav` | T01 T02 T03 |  |  |
+
+### Raumton
+
+Je Sitzung 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav`.

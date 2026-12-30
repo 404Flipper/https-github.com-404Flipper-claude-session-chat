@@ -3,6 +3,7 @@
 Erzeugt mit `takelisten.py` aus `F01_dialogbuch_v12.csv`. Reihenfolge der Aufnahme: nach Figur, innerhalb der Figur chronologisch.
 Je Zeile mindestens **3 Takes**: T01 nach Regie, T02 Variante (etwas mehr/weniger), T03 Sicherheit. Bei Zeilen mit enger Zeitreserve (< 0,5 s) zusätzlich T04 knapper gesprochen.
 Dateiname: `F01_<FIGUR>_<ZeilenID>_T<Take>.wav` (siehe `07-technische-vorgaben.md`). Kein Lippensync: Timing nach Bildvorlage, Spiel frei.
+Zur Lieferung (Teil 7) geht je Figur die angekreuzte CSV `F01_takeliste_<FIGUR>.csv` zurück; die Markdown-Listen sind zum Lesen.
 
 | Figur | Zeilen | Sprechzeit gesamt (s) | davon Off/Gedanke/Erzähler | Liste |
 |---|---|---|---|---|

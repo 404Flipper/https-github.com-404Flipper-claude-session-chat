@@ -29,4 +29,19 @@
 | 23 | B08-002 | 00:06:57:18 | 00:06:59:18 | 2.00 | 1.1 | +0.9 | Bild | Die brauchen wir noch. | beiläufig-trocken, verschweigt das Lob · mittel · knapp; Max von hinten, halb gedreht | T01 T02 T03 |  |  |
 | 24 | B08-003 | 00:07:00:04 | 00:07:02:18 | 2.58 | 1.6 | +1.0 | Gedanke | Sag’s ihm einfach. Gut gemacht. | ärgert sich über sich selbst, weich · leise, nah · ruhig, „Gut gemacht.“ fast zärtlich | T01 T02 T03 |  |  |
 
-**Wildtracks danach:** Atmer, Anstrengung (Wurf, Laufen), Lacher, Treffer-Reaktion, je 3 Takes, `F01_MAX_WILD-<Art>_T<Take>.wav`.
+## Wildtracks (nach den Zeilen)
+
+Arten laut Teil 7, je Art mindestens 3 unterschiedliche Takes, auch kurz und leise.
+
+| Art | Dateiname | Takes | Gewählt | Notiz |
+|---|---|---|---|---|
+| ANSTRENGUNG | `F01_MAX_WILD_ANSTRENGUNG_T<Take>.wav` | T01 T02 T03 |  |  |
+| TREFFER | `F01_MAX_WILD_TREFFER_T<Take>.wav` | T01 T02 T03 |  |  |
+| LACHEN | `F01_MAX_WILD_LACHEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHRECKEN | `F01_MAX_WILD_SCHRECKEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| ATMEN | `F01_MAX_WILD_ATMEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHREI | `F01_MAX_WILD_SCHREI_T<Take>.wav` | T01 T02 T03 |  |  |
+
+## Raumton
+
+Je Sitzung 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav`.

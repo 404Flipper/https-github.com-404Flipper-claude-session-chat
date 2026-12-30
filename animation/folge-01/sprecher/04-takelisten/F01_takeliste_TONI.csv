@@ -1,0 +1,13 @@
+zeilen_id,ein_tc,aus_tc,modus,text,takes,gewaehlt,notiz
+B02-004,00:01:06:14,00:01:09:10,Bild,"Drei Fallen, Chef! Drei Stück!",T01 T02 T03,,
+B06-006,00:05:16:14,00:05:18:02,Bild,Waaah!,T01 T02 T03,,
+B06-007,00:05:21:12,00:05:24:07,Bild,Ich bin getroffen …,T01 T02 T03,,
+B08-001,00:06:52:18,00:06:56:09,Bild,Meine Fallen hab ich nicht mal benutzt.,T01 T02 T03,,
+WILD_ANSTRENGUNG,,,Wildtrack,,T01 T02 T03,,
+WILD_TREFFER,,,Wildtrack,,T01 T02 T03,,
+WILD_LACHEN,,,Wildtrack,,T01 T02 T03,,
+WILD_SCHRECKEN,,,Wildtrack,,T01 T02 T03,,
+WILD_ATMEN,,,Wildtrack,,T01 T02 T03,,
+WILD_SCHREI,,,Wildtrack,,T01 T02 T03,,
+WILD_WEINEN,,,Wildtrack,,T01 T02 T03,,
+RAUMTON,,,Raumton,30 s Stille je Sitzung,T01,,

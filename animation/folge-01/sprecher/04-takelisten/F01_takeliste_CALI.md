@@ -21,4 +21,19 @@
 | 15 | B07-008 | 00:06:39:18 | 00:06:42:09 | 2.62 | 0.9 | +1.7 | Bild | … Der Wind war falsch. | Ausrede, kaum hörbar unsicher, nach kurzer Pause · leise · langsam, Atem vor „Der“ | T01 T02 T03 |  |  |
 | 16 | B08-004 | 00:07:03:18 | 00:07:07:14 | 3.83 | 2.4 | +1.4 | Gedanke | Wir halten den Baum. Heute gehört er uns. | ruhiger Stolz, Abschluss der Folge · leise bis mittel, nah · langsam, getragen | T01 T02 T03 |  |  |
 
-**Wildtracks danach:** Atmer, Anstrengung (Wurf, Laufen), Lacher, Treffer-Reaktion, je 3 Takes, `F01_CALI_WILD-<Art>_T<Take>.wav`.
+## Wildtracks (nach den Zeilen)
+
+Arten laut Teil 7, je Art mindestens 3 unterschiedliche Takes, auch kurz und leise.
+
+| Art | Dateiname | Takes | Gewählt | Notiz |
+|---|---|---|---|---|
+| ANSTRENGUNG | `F01_CALI_WILD_ANSTRENGUNG_T<Take>.wav` | T01 T02 T03 |  |  |
+| TREFFER | `F01_CALI_WILD_TREFFER_T<Take>.wav` | T01 T02 T03 |  |  |
+| LACHEN | `F01_CALI_WILD_LACHEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHRECKEN | `F01_CALI_WILD_SCHRECKEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| ATMEN | `F01_CALI_WILD_ATMEN_T<Take>.wav` | T01 T02 T03 |  |  |
+| SCHREI | `F01_CALI_WILD_SCHREI_T<Take>.wav` | T01 T02 T03 |  |  |
+
+## Raumton
+
+Je Sitzung 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav`.

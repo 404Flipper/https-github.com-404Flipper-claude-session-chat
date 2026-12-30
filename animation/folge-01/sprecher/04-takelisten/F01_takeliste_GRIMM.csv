@@ -1,0 +1,10 @@
+zeilen_id,ein_tc,aus_tc,modus,text,takes,gewaehlt,notiz
+B02-011,00:01:38:14,00:01:39:17,Bild,Hm.,T01 T02 T03,,
+B06-010,00:05:37:14,00:05:39:10,Off,Ich hab dich.,T01 T02 T03,,
+WILD_ANSTRENGUNG,,,Wildtrack,,T01 T02 T03,,
+WILD_TREFFER,,,Wildtrack,,T01 T02 T03,,
+WILD_LACHEN,,,Wildtrack,,T01 T02 T03,,
+WILD_SCHRECKEN,,,Wildtrack,,T01 T02 T03,,
+WILD_ATMEN,,,Wildtrack,,T01 T02 T03,,
+WILD_SCHREI,,,Wildtrack,,T01 T02 T03,,
+RAUMTON,,,Raumton,30 s Stille je Sitzung,T01,,
