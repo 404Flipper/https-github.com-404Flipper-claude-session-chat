@@ -56,3 +56,8 @@ Abschnitt 6 nach Sirs Mund-Entscheidung (991e2bd): Münder in der Bildvorlage zu
 
 ## Festlegung Modus B02-009 „Früher.“ (019)
 Teil 1 führt Off, Teil 5 (Studio 00e992d) Gedanke. Es gilt **Off**: PRODUKTIONSPLAN Einst. 19 „UT Cali (Off): ‚Früher.‘“; Cali ist in der Szene (018 im Bild) und antwortet Pip hörbar. Das Studio stellt Teil 5 auf Off. Für die Mundanimation ohne Folgen (keine Mundbewegung in beiden Fällen); für die Sprecheraufnahme: Abstand 25 cm, nicht 15 cm.
+
+## Nachtrag 5: Teil 6 neu gerechnet (Musik 1f528e0) – Prolog R14 ok, Blöcke noch alter Ton
+- 5 Stems, 438,167 s, Summe = gesamt (3,6·10⁻⁷), gesamt −16,0 LUFS / −2,4 dBTP – bestätigt.
+- Prolog 0–27 s gegen freigegebene R14-Vorschau (AAC): Versatz 0 Samples, Pegel +0,07 dB, Korrelation 0,980, Rest −14 dB – im Rahmen der AAC-Codierung der Vorschau.
+- **Offen:** Ab 27 s sind die Stems laut Musik samplegleich mit dem alten Stand, also bisheriger Block-Ton. Sir hat für die Blöcke den **ElevenLabs-Ton (Fassung 5)** entschieden; Stems dafür liegen bei ElevenLabs b5384fe (vor dem Limiter, neu begrenzen). Teil 6 erst danach abnehmbar.
