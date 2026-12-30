@@ -18,9 +18,12 @@ Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt 
   - `<Figur>` in Großbuchstaben A–Z, ohne Umlaute und Leerzeichen: `CALI`, `MAX`, `BROEKK`, `GRIMM`, `SELIN`, `FENJA`, `PIP`, `TONI` (vom Studio bestätigt). Weitere nach den Rollenprofilen (Teil 2).
   - `<ZeilenID>` genau wie im Dialogbuch (Teil 1).
   - `<Take>` zweistellig: `T01`, `T02`, … Verworfene Takes nicht löschen, nur in der Takeliste (Teil 4) nicht ankreuzen.
-- **Wildtracks:** `F01_<Figur>_WILD_<Art>_T<Take>.wav`, Arten: `ANSTRENGUNG` (Werfen, Heben), `TREFFER` (Aufprall), `LACHEN`, `SCHRECKEN`, `WEINEN` (Toni),
-  `ATMEN` (nach Laufen), `SCHREI`. Beispiel: `F01_TONI_WILD_WEINEN_T03.wav`. Je Art mindestens drei unterschiedliche Takes, auch kurz und leise.
+- **Wildtracks:** `F01_<Figur>_WILD_<ART>_T<Take>.wav` (Unterstrich, Art in Großbuchstaben). Verbindliche Arten, für jede Figur:
+  `ATMEN` (Atmer, auch nach Laufen), `ANSTRENGUNG` (Werfen, Heben, Laufen), `LACHEN`, `TREFFER` (Treffer-Reaktion, Aufprall).
+  Zusätzlich nach Rolle: `SCHRECKEN`, `SCHREI`, `WEINEN` (Toni). Je Art mindestens drei unterschiedliche Takes, auch kurz und leise. Beispiel: `F01_TONI_WILD_WEINEN_T03.wav`.
+  Die Takelisten (Teil 4) übernehmen diese Arten und diese Schreibweise.
 - **Raumton:** je Sitzung und Raum 30 s Stille bei offenem Mikrofon in Sprechposition: `F01_RAUMTON_S<Nr>_T01.wav` mit laufender Sitzungsnummer.
+  In der Takeliste (Teil 4) steht er als **letzte Position jeder Sitzung**.
 
 ## 4. Pegel
 - Spitze etwa **−12 dBFS**, laute Rufe und Schreie nicht über **−6 dBFS**. Bei Rufen den Abstand zum Mikrofon vergrößern, statt leiser zu sprechen.
@@ -30,15 +33,16 @@ Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt 
 ## 5. Raum und Mikrofon
 - Trockener Raum (Nachhallzeit ≤ 0,3 s), keine hörbaren Reflexionen.
 - Großmembran-Kondensator- oder Sprechermikrofon, Niere, Poppschutz, leicht seitlich besprechen.
-- Abstand: **Szenenstimmen** (Figur in der Szene, auch verdeckt oder von hinten) **≈ 25 cm**; **Gedanken und Erzählung** (im Dialogbuch kursiv) **≈ 15 cm**, etwas intimer.
+- Abstand nach **Modus laut Dialogbuch** (Spalte `modus`): **Bild** (Figur im Bild, Mund verdeckt, im Profil oder abgewandt) und **Off** (Figur in der Szene, außerhalb des Bildes) **≈ 25 cm**, natürlich;
+  **Gedanke** und **Erzähler** (kursiv) **≈ 15 cm**, etwas intimer.
   Gleiches Mikrofon, gleicher Abstand je Zeilenart und gleicher Raum für eine Figur in allen Sitzungen.
 
 ## 6. Atmer, Geräusche, Anlegen im Bild
 - **Atmer bleiben drin**, das Studio schneidet. Mundgeräusche und Kleidungsrascheln vermeiden, bei Bedarf den Take wiederholen. Zwischen zwei Takes mindestens 2 s Ruhe.
 - **Es gibt keine lippensynchronen Zeilen.** Grundregel der Serie: Niemand spricht mit sichtbarem Mund, die Münder bleiben zu (PRODUKTIONSPLAN, Z. 15).
   Die Kategorie P in Teil 5 heißt „Prüffall Synchro-Regel“; alle 11 Fälle sind regelkonform.
-- **Alle Zeilen werden nach Timing gesprochen:** Zeilenbalken der Bildvorlage; Ein-Timecode der Zeile = Sollbeginn des ersten Lauts; Länge möglichst ±0,2 s am Untertitel,
-  **nicht länger** als der Untertitel.
+- **Keine Lippensynchronität.** Alle Zeilen werden im Timing-Fenster gesprochen: Zeilenbalken der Bildvorlage; Ein-Timecode der Zeile = Sollbeginn des ersten Lauts;
+  **Bild-Zeilen ±0,2 s** am Untertitel, Off, Gedanke und Erzähler frei innerhalb des Fensters; **nie länger** als der Untertitel.
 - Eine Zeile läuft nicht über einen Schnitt, **außer** sie ist im Dialogbuch über zwei Einstellungen angelegt (z. B. B07-005 „Das war erst der Anfang!“, Einstellung „076+077“).
 - Abhören über geschlossene Kopfhörer: Die M&E-Gesamtmischung (`06-me/F01_ME_gesamt.flac`) läuft zur Orientierung etwa 10 dB leiser als die eigene Stimme und darf nicht ins Mikrofon übersprechen.
 
@@ -55,5 +59,5 @@ Gemeinsame Fassung von Musikabteilung und Studio (30.12.2026), zusammengeführt 
   wenn sie **für den ganzen Block gleich bleibt** (wie im Prolog), nicht nur unter einzelnen Sätzen. Sonst entscheidet Sir.
 
 ## 8. Lieferung
-- Ordner je Figur: `F01_<FIGUR>/`, darin alle Takes, Wildtracks und der Raumton der Sitzung; dazu die angekreuzte Takeliste (Teil 4) als CSV.
+- Ordner je Figur: `F01_<FIGUR>/`, darin alle Takes, Wildtracks und der Raumton der Sitzung; dazu die angekreuzte **Takeliste im Format von Teil 4** (Markdown je Figur, die gewählten Takes angekreuzt).
 - **Keine persönlichen Daten** von Sprecherinnen und Sprechern in Dateinamen, Metadaten oder Ordnernamen.
