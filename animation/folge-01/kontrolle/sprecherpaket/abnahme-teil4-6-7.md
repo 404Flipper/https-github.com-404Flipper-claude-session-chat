@@ -50,3 +50,9 @@ Zur R14-Prüffassung: Die Musik erklärt die ≈ −10 dB Differenz mit der geme
 ## Nachtrag 3: Teil 7 auf 7312f33 – **abgenommen**
 Diff 83c593e → 7312f33: nur die Lieferzeile (Abschnitt 8) geändert, jetzt CSV `F01_takeliste_<FIGUR>.csv` mit Spalte `gewaehlt` (= Spalte in 7f70e06), Markdown nur Lesefassung. Studio hat Abschnitt 7 (Pegelziele) bestätigt.
 Sammelbranch bitte auf Musik 7312f33 heben.
+
+## Nachtrag 4: Teil 7 auf 3cedef1 – **abgenommen**
+Abschnitt 6 nach Sirs Mund-Entscheidung (991e2bd): Münder in der Bildvorlage zu, in der Endfassung animiert; Bild-Zeilen ±0,2 s und deutlich artikuliert, besonders die Bild-Zeilen der Kategorie P; Off, Gedanke und Erzähler frei und ohne Mundanimation. Widerspruchsfrei.
+
+## Festlegung Modus B02-009 „Früher.“ (019)
+Teil 1 führt Off, Teil 5 (Studio 00e992d) Gedanke. Es gilt **Off**: PRODUKTIONSPLAN Einst. 19 „UT Cali (Off): ‚Früher.‘“; Cali ist in der Szene (018 im Bild) und antwortet Pip hörbar. Das Studio stellt Teil 5 auf Off. Für die Mundanimation ohne Folgen (keine Mundbewegung in beiden Fällen); für die Sprecheraufnahme: Abstand 25 cm, nicht 15 cm.
