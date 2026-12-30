@@ -24,10 +24,11 @@ hört dort etwas offenere Spitzen. Die Lautheit bleibt gleich.
 **Geprüft:**
 - Der ElevenLabs-Master ist aus den Stems nachgebaut wie in `mischen.py`: ab 27,0 s, die letzten 2,5 s ausgeblendet, derselbe Begrenzer.
   Gemessen −16,2 LUFS und −2,4 dBTP, das sind die Werte des Originals (`ton-elevenlabs/out/messung.json`).
-- Der Begrenzer-Versatz von 48 Samples (1 ms) ist gemessen. Die Stems sind darauf verschoben, wie der Ton unter der Bildvorlage.
+- **Versatz 0 zum Bild:** Der Begrenzer verzögert den Master um 48 Samples (1 ms, gemessen). Der Master ist darum zurückgeschoben;
+  Stems und Gesamt liegen sample-genau auf der Zeitleiste der ElevenLabs-Stems (Kreuzkorrelation: 0 Samples).
 - Die ElevenLabs-Stems sind 16 Samples länger (438,167 s gerundet). Gekürzt auf 10 516 Bilder.
 - Das Prolog-Neurendern ist bitgleich mit Runde 14: Neu codiert ergibt es denselben Ton wie das freigegebene MP4 (dc3959c).
-- Noch offen: der Abgleich gegen den Ton der Gesamtfassung, sobald das Studio sie mit ElevenLabs-Ton und Prolog R14 liefert.
+- Das Studio legt `F01_ME_gesamt.flac` als Ton unter Bildvorlage und v13; damit sind beide bitgleich mit dieser M&E.
 
 ## Wie es gebaut ist (wiederholbar)
 - `animation/musik/werkzeuge/me_stems_el.py <el-stems> <prolog-out> <ausgabe>`:
